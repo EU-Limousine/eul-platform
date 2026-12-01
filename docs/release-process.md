@@ -1,10 +1,9 @@
 # Release process — develop → staging, main → production
 
 ```
-feature/xyz ──PR──▶ develop ──(auto)──▶ STAGING ──e2e tests──▶ ✓ staging/verified
-                                                               │
-                              develop ──PR──▶ main ──(auto)──▶ PRODUCTION ──smoke──▶ ✓  (✗ → automatic rollback)
-hotfix/xyz (from main) ──"Deploy staging" by hand──▶ ✓ ──PR──▶ main ──▶ PRODUCTION ──▶ PR main → develop (auto)
+feature/xyz ──(e2e on your PC)──PR──▶ develop ──(auto)──▶ STAGING ──smoke──▶ ✓ deployed
+develop ──PR──▶ main  ──(on the PR)──▶ e2e tests ON STAGING ──▶ ✓ staging/verified ──merge──▶ PRODUCTION ──smoke──▶ ✓  (✗ → automatic rollback)
+hotfix/xyz (from main) ──"Deploy staging" by hand──▶ PR ──▶ main (same e2e gate) ──▶ PRODUCTION ──▶ PR main → develop (auto)
 ```
 
 ## The rules GitHub enforces
@@ -14,9 +13,11 @@ hotfix/xyz (from main) ──"Deploy staging" by hand──▶ ✓ ──PR─�
 | `develop` | Pull request only (no direct push, no force-push, cannot be deleted) | **check** (type check, unit tests, Prisma schema, build) |
 | `main` | Pull request **from `develop` or `hotfix/*` only**, also for admins | **check**, **promotion-guard**, **staging/verified** |
 
-- **staging/verified** is set by *Deploy staging* on the exact commit it deployed, after the
-  end-to-end tests passed on staging. A PR `develop → main` shows it on its head commit, so GitHub only
-  lets you merge code that was really tested on staging.
+- **staging/verified** is set by *Verify staging* on the PR's head commit: it first checks that staging
+  runs exactly that commit, then runs the full end-to-end suite against staging. So GitHub only lets you
+  merge into `main` code that was really tested on staging.
+- Merging into `develop` does **not** run end-to-end tests in GitHub (they run on your PC with
+  `scripts/predeploy-check.ps1` before you merge). Staging is deployed and smoke-tested only.
 - *Deploy production* checks it again (the merge commit's second parent must be verified), so even
   a manual run cannot ship untested code. Production only ever deploys `main`.
 - Merge `develop → main` with **Create a merge commit**, never squash: squash gives main different commits
@@ -28,7 +29,8 @@ hotfix/xyz (from main) ──"Deploy staging" by hand──▶ ✓ ──PR─�
 |---|---|---|
 | **CI** | every PR into `develop` or `main`; reused by both deploys | `npm ci`, Prisma validate, `turbo run typecheck test build` |
 | **Promotion guard** | every PR into `main` | fails unless the source branch is `develop` or `hotfix/*` |
-| **Deploy staging** | push to `develop` (= merged PR); by hand for `hotfix/*` | staging/verified → pending · CI · build + migrate + deploy staging · smoke · Playwright e2e on staging · staging/verified → success/failure |
+| **Deploy staging** | push to `develop` (= merged PR); by hand for `hotfix/*` | CI · build + migrate + deploy staging · read-only smoke (no e2e) |
+| **Verify staging** | every PR into `main` (and every new push to it) | waits until staging runs the PR's commit · Playwright e2e on staging · staging/verified → success/failure |
 | **Deploy production** | push to `main` (= merged PR) | verified-on-staging check · CI · build + migrate + deploy production · read-only smoke · **automatic rollback if smoke fails** · PR `main → develop` if develop is behind |
 | **Rollback** | by hand (Actions → Rollback) | previous release gets 100 % traffic, then smoke |
 
@@ -40,11 +42,13 @@ not be interrupted). A newer release waits for the running one.
 ### 1. Normal feature
 1. `git switch develop && git pull && git switch -c feature/booking-notes`
 2. Work, commit, push, open **PR → develop**. CI runs on the PR. Merge when green (squash is fine).
-3. *Deploy staging* runs by itself: staging is updated and the end-to-end tests run there.
+3. *Deploy staging* runs by itself: staging is updated and smoke-tested (the end-to-end tests already ran on your PC).
 4. Look at staging yourself if you like (`staging.eulimousine.com`, `app-staging.eulimousine.com`).
 
 ### 2. Release to production
-1. Open **PR develop → main** (title e.g. "Release 2026-11-25"). Checks: CI, promotion-guard, staging/verified.
+1. Wait until *Deploy staging* for the latest `develop` commit is green, then open **PR develop → main**
+   (title e.g. "Release 2026-11-25"). Checks: CI, promotion-guard, and *Verify staging* (end-to-end tests on
+   staging → staging/verified). If you open the PR earlier, *Verify staging* waits for the deploy.
 2. Merge with **Create a merge commit** → *Deploy production* runs.
 3. When it ends green, production is live with exactly the code that passed on staging.
 
@@ -54,8 +58,8 @@ The PR cannot be merged. Fix on the same branch and push; CI runs again.
 ### 4. End-to-end tests fail on staging
 - staging/verified becomes ✗ → the PR `develop → main` cannot be merged. Production is untouched.
 - Open the run → artifact **playwright-report-staging-…** (screenshots, video, trace of each failure).
-- Fix with a new PR into `develop`. The next staging run sets a new staging/verified on the new commit.
-- Flaky test? Re-run the failed jobs of *Deploy staging* (Actions → the run → *Re-run failed jobs*).
+- Fix with a new PR into `develop`. After it is deployed to staging, the release PR runs *Verify staging* again on the new commit.
+- Flaky test? Re-run the failed jobs of *Verify staging* (Actions → the run → *Re-run failed jobs*).
 
 ### 5. Migration fails (staging or production)
 The `eul-migrate` job fails → the deploy stops **before any service changes**; the old release keeps
@@ -72,8 +76,8 @@ Fix in `develop` (scenario 1), release (scenario 2).
 ### 8. Urgent hotfix (production is broken, develop contains unreleased work)
 1. `git switch main && git pull && git switch -c hotfix/payment-timeout`
 2. Fix, push, open **PR hotfix/payment-timeout → main** (promotion-guard allows `hotfix/*`).
-3. Actions → **Deploy staging** → *Run workflow* → branch **hotfix/payment-timeout** (e2e ticked).
-   Staging now runs the hotfix; when green, the PR shows staging/verified ✓.
+3. Actions → **Deploy staging** → *Run workflow* → branch **hotfix/payment-timeout**.
+   Staging now runs the hotfix. Then on the PR re-run *Verify staging*; when green, the PR shows staging/verified ✓.
 4. Merge (merge commit) → *Deploy production* → live.
 5. *Deploy production* opens **PR main → develop** automatically. Merge it (merge commit) so the fix is in
    the next release. If its CI did not start, close and reopen the PR. The next push to `develop`
