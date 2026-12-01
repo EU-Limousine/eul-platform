@@ -112,11 +112,11 @@ Copy `github_environment_variables` to GitHub → Settings → Environments → 
 Add the `dns_records` in **Cloudflare → DNS**, each **DNS only (grey cloud)**.
 
 **C. First staging deploy** (GitHub)
-1. Merge the PR into `develop` (squash). *Deploy staging* starts; its end-to-end tests may fail if the
+1. Merge the PR into `develop` (squash). *Deploy staging* starts; its smoke test may fail if the
    certificate is not ACTIVE yet (check with the `certificate_check` output). That red run is expected.
 2. Actions → **Deploy staging** → *Run workflow* on `develop`, tick **seed** (creates the first admin).
-   Once the certificate is ACTIVE (15–60 min after DNS), leave **end-to-end tests** ticked:
-   it must end with a green **staging/verified**.
+   Once the certificate is ACTIVE (15–60 min after DNS), its smoke test must be green. The end-to-end
+   tests on staging run later, on the first PR `develop → main` (*Verify staging*).
 
 **D. Production infrastructure** (Cloud Shell, once staging looks right)
 ```bash
