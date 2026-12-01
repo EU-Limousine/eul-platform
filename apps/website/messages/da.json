@@ -16,7 +16,8 @@
       "about": "Om os",
       "contact": "Kontakt",
       "business": "Erhverv"
-    }
+    },
+    "brand": "EU Limousine"
   },
   "home": {
     "hero": {
@@ -434,7 +435,8 @@
       "company": "Virksomhedsoplysninger"
     },
     "nav": "Juridisk",
-    "draftBanner": "UDKAST — ikke juridisk gennemgået. Tekst i [firkantede parenteser] skal udfyldes, og hele siden skal gennemgås af en advokat før lancering. Indholdet findes kun på engelsk indtil videre."
+    "draftBanner": "UDKAST — ikke juridisk gennemgået. Tekst i [firkantede parenteser] skal udfyldes, og hele siden skal gennemgås af en advokat før lancering. Indholdet findes kun på engelsk indtil videre.",
+    "lastUpdated": "Senest opdateret: [dato]"
   },
   "footer": {
     "tagline": "Førsteklasses chaufførservice for private og virksomheder. Komfort, pålidelighed og diskretion.",

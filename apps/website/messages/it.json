@@ -1,13 +1,1099 @@
 {
   "meta": {
     "title": "EU Limousine — Servizio di autista premium a Copenaghen",
-    "description": "Servizio di autista a Copenaghen e all'aeroporto di Copenaghen (CPH)."
+    "description": "Servizio di autista a Copenaghen e all'aeroporto di Copenaghen (CPH).",
+    "loading": "Caricamento"
   },
   "header": {
-    "language": "Lingua"
+    "brand": "EU Limousine",
+    "language": "Lingua",
+    "book": "Prenota una corsa",
+    "menu": "Menu",
+    "close": "Chiudi il menu",
+    "nav": {
+      "home": "Home",
+      "services": "Servizi",
+      "fleet": "Flotta",
+      "about": "Chi siamo",
+      "contact": "Contatti",
+      "business": "Aziende"
+    }
   },
   "home": {
-    "title": "Servizio di autista premium a Copenaghen",
-    "subtitle": "Transfer aeroportuali, viaggi d'affari e autista a ore a Copenaghen e CPH."
+    "hero": {
+      "classic": {
+        "eyebrow": "Servizio di autista premium",
+        "title": "Viaggi di lusso per i momenti più importanti della vita",
+        "text": "Dai transfer aeroportuali ai viaggi di lavoro, EU Limousine offre un servizio di autista premium, affidabile e discreto a Copenaghen."
+      },
+      "noir": {
+        "eyebrow": "Servizio di autista premium",
+        "title1": "Più di una corsa.",
+        "title2": "Un livello superiore.",
+        "text": "Trasporto premium a Copenaghen, all'insegna di puntualità, discrezione e un servizio eccezionale.",
+        "primary": "Prenoti la Sua corsa",
+        "secondary": "Scopra i servizi"
+      }
+    },
+    "highlights": {
+      "airport": {
+        "title": "Transfer aeroportuali",
+        "text": "Da e per CPH"
+      },
+      "chauffeurs": {
+        "title": "Autisti professionisti",
+        "text": "Formati e discreti"
+      },
+      "fixedPrice": {
+        "title": "Prezzi chiari",
+        "text": "Noti prima di pagare"
+      },
+      "punctual": {
+        "title": "Puntuali",
+        "text": "Una puntualità su cui contare"
+      },
+      "comfort": {
+        "title": "Comfort premium",
+        "text": "Comfort, stile, cura"
+      },
+      "online": {
+        "title": "Prenotazione online semplice",
+        "text": "In pochi passaggi"
+      }
+    },
+    "quickBooking": {
+      "title": "Prenoti la Sua corsa",
+      "pickup": "Luogo di partenza",
+      "dropoff": "Luogo di arrivo",
+      "date": "Data",
+      "time": "Ora",
+      "passengers": "Passeggeri",
+      "submit": "Vedi i prezzi",
+      "continue": "Continua la prenotazione",
+      "note": "Vede il prezzo del Suo viaggio prima di pagare.",
+      "modes": {
+        "oneWay": "Sola andata",
+        "hourly": "A ore",
+        "asDirected": "A disposizione"
+      },
+      "errors": {
+        "addresses": "Scelga dall'elenco un indirizzo di partenza e uno di arrivo.",
+        "when": "Scelga una data e un'ora."
+      }
+    },
+    "services": {
+      "eyebrow": "I nostri servizi",
+      "title": "Soluzioni di trasporto premium",
+      "titleNoir": "Trasporto premium su misura per Lei",
+      "subtitle": "Adattato ai Suoi orari, alla Sua destinazione e alle Sue esigenze.",
+      "bookCta": "Prenota ora",
+      "items": {
+        "airport": {
+          "title": "Transfer aeroportuali",
+          "text": "Partenza e arrivo puntuali all'aeroporto di Copenaghen (CPH), con il Suo numero di volo nella prenotazione.",
+          "short": "Partenze e arrivi a CPH e in altri aeroporti."
+        },
+        "corporate": {
+          "title": "Viaggi di lavoro",
+          "text": "Trasporto professionale e discreto per dirigenti, riunioni ed eventi aziendali.",
+          "short": "Trasporto affidabile e professionale per le aziende."
+        },
+        "hourly": {
+          "title": "Autista a ore",
+          "text": "Un autista a Sua disposizione per riunioni, giri in città o shopping.",
+          "short": "Il Suo tempo, il Suo programma, con autista."
+        },
+        "events": {
+          "title": "Matrimoni ed eventi",
+          "text": "Arrivi con stile nei giorni che contano di più.",
+          "short": "Arrivi con stile ai momenti importanti della vita."
+        },
+        "cityToCity": {
+          "title": "Da città a città",
+          "text": "Viaggi a lunga distanza confortevoli tra città.",
+          "short": "Viaggi a lunga distanza confortevoli."
+        },
+        "vip": {
+          "title": "VIP e dirigenti",
+          "text": "Un servizio discreto e personale per ospiti VIP.",
+          "short": "Servizio discreto e personale per VIP."
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "Chi è EU Limousine",
+      "title": "Un modo superiore di viaggiare",
+      "eyebrowNoir": "Benvenuti da EU Limousine",
+      "titleNoir": "Eccellenza in ogni viaggio",
+      "text": "EU Limousine è un servizio di autista premium a Copenaghen basato su fiducia, professionalità e cura dei dettagli. Veicoli confortevoli e autisti esperti rendono ogni viaggio tranquillo e senza intoppi.",
+      "points": {
+        "discreet": {
+          "title": "Discrezione e riservatezza",
+          "text": "La Sua privacy è la nostra priorità."
+        },
+        "chauffeurs": {
+          "title": "Autisti professionisti",
+          "text": "Formati, puntuali e cortesi."
+        },
+        "fixedPrice": {
+          "title": "Prezzi chiari",
+          "text": "Vede il prezzo completo prima di pagare."
+        },
+        "online": {
+          "title": "Prenotazione facile",
+          "text": "Prenoti online in pochi passaggi."
+        }
+      }
+    },
+    "stats": {
+      "label": "EU Limousine in cifre",
+      "years": "Anni di esperienza",
+      "clients": "Clienti soddisfatti",
+      "rides": "Corse effettuate",
+      "cities": "Città servite",
+      "rating": "Valutazione dei clienti"
+    },
+    "how": {
+      "eyebrow": "Come funziona",
+      "title": "Semplice. Fluido. Senza pensieri.",
+      "titleNoir": "Passaggi semplici. Un'esperienza fluida.",
+      "subtitle": "Prenotare con EU Limousine è rapido e facile.",
+      "steps": {
+        "book": {
+          "title": "Prenoti",
+          "text": "Scelga percorso, orario e categoria di veicolo."
+        },
+        "pay": {
+          "title": "Paghi in sicurezza",
+          "text": "Paghi online e riceva la prenotazione via e-mail."
+        },
+        "chauffeur": {
+          "title": "Il Suo autista",
+          "text": "Le inviamo via e-mail nome, telefono e veicolo del Suo autista."
+        },
+        "ride": {
+          "title": "Si goda il viaggio",
+          "text": "Si rilassi, al resto pensiamo noi."
+        }
+      }
+    },
+    "fleet": {
+      "eyebrow": "La nostra flotta",
+      "title": "Una flotta di lusso per ogni viaggio",
+      "titleNoir": "Veicoli di lusso per ogni occasione",
+      "subtitle": "Veicoli confortevoli e ben curati per ogni tipo di viaggio.",
+      "cta": "Prenota un veicolo",
+      "orSimilar": "{model} o simile",
+      "seats": "Fino a {count} passeggeri",
+      "from": "Da",
+      "seatsLabel": "Passeggeri",
+      "luggageLabel": "Bagagli",
+      "note": "I veicoli mostrati sono esempi di ogni categoria."
+    },
+    "why": {
+      "eyebrow": "Perché EU Limousine",
+      "title": "La differenza è nei dettagli",
+      "titleNoir": "Scopra la differenza",
+      "items": {
+        "fleet": {
+          "title": "Veicoli premium",
+          "text": "Auto confortevoli e ben mantenute."
+        },
+        "chauffeurs": {
+          "title": "Autisti professionisti",
+          "text": "Esperti, cortesi e discreti."
+        },
+        "discreet": {
+          "title": "Discreto e riservato",
+          "text": "La Sua privacy, la nostra priorità."
+        },
+        "punctual": {
+          "title": "Puntuale e affidabile",
+          "text": "Pianifichiamo ogni viaggio per arrivare in orario."
+        },
+        "pricing": {
+          "title": "Prezzi trasparenti",
+          "text": "Un prezzo calcolato per il Suo viaggio, mostrato prima di pagare."
+        },
+        "support": {
+          "title": "Assistenza personale",
+          "text": "Persone vere che La aiutano con la prenotazione."
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Opinioni dei clienti",
+      "title": "Cosa dicono i nostri clienti",
+      "titleNoir": "La fiducia dei nostri clienti",
+      "subtitle": "Le recensioni di chi ha viaggiato con noi.",
+      "rating": "{rating} su 5 stelle"
+    },
+    "partners": {
+      "eyebrow": "I nostri partner",
+      "title": "Orgogliosi di collaborare con"
+    },
+    "gallery": {
+      "eyebrow": "Galleria",
+      "title": "Viaggi che lasciano il segno"
+    },
+    "cta": {
+      "title": "Pronto per un viaggio migliore?",
+      "text": "Scopra la differenza di un trasporto premium. Prenoti oggi e viaggi in tutta tranquillità.",
+      "primary": "Prenota una corsa",
+      "secondary": "Ottieni un prezzo",
+      "primaryNoir": "Prenoti ora",
+      "contact": "Contattaci"
+    },
+    "redesign": {
+      "heroRoute": {
+        "label": "Percorso dall'aeroporto di Copenaghen al Suo indirizzo in Danimarca",
+        "from": "Aeroporto di Copenaghen",
+        "fromNote": "(CPH)",
+        "to": "Il Suo indirizzo",
+        "toNote": "in Danimarca"
+      },
+      "services": {
+        "title": "Trasporto organizzato intorno alla Sua giornata",
+        "text": "Sette modi di viaggiare con autista privato. La maggior parte dei viaggi si calcola e si prenota online in pochi minuti.",
+        "featuredCta": "Prenota un transfer aeroportuale",
+        "featuredMore": "Come funziona il ritiro in aeroporto",
+        "moreLabel": "Altri servizi"
+      },
+      "how": {
+        "title": "Dalla prenotazione alla Sua porta",
+        "text": "Prenotare richiede pochi minuti. Vede il prezzo prima di pagare e La avvisiamo quando il Suo autista è confermato."
+      },
+      "fleet": {
+        "title": "La flotta",
+        "text": "Categorie di veicoli per uno o molti passeggeri. Ogni categoria mostra il proprio prezzo al momento della prenotazione.",
+        "prev": "Veicoli precedenti",
+        "next": "Veicoli successivi",
+        "all": "Vedi tutta la flotta",
+        "book": "Prenota questa categoria",
+        "quote": "Richiedi un preventivo",
+        "railLabel": "Categorie di veicoli"
+      },
+      "business": {
+        "title": "Per le aziende che spostano spesso persone",
+        "text": "Prenoti per dipendenti e ospiti e parli sempre con lo stesso team.",
+        "cta": "Viaggi di lavoro"
+      },
+      "area": {
+        "title": "Copenaghen e l'aeroporto",
+        "text": "Operiamo a Copenaghen e da e per l'aeroporto di Copenaghen. I viaggi tra città partono o arrivano qui.",
+        "link": "Dove operiamo",
+        "mapLabel": "Mappa di Copenaghen e dell'aeroporto di Copenaghen",
+        "city": "Copenaghen",
+        "airport": "Kastrup"
+      },
+      "faq": {
+        "title": "Domande prima di prenotare",
+        "text": "Risposte brevi alle domande più frequenti. L'elenco completo è nella pagina delle domande frequenti.",
+        "link": "Tutte le domande"
+      },
+      "cta": {
+        "title": "Ci dica dove vuole andare.",
+        "text": "Veda il prezzo del Suo viaggio prima di pagare. Per tutto ciò che il modulo di prenotazione non può calcolare, ci scriva."
+      }
+    }
+  },
+  "booking": {
+    "title": "Prenota un autista",
+    "steps": {
+      "label": "Passaggi della prenotazione",
+      "stepOf": "Passaggio {step} di {total}:",
+      "journey": "Viaggio",
+      "vehicle": "Veicolo",
+      "details": "Dati",
+      "payment": "Pagamento",
+      "confirmation": "Conferma"
+    },
+    "journey": {
+      "title": "Dove e quando?",
+      "pickup": "Partenza",
+      "dropoff": "Arrivo",
+      "addressPlaceholder": "Cerca indirizzo, hotel o aeroporto",
+      "date": "Data",
+      "time": "Ora di partenza",
+      "timeHint": "Ora di Copenaghen",
+      "passengers": "Passeggeri",
+      "submit": "Vedi i veicoli",
+      "loading": "Verifica del percorso…",
+      "noResults": "Nessun indirizzo trovato.",
+      "searchFailed": "La ricerca degli indirizzi non è disponibile al momento. Riprovi.",
+      "errors": {
+        "pickup": "Scelga un indirizzo di partenza dall'elenco.",
+        "dropoff": "Scelga un indirizzo di arrivo dall'elenco.",
+        "same": "Partenza e arrivo devono essere diversi.",
+        "date": "Scelga una data.",
+        "time": "Scelga un'ora.",
+        "passengers": "Indichi da 1 a 60 passeggeri.",
+        "noVehicles": "Nessuna categoria di veicolo è disponibile per questo numero di passeggeri in questa valuta. Provi un'altra valuta o ci contatti.",
+        "generic": "Non siamo riusciti a ottenere i prezzi. Riprovi."
+      },
+      "currency": "Valuta"
+    },
+    "vehicle": {
+      "title": "Scelga il Suo veicolo",
+      "trip": "{km} km · circa {duration}",
+      "orSimilar": "{model} o simile",
+      "seats": "Fino a {count} passeggeri",
+      "priceNote": "Il Suo prezzo viene calcolato nel passaggio successivo in base a percorso, orario, veicolo e passeggeri.",
+      "back": "Indietro",
+      "continue": "Continua",
+      "passengers": "{count, plural, one {# passeggero} other {# passeggeri}}"
+    },
+    "details": {
+      "title": "I Suoi dati",
+      "name": "Nome e cognome",
+      "email": "E-mail",
+      "emailHint": "Le inviamo qui i dettagli della prenotazione.",
+      "phone": "Cellulare",
+      "someoneElse": "Prenoto per un'altra persona",
+      "passengerName": "Nome del passeggero",
+      "passengerPhone": "Telefono del passeggero",
+      "flight": "Numero di volo (facoltativo)",
+      "flightHint": "Per i ritiri in aeroporto, ad es. SK1234.",
+      "notes": "Note per l'autista (facoltativo)",
+      "back": "Indietro",
+      "continue": "Continua al pagamento",
+      "errors": {
+        "name": "Inserisca il Suo nome.",
+        "email": "Inserisca un indirizzo e-mail valido.",
+        "phone": "Inserisca un numero di telefono valido, ad es. +45 12 34 56 78.",
+        "passengerName": "Inserisca il nome del passeggero.",
+        "flight": "Il numero di volo non sembra corretto, ad es. SK1234."
+      }
+    },
+    "payment": {
+      "title": "Verifica e paga",
+      "pickupTime": "Partenza",
+      "from": "Da",
+      "to": "A",
+      "vehicle": "Veicolo",
+      "passengers": "Passeggeri",
+      "name": "Nome",
+      "contact": "Contatto",
+      "flight": "Volo",
+      "total": "Totale",
+      "howItWorks": "Paga ora l'intero prezzo. Riceve subito un'e-mail e una seconda e-mail con nome, telefono e veicolo del Suo autista non appena un autista viene assegnato.",
+      "accept": "Accetto le <terms>condizioni di prenotazione</terms> e la <cancellation>politica di cancellazione</cancellation>.",
+      "pay": "Paga {amount}",
+      "redirecting": "Apertura del pagamento…",
+      "back": "Indietro",
+      "getNewPrice": "Ottieni un nuovo prezzo",
+      "errors": {
+        "generic": "Non siamo riusciti ad avviare il pagamento. Riprovi."
+      }
+    },
+    "confirmation": {
+      "checking": "Verifica del pagamento…",
+      "checkingHint": "Ci vogliono pochi secondi. Tenga aperta questa pagina.",
+      "title": "Prenotazione ricevuta",
+      "subtitle": "Il pagamento è andato a buon fine.",
+      "reference": "Numero di prenotazione",
+      "pickupTime": "Partenza",
+      "from": "Da",
+      "to": "A",
+      "vehicle": "Veicolo",
+      "paid": "Pagato",
+      "nextSteps": "Le abbiamo inviato via e-mail i dettagli della prenotazione. Quando un autista viene assegnato, riceve una seconda e-mail con il suo nome, il numero di telefono e il veicolo.",
+      "home": "Torna alla home",
+      "failedTitle": "Pagamento non completato",
+      "failedHint": "Non è stato addebitato nulla. Può riprovare.",
+      "tryAgain": "Riprova",
+      "pendingTitle": "Stiamo ancora confermando il pagamento",
+      "pendingHint": "Riceverà un'e-mail non appena sarà confermato. Non deve pagare di nuovo.",
+      "notFound": "Non abbiamo trovato questa prenotazione.",
+      "startBooking": "Inizia una nuova prenotazione"
+    },
+    "price": {
+      "title": "Il Suo viaggio e il Suo prezzo",
+      "route": "{km} km · circa {duration}",
+      "estimated": "distanza stimata",
+      "changeJourney": "Modifica il viaggio",
+      "changeVehicle": "Cambia veicolo",
+      "calculating": "Calcolo del prezzo in base al percorso…",
+      "unavailable": "Questo veicolo non è più disponibile per questo viaggio. Scelga un altro veicolo.",
+      "error": "Al momento non riusciamo a calcolare il prezzo.",
+      "retry": "Riprova",
+      "baseFare": "Tariffa base",
+      "distance": "Distanza ({km} km)",
+      "time": "Tempo ({duration})",
+      "minimum": "Si applica la tariffa minima",
+      "total": "Prezzo totale",
+      "fixedNote": "Prezzo per l'intero viaggio come prenotato.",
+      "passengers": "{count, plural, one {# passeggero} other {# passeggeri}}"
+    }
+  },
+  "legal": {
+    "draftBanner": "BOZZA — non verificata legalmente. I testi tra [parentesi quadre] vanno completati e l'intera pagina deve essere verificata da un avvocato prima del lancio.",
+    "lastUpdated": "Ultimo aggiornamento: [data]",
+    "nav": "Note legali",
+    "titles": {
+      "terms": "Condizioni di prenotazione",
+      "cancellation": "Politica di cancellazione",
+      "privacy": "Informativa sulla privacy",
+      "cookies": "Cookie policy",
+      "company": "Dati societari"
+    }
+  },
+  "footer": {
+    "tagline": "Servizio di autista premium per privati e aziende. Comfort, affidabilità e discrezione.",
+    "quickLinks": "Link rapidi",
+    "bookOnline": "Prenota online",
+    "services": "I nostri servizi",
+    "contactUs": "Contattaci",
+    "directions": "Indicazioni stradali",
+    "contactTodo": "[Recapiti — da aggiungere in src/config/site.ts]",
+    "rights": "© {year} EU Limousine. Tutti i diritti riservati."
+  },
+  "pages": {
+    "common": {
+      "home": "Home",
+      "breadcrumbs": "Percorso di navigazione",
+      "learnMore": "Scopri di più",
+      "getPrice": "Ottieni un prezzo",
+      "sendEnquiry": "Invia una richiesta",
+      "howItWorks": "Come funziona",
+      "suitableVehicles": "Veicoli adatti",
+      "vehicleNote": "Il veicolo mostrato è un esempio della categoria. Riceve questa categoria o un veicolo simile.",
+      "pricingTitle": "Prezzi",
+      "pricingOnline": "Il Suo prezzo viene calcolato in base ai dettagli del viaggio: percorso, data e ora, categoria di veicolo e numero di passeggeri. Lo vede prima di pagare.",
+      "pricingEnquiry": "Questo servizio ha un prezzo su richiesta, perché dipende dal Suo programma. Invii il modulo e Le risponderemo con un'offerta.",
+      "faqTitle": "Domande",
+      "related": "Altri servizi",
+      "footerLinks": {
+        "areas": "Zone servite",
+        "faq": "Domande frequenti"
+      },
+      "cta": {
+        "title": "Pronti quando lo è Lei",
+        "text": "Inserisca il Suo viaggio e veda il prezzo in pochi passaggi.",
+        "book": "Prenota una corsa",
+        "contact": "Contattaci"
+      }
+    },
+    "services": {
+      "eyebrow": "Servizi",
+      "title": "Servizi di autista a Copenaghen",
+      "text": "Transfer aeroportuali, noleggio a ore, viaggi tra città e trasporto per eventi e gruppi.",
+      "metaTitle": "Servizi di autista a Copenaghen | EU Limousine",
+      "metaDescription": "Transfer aeroportuali, autista a ore, viaggi tra città, VIP, eventi, tour e trasporto di gruppi a Copenaghen.",
+      "business": {
+        "title": "Viaggi di lavoro",
+        "text": "Trasporto per dirigenti, ospiti ed eventi, prenotato dal Suo team."
+      },
+      "items": {
+        "airport": {
+          "title": "Transfer aeroportuali",
+          "short": "Da e per l'aeroporto di Copenaghen (CPH), con il Suo numero di volo nella prenotazione.",
+          "metaTitle": "Transfer aeroporto di Copenaghen | EU Limousine",
+          "hero": "Da e per l'aeroporto di Copenaghen (CPH) in auto privata con autista. Veda il prezzo prima di pagare.",
+          "introTitle": "Cosa ottiene",
+          "intro": "Prenoti online in pochi passaggi. Aggiunga il numero di volo perché l'autista lo abbia con la prenotazione.",
+          "included": [
+            "Un prezzo calcolato per il Suo viaggio, mostrato prima di pagare",
+            "Il Suo numero di volo nella prenotazione",
+            "Conferma via e-mail con il numero di prenotazione",
+            "Nome, telefono e veicolo dell'autista via e-mail appena assegnato",
+            "Categorie di veicoli da 1 a 7 passeggeri con bagagli",
+            "Prenotazione per un'altra persona, con nome e telefono del passeggero"
+          ],
+          "steps": [
+            {
+              "title": "Inserisca il viaggio",
+              "text": "Partenza, destinazione, data, ora e numero di passeggeri nel modulo di prenotazione."
+            },
+            {
+              "title": "Scelga un veicolo e veda il prezzo",
+              "text": "Scelga una categoria di veicolo adatta al Suo gruppo. Il prezzo viene calcolato in base ai dettagli del viaggio prima di pagare."
+            },
+            {
+              "title": "Paghi e riceva la conferma",
+              "text": "Riceve subito un'e-mail con il numero di prenotazione e una seconda e-mail con nome, telefono e veicolo dell'autista non appena un autista viene assegnato."
+            }
+          ],
+          "faq": [
+            {
+              "q": "Posso prenotare un transfer per un'altra persona?",
+              "a": "Sì. Selezioni «Prenoto per un'altra persona» e inserisca nome e telefono del passeggero. Le e-mail di conferma arrivano a Lei."
+            },
+            {
+              "q": "Perché chiedete il mio numero di volo?",
+              "a": "Viene aggiunto alla prenotazione perché l'autista sappia con quale volo arriva."
+            },
+            {
+              "q": "Come viene calcolato il prezzo?",
+              "a": "In base ai dettagli del viaggio: il percorso tra partenza e destinazione, data e ora, categoria di veicolo e numero di passeggeri. Vede il prezzo prima di pagare."
+            }
+          ]
+        },
+        "hourly": {
+          "title": "Autista a ore",
+          "short": "Un'auto con autista a Sua disposizione per riunioni, shopping o una giornata in città.",
+          "metaTitle": "Autista a ore a Copenaghen | EU Limousine",
+          "hero": "Un'auto con autista a Sua disposizione, per tutto il tempo che serve.",
+          "introTitle": "Il Suo tempo, il Suo programma",
+          "intro": "Ideale per una giornata di riunioni, più fermate o una serata fuori. Ci racconti il Suo programma e Le inviamo un prezzo.",
+          "included": [
+            "Un autista e un veicolo per le ore prenotate",
+            "Più fermate nella stessa giornata",
+            "Categorie di veicoli da 1 a 7 passeggeri",
+            "Un'offerta chiara prima della conferma"
+          ],
+          "steps": [
+            {
+              "title": "Ci racconti il programma",
+              "text": "Invii il modulo con data, orari, luoghi e numero di ospiti."
+            },
+            {
+              "title": "Prepariamo un'offerta",
+              "text": "Il nostro team verifica veicoli e autisti e risponde via e-mail."
+            },
+            {
+              "title": "Confermi e si rilassi",
+              "text": "Dopo la Sua accettazione, organizziamo i dettagli con Lei perché il giorno stesso sia tutto pronto."
+            }
+          ],
+          "enquiryTitle": "Richieda un prezzo",
+          "enquiryText": "Ci indichi la data, l'ora di inizio, quante ore e, più o meno, dove desidera andare.",
+          "faq": [
+            {
+              "q": "Posso prenotare a ore online?",
+              "a": "Non ancora. Invii il modulo e Le risponderemo con un prezzo. I viaggi singoli si prenotano subito online."
+            },
+            {
+              "q": "Posso cambiare programma durante la giornata?",
+              "a": "Lo dica al Suo autista. I cambiamenti oltre le ore prenotate si concordano con il nostro team."
+            },
+            {
+              "q": "Quali veicoli posso scegliere?",
+              "a": "Berline e van della nostra flotta. Veda le categorie di veicoli qui sotto."
+            }
+          ]
+        },
+        "cityToCity": {
+          "title": "Da città a città",
+          "short": "Viaggi porta a porta tra città, con prezzo calcolato sui dettagli del viaggio.",
+          "metaTitle": "Autista da città a città da Copenaghen | EU Limousine",
+          "hero": "Viaggi porta a porta tra città in auto privata con autista.",
+          "introTitle": "Viaggiare comodi, porta a porta",
+          "intro": "Inserisca partenza e destinazione nel modulo di prenotazione. Vede le categorie di veicoli e il prezzo del viaggio prima di pagare.",
+          "included": [
+            "Un prezzo calcolato su percorso, orario e veicolo",
+            "Porta a porta, senza cambi",
+            "Categorie di veicoli da 1 a 7 passeggeri",
+            "Conferma via e-mail con il numero di prenotazione"
+          ],
+          "steps": [
+            {
+              "title": "Inserisca il viaggio",
+              "text": "Partenza, destinazione, data, ora e numero di passeggeri nel modulo di prenotazione."
+            },
+            {
+              "title": "Scelga un veicolo e veda il prezzo",
+              "text": "Scelga una categoria di veicolo adatta al Suo gruppo. Il prezzo viene calcolato in base ai dettagli del viaggio prima di pagare."
+            },
+            {
+              "title": "Paghi e riceva la conferma",
+              "text": "Riceve subito un'e-mail con il numero di prenotazione e una seconda e-mail con nome, telefono e veicolo dell'autista non appena un autista viene assegnato."
+            }
+          ],
+          "faq": [
+            {
+              "q": "In quali città posso andare?",
+              "a": "Inserisca la destinazione nel modulo di prenotazione. Se possiamo offrire il viaggio, vede i veicoli e il relativo prezzo."
+            },
+            {
+              "q": "Il prezzo è a persona?",
+              "a": "No. Il prezzo è per l'intero veicolo e l'intero viaggio."
+            },
+            {
+              "q": "Posso fare tappe lungo il percorso?",
+              "a": "Le indichi nelle note per l'autista, oppure ci contatti prima di prenotare un viaggio con più tappe."
+            }
+          ]
+        },
+        "vip": {
+          "title": "Autista VIP",
+          "short": "Servizio discreto e personale per ospiti VIP e dirigenti.",
+          "metaTitle": "Servizio di autista VIP a Copenaghen | EU Limousine",
+          "hero": "Trasporto discreto e personale per ospiti VIP e dirigenti.",
+          "introTitle": "Discreto e personale",
+          "intro": "Scelga un veicolo First Class e aggiunga i Suoi desideri nelle note per l'autista.",
+          "included": [
+            "Le nostre categorie di veicoli più confortevoli",
+            "Prenotazione per un ospite, con nome e telefono",
+            "Note per l'autista con i Suoi desideri",
+            "Il Suo prezzo prima di pagare"
+          ],
+          "steps": [
+            {
+              "title": "Inserisca il viaggio",
+              "text": "Partenza, destinazione, data, ora e numero di passeggeri nel modulo di prenotazione."
+            },
+            {
+              "title": "Scelga un veicolo e veda il prezzo",
+              "text": "Scelga una categoria di veicolo adatta al Suo gruppo. Il prezzo viene calcolato in base ai dettagli del viaggio prima di pagare."
+            },
+            {
+              "title": "Paghi e riceva la conferma",
+              "text": "Riceve subito un'e-mail con il numero di prenotazione e una seconda e-mail con nome, telefono e veicolo dell'autista non appena un autista viene assegnato."
+            }
+          ],
+          "faq": [
+            {
+              "q": "Il mio assistente può prenotare per me?",
+              "a": "Sì. Prenota per un'altra persona e inserisce il Suo nome e telefono come passeggero."
+            },
+            {
+              "q": "Come comunico richieste particolari?",
+              "a": "Le scriva nelle note per l'autista al momento della prenotazione, oppure ci contatti prima del viaggio."
+            },
+            {
+              "q": "I dati della mia prenotazione restano riservati?",
+              "a": "Usiamo i Suoi dati solo per la prenotazione. Veda la nostra informativa sulla privacy."
+            }
+          ]
+        },
+        "events": {
+          "title": "Eventi e matrimoni",
+          "short": "Arrivi con stile nei giorni che contano di più.",
+          "metaTitle": "Autista per matrimoni ed eventi a Copenaghen | EU Limousine",
+          "hero": "Trasporto per matrimoni, gala ed eventi, da un'auto a più veicoli.",
+          "introTitle": "La Sua giornata, organizzata con Lei",
+          "intro": "Prenoti un'auto online, oppure ci invii il Suo programma per più veicoli, ospiti o un'intera giornata.",
+          "included": [
+            "Un'auto prenotata online in pochi passaggi",
+            "Più veicoli o un'intera giornata su richiesta",
+            "Trasporto per gli sposi, la famiglia e gli ospiti",
+            "Un'offerta chiara prima della conferma"
+          ],
+          "steps": [
+            {
+              "title": "Ci racconti il programma",
+              "text": "Invii il modulo con data, orari, luoghi e numero di ospiti."
+            },
+            {
+              "title": "Prepariamo un'offerta",
+              "text": "Il nostro team verifica veicoli e autisti e risponde via e-mail."
+            },
+            {
+              "title": "Confermi e si rilassi",
+              "text": "Dopo la Sua accettazione, organizziamo i dettagli con Lei perché il giorno stesso sia tutto pronto."
+            }
+          ],
+          "enquiryTitle": "Organizzi il Suo evento",
+          "enquiryText": "Ci indichi data, luoghi, orari e quanti ospiti hanno bisogno di trasporto.",
+          "faq": [
+            {
+              "q": "Posso prenotare online?",
+              "a": "Sì, per un viaggio singolo. Per più veicoli o un'intera giornata, invii il modulo e Le risponderemo con un'offerta."
+            },
+            {
+              "q": "Potete decorare l'auto?",
+              "a": "Ci dica nel modulo cosa desidera e Le diremo cosa è possibile."
+            },
+            {
+              "q": "Con quanto anticipo devo prenotare?",
+              "a": "Prima possibile, soprattutto nelle date più richieste. Invii il modulo e confermiamo la disponibilità."
+            }
+          ]
+        },
+        "tours": {
+          "title": "Tour e visite",
+          "short": "Scopra Copenaghen e dintorni con il Suo autista privato.",
+          "metaTitle": "Tour privati di Copenaghen | EU Limousine",
+          "hero": "Scopra Copenaghen e dintorni con i Suoi tempi, con il Suo autista privato.",
+          "introTitle": "Con i Suoi tempi",
+          "intro": "Ci dica cosa vorrebbe vedere e quanto tempo ha a disposizione. Le inviamo un programma e un prezzo.",
+          "included": [
+            "Un veicolo privato con autista",
+            "Il Suo percorso e le Sue fermate",
+            "Categorie di veicoli da 1 a 7 passeggeri",
+            "Un'offerta chiara prima della conferma"
+          ],
+          "steps": [
+            {
+              "title": "Ci racconti il programma",
+              "text": "Invii il modulo con data, orari, luoghi e numero di ospiti."
+            },
+            {
+              "title": "Prepariamo un'offerta",
+              "text": "Il nostro team verifica veicoli e autisti e risponde via e-mail."
+            },
+            {
+              "title": "Confermi e si rilassi",
+              "text": "Dopo la Sua accettazione, organizziamo i dettagli con Lei perché il giorno stesso sia tutto pronto."
+            }
+          ],
+          "enquiryTitle": "Organizzi il Suo tour",
+          "enquiryText": "Ci indichi data, ora di inizio, numero di ospiti e i luoghi che vorrebbe vedere.",
+          "faq": [
+            {
+              "q": "È inclusa una guida?",
+              "a": "Il Suo autista La accompagna in auto. Indichi nel modulo se desidera una guida e Le diremo cosa è possibile."
+            },
+            {
+              "q": "Possiamo fermarci e passeggiare?",
+              "a": "Sì. Pianifichi le fermate con noi; l'autista La attende come concordato nell'offerta."
+            },
+            {
+              "q": "Come ottengo un prezzo?",
+              "a": "Invii il modulo. I tour dipendono da tempi e percorso, per questo rispondiamo con un'offerta."
+            }
+          ]
+        },
+        "group": {
+          "title": "Trasporto di gruppi",
+          "short": "Van, navette e pullman per team, delegazioni e ospiti.",
+          "metaTitle": "Trasporto di gruppi a Copenaghen | EU Limousine",
+          "hero": "Van, navette e pullman per team, delegazioni e ospiti di eventi.",
+          "introTitle": "Un'unica prenotazione per tutto il gruppo",
+          "intro": "Prenoti un van online, oppure invii il Suo programma per gruppi più grandi e più veicoli.",
+          "included": [
+            "Van fino a 7 passeggeri, prenotabili online",
+            "Navette e pullman per gruppi più grandi, su richiesta",
+            "Più veicoli coordinati per un evento",
+            "Un'offerta chiara prima della conferma"
+          ],
+          "steps": [
+            {
+              "title": "Ci racconti il programma",
+              "text": "Invii il modulo con data, orari, luoghi e numero di ospiti."
+            },
+            {
+              "title": "Prepariamo un'offerta",
+              "text": "Il nostro team verifica veicoli e autisti e risponde via e-mail."
+            },
+            {
+              "title": "Confermi e si rilassi",
+              "text": "Dopo la Sua accettazione, organizziamo i dettagli con Lei perché il giorno stesso sia tutto pronto."
+            }
+          ],
+          "enquiryTitle": "Richieda un trasporto di gruppo",
+          "enquiryText": "Ci indichi data, luoghi, orari e il numero di passeggeri e bagagli.",
+          "faq": [
+            {
+              "q": "Quanti passeggeri potete trasportare?",
+              "a": "Veda le categorie di veicoli qui sotto. Per gruppi che non entrano in un solo veicolo, invii il modulo e organizzeremo più veicoli."
+            },
+            {
+              "q": "Posso prenotare un pullman online?",
+              "a": "Non ancora. Pullman e grandi gruppi hanno un prezzo su richiesta."
+            },
+            {
+              "q": "Gestite l'arrivo in aeroporto di un gruppo?",
+              "a": "Sì. Invii i dati dei voli nel modulo e organizzeremo i veicoli."
+            }
+          ]
+        }
+      }
+    },
+    "business": {
+      "eyebrow": "Aziende",
+      "title": "Viaggi di lavoro",
+      "text": "Trasporto affidabile per dirigenti, ospiti ed eventi, prenotato dal Suo team in pochi passaggi.",
+      "metaTitle": "Servizio di autista per aziende a Copenaghen | EU Limousine",
+      "cta": "Contatti il nostro team aziende",
+      "benefitsTitle": "Cosa può già usare il Suo team",
+      "benefitsIntro": "Ogni prenotazione ha un numero e conferme via e-mail, così il Suo team sa sempre cosa è prenotato.",
+      "benefits": [
+        "Prenotare per dipendenti e ospiti, con nome e telefono del passeggero",
+        "Il prezzo di ogni viaggio, mostrato prima di pagare",
+        "Conferma via e-mail con il numero di prenotazione",
+        "Nome, telefono e veicolo dell'autista via e-mail appena assegnato",
+        "Note per l'autista, ad es. il Suo riferimento interno",
+        "Account aziendali con fatturazione: chieda al nostro team"
+      ],
+      "useCasesTitle": "Viaggi tipici",
+      "useCases": [
+        {
+          "title": "Ritiri in aeroporto",
+          "text": "Accolga ospiti e colleghi all'aeroporto di Copenaghen (CPH)."
+        },
+        {
+          "title": "Riunioni e roadshow",
+          "text": "Un'auto tra più appuntamenti, prezzo su richiesta."
+        },
+        {
+          "title": "Eventi e delegazioni",
+          "text": "Van, navette e pullman per gruppi, organizzati con Lei."
+        }
+      ],
+      "hotelsTitle": "Hotel e concierge",
+      "hotelsText": "Prenoti il trasporto dei Suoi ospiti allo stesso modo, oppure ci descriva le esigenze ricorrenti nel modulo qui sotto.",
+      "formTitle": "Ci descriva le Sue esigenze",
+      "formText": "Il nostro team risponde via e-mail.",
+      "faq": [
+        {
+          "q": "Possiamo pagare con fattura?",
+          "a": "Gli account aziendali con fatturazione sono in preparazione. Invii il modulo e il nostro team La ricontatterà."
+        },
+        {
+          "q": "Possono prenotare più persone della nostra azienda?",
+          "a": "Sì. Chiunque può prenotare online; ogni prenotazione viene confermata all'e-mail utilizzata."
+        },
+        {
+          "q": "Possiamo aggiungere un nostro riferimento?",
+          "a": "Sì, lo scriva nelle note per l'autista al momento della prenotazione."
+        }
+      ]
+    },
+    "fleet": {
+      "eyebrow": "Flotta",
+      "title": "Le nostre categorie di veicoli",
+      "text": "Dalle berline business ai van e pullman. Scelga la categoria adatta al Suo gruppo.",
+      "metaTitle": "La nostra flotta | EU Limousine",
+      "empty": "Stiamo aggiornando le nostre categorie di veicoli. Torni presto o ci contatti."
+    },
+    "areas": {
+      "eyebrow": "Zone servite",
+      "title": "Dove operiamo",
+      "text": "Operiamo a Copenaghen e all'aeroporto di Copenaghen (CPH).",
+      "metaTitle": "Zone servite: Copenaghen e CPH | EU Limousine",
+      "city": {
+        "title": "Copenaghen",
+        "text": "Partenze e arrivi ovunque in città: hotel, uffici, abitazioni e location."
+      },
+      "airport": {
+        "title": "Aeroporto di Copenaghen (CPH)",
+        "text": "Transfer da e per l'aeroporto, con il Suo numero di volo nella prenotazione."
+      },
+      "beyond": {
+        "title": "Oltre Copenaghen",
+        "text": "Inserisca la destinazione nel modulo di prenotazione. Se possiamo offrire il viaggio, vede i veicoli e il relativo prezzo."
+      },
+      "more": "Arriveranno altre città danesi. Ci contatti se ha bisogno di un trasporto altrove."
+    },
+    "about": {
+      "eyebrow": "Chi siamo",
+      "title": "Chi è EU Limousine",
+      "text": "Un servizio di autista premium a Copenaghen.",
+      "metaTitle": "Chi siamo | EU Limousine",
+      "promiseTitle": "Pensiamo a tutto noi",
+      "promiseText": "È la sensazione che vogliamo dare a ogni passeggero. Prenoti in pochi passaggi, veda il prezzo prima di pagare e sappia esattamente chi verrà a prenderLa.",
+      "whereText": "Oggi operiamo a Copenaghen e all'aeroporto di Copenaghen (CPH), per privati e aziende.",
+      "howTitle": "Come lavoriamo",
+      "how": [
+        {
+          "title": "Un prezzo chiaro",
+          "text": "Calcolato su percorso, veicolo e passeggeri, e mostrato prima di pagare."
+        },
+        {
+          "title": "Sempre informato",
+          "text": "Subito un'e-mail con il numero di prenotazione e i dati dell'autista appena assegnato."
+        },
+        {
+          "title": "Il veicolo giusto",
+          "text": "Berline, van, navette e pullman, da un viaggiatore a un intero gruppo."
+        }
+      ],
+      "factsTitle": "Dati societari",
+      "facts": {
+        "name": "Società",
+        "address": "Indirizzo",
+        "phone": "Telefono",
+        "email": "E-mail"
+      }
+    },
+    "faq": {
+      "eyebrow": "Domande frequenti",
+      "title": "Domande frequenti",
+      "text": "Risposte su prenotazione, prezzi, ritiri in aeroporto e altro.",
+      "metaTitle": "Domande frequenti | EU Limousine",
+      "jump": "Vai a un argomento",
+      "groups": {
+        "booking": {
+          "title": "Prenotazione",
+          "items": [
+            {
+              "q": "Come prenoto?",
+              "a": "Con «Prenota una corsa»: inserisca il viaggio, scelga un veicolo, aggiunga i Suoi dati e paghi. Ci vogliono pochi minuti."
+            },
+            {
+              "q": "Posso prenotare per un'altra persona?",
+              "a": "Sì. Selezioni «Prenoto per un'altra persona» e inserisca nome e telefono del passeggero."
+            },
+            {
+              "q": "Con quanto anticipo devo prenotare?",
+              "a": "Il modulo di prenotazione mostra l'orario di partenza più vicino che può scegliere."
+            },
+            {
+              "q": "In quali lingue posso prenotare?",
+              "a": "Inglese, danese, tedesco, francese, spagnolo, italiano e romancio. Usi il menu delle lingue in alto."
+            }
+          ]
+        },
+        "prices": {
+          "title": "Prezzi e pagamento",
+          "items": [
+            {
+              "q": "Come viene calcolato il prezzo?",
+              "a": "In base ai dettagli del viaggio: il percorso tra partenza e destinazione, data e ora, categoria di veicolo e numero di passeggeri. Vede il prezzo prima di pagare."
+            },
+            {
+              "q": "Il prezzo è a persona?",
+              "a": "No. Il prezzo è per l'intero veicolo e l'intero viaggio."
+            },
+            {
+              "q": "Quando pago?",
+              "a": "Paga online al momento della prenotazione. Riceve subito un'e-mail con il numero di prenotazione."
+            },
+            {
+              "q": "In quali valute posso pagare?",
+              "a": "Scelga DKK, EUR o USD nel modulo di prenotazione, se disponibili per il Suo veicolo."
+            }
+          ]
+        },
+        "airport": {
+          "title": "Ritiri in aeroporto",
+          "items": [
+            {
+              "q": "Devo indicare il numero di volo?",
+              "a": "Sì. Viene aggiunto alla prenotazione perché l'autista sappia con quale volo arriva."
+            },
+            {
+              "q": "Come trovo il mio autista?",
+              "a": "Riceve via e-mail nome e telefono dell'autista non appena un autista viene assegnato."
+            }
+          ]
+        },
+        "changes": {
+          "title": "Modifiche e cancellazioni",
+          "items": [
+            {
+              "q": "Come modifico la prenotazione?",
+              "a": "Ci contatti con il numero di prenotazione e la modifica desiderata."
+            },
+            {
+              "q": "Posso cancellare?",
+              "a": "Sì. Le condizioni sono descritte nella nostra politica di cancellazione. Ci contatti con il numero di prenotazione."
+            }
+          ]
+        },
+        "business": {
+          "title": "Aziende",
+          "items": [
+            {
+              "q": "Offrite account aziendali?",
+              "a": "Gli account aziendali con fatturazione sono in preparazione. Contatti il nostro team aziende tramite la pagina Aziende."
+            },
+            {
+              "q": "Posso aggiungere un riferimento aziendale?",
+              "a": "Sì, lo scriva nelle note per l'autista al momento della prenotazione."
+            }
+          ]
+        },
+        "vehicles": {
+          "title": "Veicoli",
+          "items": [
+            {
+              "q": "Quale veicolo avrò?",
+              "a": "Un veicolo della categoria prenotata. Il modello mostrato è un esempio; potrebbe ricevere un veicolo simile della stessa categoria."
+            },
+            {
+              "q": "Quanti passeggeri e bagagli entrano?",
+              "a": "Ogni categoria di veicolo indica passeggeri e bagagli nella pagina Flotta e nel modulo di prenotazione."
+            }
+          ]
+        }
+      }
+    },
+    "contact": {
+      "eyebrow": "Contatti",
+      "title": "Contattaci",
+      "text": "Domande su una prenotazione, una richiesta particolare o altro? Rispondiamo via e-mail.",
+      "metaTitle": "Contatti | EU Limousine",
+      "formTitle": "Ci scriva",
+      "priceTitle": "Cerca un prezzo?",
+      "priceText": "Veda il Suo prezzo in pochi passaggi nel modulo di prenotazione.",
+      "faqTitle": "Risposte rapide",
+      "faqText": "Molte domande su prenotazione, prezzi e ritiri in aeroporto trovano risposta nelle nostre domande frequenti.",
+      "faqLink": "Leggi le domande frequenti"
+    },
+    "blog": {
+      "eyebrow": "Blog",
+      "title": "Note di viaggio",
+      "text": "Consigli su transfer aeroportuali, viaggi di lavoro e spostamenti a Copenaghen.",
+      "metaTitle": "Blog | EU Limousine",
+      "empty": "I nostri primi articoli sono in arrivo."
+    },
+    "enquiry": {
+      "name": "Il Suo nome",
+      "email": "E-mail",
+      "phone": "Telefono",
+      "company": "Azienda",
+      "reference": "Numero di prenotazione",
+      "message": "Messaggio",
+      "optional": "facoltativo",
+      "volume": "Viaggi previsti al mese",
+      "volumes": {
+        "choose": "Scegli…",
+        "few": "1–5",
+        "some": "6–20",
+        "many": "Più di 20"
+      },
+      "placeholders": {
+        "GENERAL": "Come possiamo aiutarLa?",
+        "BUSINESS": "Ci parli della Sua azienda e del trasporto di cui ha bisogno.",
+        "EVENT": "Data, luoghi, orari e numero di ospiti."
+      },
+      "privacy": "Usiamo i Suoi dati solo per rispondere al Suo messaggio. Veda la nostra informativa sulla privacy.",
+      "send": "Invia messaggio",
+      "sending": "Invio in corso…",
+      "sentTitle": "Grazie, abbiamo ricevuto il Suo messaggio",
+      "sentText": "Il nostro team Le risponderà via e-mail.",
+      "errors": {
+        "name": "Inserisca il Suo nome.",
+        "email": "Inserisca un indirizzo e-mail valido.",
+        "phone": "Inserisca un numero di telefono valido, ad es. +45 12 34 56 78.",
+        "company": "Inserisca il nome della Sua azienda.",
+        "reference": "I numeri di prenotazione hanno questo formato: EUL-ABC123.",
+        "message": "Scriva un messaggio di almeno 10 caratteri.",
+        "check": "Controlli questo campo.",
+        "botCheck": "Completi la verifica di sicurezza e riprovi.",
+        "tooMany": "Troppi messaggi. Attenda un minuto e riprovi.",
+        "generic": "Non è stato possibile inviare il messaggio. Riprovi.",
+        "network": "Nessuna connessione. Controlli la connessione internet e riprovi."
+      }
+    },
+    "errors": {
+      "notFoundTitle": "Pagina non trovata",
+      "notFoundText": "La pagina che cerca non esiste o è stata spostata.",
+      "errorTitle": "Qualcosa è andato storto",
+      "errorText": "Riprovi tra un momento.",
+      "retry": "Riprova",
+      "home": "Vai alla home",
+      "book": "Prenota una corsa"
+    }
+  },
+  "consent": {
+    "title": "Le Sue scelte sui cookie",
+    "text": "Usiamo cookie necessari al funzionamento del sito. Con il Suo consenso vorremmo usare anche cookie facoltativi. Nessun cookie facoltativo viene usato prima della Sua scelta.",
+    "policyLink": "Leggi la nostra cookie policy",
+    "acceptAll": "Accetta tutti",
+    "rejectAll": "Rifiuta tutti",
+    "choose": "Scegli i cookie",
+    "settingsTitle": "Impostazioni dei cookie",
+    "settingsText": "Scelga quali cookie facoltativi possiamo usare. Può cambiare la Sua scelta in qualsiasi momento con «Impostazioni dei cookie» in fondo a ogni pagina.",
+    "settingsLink": "Impostazioni dei cookie",
+    "alwaysOn": "Sempre attivi",
+    "save": "Salva le mie scelte",
+    "categories": {
+      "necessary": {
+        "title": "Necessari",
+        "text": "Ricordano la Sua lingua, conservano una prenotazione in corso e proteggono i nostri moduli dagli abusi. Senza di essi il sito non funziona."
+      },
+      "statistics": {
+        "title": "Statistiche",
+        "text": "Ci aiutano a capire come i visitatori usano il sito, per poterlo migliorare."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "text": "Servono a misurare la nostra pubblicità e a mostrare offerte pertinenti su altri siti."
+      }
+    }
   }
 }

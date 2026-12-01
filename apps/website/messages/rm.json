@@ -1,1 +1,1099 @@
-{}
+{
+  "meta": {
+    "title": "EU Limousine — Servetsch da schofför premium a Copenhagen",
+    "description": "Servetsch da schofför a Copenhagen ed a l'eroport da Copenhagen (CPH).",
+    "loading": "Vegn chargià"
+  },
+  "header": {
+    "brand": "EU Limousine",
+    "language": "Lingua",
+    "book": "Reservar in viadi",
+    "menu": "Menu",
+    "close": "Serrar il menu",
+    "nav": {
+      "home": "Pagina principala",
+      "services": "Servetschs",
+      "fleet": "Flotta",
+      "about": "Davart nus",
+      "contact": "Contact",
+      "business": "Interpresas"
+    }
+  },
+  "home": {
+    "hero": {
+      "classic": {
+        "eyebrow": "Servetsch da schofför premium",
+        "title": "Viadis da luxus per ils muments pli impurtants da la vita",
+        "text": "Dals transfers a l'eroport fin als viadis da fatschenta: EU Limousine porscha in servetsch da schofför premium, fidà e discret a Copenhagen."
+      },
+      "noir": {
+        "eyebrow": "Servetsch da schofför premium",
+        "title1": "Dapli che in viadi.",
+        "title2": "In standard pli aut.",
+        "text": "Transport premium a Copenhagen, caracterisà da punctualitad, discreziun ed in servetsch extraordinari.",
+        "primary": "Reservai Voss viadi",
+        "secondary": "Guardar ils servetschs"
+      }
+    },
+    "highlights": {
+      "airport": {
+        "title": "Transfers a l'eroport",
+        "text": "Da e fin a CPH"
+      },
+      "chauffeurs": {
+        "title": "Schofförs professiunals",
+        "text": "Scolads e discrets"
+      },
+      "fixedPrice": {
+        "title": "Pretschs clers",
+        "text": "Enconuschents avant il pajament"
+      },
+      "punctual": {
+        "title": "Punctual",
+        "text": "Ina punctualitad sin la quala Vus pudais quintar"
+      },
+      "comfort": {
+        "title": "Confort premium",
+        "text": "Confort, stil, quità"
+      },
+      "online": {
+        "title": "Reservaziun simpla online",
+        "text": "En paucs pass"
+      }
+    },
+    "quickBooking": {
+      "title": "Reservai Voss viadi",
+      "pickup": "Lieu da partenza",
+      "dropoff": "Lieu da destinaziun",
+      "date": "Data",
+      "time": "Ura",
+      "passengers": "Passagiers",
+      "submit": "Guardar ils pretschs",
+      "continue": "Cuntinuar cun la reservaziun",
+      "note": "Vus vesais il pretsch da Voss viadi avant che pajar.",
+      "modes": {
+        "oneWay": "Mo ida",
+        "hourly": "Tenor uras",
+        "asDirected": "A disposiziun"
+      },
+      "errors": {
+        "addresses": "Tschernai ina adressa da partenza ed ina da destinaziun da la glista.",
+        "when": "Tschernai ina data ed ina ura."
+      }
+    },
+    "services": {
+      "eyebrow": "Noss servetschs",
+      "title": "Soluziuns da transport premium",
+      "titleNoir": "Transport premium a Voss gust",
+      "subtitle": "Adattà a Voss termins, Vossa destinaziun e Vossas pretensiuns.",
+      "bookCta": "Reservar ussa",
+      "items": {
+        "airport": {
+          "title": "Transfers a l'eroport",
+          "text": "Partenza ed arrivada punctualas a l'eroport da Copenhagen (CPH), cun Voss numer da sgol en la reservaziun.",
+          "short": "Partenzas ed arrivadas a CPH ed ad auters eroports."
+        },
+        "corporate": {
+          "title": "Viadis da fatschenta",
+          "text": "Transport professiunal e discret per manaders, sesidas ed eveniments da fatschenta.",
+          "short": "Transport fidà e professiunal per interpresas."
+        },
+        "hourly": {
+          "title": "Schofför tenor uras",
+          "text": "In schofför a Vossa disposiziun per sesidas, giradas en la citad u cumpras.",
+          "short": "Voss temp, Voss program, cun schofför."
+        },
+        "events": {
+          "title": "Nozzas ed eveniments",
+          "text": "Arrivar cun stil ils dis che quintan il pli fitg.",
+          "short": "Arrivar cun stil als muments impurtants da la vita."
+        },
+        "cityToCity": {
+          "title": "Da citad a citad",
+          "text": "Viadis confortabels sur distanzas lungas tranter citads.",
+          "short": "Viadis confortabels sur distanzas lungas."
+        },
+        "vip": {
+          "title": "VIP e manaders",
+          "text": "In servetsch discret e persunal per giasts VIP.",
+          "short": "Servetsch discret e persunal per VIPs."
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "Davart EU Limousine",
+      "title": "In nivel pli aut da viagiar",
+      "eyebrowNoir": "Bainvegni tar EU Limousine",
+      "titleNoir": "Excellenza en mintga viadi",
+      "text": "EU Limousine è in servetsch da schofför premium a Copenhagen che sa basa sin confidenza, professiunalitad ed attenziun als detagls. Vehichels confortabels e schofförs experimentads rendan mintga viadi quiet e senza problems.",
+      "points": {
+        "discreet": {
+          "title": "Discret e confidenzial",
+          "text": "Vossa sfera privata è nossa prioritad."
+        },
+        "chauffeurs": {
+          "title": "Schofförs professiunals",
+          "text": "Scolads, punctuals e curtaschaivels."
+        },
+        "fixedPrice": {
+          "title": "Pretschs clers",
+          "text": "Vus vesais l'entir pretsch avant che pajar."
+        },
+        "online": {
+          "title": "Reservaziun simpla",
+          "text": "Reservai online en paucs pass."
+        }
+      }
+    },
+    "stats": {
+      "label": "EU Limousine en cifras",
+      "years": "Onns d'experientscha",
+      "clients": "Clients cuntents",
+      "rides": "Viadis effectuads",
+      "cities": "Citads servidas",
+      "rating": "Valitaziun dals clients"
+    },
+    "how": {
+      "eyebrow": "Uschia funcziunescha quai",
+      "title": "Simpel. Senza fadia. Senza stress.",
+      "titleNoir": "Pass simpels. Ina experientscha senza fadia.",
+      "subtitle": "Reservar in viadi tar EU Limousine è svelt e simpel.",
+      "steps": {
+        "book": {
+          "title": "Reservar",
+          "text": "Tschernai la ruta, l'ura e la classa da vehichel."
+        },
+        "pay": {
+          "title": "Pajar a moda segira",
+          "text": "Pajai online e retschavai la reservaziun per e-mail."
+        },
+        "chauffeur": {
+          "title": "Voss schofför",
+          "text": "Nus As tramettain il num, il telefon ed il vehichel da Voss schofför per e-mail."
+        },
+        "ride": {
+          "title": "Giudair il viadi",
+          "text": "Relaxai, nus ans occupain dal rest."
+        }
+      }
+    },
+    "fleet": {
+      "eyebrow": "Nossa flotta",
+      "title": "Ina flotta da luxus per mintga viadi",
+      "titleNoir": "Vehichels da luxus per mintga occasiun",
+      "subtitle": "Vehichels confortabels e bain tgirads per mintga sort da viadi.",
+      "cta": "Reservar in vehichel",
+      "orSimilar": "{model} u sumegliant",
+      "seats": "Fin a {count} passagiers",
+      "from": "A partir da",
+      "seatsLabel": "Passagiers",
+      "luggageLabel": "Bagascha",
+      "note": "Ils vehichels mussads èn exempels da mintga classa."
+    },
+    "why": {
+      "eyebrow": "Pertge EU Limousine",
+      "title": "La differenza è en ils detagls",
+      "titleNoir": "Experimentai la differenza",
+      "items": {
+        "fleet": {
+          "title": "Vehichels premium",
+          "text": "Autos confortabels e bain mantegnids."
+        },
+        "chauffeurs": {
+          "title": "Schofförs professiunals",
+          "text": "Experimentads, curtaschaivels e discrets."
+        },
+        "discreet": {
+          "title": "Discret e privat",
+          "text": "Vossa sfera privata, nossa prioritad."
+        },
+        "punctual": {
+          "title": "Punctual e fidà",
+          "text": "Nus planisain mintga viadi per esser punctuals."
+        },
+        "pricing": {
+          "title": "Pretschs transparents",
+          "text": "In pretsch calculà per Voss viadi, mussà avant il pajament."
+        },
+        "support": {
+          "title": "Sustegn persunal",
+          "text": "Persunas veras che As gidan cun la reservaziun."
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Opiniuns da clients",
+      "title": "Quai che noss clients din",
+      "titleNoir": "La confidenza da noss clients",
+      "subtitle": "Valitaziuns da persunas ch'èn viagiadas cun nus.",
+      "rating": "{rating} da 5 stailas"
+    },
+    "partners": {
+      "eyebrow": "Noss partenaris",
+      "title": "Losch da lavurar cun"
+    },
+    "gallery": {
+      "eyebrow": "Galaria",
+      "title": "Viadis che laschan ina impressiun"
+    },
+    "cta": {
+      "title": "Pront per in viadi meglier?",
+      "text": "Experimentai la differenza d'in transport premium. Reservai oz e viagiai senza quitads.",
+      "primary": "Reservar in viadi",
+      "secondary": "Survegnir in pretsch",
+      "primaryNoir": "Reservai ussa",
+      "contact": "Contactai nus"
+    },
+    "redesign": {
+      "heroRoute": {
+        "label": "Ruta da l'eroport da Copenhagen fin a Vossa adressa en Danemarc",
+        "from": "Eroport da Copenhagen",
+        "fromNote": "(CPH)",
+        "to": "Vossa adressa",
+        "toNote": "en Danemarc"
+      },
+      "services": {
+        "title": "Transport organisà enturn Voss di",
+        "text": "Set modas da viagiar cun in schofför privat. Ils pli blers viadis pon vegnir calculads e reservads online en paucas minutas.",
+        "featuredCta": "Reservar in transfer a l'eroport",
+        "featuredMore": "Uschia funcziunescha la partenza a l'eroport",
+        "moreLabel": "Ulteriurs servetschs"
+      },
+      "how": {
+        "title": "Da la reservaziun fin a Vossa porta",
+        "text": "La reservaziun dura paucas minutas. Vus vesais il pretsch avant che pajar, e nus As infurmain uschespert che Voss schofför è confermà."
+      },
+      "fleet": {
+        "title": "La flotta",
+        "text": "Classas da vehichels per in u bleras passagiers. Mintga classa mussa ses agen pretsch tar la reservaziun.",
+        "prev": "Vehichels precedents",
+        "next": "Proxims vehichels",
+        "all": "Guardar l'entira flotta",
+        "book": "Reservar questa classa",
+        "quote": "Dumandar ina offerta",
+        "railLabel": "Classas da vehichels"
+      },
+      "business": {
+        "title": "Per interpresas che transportan savens persunas",
+        "text": "Reservai per collavuraturs e giasts e discurrai mintga giada cun il medem team.",
+        "cta": "Viadis da fatschenta"
+      },
+      "area": {
+        "title": "Copenhagen e l'eroport",
+        "text": "Nus manain a Copenhagen e da e fin a l'eroport da Copenhagen. Viadis tranter citads cumenzan u finan qua.",
+        "link": "Nua che nus manain",
+        "mapLabel": "Charta da Copenhagen e da l'eroport da Copenhagen",
+        "city": "Copenhagen",
+        "airport": "Kastrup"
+      },
+      "faq": {
+        "title": "Dumondas avant la reservaziun",
+        "text": "Respostas curtas a las dumondas las pli frequentas. La glista cumpletta sa chatta sin la pagina da dumondas.",
+        "link": "Tut las dumondas"
+      },
+      "cta": {
+        "title": "Ditg a nus nua che Vus vulais ir.",
+        "text": "Guardai il pretsch da Voss viadi avant che pajar. Per tut quai ch'il formular da reservaziun na po betg calcular, scrivai a nus."
+      }
+    }
+  },
+  "booking": {
+    "title": "Reservar in schofför",
+    "steps": {
+      "label": "Pass da la reservaziun",
+      "stepOf": "Pass {step} da {total}:",
+      "journey": "Viadi",
+      "vehicle": "Vehichel",
+      "details": "Indicaziuns",
+      "payment": "Pajament",
+      "confirmation": "Confirmaziun"
+    },
+    "journey": {
+      "title": "Nua e cura?",
+      "pickup": "Partenza",
+      "dropoff": "Destinaziun",
+      "addressPlaceholder": "Tschertgar adressa, hotel u eroport",
+      "date": "Data",
+      "time": "Ura da partenza",
+      "timeHint": "Ura da Copenhagen",
+      "passengers": "Passagiers",
+      "submit": "Guardar ils vehichels",
+      "loading": "Vossa ruta vegn controllada…",
+      "noResults": "Naginas adressas chattadas.",
+      "searchFailed": "La tschertga d'adressas n'è actualmain betg disponibla. Empruvai anc ina giada.",
+      "errors": {
+        "pickup": "Tschernai ina adressa da partenza da la glista.",
+        "dropoff": "Tschernai ina adressa da destinaziun da la glista.",
+        "same": "Partenza e destinaziun ston esser differentas.",
+        "date": "Tschernai ina data.",
+        "time": "Tschernai in'ura.",
+        "passengers": "Endatai 1 fin 60 passagiers.",
+        "noVehicles": "Per quest dumber da passagiers n'è nagina classa da vehichels disponibla en questa valuta. Empruvai in'autra valuta u contactai nus.",
+        "generic": "Nus n'avain betg pudì survegnir ils pretschs. Empruvai anc ina giada."
+      },
+      "currency": "Valuta"
+    },
+    "vehicle": {
+      "title": "Tschernai Voss vehichel",
+      "trip": "{km} km · circa {duration}",
+      "orSimilar": "{model} u sumegliant",
+      "seats": "Fin a {count} passagiers",
+      "priceNote": "Voss pretsch vegn calculà en il proxim pass tenor la ruta, l'ura, il vehichel ed ils passagiers.",
+      "back": "Enavos",
+      "continue": "Cuntinuar",
+      "passengers": "{count, plural, one {# passagier} other {# passagiers}}"
+    },
+    "details": {
+      "title": "Vossas indicaziuns",
+      "name": "Num cumplet",
+      "email": "E-mail",
+      "emailHint": "Nus tramettain las indicaziuns da la reservaziun a questa adressa.",
+      "phone": "Telefon mobil",
+      "someoneElse": "Jau reserv per in'autra persuna",
+      "passengerName": "Num dal passagier",
+      "passengerPhone": "Telefon dal passagier",
+      "flight": "Numer da sgol (facultativ)",
+      "flightHint": "Per partenzas a l'eroport, p.ex. SK1234.",
+      "notes": "Remartgas per il schofför (facultativ)",
+      "back": "Enavos",
+      "continue": "Cuntinuar al pajament",
+      "errors": {
+        "name": "Endatai Voss num.",
+        "email": "Endatai ina adressa d'e-mail valaivla.",
+        "phone": "Endatai in numer da telefon valaivel, p.ex. +45 12 34 56 78.",
+        "passengerName": "Endatai il num dal passagier.",
+        "flight": "Il numer da sgol na para betg dad esser correct, p.ex. SK1234."
+      }
+    },
+    "payment": {
+      "title": "Controllar e pajar",
+      "pickupTime": "Partenza",
+      "from": "Da",
+      "to": "Fin a",
+      "vehicle": "Vehichel",
+      "passengers": "Passagiers",
+      "name": "Num",
+      "contact": "Contact",
+      "flight": "Sgol",
+      "total": "Total",
+      "howItWorks": "Vus pajais ussa l'entir pretsch. Vus retschavais immediatamain in e-mail ed in segund e-mail cun il num, il telefon ed il vehichel da Voss schofför uschespert ch'in schofför è attribuì.",
+      "accept": "Jau accept las <terms>cundiziuns da reservaziun</terms> e las <cancellation>cundiziuns d'annullaziun</cancellation>.",
+      "pay": "Pajar {amount}",
+      "redirecting": "Il pajament vegn avert…",
+      "back": "Enavos",
+      "getNewPrice": "Survegnir in nov pretsch",
+      "errors": {
+        "generic": "Nus n'avain betg pudì cumenzar il pajament. Empruvai anc ina giada."
+      }
+    },
+    "confirmation": {
+      "checking": "Voss pajament vegn controllà…",
+      "checkingHint": "Quai dura paucs secunds. Laschai per plaschair questa pagina averta.",
+      "title": "Reservaziun retschavida",
+      "subtitle": "Voss pajament è reussì.",
+      "reference": "Numer da reservaziun",
+      "pickupTime": "Partenza",
+      "from": "Da",
+      "to": "Fin a",
+      "vehicle": "Vehichel",
+      "paid": "Pajà",
+      "nextSteps": "Nus As avain tramess las indicaziuns da la reservaziun per e-mail. Uschespert ch'in schofför è attribuì, retschavais Vus in segund e-mail cun ses num, ses numer da telefon e ses vehichel.",
+      "home": "Enavos a la pagina principala",
+      "failedTitle": "Pajament betg terminà",
+      "failedHint": "I n'è vegnì debità nagin daner. Vus pudais empruvar anc ina giada.",
+      "tryAgain": "Empruvar anc ina giada",
+      "pendingTitle": "Nus confermain anc Voss pajament",
+      "pendingHint": "Vus retschavais in e-mail uschespert ch'el è confermà. Vus na stuais betg pajar anc ina giada.",
+      "notFound": "Nus n'avain betg chattà questa reservaziun.",
+      "startBooking": "Cumenzar ina nova reservaziun"
+    },
+    "price": {
+      "title": "Voss viadi e Voss pretsch",
+      "route": "{km} km · circa {duration}",
+      "estimated": "distanza stimada",
+      "changeJourney": "Midar il viadi",
+      "changeVehicle": "Midar il vehichel",
+      "calculating": "Voss pretsch vegn calculà tenor la ruta…",
+      "unavailable": "Quest vehichel n'è betg pli disponibel per quest viadi. Tschernai per plaschair in auter vehichel.",
+      "error": "Nus na pudain actualmain betg calcular il pretsch.",
+      "retry": "Empruvar anc ina giada",
+      "baseFare": "Taxa da basa",
+      "distance": "Distanza ({km} km)",
+      "time": "Temp ({duration})",
+      "minimum": "I vala il pretsch minimal",
+      "total": "Pretsch total",
+      "fixedNote": "Pretsch per l'entir viadi sco reservà.",
+      "passengers": "{count, plural, one {# passagier} other {# passagiers}}"
+    }
+  },
+  "legal": {
+    "draftBanner": "SBOZ — betg controllà giuridicamain. Ils texts en [parentesas quadras] ston vegnir cumplettads e l'entira pagina controllada d'in advocat avant la lantschada.",
+    "lastUpdated": "Ultima actualisaziun: [data]",
+    "nav": "Infurmaziuns giuridicas",
+    "titles": {
+      "terms": "Cundiziuns da reservaziun",
+      "cancellation": "Cundiziuns d'annullaziun",
+      "privacy": "Decleranza da protecziun da datas",
+      "cookies": "Directiva davart ils cookies",
+      "company": "Impressum"
+    }
+  },
+  "footer": {
+    "tagline": "Servetsch da schofför premium per persunas privatas ed interpresas. Confort, fidaivladad e discreziun.",
+    "quickLinks": "Links directs",
+    "bookOnline": "Reservar online",
+    "services": "Noss servetschs",
+    "contactUs": "Contactai nus",
+    "directions": "Planisar la ruta",
+    "contactTodo": "[Datas da contact — da completar en src/config/site.ts]",
+    "rights": "© {year} EU Limousine. Tut ils dretgs resalvads."
+  },
+  "pages": {
+    "common": {
+      "home": "Pagina principala",
+      "breadcrumbs": "Navigaziun",
+      "learnMore": "Dapli infurmaziuns",
+      "getPrice": "Survegnir in pretsch",
+      "sendEnquiry": "Trametter ina dumonda",
+      "howItWorks": "Uschia funcziunescha quai",
+      "suitableVehicles": "Vehichels adattads",
+      "vehicleNote": "Il vehichel mussà è in exempel da la classa. Vus survegnis questa classa u in vehichel sumegliant.",
+      "pricingTitle": "Pretschs",
+      "pricingOnline": "Voss pretsch vegn calculà tenor las indicaziuns da Voss viadi: la ruta, la data e l'ura, la classa da vehichel ed il dumber da passagiers. Vus al vesais avant che pajar.",
+      "pricingEnquiry": "Quest servetsch vegn calculà sin dumonda, perquai ch'el dependa da Voss program. Trametti il formular e nus As respundain cun ina offerta.",
+      "faqTitle": "Dumondas",
+      "related": "Ulteriurs servetschs",
+      "footerLinks": {
+        "areas": "Territoris da servetsch",
+        "faq": "Dumondas"
+      },
+      "cta": {
+        "title": "Pronts, cura che Vus essas",
+        "text": "Endatai Voss viadi e guardai Voss pretsch en paucs pass.",
+        "book": "Reservar in viadi",
+        "contact": "Contactai nus"
+      }
+    },
+    "services": {
+      "eyebrow": "Servetschs",
+      "title": "Servetschs da schofför a Copenhagen",
+      "text": "Transfers a l'eroport, schofför tenor uras, viadis tranter citads e transport per eveniments e gruppas.",
+      "metaTitle": "Servetschs da schofför a Copenhagen | EU Limousine",
+      "metaDescription": "Transfers a l'eroport, schofför tenor uras, viadis tranter citads, VIP, eveniments, turas e transport da gruppas a Copenhagen.",
+      "business": {
+        "title": "Viadis da fatschenta",
+        "text": "Transport per manaders, giasts ed eveniments, reservà da Voss team."
+      },
+      "items": {
+        "airport": {
+          "title": "Transfers a l'eroport",
+          "short": "Da e fin a l'eroport da Copenhagen (CPH), cun Voss numer da sgol en la reservaziun.",
+          "metaTitle": "Transfer a l'eroport da Copenhagen | EU Limousine",
+          "hero": "Da e fin a l'eroport da Copenhagen (CPH) en in auto privat cun schofför. Guardai Voss pretsch avant che pajar.",
+          "introTitle": "Quai che Vus survegnis",
+          "intro": "Reservai online en paucs pass. Agiuntai Voss numer da sgol, uschia ch'il schofför al ha cun la reservaziun.",
+          "included": [
+            "In pretsch calculà per Voss viadi, mussà avant il pajament",
+            "Voss numer da sgol en la reservaziun",
+            "Confirmaziun per e-mail cun Voss numer da reservaziun",
+            "Il num, il telefon ed il vehichel da Voss schofför per e-mail, uschespert ch'el è attribuì",
+            "Classas da vehichels per 1 fin 7 passagiers cun bagascha",
+            "Reservaziun per in'autra persuna, cun num e telefon dal passagier"
+          ],
+          "steps": [
+            {
+              "title": "Endatai Voss viadi",
+              "text": "Partenza, destinaziun, data, ura e dumber da passagiers en il formular da reservaziun."
+            },
+            {
+              "title": "Tschernai in vehichel e guardai il pretsch",
+              "text": "Tschernai ina classa da vehichel che cunvegna a Vossa gruppa. Voss pretsch vegn calculà tenor las indicaziuns da Voss viadi avant che pajar."
+            },
+            {
+              "title": "Pajai e retschavai la confirmaziun",
+              "text": "Vus retschavais immediatamain in e-mail cun Voss numer da reservaziun ed in segund e-mail cun il num, il telefon ed il vehichel da Voss schofför uschespert ch'in schofför è attribuì."
+            }
+          ],
+          "faq": [
+            {
+              "q": "Poss jau reservar in transfer per in'autra persuna?",
+              "a": "Gea. Tschernai «Jau reserv per in'autra persuna» ed endatai il num ed il telefon dal passagier. Vus retschavais ils e-mails da confirmaziun."
+            },
+            {
+              "q": "Pertge dumandais Vus mes numer da sgol?",
+              "a": "El vegn agiuntà a Vossa reservaziun, uschia ch'il schofför sa cun tge sgol che Vus arrivais."
+            },
+            {
+              "q": "Co vegn il pretsch calculà?",
+              "a": "Tenor las indicaziuns da Voss viadi: la ruta tranter partenza e destinaziun, la data e l'ura, la classa da vehichel ed il dumber da passagiers. Vus vesais il pretsch avant che pajar."
+            }
+          ]
+        },
+        "hourly": {
+          "title": "Schofför tenor uras",
+          "short": "In auto cun schofför a Vossa disposiziun per sesidas, cumpras u in di en la citad.",
+          "metaTitle": "Schofför tenor uras a Copenhagen | EU Limousine",
+          "hero": "In auto cun schofför a Vossa disposiziun, uschè ditg sco Vus duvrais.",
+          "introTitle": "Voss temp, Voss plan",
+          "intro": "Ideal per in di cun sesidas, plirs stops u ina saira en la citad. Ditg a nus Voss plan e nus As tramettain in pretsch.",
+          "included": [
+            "In schofför ed in vehichel per las uras reservadas",
+            "Plirs stops il medem di",
+            "Classas da vehichels per 1 fin 7 passagiers",
+            "Ina offerta clera avant che Vus confermais"
+          ],
+          "steps": [
+            {
+              "title": "Ditg a nus Voss plan",
+              "text": "Trametti il formular cun la data, las uras, ils lieus ed il dumber da giasts."
+            },
+            {
+              "title": "Nus preparain ina offerta",
+              "text": "Noss team controllescha vehichels e schofförs e respunda per e-mail."
+            },
+            {
+              "title": "Confermai e relaxai",
+              "text": "Uschespert che Vus acceptais, planisain nus ils detagls cun Vus, uschia ch'il di sez è tut reglà."
+            }
+          ],
+          "enquiryTitle": "Dumandar in pretsch",
+          "enquiryText": "Ditg a nus la data, l'ura da cumenzament, quantas uras e pressapauc nua che Vus vulais ir.",
+          "faq": [
+            {
+              "q": "Poss jau reservar tenor uras online?",
+              "a": "Anc betg. Trametti il formular e nus respundain cun in pretsch. Viadis singuls pon vegnir reservads immediatamain online."
+            },
+            {
+              "q": "Poss jau midar mes plan durant il di?",
+              "a": "Ditg quai a Voss schofför. Midadas sur las uras reservadas vegnan concordadas cun noss team."
+            },
+            {
+              "q": "Tge vehichels poss jau tscherner?",
+              "a": "Limusinas e vans da nossa flotta. Guardai las classas da vehichels sutvart."
+            }
+          ]
+        },
+        "cityToCity": {
+          "title": "Da citad a citad",
+          "short": "Viadis da porta a porta tranter citads, calculads tenor las indicaziuns da Voss viadi.",
+          "metaTitle": "Schofför da citad a citad da Copenhagen | EU Limousine",
+          "hero": "Viadis da porta a porta tranter citads en in auto privat cun schofför.",
+          "introTitle": "Viagiar confortabel, da porta a porta",
+          "intro": "Endatai partenza e destinaziun en il formular da reservaziun. Vus vesais las classas da vehichels ed il pretsch da Voss viadi avant che pajar.",
+          "included": [
+            "In pretsch calculà tenor ruta, ura e vehichel",
+            "Da porta a porta, senza midar",
+            "Classas da vehichels per 1 fin 7 passagiers",
+            "Confirmaziun per e-mail cun Voss numer da reservaziun"
+          ],
+          "steps": [
+            {
+              "title": "Endatai Voss viadi",
+              "text": "Partenza, destinaziun, data, ura e dumber da passagiers en il formular da reservaziun."
+            },
+            {
+              "title": "Tschernai in vehichel e guardai il pretsch",
+              "text": "Tschernai ina classa da vehichel che cunvegna a Vossa gruppa. Voss pretsch vegn calculà tenor las indicaziuns da Voss viadi avant che pajar."
+            },
+            {
+              "title": "Pajai e retschavai la confirmaziun",
+              "text": "Vus retschavais immediatamain in e-mail cun Voss numer da reservaziun ed in segund e-mail cun il num, il telefon ed il vehichel da Voss schofför uschespert ch'in schofför è attribuì."
+            }
+          ],
+          "faq": [
+            {
+              "q": "En tge citads poss jau viagiar?",
+              "a": "Endatai Vossa destinaziun en il formular da reservaziun. Sche nus pudain porscher il viadi, vesais Vus ils vehichels ed il pretsch."
+            },
+            {
+              "q": "Vala il pretsch per persuna?",
+              "a": "Na. Il pretsch vala per l'entir vehichel e per l'entir viadi."
+            },
+            {
+              "q": "Poss jau far stops sin via?",
+              "a": "Inditgai els en las remartgas per il schofför u contactai nus avant la reservaziun per in viadi cun plirs stops."
+            }
+          ]
+        },
+        "vip": {
+          "title": "Schofför VIP",
+          "short": "Servetsch discret e persunal per giasts VIP e manaders.",
+          "metaTitle": "Servetsch da schofför VIP a Copenhagen | EU Limousine",
+          "hero": "Transport discret e persunal per giasts VIP e manaders.",
+          "introTitle": "Discret e persunal",
+          "intro": "Tschernai in vehichel da la First Class ed agiuntai Voss giavischs en las remartgas per il schofför.",
+          "included": [
+            "Nossas classas da vehichels las pli confortablas",
+            "Reservaziun per in giast, cun num e telefon",
+            "Remartgas per il schofför cun Voss giavischs",
+            "Voss pretsch avant il pajament"
+          ],
+          "steps": [
+            {
+              "title": "Endatai Voss viadi",
+              "text": "Partenza, destinaziun, data, ura e dumber da passagiers en il formular da reservaziun."
+            },
+            {
+              "title": "Tschernai in vehichel e guardai il pretsch",
+              "text": "Tschernai ina classa da vehichel che cunvegna a Vossa gruppa. Voss pretsch vegn calculà tenor las indicaziuns da Voss viadi avant che pajar."
+            },
+            {
+              "title": "Pajai e retschavai la confirmaziun",
+              "text": "Vus retschavais immediatamain in e-mail cun Voss numer da reservaziun ed in segund e-mail cun il num, il telefon ed il vehichel da Voss schofför uschespert ch'in schofför è attribuì."
+            }
+          ],
+          "faq": [
+            {
+              "q": "Po mia assistenza reservar per mai?",
+              "a": "Gea. Ella reserva per in'autra persuna ed endatescha Voss num e Voss telefon sco passagier."
+            },
+            {
+              "q": "Co communitgesch jau giavischs spezials?",
+              "a": "Scrivai els tar la reservaziun en las remartgas per il schofför u contactai nus avant il viadi."
+            },
+            {
+              "q": "Restan las indicaziuns da mia reservaziun confidenzialas?",
+              "a": "Nus duvrain Vossas datas mo per Vossa reservaziun. Guardai nossa decleranza da protecziun da datas."
+            }
+          ]
+        },
+        "events": {
+          "title": "Eveniments e nozzas",
+          "short": "Arrivar cun stil ils dis che quintan il pli fitg.",
+          "metaTitle": "Schofför per nozzas ed eveniments a Copenhagen | EU Limousine",
+          "hero": "Transport per nozzas, galas ed eveniments, d'in auto fin a plirs vehichels.",
+          "introTitle": "Voss di, planisà cun Vus",
+          "intro": "Reservai in auto singul online u tramettai a nus Voss plan per plirs vehichels, giasts u in di entir.",
+          "included": [
+            "In auto reservà online en paucs pass",
+            "Plirs vehichels u in di entir sin dumonda",
+            "Transport per il pèr da nozzas, la famiglia ed ils giasts",
+            "Ina offerta clera avant che Vus confermais"
+          ],
+          "steps": [
+            {
+              "title": "Ditg a nus Voss plan",
+              "text": "Trametti il formular cun la data, las uras, ils lieus ed il dumber da giasts."
+            },
+            {
+              "title": "Nus preparain ina offerta",
+              "text": "Noss team controllescha vehichels e schofförs e respunda per e-mail."
+            },
+            {
+              "title": "Confermai e relaxai",
+              "text": "Uschespert che Vus acceptais, planisain nus ils detagls cun Vus, uschia ch'il di sez è tut reglà."
+            }
+          ],
+          "enquiryTitle": "Planisar Voss eveniment",
+          "enquiryText": "Ditg a nus la data, ils lieus, las uras e quants giasts che dovran transport.",
+          "faq": [
+            {
+              "q": "Poss jau reservar online?",
+              "a": "Gea, per in viadi singul. Per plirs vehichels u in di entir trametti il formular e nus respundain cun ina offerta."
+            },
+            {
+              "q": "Pudais Vus decorar l'auto?",
+              "a": "Ditg a nus en il formular tge che Vus giavischais e nus As dian tge ch'è pussaivel."
+            },
+            {
+              "q": "Quant baud duai jau reservar?",
+              "a": "Uschè baud sco pussaivel, surtut per datas preferidas. Trametti il formular e nus confermain la disponibilitad."
+            }
+          ]
+        },
+        "tours": {
+          "title": "Turas e visitas",
+          "short": "Scuvri Copenhagen ed ils conturns cun Voss agen schofför.",
+          "metaTitle": "Turas privatas a Copenhagen | EU Limousine",
+          "hero": "Scuvri Copenhagen ed ils conturns en Voss agen ritem, cun Voss agen schofför.",
+          "introTitle": "En Voss agen ritem",
+          "intro": "Ditg a nus tge che Vus vulessas vesair e quant temp che Vus avais. Nus As tramettain in plan ed in pretsch.",
+          "included": [
+            "In vehichel privat cun schofför",
+            "Vossa atgna ruta e Voss stops",
+            "Classas da vehichels per 1 fin 7 passagiers",
+            "Ina offerta clera avant che Vus confermais"
+          ],
+          "steps": [
+            {
+              "title": "Ditg a nus Voss plan",
+              "text": "Trametti il formular cun la data, las uras, ils lieus ed il dumber da giasts."
+            },
+            {
+              "title": "Nus preparain ina offerta",
+              "text": "Noss team controllescha vehichels e schofförs e respunda per e-mail."
+            },
+            {
+              "title": "Confermai e relaxai",
+              "text": "Uschespert che Vus acceptais, planisain nus ils detagls cun Vus, uschia ch'il di sez è tut reglà."
+            }
+          ],
+          "enquiryTitle": "Planisar Vossa tura",
+          "enquiryText": "Ditg a nus la data, l'ura da cumenzament, il dumber da giasts ed ils lieus che Vus vulessas vesair.",
+          "faq": [
+            {
+              "q": "È in guid inclus?",
+              "a": "Voss schofför As maina. Inditgai en il formular sche Vus giavischais in guid e nus As dian tge ch'è pussaivel."
+            },
+            {
+              "q": "Pudain nus far fermadas e spassegiar?",
+              "a": "Gea. Planisai Voss stops cun nus; il schofför spetga sco concordà en l'offerta."
+            },
+            {
+              "q": "Co survegn jau in pretsch?",
+              "a": "Trametti il formular. Turas dependan dal temp e da la ruta, perquai respundain nus cun ina offerta."
+            }
+          ]
+        },
+        "group": {
+          "title": "Transport da gruppas",
+          "short": "Vans, shuttles e cars per teams, delegaziuns e giasts.",
+          "metaTitle": "Transport da gruppas a Copenhagen | EU Limousine",
+          "hero": "Vans, shuttles e cars per teams, delegaziuns e giasts d'eveniments.",
+          "introTitle": "Ina reservaziun per l'entira gruppa",
+          "intro": "Reservai in van online u tramettai Voss plan per gruppas pli grondas e plirs vehichels.",
+          "included": [
+            "Vans per fin a 7 passagiers, reservabels online",
+            "Shuttles e cars per gruppas pli grondas, sin dumonda",
+            "Plirs vehichels coordinads per in eveniment",
+            "Ina offerta clera avant che Vus confermais"
+          ],
+          "steps": [
+            {
+              "title": "Ditg a nus Voss plan",
+              "text": "Trametti il formular cun la data, las uras, ils lieus ed il dumber da giasts."
+            },
+            {
+              "title": "Nus preparain ina offerta",
+              "text": "Noss team controllescha vehichels e schofförs e respunda per e-mail."
+            },
+            {
+              "title": "Confermai e relaxai",
+              "text": "Uschespert che Vus acceptais, planisain nus ils detagls cun Vus, uschia ch'il di sez è tut reglà."
+            }
+          ],
+          "enquiryTitle": "Dumandar transport da gruppas",
+          "enquiryText": "Ditg a nus la data, ils lieus, las uras ed il dumber da passagiers e da valischs.",
+          "faq": [
+            {
+              "q": "Quants passagiers pudais Vus transportar?",
+              "a": "Guardai las classas da vehichels sutvart. Per gruppas che na stattan betg en in sulet vehichel, trametti il formular e nus planisain plirs vehichels."
+            },
+            {
+              "q": "Poss jau reservar in car online?",
+              "a": "Anc betg. Cars e grondas gruppas vegnan calculads sin dumonda."
+            },
+            {
+              "q": "Organisais Vus l'arrivada d'ina gruppa a l'eroport?",
+              "a": "Gea. Trametti las datas dals sgols en il formular e nus planisain ils vehichels."
+            }
+          ]
+        }
+      }
+    },
+    "business": {
+      "eyebrow": "Interpresas",
+      "title": "Viadis da fatschenta",
+      "text": "Transport fidà per manaders, giasts ed eveniments, reservà da Voss team en paucs pass.",
+      "metaTitle": "Servetsch da schofför per interpresas a Copenhagen | EU Limousine",
+      "cta": "Contactar noss team per interpresas",
+      "benefitsTitle": "Quai che Voss team po gia duvrar oz",
+      "benefitsIntro": "Mintga reservaziun survegn in numer e confirmaziuns per e-mail, uschia sa Voss team adina tge ch'è reservà.",
+      "benefits": [
+        "Reservar per collavuraturs e giasts, cun num e telefon dal passagier",
+        "Il pretsch da mintga viadi, mussà avant il pajament",
+        "Confirmaziun per e-mail cun il numer da reservaziun",
+        "Il num, il telefon ed il vehichel da Voss schofför per e-mail, uschespert ch'el è attribuì",
+        "Remartgas per il schofför, p.ex. Vossa referenza interna",
+        "Contos d'interpresa cun quint: dumandai noss team"
+      ],
+      "useCasesTitle": "Viadis tipics",
+      "useCases": [
+        {
+          "title": "Partenzas a l'eroport",
+          "text": "Prender giasts e collegas a l'eroport da Copenhagen (CPH)."
+        },
+        {
+          "title": "Sesidas e roadshows",
+          "text": "In auto tranter plirs termins, pretsch sin dumonda."
+        },
+        {
+          "title": "Eveniments e delegaziuns",
+          "text": "Vans, shuttles e cars per gruppas, planisads cun Vus."
+        }
+      ],
+      "hotelsTitle": "Hotels e concierges",
+      "hotelsText": "Reservai il transport da Voss giasts a la medema moda u descrivai a nus Voss basegns regulars en il formular sutvart.",
+      "formTitle": "Descrivai a nus Voss basegns",
+      "formText": "Noss team respunda per e-mail.",
+      "faq": [
+        {
+          "q": "Pudain nus pajar cun quint?",
+          "a": "Contos d'interpresa cun quint vegnan preparads. Trametti il formular e noss team As contactescha."
+        },
+        {
+          "q": "Pon pliras persunas da nossa interpresa reservar?",
+          "a": "Gea. Mintgin po reservar online; mintga reservaziun vegn confermada a l'adressa d'e-mail utilisada."
+        },
+        {
+          "q": "Pudain nus agiuntar nossa atgna referenza?",
+          "a": "Gea, scrivai ella tar la reservaziun en las remartgas per il schofför."
+        }
+      ]
+    },
+    "fleet": {
+      "eyebrow": "Flotta",
+      "title": "Nossas classas da vehichels",
+      "text": "Da limusinas da fatschenta fin a vans e cars. Tschernai la classa che cunvegna a Vossa gruppa.",
+      "metaTitle": "Nossa flotta | EU Limousine",
+      "empty": "Nossas classas da vehichels vegnan actualmain actualisadas. Turnai prest u contactai nus."
+    },
+    "areas": {
+      "eyebrow": "Territoris da servetsch",
+      "title": "Nua che nus manain",
+      "text": "Nus essan activs a Copenhagen ed a l'eroport da Copenhagen (CPH).",
+      "metaTitle": "Territoris da servetsch: Copenhagen e CPH | EU Limousine",
+      "city": {
+        "title": "Copenhagen",
+        "text": "Partenzas ed arrivadas dapertut en la citad: hotels, biros, abitaziuns e lieus d'eveniments."
+      },
+      "airport": {
+        "title": "Eroport da Copenhagen (CPH)",
+        "text": "Transfers da e fin a l'eroport, cun Voss numer da sgol en la reservaziun."
+      },
+      "beyond": {
+        "title": "Sur Copenhagen ora",
+        "text": "Endatai Vossa destinaziun en il formular da reservaziun. Sche nus pudain porscher il viadi, vesais Vus ils vehichels ed il pretsch."
+      },
+      "more": "Ulteriuras citads danaisas suondan. Contactai nus sche Vus duvrais transport en in auter lieu."
+    },
+    "about": {
+      "eyebrow": "Davart nus",
+      "title": "Davart EU Limousine",
+      "text": "In servetsch da schofför premium a Copenhagen.",
+      "metaTitle": "Davart nus | EU Limousine",
+      "promiseTitle": "Tut è reglà",
+      "promiseText": "Quai è il sentiment che mintga passagier duai avair. Reservar en paucs pass, vesair il pretsch avant che pajar e savair exactamain tgi che As vegn a prender.",
+      "whereText": "Oz manain nus a Copenhagen ed a l'eroport da Copenhagen (CPH), per persunas privatas ed interpresas.",
+      "howTitle": "Co che nus lavurain",
+      "how": [
+        {
+          "title": "In pretsch cler",
+          "text": "Calculà tenor Vossa ruta, il vehichel ed ils passagiers, e mussà avant il pajament."
+        },
+        {
+          "title": "Adina infurmà",
+          "text": "Immediatamain in e-mail cun Voss numer da reservaziun e las indicaziuns da Voss schofför, uschespert ch'el è attribuì."
+        },
+        {
+          "title": "In vehichel che cunvegna",
+          "text": "Limusinas, vans, shuttles e cars, d'ina persuna fin a l'entira gruppa."
+        }
+      ],
+      "factsTitle": "Indicaziuns davart l'interpresa",
+      "facts": {
+        "name": "Interpresa",
+        "address": "Adressa",
+        "phone": "Telefon",
+        "email": "E-mail"
+      }
+    },
+    "faq": {
+      "eyebrow": "Dumondas",
+      "title": "Dumondas frequentas",
+      "text": "Respostas davart la reservaziun, ils pretschs, las partenzas a l'eroport e dapli.",
+      "metaTitle": "Dumondas frequentas | EU Limousine",
+      "jump": "Ir a in tema",
+      "groups": {
+        "booking": {
+          "title": "Reservaziun",
+          "items": [
+            {
+              "q": "Co reserv jau?",
+              "a": "Cun «Reservar in viadi»: endatai Voss viadi, tschernai in vehichel, agiuntai Vossas indicaziuns e pajai. Quai dura paucas minutas."
+            },
+            {
+              "q": "Poss jau reservar per in'autra persuna?",
+              "a": "Gea. Tschernai «Jau reserv per in'autra persuna» ed endatai il num ed il telefon dal passagier."
+            },
+            {
+              "q": "Quant ditg ordavant stoss jau reservar?",
+              "a": "Il formular da reservaziun mussa l'ura da partenza la pli baud che Vus pudais tscherner."
+            },
+            {
+              "q": "En tge linguas poss jau reservar?",
+              "a": "Englais, danais, tudestg, franzos, spagnol, talian e rumantsch. Duvrai il menu da linguas sisum."
+            }
+          ]
+        },
+        "prices": {
+          "title": "Pretschs e pajament",
+          "items": [
+            {
+              "q": "Co vegn il pretsch calculà?",
+              "a": "Tenor las indicaziuns da Voss viadi: la ruta tranter partenza e destinaziun, la data e l'ura, la classa da vehichel ed il dumber da passagiers. Vus vesais il pretsch avant che pajar."
+            },
+            {
+              "q": "Vala il pretsch per persuna?",
+              "a": "Na. Il pretsch vala per l'entir vehichel e per l'entir viadi."
+            },
+            {
+              "q": "Cura pai jau?",
+              "a": "Vus pajais online tar la reservaziun. Vus retschavais immediatamain in e-mail cun Voss numer da reservaziun."
+            },
+            {
+              "q": "En tge valutas poss jau pajar?",
+              "a": "Tschernai DKK, EUR u USD en il formular da reservaziun, sch'ellas èn disponiblas per Voss vehichel."
+            }
+          ]
+        },
+        "airport": {
+          "title": "Partenzas a l'eroport",
+          "items": [
+            {
+              "q": "Duai jau inditgar mes numer da sgol?",
+              "a": "Gea. El vegn agiuntà a Vossa reservaziun, uschia ch'il schofför sa cun tge sgol che Vus arrivais."
+            },
+            {
+              "q": "Co chat jau mes schofför?",
+              "a": "Vus retschavais il num ed il telefon da Voss schofför per e-mail, uschespert ch'in schofför è attribuì."
+            }
+          ]
+        },
+        "changes": {
+          "title": "Midadas ed annullaziuns",
+          "items": [
+            {
+              "q": "Co mid jau mia reservaziun?",
+              "a": "Contactai nus cun Voss numer da reservaziun e la midada giavischada."
+            },
+            {
+              "q": "Poss jau annullar?",
+              "a": "Gea. Las cundiziuns èn descrittas en nossas cundiziuns d'annullaziun. Contactai nus cun Voss numer da reservaziun."
+            }
+          ]
+        },
+        "business": {
+          "title": "Interpresas",
+          "items": [
+            {
+              "q": "Porschais Vus contos d'interpresa?",
+              "a": "Contos d'interpresa cun quint vegnan preparads. Contactai noss team per interpresas sur la pagina «Interpresas»."
+            },
+            {
+              "q": "Poss jau agiuntar ina referenza d'interpresa?",
+              "a": "Gea, scrivai ella tar la reservaziun en las remartgas per il schofför."
+            }
+          ]
+        },
+        "vehicles": {
+          "title": "Vehichels",
+          "items": [
+            {
+              "q": "Tge vehichel survegn jau?",
+              "a": "In vehichel da la classa reservada. Il model mussà è in exempel; Vus pudais survegnir in vehichel sumegliant da la medema classa."
+            },
+            {
+              "q": "Quants passagiers e quanta bagascha han plaz?",
+              "a": "Mintga classa da vehichels mussa ils passagiers e la bagascha sin la pagina «Flotta» ed en il formular da reservaziun."
+            }
+          ]
+        }
+      }
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Contactai nus",
+      "text": "Dumondas davart ina reservaziun, in giavisch spezial u insatge auter? Nus respundain per e-mail.",
+      "metaTitle": "Contact | EU Limousine",
+      "formTitle": "Scrivai a nus",
+      "priceTitle": "Tschertgais Vus in pretsch?",
+      "priceText": "Guardai Voss pretsch en paucs pass en il formular da reservaziun.",
+      "faqTitle": "Respostas spertas",
+      "faqText": "Bleras dumondas davart la reservaziun, ils pretschs e las partenzas a l'eroport vegnan respundidas en nossas dumondas frequentas.",
+      "faqLink": "Leger las dumondas frequentas"
+    },
+    "blog": {
+      "eyebrow": "Blog",
+      "title": "Notizias da viadi",
+      "text": "Cussegls per transfers a l'eroport, viadis da fatschenta e per sa mover a Copenhagen.",
+      "metaTitle": "Blog | EU Limousine",
+      "empty": "Noss emprims artitgels èn sin via."
+    },
+    "enquiry": {
+      "name": "Voss num",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "company": "Interpresa",
+      "reference": "Numer da reservaziun",
+      "message": "Messadi",
+      "optional": "facultativ",
+      "volume": "Viadis spetgads per mais",
+      "volumes": {
+        "choose": "Tscherner…",
+        "few": "1–5",
+        "some": "6–20",
+        "many": "Dapli che 20"
+      },
+      "placeholders": {
+        "GENERAL": "Co pudain nus As gidar?",
+        "BUSINESS": "Raquintai a nus da Vossa interpresa e dal transport che Vus duvrais.",
+        "EVENT": "Data, lieus, uras e dumber da giasts."
+      },
+      "privacy": "Nus duvrain Vossas datas mo per respunder a Voss messadi. Guardai nossa decleranza da protecziun da datas.",
+      "send": "Trametter il messadi",
+      "sending": "Vegn tramess…",
+      "sentTitle": "Grazia fitg, nus avain retschavì Voss messadi",
+      "sentText": "Noss team As respunda per e-mail.",
+      "errors": {
+        "name": "Endatai Voss num.",
+        "email": "Endatai ina adressa d'e-mail valaivla.",
+        "phone": "Endatai in numer da telefon valaivel, p.ex. +45 12 34 56 78.",
+        "company": "Endatai il num da Vossa interpresa.",
+        "reference": "Numers da reservaziun han questa furma: EUL-ABC123.",
+        "message": "Scrivai in messadi d'almain 10 caracters.",
+        "check": "Controllai per plaschair quest champ.",
+        "botCheck": "Terminai per plaschair la controlla da segirezza ed empruvai anc ina giada.",
+        "tooMany": "Memia blers messadis. Spetgai per plaschair ina minuta ed empruvai anc ina giada.",
+        "generic": "Voss messadi n'ha betg pudì vegnir tramess. Empruvai anc ina giada.",
+        "network": "Nagina colliaziun. Controllai Vossa colliaziun d'internet ed empruvai anc ina giada."
+      }
+    },
+    "errors": {
+      "notFoundTitle": "Pagina betg chattada",
+      "notFoundText": "La pagina che Vus tschertgais n'exista betg u è vegnida spustada.",
+      "errorTitle": "Insatge è ì mal",
+      "errorText": "Empruvai anc ina giada en in mument.",
+      "retry": "Empruvar anc ina giada",
+      "home": "Ir a la pagina principala",
+      "book": "Reservar in viadi"
+    }
+  },
+  "consent": {
+    "title": "Vossa tscherna da cookies",
+    "text": "Nus duvrain cookies che la website basegna per funcziunar. Cun Voss consentiment vulessan nus er duvrar cookies facultativs. Nagins cookies facultativs na vegnan duvrads avant Vossa tscherna.",
+    "policyLink": "Leger nossa directiva davart ils cookies",
+    "acceptAll": "Acceptar tuts",
+    "rejectAll": "Refusar tuts",
+    "choose": "Tscherner ils cookies",
+    "settingsTitle": "Parameters dals cookies",
+    "settingsText": "Tschernai tge cookies facultativs che nus dastgain duvrar. Vus pudais midar Vossa tscherna da tut temp cun «Parameters dals cookies» sut mintga pagina.",
+    "settingsLink": "Parameters dals cookies",
+    "alwaysOn": "Adina activs",
+    "save": "Memorisar mia tscherna",
+    "categories": {
+      "necessary": {
+        "title": "Necessaris",
+        "text": "Els memoriseschan Vossa lingua, tegnan endament ina reservaziun en lavur e protegian noss formulars cunter abus. Senza els na funcziunescha la website betg."
+      },
+      "statistics": {
+        "title": "Statistica",
+        "text": "Els ans gidan a chapir co che visitaders duvran la website, per che nus la pudain meglierar."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "text": "Els servan a mesirar nossa reclama ed a mussar offertas adattadas sin autras websites."
+      }
+    }
+  }
+}
