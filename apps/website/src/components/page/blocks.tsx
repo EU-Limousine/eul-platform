@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/site-photo';
 import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';

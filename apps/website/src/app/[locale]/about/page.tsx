@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Image from '@/components/site-photo';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CtaBand, PageHero, Section, Steps } from '@/components/page/blocks';
 import { Container } from '@/components/ui';

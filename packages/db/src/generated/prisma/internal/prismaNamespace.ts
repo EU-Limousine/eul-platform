@@ -2464,7 +2464,8 @@ export const EnquiryScalarFieldEnum = {
   message: 'message',
   language: 'language',
   createdAt: 'createdAt',
-  handledAt: 'handledAt'
+  handledAt: 'handledAt',
+  handledById: 'handledById'
 } as const
 
 export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]

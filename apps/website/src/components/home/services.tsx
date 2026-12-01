@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/site-photo';
 import { useTranslations } from 'next-intl';
 import { ArrowLink, Container, SectionHeading } from '../ui';
 import { SERVICE_ICONS, SERVICE_IMAGES, SERVICE_KEYS, type ServiceKey } from './content';

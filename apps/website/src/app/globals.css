@@ -13,3 +13,71 @@ h2,
 h3 {
   font-family: var(--font-display);
 }
+
+/* ───────── Photo placeholder (SitePhoto, while a photo file is missing) ───────── */
+.site-photo-fallback {
+  background:
+    radial-gradient(55% 40% at 30% 70%, rgb(217 193 143 / 0.22), transparent 65%),
+    linear-gradient(170deg, var(--site-dark-3), var(--site-dark));
+}
+
+/* ───────── Limo road (loader + page transition) ───────── */
+.eul-road-svg { width: min(600px, 86vw); overflow: visible; }
+.eul-road { fill: none; stroke: rgb(243 241 236 / 0.16); stroke-width: 10; stroke-linecap: round; }
+.eul-road-line { fill: none; stroke: var(--site-gold); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.eul-route-pick { fill: var(--site-dark); stroke: var(--site-gold); stroke-width: 1.5; }
+.eul-route-drop { fill: var(--site-gold); }
+@keyframes eul-draw { to { stroke-dashoffset: 0; } }
+@keyframes eul-fade-in { to { opacity: 1; } }
+
+/* Page loader: first page of a visit */
+html.is-loading::after { content: ''; position: fixed; inset: 0; z-index: 390; background: var(--site-dark); }
+.eul-loader {
+  position: fixed; inset: 0; z-index: 400; display: grid; place-content: center; justify-items: center; gap: 20px;
+  background: var(--site-dark); transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.eul-loader.is-leaving { transform: translateY(-100%); }
+.eul-loader .eul-road-line { animation: eul-draw 1.5s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+.eul-loader .eul-route-drop { opacity: 0; animation: eul-fade-in 0.3s 1.4s forwards; }
+.eul-loader-name { font: 600 1.1rem var(--font-display); color: var(--site-on-dark); letter-spacing: 0.04em; opacity: 0; animation: eul-fade-in 0.6s 0.3s forwards; }
+
+/* Page transition curtain */
+.eul-curtain {
+  position: fixed; inset: 0; z-index: 300; pointer-events: none; display: grid; place-items: center;
+  background: var(--site-dark); transform: translateY(100%);
+}
+html.is-leaving .eul-curtain { animation: eul-curtain-in 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+html.is-leaving .eul-curtain .eul-road-line { animation: eul-draw 0.7s 0.16s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+html.is-entering .eul-curtain { transform: none; animation: eul-curtain-out 0.65s 0.05s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+html.is-entering .eul-curtain .eul-road-line { stroke-dashoffset: 0; }
+html.is-entering .eul-curtain-car { opacity: 0; }
+@keyframes eul-curtain-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes eul-curtain-out { from { transform: none; } to { transform: translateY(-100%); } }
+
+/* Scrollbar: a limo on a road (desktop with a mouse) */
+.eul-scroll-road { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  html.has-scroll-car { scrollbar-width: none; }
+  html.has-scroll-car::-webkit-scrollbar { display: none; }
+  html.has-scroll-car .eul-scroll-road {
+    display: block; position: fixed; top: 0; right: 0; bottom: 0; width: 28px; z-index: 120; cursor: pointer;
+    background: linear-gradient(90deg, transparent, rgb(14 18 22 / 0.06));
+  }
+  html.has-scroll-car .eul-scroll-road[hidden] { display: none; }
+  .eul-scroll-road::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px; translate: -50% 0;
+    background: repeating-linear-gradient(180deg, rgb(195 164 106 / 0.6) 0 10px, transparent 10px 22px);
+  }
+  .eul-scroll-car {
+    position: absolute; left: 50%; top: 0; width: 22px; height: 66px; margin-left: -11px; cursor: grab; touch-action: none;
+    filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.35)) drop-shadow(0 0 1px rgb(214 194 148 / 0.9)); transition: filter 0.2s;
+  }
+  .eul-scroll-car svg { max-width: none; width: 66px; height: 22px; transform-origin: 0 0; transform: translate(22px, 0) rotate(90deg); overflow: visible; }
+  .eul-scroll-car:hover { filter: drop-shadow(0 0 6px rgb(214 194 148 / 0.7)); }
+  html.is-dragging-car, html.is-dragging-car * { cursor: grabbing !important; user-select: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eul-loader, .eul-curtain { display: none; }
+  html.is-loading::after { display: none; }
+}

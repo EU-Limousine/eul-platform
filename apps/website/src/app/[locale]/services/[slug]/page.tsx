@@ -6,6 +6,7 @@ import { VehicleCard } from '@/components/home/fleet';
 import { CheckList, CtaBand, FaqJsonLd, FaqList, PageHero, Section, Steps, type Faq } from '@/components/page/blocks';
 import { EnquiryForm } from '@/components/page/enquiry-form';
 import { SERVICE_PAGES, servicePage } from '@/components/page/services-data';
+import { ServiceJsonLd } from '@/components/seo/json-ld';
 import { ArrowLink, Container, GoldLink } from '@/components/ui';
 import { routing } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -47,6 +48,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
 
   return (
     <main>
+      <ServiceJsonLd name={t('title')} description={t('hero')} path={`/services/${slug}`} locale={locale} />
       <PageHero
         eyebrow={services('eyebrow')}
         title={t('title')}

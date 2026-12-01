@@ -23,6 +23,17 @@ test.describe('Website translation files', () => {
     expect(FILES.sort()).toEqual(['da.json', 'de.json', 'en.json', 'es.json', 'fr.json', 'it.json', 'rm.json']);
   });
 
+  test('no text promises a fixed price (prices are calculated from the journey details)', () => {
+    const fixed = /fixed price|fixed prices|fast pris|faste pris|Festpreis|prix fixe|precio fijo|prezzo fisso/i;
+    const found = FILES.flatMap((file) => {
+      const tree = JSON.parse(readFileSync(path.join(DIR, file), 'utf8')) as Tree;
+      return leaves(tree)
+        .filter(([, v]) => typeof v === 'string' && fixed.test(v))
+        .map(([key]) => `${file}: ${key}`);
+    });
+    expect(found).toEqual([]);
+  });
+
   for (const file of FILES) {
     test(`${file}: no i18next-style plural keys (_one/_other)`, () => {
       const tree = JSON.parse(readFileSync(path.join(DIR, file), 'utf8')) as Tree;

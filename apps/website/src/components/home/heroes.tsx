@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/site-photo';
 import { ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Container, GoldLink, OutlineLink } from '../ui';

@@ -79,4 +79,11 @@ test.describe('Website', () => {
       await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`).first()).toBeAttached();
     }
   });
+
+  test('no broken images on the home page', async ({ page }) => {
+    await page.goto(`${URLS.website}/en`);
+    await page.waitForLoadState('load');
+    const broken = await page.$$eval('img', (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
+    expect(broken, 'missing photo files must show the placeholder, never a broken image').toEqual([]);
+  });
 });
