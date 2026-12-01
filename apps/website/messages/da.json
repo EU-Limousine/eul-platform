@@ -16,7 +16,8 @@
       "about": "Om os",
       "contact": "Kontakt",
       "business": "Erhverv"
-    }
+    },
+    "brand": "EU Limousine"
   },
   "home": {
     "hero": {
@@ -184,7 +185,10 @@
       "cta": "Book en bil",
       "orSimilar": "{model} eller lignende",
       "seats": "Op til {count} passagerer",
-      "from": "Fra"
+      "from": "Fra",
+      "seatsLabel": "Passagerer",
+      "luggageLabel": "Bagage",
+      "note": "Bilerne er eksempler på hver klasse."
     },
     "why": {
       "eyebrow": "Hvorfor vælge EU Limousine",
@@ -239,6 +243,58 @@
       "secondary": "Få en pris",
       "primaryNoir": "Book din tur nu",
       "contact": "Kontakt os"
+    },
+    "redesign": {
+      "heroRoute": {
+        "label": "Rute fra Københavns Lufthavn til din adresse i Danmark",
+        "from": "Københavns Lufthavn",
+        "fromNote": "(CPH)",
+        "to": "Din adresse",
+        "toNote": "i Danmark"
+      },
+      "services": {
+        "title": "Transport, der passer til din dag",
+        "text": "Syv måder at rejse med privat chauffør på. De fleste ture kan prissættes og bookes online på få minutter.",
+        "featuredCta": "Book lufthavnstransfer",
+        "featuredMore": "Sådan foregår afhentning i lufthavnen",
+        "moreLabel": "Flere ydelser"
+      },
+      "how": {
+        "title": "Fra booking til din dør",
+        "text": "Det tager få minutter at booke. Du ser prisen, før du betaler, og vi giver besked, når din chauffør er bekræftet."
+      },
+      "fleet": {
+        "title": "Vognparken",
+        "text": "Bilklasser til en eller mange passagerer. Hver klasse viser sin egen pris, når du booker.",
+        "prev": "Forrige biler",
+        "next": "Næste biler",
+        "all": "Se hele vognparken",
+        "book": "Book denne klasse",
+        "quote": "Bed om et tilbud",
+        "railLabel": "Bilklasser"
+      },
+      "business": {
+        "title": "Til virksomheder, der flytter mange mennesker",
+        "text": "Book til medarbejdere og gæster, og tal med det samme team hver gang.",
+        "cta": "Erhvervskørsel"
+      },
+      "area": {
+        "title": "København og lufthavnen",
+        "text": "Vi kører i København og til og fra Københavns Lufthavn. Ture mellem byer starter eller slutter her.",
+        "link": "Hvor vi kører",
+        "mapLabel": "Kort over København og Københavns Lufthavn",
+        "city": "København",
+        "airport": "Kastrup"
+      },
+      "faq": {
+        "title": "Spørgsmål, før du booker",
+        "text": "Korte svar på det, folk oftest spørger om. Hele listen står på siden med spørgsmål og svar.",
+        "link": "Alle spørgsmål"
+      },
+      "cta": {
+        "title": "Fortæl os, hvor du skal hen.",
+        "text": "Se prisen for din tur, før du betaler. Skriv til os om alt det, bookingformularen ikke kan prissætte."
+      }
     }
   },
   "booking": {
@@ -379,7 +435,8 @@
       "company": "Virksomhedsoplysninger"
     },
     "nav": "Juridisk",
-    "draftBanner": "UDKAST — ikke juridisk gennemgået. Tekst i [firkantede parenteser] skal udfyldes, og hele siden skal gennemgås af en advokat før lancering. Indholdet findes kun på engelsk indtil videre."
+    "draftBanner": "UDKAST — ikke juridisk gennemgået. Tekst i [firkantede parenteser] skal udfyldes, og hele siden skal gennemgås af en advokat før lancering. Indholdet findes kun på engelsk indtil videre.",
+    "lastUpdated": "Senest opdateret: [dato]"
   },
   "footer": {
     "tagline": "Førsteklasses chaufførservice for private og virksomheder. Komfort, pålidelighed og diskretion.",

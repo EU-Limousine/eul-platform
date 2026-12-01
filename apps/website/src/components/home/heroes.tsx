@@ -6,7 +6,7 @@ import { HIGHLIGHT_ICONS, HIGHLIGHTS, IMAGES } from './content';
 import { QuickBooking } from './quick-booking';
 
 /** Small icon + two-line text items under the hero copy. */
-function Highlights({ keys, divided = false }: { keys: readonly string[]; divided?: boolean }) {
+export function Highlights({ keys, divided = false }: { keys: readonly string[]; divided?: boolean }) {
   const t = useTranslations('home.highlights');
   return (
     <ul className={`mt-10 flex flex-wrap gap-x-8 gap-y-5 ${divided ? 'lg:divide-x lg:divide-site-line-dark' : ''}`}>

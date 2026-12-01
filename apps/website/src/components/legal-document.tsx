@@ -14,16 +14,16 @@ export function LegalDocument({ slug }: { slug: LegalPageSlug }) {
   const sections = t.raw(`pages.${slug}.sections`) as Section[];
 
   return (
-    <main className="bg-surface">
-      <div className="mx-auto grid max-w-5xl gap-10 px-6 py-12 md:grid-cols-[200px_1fr]">
+    <main className="bg-site-surface">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[220px_1fr] lg:gap-20 lg:py-24">
         <nav aria-label={t('nav')} className="text-sm">
-          <ul className="space-y-2">
+          <ul className="sticky top-28 space-y-1 border-l border-border">
             {LEGAL_PAGES.map((page) => (
               <li key={page}>
                 <Link
                   href={`/legal/${page}`}
                   aria-current={page === slug ? 'page' : undefined}
-                  className={page === slug ? 'font-medium text-text' : 'text-text-muted hover:text-text'}
+                  className={`-ml-px block border-l py-2 pl-4 ${page === slug ? 'border-site-dark font-semibold text-text' : 'border-transparent text-text-muted hover:text-text'}`}
                 >
                   {t(`titles.${page}`)}
                 </Link>
@@ -37,12 +37,12 @@ export function LegalDocument({ slug }: { slug: LegalPageSlug }) {
             <AlertTriangle size={18} aria-hidden className="mt-0.5 shrink-0 text-warning" />
             {t('draftBanner')}
           </p>
-          <h1 className="text-3xl font-semibold text-text">{t(`titles.${slug}`)}</h1>
+          <h1 className="font-display text-4xl leading-tight text-text sm:text-5xl">{t(`titles.${slug}`)}</h1>
           <p className="mt-2 text-sm text-text-muted">{t('lastUpdated')}</p>
           <p className="mt-6 text-text">{t(`pages.${slug}.intro`)}</p>
           {sections.map((section) => (
-            <section key={section.h} className="mt-8">
-              <h2 className="text-xl font-semibold text-text">{section.h}</h2>
+            <section key={section.h} className="mt-10">
+              <h2 className="font-display text-2xl text-text">{section.h}</h2>
               {section.p.map((paragraph, i) => (
                 <p key={i} className="mt-3 leading-relaxed text-text">
                   {paragraph}

@@ -5,7 +5,8 @@ import Image, { type ImageProps } from 'next/image';
 // `public/` seen from `npm run dev/build` (cwd = apps/website) and from the standalone server (cwd = /app).
 const PUBLIC_DIRS = [path.join(process.cwd(), 'public'), path.join(process.cwd(), 'apps/website/public')];
 
-function fileExists(src: string): boolean {
+/** True when a file under /public exists (server only). */
+export function photoExists(src: string): boolean {
   const clean = src.split('?')[0] ?? src;
   return PUBLIC_DIRS.some((dir) => {
     try {
@@ -24,9 +25,8 @@ function fileExists(src: string): boolean {
  */
 export default function SitePhoto(props: ImageProps) {
   const { src, fill, width, height, className, style } = props;
-  if (typeof src !== 'string' || !src.startsWith('/') || fileExists(src)) {
-    return <Image {...props} />;
-  }
+  const missing = typeof src === 'string' && (src === '' || (src.startsWith('/') && !photoExists(src)));
+  if (!missing) return <Image {...props} />;
   return (
     <span
       aria-hidden="true"

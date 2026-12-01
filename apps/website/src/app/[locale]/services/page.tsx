@@ -1,10 +1,10 @@
-import Image from '@/components/site-photo';
-import { Briefcase } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CtaBand, PageHero, Section } from '@/components/page/blocks';
+import { CtaBand, PageHero, PhotoRow, Section } from '@/components/page/blocks';
 import { SERVICE_PAGES } from '@/components/page/services-data';
-import { ArrowLink } from '@/components/ui';
+import { SplitTitle } from '@/components/motion/split-title';
+import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({ locale, path: '/services', title: t('metaTitle'), description: t('metaDescription') });
 }
 
-/** Services hub: one card per service page, plus Business travel. */
+/** Services hub: one editorial row per service page (photo and text alternating), then Business travel. */
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -22,48 +22,29 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
   return (
     <main>
-      <PageHero
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        text={t('text')}
-        image="/images/site/hero-classic.jpg"
-        crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}
-      />
+      <PageHero title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
       <Section>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICE_PAGES.map((s) => {
-            const Icon = s.icon;
-            return (
-              <li key={s.slug} className="flex flex-col overflow-hidden rounded-card border border-border bg-site-card">
-                {s.image && (
-                  <div className="relative aspect-[16/9]">
-                    <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                )}
-                <div className="flex flex-1 flex-col p-5">
-                  <h2 className="flex items-center gap-2 font-display text-xl text-text">
-                    <Icon size={20} strokeWidth={1.6} aria-hidden className="text-site-gold-text" />
-                    {t(`items.${s.key}.title`)}
-                  </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-text-muted">{t(`items.${s.key}.short`)}</p>
-                  <div className="mt-4">
-                    <ArrowLink href={`/services/${s.slug}`}>{common('learnMore')}</ArrowLink>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-          <li className="flex flex-col rounded-card border border-border bg-site-dark p-5 text-site-on-dark">
-            <h2 className="flex items-center gap-2 font-display text-xl">
-              <Briefcase size={20} strokeWidth={1.6} aria-hidden className="text-site-gold" />
-              {t('business.title')}
-            </h2>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-site-on-dark-muted">{t('business.text')}</p>
-            <div className="mt-4">
-              <ArrowLink href="/business" tone="dark">{common('learnMore')}</ArrowLink>
+        {SERVICE_PAGES.map((s, i) => (
+          <PhotoRow key={s.slug} image={s.image ?? ''} flip={i % 2 === 1}>
+            <SplitTitle text={t(`items.${s.key}.title`)} className="font-display text-4xl leading-tight text-text sm:text-5xl" />
+            <p className="rv mt-5 mb-8 text-lg leading-relaxed text-text-muted">{t(`items.${s.key}.short`)}</p>
+            <div className="rv flex flex-wrap gap-3">
+              <Link href={`/services/${s.slug}`} className="btn btn-dark">
+                {common('learnMore')} <ArrowRight size={16} aria-hidden className="btn-ico" />
+              </Link>
+              {s.booking !== 'enquiry' && (
+                <Link href="/book" className="btn btn-ghost-light">
+                  {common('getPrice')}
+                </Link>
+              )}
             </div>
-          </li>
-        </ul>
+          </PhotoRow>
+        ))}
+      </Section>
+      <Section tone="dark" title={t('business.title')} intro={t('business.text')}>
+        <Link href="/business" className="btn btn-gold">
+          {common('learnMore')} <ArrowRight size={16} aria-hidden className="btn-ico" />
+        </Link>
       </Section>
       <CtaBand />
     </main>

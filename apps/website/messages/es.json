@@ -1,13 +1,1099 @@
 {
   "meta": {
     "title": "EU Limousine — Servicio de chófer premium en Copenhague",
-    "description": "Servicio de chófer en Copenhague y el aeropuerto de Copenhague (CPH)."
+    "description": "Servicio de chófer en Copenhague y en el aeropuerto de Copenhague (CPH).",
+    "loading": "Cargando"
   },
   "header": {
-    "language": "Idioma"
+    "brand": "EU Limousine",
+    "language": "Idioma",
+    "book": "Reservar un traslado",
+    "menu": "Menú",
+    "close": "Cerrar menú",
+    "nav": {
+      "home": "Inicio",
+      "services": "Servicios",
+      "fleet": "Flota",
+      "about": "Nosotros",
+      "contact": "Contacto",
+      "business": "Empresas"
+    }
   },
   "home": {
-    "title": "Servicio de chófer premium en Copenhague",
-    "subtitle": "Traslados al aeropuerto, viajes de negocios y chófer por horas en Copenhague y CPH."
+    "hero": {
+      "classic": {
+        "eyebrow": "Servicio de chófer premium",
+        "title": "Viajes de lujo para los momentos más importantes de la vida",
+        "text": "De los traslados al aeropuerto a los viajes de negocios, EU Limousine ofrece un servicio de chófer premium, fiable y discreto en Copenhague."
+      },
+      "noir": {
+        "eyebrow": "Servicio de chófer premium",
+        "title1": "Más que un traslado.",
+        "title2": "Un nivel superior.",
+        "text": "Transporte premium en Copenhague, definido por la puntualidad, la discreción y un servicio excepcional.",
+        "primary": "Reserve su traslado",
+        "secondary": "Ver servicios"
+      }
+    },
+    "highlights": {
+      "airport": {
+        "title": "Traslados al aeropuerto",
+        "text": "Desde y hacia CPH"
+      },
+      "chauffeurs": {
+        "title": "Chóferes profesionales",
+        "text": "Formados y discretos"
+      },
+      "fixedPrice": {
+        "title": "Precios claros",
+        "text": "Conocidos antes de pagar"
+      },
+      "punctual": {
+        "title": "Puntualidad",
+        "text": "Una puntualidad en la que puede confiar"
+      },
+      "comfort": {
+        "title": "Confort premium",
+        "text": "Confort, elegancia, atención"
+      },
+      "online": {
+        "title": "Reserva online sencilla",
+        "text": "En pocos pasos"
+      }
+    },
+    "quickBooking": {
+      "title": "Reserve su traslado",
+      "pickup": "Lugar de recogida",
+      "dropoff": "Lugar de destino",
+      "date": "Fecha",
+      "time": "Hora",
+      "passengers": "Pasajeros",
+      "submit": "Ver precios",
+      "continue": "Continuar con la reserva",
+      "note": "Verá el precio de su trayecto antes de pagar.",
+      "modes": {
+        "oneWay": "Solo ida",
+        "hourly": "Por horas",
+        "asDirected": "A disposición"
+      },
+      "errors": {
+        "addresses": "Elija una dirección de recogida y una de destino de la lista.",
+        "when": "Elija una fecha y una hora."
+      }
+    },
+    "services": {
+      "eyebrow": "Nuestros servicios",
+      "title": "Soluciones de transporte premium",
+      "titleNoir": "Transporte premium a su medida",
+      "subtitle": "Adaptado a su agenda, su destino y sus exigencias.",
+      "bookCta": "Reservar",
+      "items": {
+        "airport": {
+          "title": "Traslados al aeropuerto",
+          "text": "Recogida y llegada puntuales en el aeropuerto de Copenhague (CPH), con su número de vuelo en la reserva.",
+          "short": "Recogidas y llegadas en CPH y otros aeropuertos."
+        },
+        "corporate": {
+          "title": "Viajes de negocios",
+          "text": "Transporte profesional y discreto para directivos, reuniones y eventos de empresa.",
+          "short": "Transporte fiable y profesional para empresas."
+        },
+        "hourly": {
+          "title": "Chófer por horas",
+          "text": "Un chófer a su disposición para reuniones, visitas por la ciudad o compras.",
+          "short": "Su tiempo, su agenda, con chófer."
+        },
+        "events": {
+          "title": "Bodas y eventos",
+          "text": "Llegue con estilo en los días que más importan.",
+          "short": "Llegue con estilo a los grandes momentos de la vida."
+        },
+        "cityToCity": {
+          "title": "De ciudad a ciudad",
+          "text": "Viajes de larga distancia cómodos entre ciudades.",
+          "short": "Viajes cómodos de larga distancia."
+        },
+        "vip": {
+          "title": "VIP y directivos",
+          "text": "Un servicio discreto y personal para invitados VIP.",
+          "short": "Servicio discreto y personal para VIP."
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "Sobre EU Limousine",
+      "title": "Un nivel superior de viaje",
+      "eyebrowNoir": "Bienvenido a EU Limousine",
+      "titleNoir": "Excelencia en cada trayecto",
+      "text": "EU Limousine es un servicio de chófer premium en Copenhague basado en la confianza, la profesionalidad y la atención al detalle. Vehículos cómodos y chóferes con experiencia hacen que cada trayecto sea tranquilo y sin contratiempos.",
+      "points": {
+        "discreet": {
+          "title": "Discreción y confidencialidad",
+          "text": "Su privacidad es nuestra prioridad."
+        },
+        "chauffeurs": {
+          "title": "Chóferes profesionales",
+          "text": "Formados, puntuales y corteses."
+        },
+        "fixedPrice": {
+          "title": "Precios claros",
+          "text": "Verá el precio completo antes de pagar."
+        },
+        "online": {
+          "title": "Reserva sencilla",
+          "text": "Reserve online en pocos pasos."
+        }
+      }
+    },
+    "stats": {
+      "label": "EU Limousine en cifras",
+      "years": "Años de experiencia",
+      "clients": "Clientes satisfechos",
+      "rides": "Trayectos realizados",
+      "cities": "Ciudades atendidas",
+      "rating": "Valoración de los clientes"
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "Sencillo. Fluido. Sin preocupaciones.",
+      "titleNoir": "Pasos sencillos. Una experiencia fluida.",
+      "subtitle": "Reservar su traslado con EU Limousine es rápido y fácil.",
+      "steps": {
+        "book": {
+          "title": "Reserve",
+          "text": "Elija su ruta, la hora y la categoría de vehículo."
+        },
+        "pay": {
+          "title": "Pague con seguridad",
+          "text": "Pague online y reciba su reserva por correo electrónico."
+        },
+        "chauffeur": {
+          "title": "Conozca a su chófer",
+          "text": "Le enviamos por correo electrónico el nombre, el teléfono y el vehículo de su chófer."
+        },
+        "ride": {
+          "title": "Disfrute del viaje",
+          "text": "Relájese mientras nosotros nos ocupamos del resto."
+        }
+      }
+    },
+    "fleet": {
+      "eyebrow": "Nuestra flota",
+      "title": "Una flota de lujo para cada trayecto",
+      "titleNoir": "Vehículos de lujo para cada ocasión",
+      "subtitle": "Vehículos cómodos y bien cuidados para cualquier tipo de viaje.",
+      "cta": "Reservar un vehículo",
+      "orSimilar": "{model} o similar",
+      "seats": "Hasta {count} pasajeros",
+      "from": "Desde",
+      "seatsLabel": "Pasajeros",
+      "luggageLabel": "Equipaje",
+      "note": "Los vehículos mostrados son ejemplos de cada categoría."
+    },
+    "why": {
+      "eyebrow": "Por qué EU Limousine",
+      "title": "La diferencia está en los detalles",
+      "titleNoir": "Descubra la diferencia",
+      "items": {
+        "fleet": {
+          "title": "Vehículos premium",
+          "text": "Coches cómodos y bien mantenidos."
+        },
+        "chauffeurs": {
+          "title": "Chóferes profesionales",
+          "text": "Experimentados, corteses y discretos."
+        },
+        "discreet": {
+          "title": "Discreto y privado",
+          "text": "Su privacidad, nuestra prioridad."
+        },
+        "punctual": {
+          "title": "Puntual y fiable",
+          "text": "Planificamos cada trayecto para llegar a tiempo."
+        },
+        "pricing": {
+          "title": "Precios transparentes",
+          "text": "Un precio calculado para su trayecto, mostrado antes de pagar."
+        },
+        "support": {
+          "title": "Atención personal",
+          "text": "Personas reales que le ayudan con su reserva."
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Opiniones de clientes",
+      "title": "Lo que dicen nuestros clientes",
+      "titleNoir": "La confianza de nuestros clientes",
+      "subtitle": "Opiniones de personas que han viajado con nosotros.",
+      "rating": "{rating} de 5 estrellas"
+    },
+    "partners": {
+      "eyebrow": "Nuestros socios",
+      "title": "Orgullosos de trabajar con"
+    },
+    "gallery": {
+      "eyebrow": "Galería",
+      "title": "Trayectos que dejan huella"
+    },
+    "cta": {
+      "title": "¿Listo para un viaje mejor?",
+      "text": "Descubra la diferencia de un transporte premium. Reserve hoy y viaje con tranquilidad.",
+      "primary": "Reservar un traslado",
+      "secondary": "Obtener un precio",
+      "primaryNoir": "Reserve ahora",
+      "contact": "Contáctenos"
+    },
+    "redesign": {
+      "heroRoute": {
+        "label": "Ruta del aeropuerto de Copenhague a su dirección en Dinamarca",
+        "from": "Aeropuerto de Copenhague",
+        "fromNote": "(CPH)",
+        "to": "Su dirección",
+        "toNote": "en Dinamarca"
+      },
+      "services": {
+        "title": "Transporte organizado en torno a su día",
+        "text": "Siete formas de viajar con chófer privado. La mayoría de los trayectos se pueden calcular y reservar online en pocos minutos.",
+        "featuredCta": "Reservar un traslado al aeropuerto",
+        "featuredMore": "Cómo funcionan las recogidas en el aeropuerto",
+        "moreLabel": "Más servicios"
+      },
+      "how": {
+        "title": "De la reserva a su puerta",
+        "text": "Reservar lleva pocos minutos. Verá el precio antes de pagar y le avisamos cuando su chófer esté confirmado."
+      },
+      "fleet": {
+        "title": "La flota",
+        "text": "Categorías de vehículos para uno o muchos pasajeros. Cada categoría muestra su propio precio al reservar.",
+        "prev": "Vehículos anteriores",
+        "next": "Vehículos siguientes",
+        "all": "Ver toda la flota",
+        "book": "Reservar esta categoría",
+        "quote": "Solicitar presupuesto",
+        "railLabel": "Categorías de vehículos"
+      },
+      "business": {
+        "title": "Para empresas que mueven personas a menudo",
+        "text": "Reserve para empleados e invitados y hable siempre con el mismo equipo.",
+        "cta": "Viajes de negocios"
+      },
+      "area": {
+        "title": "Copenhague y el aeropuerto",
+        "text": "Circulamos por Copenhague y desde y hacia el aeropuerto de Copenhague. Los trayectos entre ciudades empiezan o terminan aquí.",
+        "link": "Dónde operamos",
+        "mapLabel": "Mapa de Copenhague y del aeropuerto de Copenhague",
+        "city": "Copenhague",
+        "airport": "Kastrup"
+      },
+      "faq": {
+        "title": "Preguntas antes de reservar",
+        "text": "Respuestas breves a lo que más se pregunta. La lista completa está en la página de preguntas frecuentes.",
+        "link": "Todas las preguntas"
+      },
+      "cta": {
+        "title": "Díganos adónde va.",
+        "text": "Vea el precio de su trayecto antes de pagar. Para todo lo que el formulario de reserva no pueda calcular, escríbanos."
+      }
+    }
+  },
+  "booking": {
+    "title": "Reservar un chófer",
+    "steps": {
+      "label": "Pasos de la reserva",
+      "stepOf": "Paso {step} de {total}:",
+      "journey": "Trayecto",
+      "vehicle": "Vehículo",
+      "details": "Datos",
+      "payment": "Pago",
+      "confirmation": "Confirmación"
+    },
+    "journey": {
+      "title": "¿Dónde y cuándo?",
+      "pickup": "Recogida",
+      "dropoff": "Destino",
+      "addressPlaceholder": "Buscar dirección, hotel o aeropuerto",
+      "date": "Fecha",
+      "time": "Hora de recogida",
+      "timeHint": "Hora de Copenhague",
+      "passengers": "Pasajeros",
+      "submit": "Ver vehículos",
+      "loading": "Comprobando su ruta…",
+      "noResults": "No se han encontrado direcciones.",
+      "searchFailed": "La búsqueda de direcciones no está disponible en este momento. Inténtelo de nuevo.",
+      "errors": {
+        "pickup": "Elija una dirección de recogida de la lista.",
+        "dropoff": "Elija una dirección de destino de la lista.",
+        "same": "La recogida y el destino deben ser distintos.",
+        "date": "Elija una fecha.",
+        "time": "Elija una hora.",
+        "passengers": "Indique de 1 a 60 pasajeros.",
+        "noVehicles": "No hay ninguna categoría de vehículo disponible para este número de pasajeros en esta moneda. Pruebe con otra moneda o contáctenos.",
+        "generic": "No hemos podido obtener los precios. Inténtelo de nuevo."
+      },
+      "currency": "Moneda"
+    },
+    "vehicle": {
+      "title": "Elija su vehículo",
+      "trip": "{km} km · unos {duration}",
+      "orSimilar": "{model} o similar",
+      "seats": "Hasta {count} pasajeros",
+      "priceNote": "Su precio se calcula en el siguiente paso a partir de la ruta, la hora, el vehículo y los pasajeros.",
+      "back": "Atrás",
+      "continue": "Continuar",
+      "passengers": "{count, plural, one {# pasajero} other {# pasajeros}}"
+    },
+    "details": {
+      "title": "Sus datos",
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "emailHint": "Le enviamos aquí los datos de su reserva.",
+      "phone": "Teléfono móvil",
+      "someoneElse": "Reservo para otra persona",
+      "passengerName": "Nombre del pasajero",
+      "passengerPhone": "Teléfono del pasajero",
+      "flight": "Número de vuelo (opcional)",
+      "flightHint": "Para recogidas en el aeropuerto, p. ej. SK1234.",
+      "notes": "Notas para el chófer (opcional)",
+      "back": "Atrás",
+      "continue": "Continuar al pago",
+      "errors": {
+        "name": "Indique su nombre.",
+        "email": "Indique un correo electrónico válido.",
+        "phone": "Indique un número de teléfono válido, p. ej. +45 12 34 56 78.",
+        "passengerName": "Indique el nombre del pasajero.",
+        "flight": "El número de vuelo no parece correcto, p. ej. SK1234."
+      }
+    },
+    "payment": {
+      "title": "Revisar y pagar",
+      "pickupTime": "Recogida",
+      "from": "Desde",
+      "to": "Hasta",
+      "vehicle": "Vehículo",
+      "passengers": "Pasajeros",
+      "name": "Nombre",
+      "contact": "Contacto",
+      "flight": "Vuelo",
+      "total": "Total",
+      "howItWorks": "Ahora paga el precio completo. Recibirá un correo electrónico de inmediato y un segundo correo con el nombre, el teléfono y el vehículo de su chófer en cuanto se asigne un chófer.",
+      "accept": "Acepto las <terms>condiciones de reserva</terms> y la <cancellation>política de cancelación</cancellation>.",
+      "pay": "Pagar {amount}",
+      "redirecting": "Abriendo el pago…",
+      "back": "Atrás",
+      "getNewPrice": "Obtener un nuevo precio",
+      "errors": {
+        "generic": "No hemos podido iniciar el pago. Inténtelo de nuevo."
+      }
+    },
+    "confirmation": {
+      "checking": "Comprobando su pago…",
+      "checkingHint": "Tarda unos segundos. Mantenga esta página abierta.",
+      "title": "Reserva recibida",
+      "subtitle": "Su pago se ha realizado correctamente.",
+      "reference": "Número de reserva",
+      "pickupTime": "Recogida",
+      "from": "Desde",
+      "to": "Hasta",
+      "vehicle": "Vehículo",
+      "paid": "Pagado",
+      "nextSteps": "Le hemos enviado por correo los datos de su reserva. Cuando se asigne un chófer, recibirá un segundo correo con su nombre, su número de teléfono y su vehículo.",
+      "home": "Volver al inicio",
+      "failedTitle": "Pago no completado",
+      "failedHint": "No se ha cobrado nada. Puede intentarlo de nuevo.",
+      "tryAgain": "Intentar de nuevo",
+      "pendingTitle": "Todavía estamos confirmando su pago",
+      "pendingHint": "Recibirá un correo en cuanto se confirme. No necesita volver a pagar.",
+      "notFound": "No hemos encontrado esta reserva.",
+      "startBooking": "Empezar una nueva reserva"
+    },
+    "price": {
+      "title": "Su trayecto y su precio",
+      "route": "{km} km · unos {duration}",
+      "estimated": "distancia estimada",
+      "changeJourney": "Cambiar trayecto",
+      "changeVehicle": "Cambiar vehículo",
+      "calculating": "Calculando su precio a partir de la ruta…",
+      "unavailable": "Este vehículo ya no está disponible para este trayecto. Elija otro vehículo.",
+      "error": "No hemos podido calcular el precio en este momento.",
+      "retry": "Intentar de nuevo",
+      "baseFare": "Tarifa base",
+      "distance": "Distancia ({km} km)",
+      "time": "Tiempo ({duration})",
+      "minimum": "Se aplica la tarifa mínima",
+      "total": "Precio total",
+      "fixedNote": "Precio de todo el trayecto tal como se ha reservado.",
+      "passengers": "{count, plural, one {# pasajero} other {# pasajeros}}"
+    }
+  },
+  "legal": {
+    "draftBanner": "BORRADOR — sin revisión jurídica. Los textos entre [corchetes] deben completarse y toda la página debe revisarla un abogado antes del lanzamiento.",
+    "lastUpdated": "Última actualización: [fecha]",
+    "nav": "Información legal",
+    "titles": {
+      "terms": "Condiciones de reserva",
+      "cancellation": "Política de cancelación",
+      "privacy": "Política de privacidad",
+      "cookies": "Política de cookies",
+      "company": "Aviso legal"
+    }
+  },
+  "footer": {
+    "tagline": "Servicio de chófer premium para particulares y empresas. Confort, fiabilidad y discreción.",
+    "quickLinks": "Enlaces rápidos",
+    "bookOnline": "Reservar online",
+    "services": "Nuestros servicios",
+    "contactUs": "Contáctenos",
+    "directions": "Cómo llegar",
+    "contactTodo": "[Datos de contacto — añadirlos en src/config/site.ts]",
+    "rights": "© {year} EU Limousine. Todos los derechos reservados."
+  },
+  "pages": {
+    "common": {
+      "home": "Inicio",
+      "breadcrumbs": "Ruta de navegación",
+      "learnMore": "Más información",
+      "getPrice": "Obtener un precio",
+      "sendEnquiry": "Enviar una consulta",
+      "howItWorks": "Cómo funciona",
+      "suitableVehicles": "Vehículos adecuados",
+      "vehicleNote": "El vehículo mostrado es un ejemplo de la categoría. Recibirá esta categoría o un vehículo similar.",
+      "pricingTitle": "Precios",
+      "pricingOnline": "Su precio se calcula a partir de los datos de su trayecto: la ruta, la fecha y la hora, la categoría de vehículo y el número de pasajeros. Lo verá antes de pagar.",
+      "pricingEnquiry": "Este servicio se presupuesta bajo petición, porque depende de su plan. Envíe el formulario y le responderemos con una oferta.",
+      "faqTitle": "Preguntas",
+      "related": "Otros servicios",
+      "footerLinks": {
+        "areas": "Zonas de servicio",
+        "faq": "Preguntas frecuentes"
+      },
+      "cta": {
+        "title": "Listos cuando usted lo esté",
+        "text": "Indique su trayecto y vea su precio en pocos pasos.",
+        "book": "Reservar un traslado",
+        "contact": "Contáctenos"
+      }
+    },
+    "services": {
+      "eyebrow": "Servicios",
+      "title": "Servicios de chófer en Copenhague",
+      "text": "Traslados al aeropuerto, alquiler por horas, trayectos entre ciudades y transporte para eventos y grupos.",
+      "metaTitle": "Servicios de chófer en Copenhague | EU Limousine",
+      "metaDescription": "Traslados al aeropuerto, chófer por horas, viajes entre ciudades, VIP, eventos, excursiones y transporte de grupos en Copenhague.",
+      "business": {
+        "title": "Viajes de negocios",
+        "text": "Transporte para directivos, invitados y eventos, reservado por su equipo."
+      },
+      "items": {
+        "airport": {
+          "title": "Traslados al aeropuerto",
+          "short": "Desde y hacia el aeropuerto de Copenhague (CPH), con su número de vuelo en la reserva.",
+          "metaTitle": "Traslado al aeropuerto de Copenhague | EU Limousine",
+          "hero": "Desde y hacia el aeropuerto de Copenhague (CPH) en coche privado con chófer. Vea su precio antes de pagar.",
+          "introTitle": "Qué incluye",
+          "intro": "Reserve online en pocos pasos. Añada su número de vuelo para que su chófer lo tenga con la reserva.",
+          "included": [
+            "Un precio calculado para su trayecto, mostrado antes de pagar",
+            "Su número de vuelo en la reserva",
+            "Confirmación por correo con su número de reserva",
+            "El nombre, el teléfono y el vehículo de su chófer por correo en cuanto se asigne",
+            "Categorías de vehículos para 1 a 7 pasajeros con equipaje",
+            "Reserva para otra persona, con su nombre y teléfono"
+          ],
+          "steps": [
+            {
+              "title": "Indique su trayecto",
+              "text": "Recogida, destino, fecha, hora y número de pasajeros en el formulario de reserva."
+            },
+            {
+              "title": "Elija un vehículo y vea su precio",
+              "text": "Elija una categoría de vehículo adecuada para su grupo. Su precio se calcula a partir de los datos de su trayecto antes de pagar."
+            },
+            {
+              "title": "Pague y reciba su confirmación",
+              "text": "Recibirá de inmediato un correo con su número de reserva y un segundo correo con el nombre, el teléfono y el vehículo de su chófer en cuanto se asigne un chófer."
+            }
+          ],
+          "faq": [
+            {
+              "q": "¿Puedo reservar un traslado para otra persona?",
+              "a": "Sí. Marque «Reservo para otra persona» e indique el nombre y el teléfono del pasajero. Usted recibirá los correos de confirmación."
+            },
+            {
+              "q": "¿Por qué piden mi número de vuelo?",
+              "a": "Se añade a su reserva para que su chófer sepa en qué vuelo llega usted."
+            },
+            {
+              "q": "¿Cómo se calcula el precio?",
+              "a": "A partir de los datos de su trayecto: la ruta entre la recogida y el destino, la fecha y la hora, la categoría de vehículo y el número de pasajeros. Verá el precio antes de pagar."
+            }
+          ]
+        },
+        "hourly": {
+          "title": "Chófer por horas",
+          "short": "Un coche y un chófer a su disposición para reuniones, compras o un día en la ciudad.",
+          "metaTitle": "Chófer por horas en Copenhague | EU Limousine",
+          "hero": "Un coche y un chófer a su disposición durante el tiempo que necesite.",
+          "introTitle": "Su tiempo, su plan",
+          "intro": "Ideal para un día de reuniones, varias paradas o una noche fuera. Cuéntenos su plan y le enviamos un precio.",
+          "included": [
+            "Un chófer y un vehículo durante las horas reservadas",
+            "Varias paradas en el mismo día",
+            "Categorías de vehículos para 1 a 7 pasajeros",
+            "Una oferta clara antes de confirmar"
+          ],
+          "steps": [
+            {
+              "title": "Cuéntenos su plan",
+              "text": "Envíe el formulario con la fecha, los horarios, los lugares y el número de invitados."
+            },
+            {
+              "title": "Preparamos una oferta",
+              "text": "Nuestro equipo revisa vehículos y chóferes y le responde por correo."
+            },
+            {
+              "title": "Confirme y relájese",
+              "text": "Cuando acepte, planificamos los detalles con usted para que todo esté listo el día."
+            }
+          ],
+          "enquiryTitle": "Solicitar un precio",
+          "enquiryText": "Indíquenos la fecha, la hora de inicio, cuántas horas y, aproximadamente, adónde quiere ir.",
+          "faq": [
+            {
+              "q": "¿Puedo reservar por horas online?",
+              "a": "Todavía no. Envíe el formulario y le responderemos con un precio. Los trayectos sencillos se pueden reservar online de inmediato."
+            },
+            {
+              "q": "¿Puedo cambiar mi plan durante el día?",
+              "a": "Dígaselo a su chófer. Los cambios que superen las horas reservadas se acuerdan con nuestro equipo."
+            },
+            {
+              "q": "¿Qué vehículos puedo elegir?",
+              "a": "Berlinas y furgonetas de nuestra flota. Vea las categorías de vehículos más abajo."
+            }
+          ]
+        },
+        "cityToCity": {
+          "title": "De ciudad a ciudad",
+          "short": "Trayectos puerta a puerta entre ciudades, con precio según los datos de su trayecto.",
+          "metaTitle": "Chófer de ciudad a ciudad desde Copenhague | EU Limousine",
+          "hero": "Trayectos puerta a puerta entre ciudades en coche privado con chófer.",
+          "introTitle": "Viaje cómodo, puerta a puerta",
+          "intro": "Indique cualquier recogida y destino en el formulario de reserva. Verá las categorías de vehículos y el precio de su trayecto antes de pagar.",
+          "included": [
+            "Un precio calculado a partir de la ruta, la hora y el vehículo",
+            "Puerta a puerta, sin transbordos",
+            "Categorías de vehículos para 1 a 7 pasajeros",
+            "Confirmación por correo con su número de reserva"
+          ],
+          "steps": [
+            {
+              "title": "Indique su trayecto",
+              "text": "Recogida, destino, fecha, hora y número de pasajeros en el formulario de reserva."
+            },
+            {
+              "title": "Elija un vehículo y vea su precio",
+              "text": "Elija una categoría de vehículo adecuada para su grupo. Su precio se calcula a partir de los datos de su trayecto antes de pagar."
+            },
+            {
+              "title": "Pague y reciba su confirmación",
+              "text": "Recibirá de inmediato un correo con su número de reserva y un segundo correo con el nombre, el teléfono y el vehículo de su chófer en cuanto se asigne un chófer."
+            }
+          ],
+          "faq": [
+            {
+              "q": "¿A qué ciudades puedo viajar?",
+              "a": "Indique su destino en el formulario de reserva. Si podemos ofrecer el trayecto, verá los vehículos y su precio."
+            },
+            {
+              "q": "¿El precio es por persona?",
+              "a": "No. El precio es por todo el vehículo y todo el trayecto."
+            },
+            {
+              "q": "¿Puedo hacer paradas por el camino?",
+              "a": "Indíquelas en las notas para el chófer o contáctenos antes de reservar un trayecto con varias paradas."
+            }
+          ]
+        },
+        "vip": {
+          "title": "Chófer VIP",
+          "short": "Servicio discreto y personal para invitados VIP y directivos.",
+          "metaTitle": "Servicio de chófer VIP en Copenhague | EU Limousine",
+          "hero": "Transporte discreto y personal para invitados VIP y directivos.",
+          "introTitle": "Discreto y personal",
+          "intro": "Elija un vehículo First Class y añada sus preferencias en las notas para el chófer.",
+          "included": [
+            "Nuestras categorías de vehículos más cómodas",
+            "Reserva para un invitado, con su nombre y teléfono",
+            "Notas para el chófer con sus preferencias",
+            "Su precio antes de pagar"
+          ],
+          "steps": [
+            {
+              "title": "Indique su trayecto",
+              "text": "Recogida, destino, fecha, hora y número de pasajeros en el formulario de reserva."
+            },
+            {
+              "title": "Elija un vehículo y vea su precio",
+              "text": "Elija una categoría de vehículo adecuada para su grupo. Su precio se calcula a partir de los datos de su trayecto antes de pagar."
+            },
+            {
+              "title": "Pague y reciba su confirmación",
+              "text": "Recibirá de inmediato un correo con su número de reserva y un segundo correo con el nombre, el teléfono y el vehículo de su chófer en cuanto se asigne un chófer."
+            }
+          ],
+          "faq": [
+            {
+              "q": "¿Puede reservar mi asistente por mí?",
+              "a": "Sí. Reserva para otra persona e indica su nombre y teléfono como pasajero."
+            },
+            {
+              "q": "¿Cómo comunico preferencias especiales?",
+              "a": "Escríbalas en las notas para el chófer al reservar o contáctenos antes del viaje."
+            },
+            {
+              "q": "¿Se mantiene privada la información de mi reserva?",
+              "a": "Solo usamos sus datos para su reserva. Consulte nuestra política de privacidad."
+            }
+          ]
+        },
+        "events": {
+          "title": "Eventos y bodas",
+          "short": "Llegue con estilo en los días que más importan.",
+          "metaTitle": "Chófer para bodas y eventos en Copenhague | EU Limousine",
+          "hero": "Transporte para bodas, galas y eventos, desde un coche hasta varios vehículos.",
+          "introTitle": "Su día, planificado con usted",
+          "intro": "Reserve un coche online o envíenos su plan para varios vehículos, invitados o un día completo.",
+          "included": [
+            "Un coche reservado online en pocos pasos",
+            "Varios vehículos o un día completo bajo petición",
+            "Transporte para la pareja, la familia y los invitados",
+            "Una oferta clara antes de confirmar"
+          ],
+          "steps": [
+            {
+              "title": "Cuéntenos su plan",
+              "text": "Envíe el formulario con la fecha, los horarios, los lugares y el número de invitados."
+            },
+            {
+              "title": "Preparamos una oferta",
+              "text": "Nuestro equipo revisa vehículos y chóferes y le responde por correo."
+            },
+            {
+              "title": "Confirme y relájese",
+              "text": "Cuando acepte, planificamos los detalles con usted para que todo esté listo el día."
+            }
+          ],
+          "enquiryTitle": "Planifique su evento",
+          "enquiryText": "Indíquenos la fecha, los lugares, los horarios y cuántos invitados necesitan transporte.",
+          "faq": [
+            {
+              "q": "¿Puedo reservar online?",
+              "a": "Sí, para un trayecto sencillo. Para varios vehículos o un día completo, envíe el formulario y le responderemos con una oferta."
+            },
+            {
+              "q": "¿Pueden decorar el coche?",
+              "a": "Cuéntenos en el formulario lo que le gustaría y le diremos qué es posible."
+            },
+            {
+              "q": "¿Con cuánta antelación debo reservar?",
+              "a": "Lo antes posible, sobre todo en fechas muy solicitadas. Envíe el formulario y le confirmamos la disponibilidad."
+            }
+          ]
+        },
+        "tours": {
+          "title": "Excursiones y visitas",
+          "short": "Descubra Copenhague y sus alrededores con su propio chófer.",
+          "metaTitle": "Excursiones privadas por Copenhague | EU Limousine",
+          "hero": "Descubra Copenhague y sus alrededores a su ritmo, con su propio chófer.",
+          "introTitle": "A su ritmo",
+          "intro": "Díganos qué le gustaría ver y de cuánto tiempo dispone. Le enviamos un plan y un precio.",
+          "included": [
+            "Un vehículo privado con chófer",
+            "Su propia ruta y sus paradas",
+            "Categorías de vehículos para 1 a 7 pasajeros",
+            "Una oferta clara antes de confirmar"
+          ],
+          "steps": [
+            {
+              "title": "Cuéntenos su plan",
+              "text": "Envíe el formulario con la fecha, los horarios, los lugares y el número de invitados."
+            },
+            {
+              "title": "Preparamos una oferta",
+              "text": "Nuestro equipo revisa vehículos y chóferes y le responde por correo."
+            },
+            {
+              "title": "Confirme y relájese",
+              "text": "Cuando acepte, planificamos los detalles con usted para que todo esté listo el día."
+            }
+          ],
+          "enquiryTitle": "Planifique su excursión",
+          "enquiryText": "Indíquenos la fecha, la hora de inicio, el número de invitados y los lugares que le gustaría ver.",
+          "faq": [
+            {
+              "q": "¿Incluye guía?",
+              "a": "Su chófer le lleva. Indique en el formulario si desea un guía y le diremos qué es posible."
+            },
+            {
+              "q": "¿Podemos parar y pasear?",
+              "a": "Sí. Planifique sus paradas con nosotros; su chófer le espera según lo acordado en la oferta."
+            },
+            {
+              "q": "¿Cómo obtengo un precio?",
+              "a": "Envíe el formulario. Las excursiones dependen del tiempo y de la ruta, por eso respondemos con una oferta."
+            }
+          ]
+        },
+        "group": {
+          "title": "Transporte de grupos",
+          "short": "Furgonetas, lanzaderas y autocares para equipos, delegaciones e invitados.",
+          "metaTitle": "Transporte de grupos en Copenhague | EU Limousine",
+          "hero": "Furgonetas, lanzaderas y autocares para equipos, delegaciones e invitados a eventos.",
+          "introTitle": "Una sola reserva para todo el grupo",
+          "intro": "Reserve una furgoneta online o envíe su plan para grupos más grandes y varios vehículos.",
+          "included": [
+            "Furgonetas de hasta 7 pasajeros, reservables online",
+            "Lanzaderas y autocares para grupos más grandes, bajo petición",
+            "Varios vehículos coordinados para un evento",
+            "Una oferta clara antes de confirmar"
+          ],
+          "steps": [
+            {
+              "title": "Cuéntenos su plan",
+              "text": "Envíe el formulario con la fecha, los horarios, los lugares y el número de invitados."
+            },
+            {
+              "title": "Preparamos una oferta",
+              "text": "Nuestro equipo revisa vehículos y chóferes y le responde por correo."
+            },
+            {
+              "title": "Confirme y relájese",
+              "text": "Cuando acepte, planificamos los detalles con usted para que todo esté listo el día."
+            }
+          ],
+          "enquiryTitle": "Solicitar transporte de grupo",
+          "enquiryText": "Indíquenos la fecha, los lugares, los horarios y el número de pasajeros y maletas.",
+          "faq": [
+            {
+              "q": "¿Cuántos pasajeros pueden transportar?",
+              "a": "Vea las categorías de vehículos más abajo. Para grupos que no caben en un solo vehículo, envíe el formulario y planificaremos varios vehículos."
+            },
+            {
+              "q": "¿Puedo reservar un autocar online?",
+              "a": "Todavía no. Los autocares y los grupos grandes se presupuestan bajo petición."
+            },
+            {
+              "q": "¿Pueden ocuparse de la llegada de un grupo al aeropuerto?",
+              "a": "Sí. Envíe los datos de los vuelos en el formulario y planificaremos los vehículos."
+            }
+          ]
+        }
+      }
+    },
+    "business": {
+      "eyebrow": "Empresas",
+      "title": "Viajes de negocios",
+      "text": "Transporte fiable para directivos, invitados y eventos, reservado por su equipo en pocos pasos.",
+      "metaTitle": "Servicio de chófer para empresas en Copenhague | EU Limousine",
+      "cta": "Contactar con nuestro equipo de empresas",
+      "benefitsTitle": "Lo que su equipo ya puede usar",
+      "benefitsIntro": "Cada reserva tiene un número y confirmaciones por correo, para que su equipo sepa siempre qué está reservado.",
+      "benefits": [
+        "Reservar para empleados e invitados, con el nombre y el teléfono del pasajero",
+        "El precio de cada trayecto, mostrado antes de pagar",
+        "Confirmación por correo con el número de reserva",
+        "El nombre, el teléfono y el vehículo de su chófer por correo en cuanto se asigne",
+        "Notas para el chófer, p. ej. su referencia interna",
+        "Cuentas de empresa con facturación: consulte a nuestro equipo"
+      ],
+      "useCasesTitle": "Trayectos habituales",
+      "useCases": [
+        {
+          "title": "Recogidas en el aeropuerto",
+          "text": "Recoja a invitados y compañeros en el aeropuerto de Copenhague (CPH)."
+        },
+        {
+          "title": "Reuniones y roadshows",
+          "text": "Un coche entre varias reuniones, con precio bajo petición."
+        },
+        {
+          "title": "Eventos y delegaciones",
+          "text": "Furgonetas, lanzaderas y autocares para grupos, planificados con usted."
+        }
+      ],
+      "hotelsTitle": "Hoteles y conserjerías",
+      "hotelsText": "Reserve el transporte de sus huéspedes de la misma manera, o cuéntenos sus necesidades habituales en el formulario de abajo.",
+      "formTitle": "Cuéntenos lo que necesita",
+      "formText": "Nuestro equipo le responde por correo.",
+      "faq": [
+        {
+          "q": "¿Podemos pagar con factura?",
+          "a": "Las cuentas de empresa con facturación están en preparación. Envíe el formulario y nuestro equipo se pondrá en contacto con usted."
+        },
+        {
+          "q": "¿Pueden reservar varias personas de nuestra empresa?",
+          "a": "Sí. Cualquiera puede reservar online; cada reserva se confirma al correo utilizado."
+        },
+        {
+          "q": "¿Podemos añadir nuestra propia referencia?",
+          "a": "Sí, escríbala en las notas para el chófer al reservar."
+        }
+      ]
+    },
+    "fleet": {
+      "eyebrow": "Flota",
+      "title": "Nuestras categorías de vehículos",
+      "text": "De berlinas de negocios a furgonetas y autocares. Elija la categoría que se adapte a su grupo.",
+      "metaTitle": "Nuestra flota | EU Limousine",
+      "empty": "Estamos actualizando nuestras categorías de vehículos. Vuelva pronto o contáctenos."
+    },
+    "areas": {
+      "eyebrow": "Zonas de servicio",
+      "title": "Dónde operamos",
+      "text": "Operamos en Copenhague y en el aeropuerto de Copenhague (CPH).",
+      "metaTitle": "Zonas de servicio: Copenhague y CPH | EU Limousine",
+      "city": {
+        "title": "Copenhague",
+        "text": "Recogidas y llegadas en cualquier punto de la ciudad: hoteles, oficinas, domicilios y lugares de eventos."
+      },
+      "airport": {
+        "title": "Aeropuerto de Copenhague (CPH)",
+        "text": "Traslados desde y hacia el aeropuerto, con su número de vuelo en la reserva."
+      },
+      "beyond": {
+        "title": "Más allá de Copenhague",
+        "text": "Indique su destino en el formulario de reserva. Si podemos ofrecer el trayecto, verá los vehículos y su precio."
+      },
+      "more": "Pronto llegaremos a más ciudades danesas. Contáctenos si necesita transporte en otro lugar."
+    },
+    "about": {
+      "eyebrow": "Nosotros",
+      "title": "Sobre EU Limousine",
+      "text": "Un servicio de chófer premium en Copenhague.",
+      "metaTitle": "Sobre nosotros | EU Limousine",
+      "promiseTitle": "Todo está resuelto",
+      "promiseText": "Esa es la sensación que queremos que tenga cada pasajero. Reserve en pocos pasos, vea su precio antes de pagar y sepa exactamente quién le recogerá.",
+      "whereText": "Hoy operamos en Copenhague y en el aeropuerto de Copenhague (CPH), para particulares y empresas.",
+      "howTitle": "Cómo trabajamos",
+      "how": [
+        {
+          "title": "Un precio claro",
+          "text": "Calculado a partir de su ruta, el vehículo y los pasajeros, y mostrado antes de pagar."
+        },
+        {
+          "title": "Siempre informado",
+          "text": "Un correo con su número de reserva al instante y los datos de su chófer en cuanto se asigne."
+        },
+        {
+          "title": "Un vehículo a su medida",
+          "text": "Berlinas, furgonetas, lanzaderas y autocares, de un viajero a un grupo entero."
+        }
+      ],
+      "factsTitle": "Datos de la empresa",
+      "facts": {
+        "name": "Empresa",
+        "address": "Dirección",
+        "phone": "Teléfono",
+        "email": "Correo electrónico"
+      }
+    },
+    "faq": {
+      "eyebrow": "Preguntas frecuentes",
+      "title": "Preguntas frecuentes",
+      "text": "Respuestas sobre reservas, precios, recogidas en el aeropuerto y mucho más.",
+      "metaTitle": "Preguntas frecuentes | EU Limousine",
+      "jump": "Ir a un tema",
+      "groups": {
+        "booking": {
+          "title": "Reservas",
+          "items": [
+            {
+              "q": "¿Cómo reservo?",
+              "a": "Con «Reservar un traslado»: indique su trayecto, elija un vehículo, añada sus datos y pague. Tarda pocos minutos."
+            },
+            {
+              "q": "¿Puedo reservar para otra persona?",
+              "a": "Sí. Marque «Reservo para otra persona» e indique el nombre y el teléfono del pasajero."
+            },
+            {
+              "q": "¿Con cuánta antelación debo reservar?",
+              "a": "El formulario de reserva muestra la hora de recogida más temprana que puede elegir."
+            },
+            {
+              "q": "¿En qué idiomas puedo reservar?",
+              "a": "Inglés, danés, alemán, francés, español, italiano y romanche. Use el menú de idiomas de la parte superior."
+            }
+          ]
+        },
+        "prices": {
+          "title": "Precios y pago",
+          "items": [
+            {
+              "q": "¿Cómo se calcula el precio?",
+              "a": "A partir de los datos de su trayecto: la ruta entre la recogida y el destino, la fecha y la hora, la categoría de vehículo y el número de pasajeros. Verá el precio antes de pagar."
+            },
+            {
+              "q": "¿El precio es por persona?",
+              "a": "No. El precio es por todo el vehículo y todo el trayecto."
+            },
+            {
+              "q": "¿Cuándo pago?",
+              "a": "Paga online al reservar. Recibirá de inmediato un correo con su número de reserva."
+            },
+            {
+              "q": "¿En qué monedas puedo pagar?",
+              "a": "Elija DKK, EUR o USD en el formulario de reserva, según la disponibilidad para su vehículo."
+            }
+          ]
+        },
+        "airport": {
+          "title": "Recogidas en el aeropuerto",
+          "items": [
+            {
+              "q": "¿Debo indicar mi número de vuelo?",
+              "a": "Sí. Se añade a su reserva para que su chófer sepa en qué vuelo llega usted."
+            },
+            {
+              "q": "¿Cómo encuentro a mi chófer?",
+              "a": "Recibirá por correo el nombre y el teléfono de su chófer en cuanto se asigne un chófer."
+            }
+          ]
+        },
+        "changes": {
+          "title": "Cambios y cancelaciones",
+          "items": [
+            {
+              "q": "¿Cómo cambio mi reserva?",
+              "a": "Contáctenos con su número de reserva y el cambio que necesita."
+            },
+            {
+              "q": "¿Puedo cancelar?",
+              "a": "Sí. Las condiciones se describen en nuestra política de cancelación. Contáctenos con su número de reserva."
+            }
+          ]
+        },
+        "business": {
+          "title": "Empresas",
+          "items": [
+            {
+              "q": "¿Ofrecen cuentas de empresa?",
+              "a": "Las cuentas de empresa con facturación están en preparación. Contacte con nuestro equipo de empresas a través de la página Empresas."
+            },
+            {
+              "q": "¿Puedo añadir una referencia de empresa?",
+              "a": "Sí, escríbala en las notas para el chófer al reservar."
+            }
+          ]
+        },
+        "vehicles": {
+          "title": "Vehículos",
+          "items": [
+            {
+              "q": "¿Qué vehículo tendré?",
+              "a": "Un vehículo de la categoría reservada. El modelo mostrado es un ejemplo; puede recibir un vehículo similar de la misma categoría."
+            },
+            {
+              "q": "¿Cuántos pasajeros y maletas caben?",
+              "a": "Cada categoría de vehículo indica los pasajeros y el equipaje en la página Flota y en el formulario de reserva."
+            }
+          ]
+        }
+      }
+    },
+    "contact": {
+      "eyebrow": "Contacto",
+      "title": "Contáctenos",
+      "text": "¿Preguntas sobre una reserva, una petición especial o cualquier otra cosa? Le respondemos por correo.",
+      "metaTitle": "Contacto | EU Limousine",
+      "formTitle": "Envíenos un mensaje",
+      "priceTitle": "¿Busca un precio?",
+      "priceText": "Vea su precio en pocos pasos en el formulario de reserva.",
+      "faqTitle": "Respuestas rápidas",
+      "faqText": "Muchas preguntas sobre reservas, precios y recogidas en el aeropuerto tienen respuesta en nuestras preguntas frecuentes.",
+      "faqLink": "Leer las preguntas frecuentes"
+    },
+    "blog": {
+      "eyebrow": "Blog",
+      "title": "Notas de viaje",
+      "text": "Consejos sobre traslados al aeropuerto, viajes de negocios y cómo moverse por Copenhague.",
+      "metaTitle": "Blog | EU Limousine",
+      "empty": "Nuestros primeros artículos están en camino."
+    },
+    "enquiry": {
+      "name": "Su nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "company": "Empresa",
+      "reference": "Número de reserva",
+      "message": "Mensaje",
+      "optional": "opcional",
+      "volume": "Trayectos previstos al mes",
+      "volumes": {
+        "choose": "Elegir…",
+        "few": "1–5",
+        "some": "6–20",
+        "many": "Más de 20"
+      },
+      "placeholders": {
+        "GENERAL": "¿En qué podemos ayudarle?",
+        "BUSINESS": "Cuéntenos sobre su empresa y el transporte que necesita.",
+        "EVENT": "Fecha, lugares, horarios y número de invitados."
+      },
+      "privacy": "Solo usamos sus datos para responder a su mensaje. Consulte nuestra política de privacidad.",
+      "send": "Enviar mensaje",
+      "sending": "Enviando…",
+      "sentTitle": "Gracias, hemos recibido su mensaje",
+      "sentText": "Nuestro equipo le responderá por correo.",
+      "errors": {
+        "name": "Indique su nombre.",
+        "email": "Indique un correo electrónico válido.",
+        "phone": "Indique un número de teléfono válido, p. ej. +45 12 34 56 78.",
+        "company": "Indique el nombre de su empresa.",
+        "reference": "Los números de reserva tienen este formato: EUL-ABC123.",
+        "message": "Escriba un mensaje de al menos 10 caracteres.",
+        "check": "Revise este campo.",
+        "botCheck": "Complete la verificación de seguridad e inténtelo de nuevo.",
+        "tooMany": "Demasiados mensajes. Espere un minuto e inténtelo de nuevo.",
+        "generic": "No se ha podido enviar su mensaje. Inténtelo de nuevo.",
+        "network": "Sin conexión. Compruebe su conexión a internet e inténtelo de nuevo."
+      }
+    },
+    "errors": {
+      "notFoundTitle": "Página no encontrada",
+      "notFoundText": "La página que busca no existe o se ha movido.",
+      "errorTitle": "Algo ha salido mal",
+      "errorText": "Inténtelo de nuevo en un momento.",
+      "retry": "Intentar de nuevo",
+      "home": "Ir al inicio",
+      "book": "Reservar un traslado"
+    }
+  },
+  "consent": {
+    "title": "Sus preferencias de cookies",
+    "text": "Usamos cookies necesarias para que el sitio web funcione. Con su permiso, también nos gustaría usar cookies opcionales. No se usa ninguna cookie opcional hasta que usted elija.",
+    "policyLink": "Leer nuestra política de cookies",
+    "acceptAll": "Aceptar todas",
+    "rejectAll": "Rechazar todas",
+    "choose": "Elegir cookies",
+    "settingsTitle": "Configuración de cookies",
+    "settingsText": "Elija qué cookies opcionales podemos usar. Puede cambiar su elección en cualquier momento con «Configuración de cookies» al pie de cada página.",
+    "settingsLink": "Configuración de cookies",
+    "alwaysOn": "Siempre activas",
+    "save": "Guardar mis preferencias",
+    "categories": {
+      "necessary": {
+        "title": "Necesarias",
+        "text": "Recuerdan su idioma, conservan una reserva en curso y protegen nuestros formularios contra abusos. El sitio web no puede funcionar sin ellas."
+      },
+      "statistics": {
+        "title": "Estadísticas",
+        "text": "Nos ayudan a entender cómo usan los visitantes el sitio web, para poder mejorarlo."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "text": "Sirven para medir nuestra publicidad y mostrar ofertas relevantes en otros sitios web."
+      }
+    }
   }
 }

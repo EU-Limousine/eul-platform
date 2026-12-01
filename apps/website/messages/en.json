@@ -185,7 +185,10 @@
       "cta": "Book a vehicle",
       "orSimilar": "{model} or similar",
       "seats": "Up to {count} passengers",
-      "from": "From"
+      "from": "From",
+      "seatsLabel": "Passengers",
+      "luggageLabel": "Luggage",
+      "note": "Vehicles shown are examples of each class."
     },
     "why": {
       "eyebrow": "Why choose EU Limousine",
@@ -240,6 +243,58 @@
       "secondary": "Get a price",
       "primaryNoir": "Book your ride now",
       "contact": "Contact us"
+    },
+    "redesign": {
+      "heroRoute": {
+        "label": "Route from Copenhagen Airport to your address in Denmark",
+        "from": "Copenhagen Airport",
+        "fromNote": "(CPH)",
+        "to": "Your address",
+        "toNote": "in Denmark"
+      },
+      "services": {
+        "title": "Transport arranged around your day",
+        "text": "Seven ways to travel with a private chauffeur. Most journeys can be priced and booked online in a few minutes.",
+        "featuredCta": "Book an airport transfer",
+        "featuredMore": "How airport pickups work",
+        "moreLabel": "More services"
+      },
+      "how": {
+        "title": "From booking to your door",
+        "text": "Booking takes a few minutes. You see the price before you pay, and we tell you when your chauffeur is confirmed."
+      },
+      "fleet": {
+        "title": "The fleet",
+        "text": "Vehicle classes for one to many passengers. Each class shows its own price when you book.",
+        "prev": "Previous vehicles",
+        "next": "Next vehicles",
+        "all": "See the whole fleet",
+        "book": "Book this class",
+        "quote": "Ask for a quote",
+        "railLabel": "Vehicle classes"
+      },
+      "business": {
+        "title": "For companies that move people often",
+        "text": "Book for employees and guests, and talk to the same team every time.",
+        "cta": "Business travel"
+      },
+      "area": {
+        "title": "Copenhagen and the airport",
+        "text": "We drive in Copenhagen and to and from Copenhagen Airport. City-to-city rides start or end here.",
+        "link": "Where we drive",
+        "mapLabel": "Map showing Copenhagen and Copenhagen Airport",
+        "city": "Copenhagen",
+        "airport": "Kastrup"
+      },
+      "faq": {
+        "title": "Questions before you book",
+        "text": "Short answers to what people ask most. The full list is on the FAQ page.",
+        "link": "All questions"
+      },
+      "cta": {
+        "title": "Tell us where you're going.",
+        "text": "See the price for your journey before you pay. For anything the booking form can't price, write to us."
+      }
     }
   },
   "booking": {

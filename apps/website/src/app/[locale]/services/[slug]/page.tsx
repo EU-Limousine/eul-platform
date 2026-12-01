@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { VehicleCard } from '@/components/home/fleet';
 import { CheckList, CtaBand, FaqJsonLd, FaqList, PageHero, Section, Steps, type Faq } from '@/components/page/blocks';
+import { CursorPreview } from '@/components/motion/cursor-preview';
 import { EnquiryForm } from '@/components/page/enquiry-form';
 import { SERVICE_PAGES, servicePage } from '@/components/page/services-data';
 import { ServiceJsonLd } from '@/components/seo/json-ld';
-import { ArrowLink, Container, GoldLink } from '@/components/ui';
+import { photoExists } from '@/components/site-photo';
+import { Link } from '@/i18n/navigation';
+import { Container, GoldLink } from '@/components/ui';
 import { routing } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/page-metadata';
 import { fetchPublicCategories } from '@/lib/public-api';
@@ -62,7 +65,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
           </GoldLink>
         )}
         {enquiry && (
-          <a href="#enquiry" className="inline-flex items-center rounded-control border border-site-on-dark/60 px-6 py-3 text-sm font-semibold text-site-on-dark hover:bg-site-on-dark/10">
+          <a href="#enquiry" className="btn btn-ghost-dark">
             {common('sendEnquiry')}
           </a>
         )}
@@ -72,7 +75,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         <CheckList items={included} />
       </Section>
 
-      <Section title={common('howItWorks')} tone="warm">
+      <Section title={common('howItWorks')} tone="white">
         <Steps items={steps} />
       </Section>
 
@@ -86,8 +89,8 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         </Section>
       )}
 
-      <Section title={common('pricingTitle')} tone="warm">
-        <p className="max-w-3xl text-text-muted">{online ? common('pricingOnline') : common('pricingEnquiry')}</p>
+      <Section title={common('pricingTitle')} tone="dark">
+        <p className="max-w-3xl text-lg leading-relaxed text-site-on-dark-muted">{online ? common('pricingOnline') : common('pricingEnquiry')}</p>
       </Section>
 
       {enquiry && (
@@ -98,23 +101,31 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
         </Section>
       )}
 
-      <Section title={common('faqTitle')} tone={enquiry ? 'warm' : 'surface'}>
+      <Section title={common('faqTitle')} tone="white">
         <div className="max-w-3xl">
           <FaqList items={faqs} />
         </div>
         <FaqJsonLd items={faqs} />
       </Section>
 
-      <section className="bg-site-surface pb-16">
+      <section className="bg-site-surface py-20">
         <Container>
-          <h2 className="font-display text-2xl text-text">{common('related')}</h2>
-          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-            {related.map((s) => (
-              <li key={s.slug}>
-                <ArrowLink href={`/services/${s.slug}`}>{services(`items.${s.key}.title`)}</ArrowLink>
-              </li>
-            ))}
-          </ul>
+          <h2 className="mb-4 font-display text-3xl text-text">{common('related')}</h2>
+          <CursorPreview>
+            <ul className="border-t border-border">
+              {related.map((s) => (
+                <li key={s.slug} className="svc-row border-b border-border" data-preview={s.image && photoExists(s.image) ? s.image : ''}>
+                  <Link href={`/services/${s.slug}`} className="grid grid-cols-[1fr_auto] items-center gap-6 py-6 md:grid-cols-[5fr_6fr_auto]">
+                    <h3 className="svc-title font-display text-2xl text-text sm:text-3xl">{services(`items.${s.key}.title`)}</h3>
+                    <p className="col-span-2 row-start-2 text-text-muted md:col-span-1 md:row-start-auto">{services(`items.${s.key}.short`)}</p>
+                    <span aria-hidden className="svc-arrow grid size-11 place-items-center rounded-full border border-border">
+                      <ArrowUpRight size={16} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </CursorPreview>
         </Container>
       </section>
       <CtaBand />

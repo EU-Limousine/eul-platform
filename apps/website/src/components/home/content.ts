@@ -27,7 +27,6 @@ import {
 
 // Stock photos: Unsplash License (free, commercial use, no credit required). Fleet: EU Limousine's own car.
 const S = '/images/site';
-const FLEET = '/images/fleet';
 
 // ───────── Services ─────────
 export const SERVICE_KEYS = ['airport', 'corporate', 'hourly', 'events', 'cityToCity', 'vip'] as const;
@@ -110,16 +109,7 @@ export const IMAGES = {
 export const GALLERY: string[] = [1, 2, 3, 4, 5].map((n) => `${S}/gallery-${n}.jpg`);
 
 /**
- * Photo per vehicle class code (from the dashboard). Unknown codes use the generic photo.
- * Sedans: our own Mercedes EQS. TODO(content): real photos of the vans, shuttle and coach (D-09).
+ * Photo per vehicle class code: /images/site/fleet-<code>.jpg, e.g. PREMIUM_MINIVAN → fleet-premium-minivan.jpg
+ * (list in docs/website-images.md). A missing file shows the placeholder (SitePhoto).
  */
-export const FLEET_IMAGES: Record<string, string> = {
-  ELECTRIC: `${FLEET}/eqs-front.jpg`,
-  BUSINESS: `${FLEET}/eqs-rear.jpg`,
-  FIRST: `${FLEET}/eqs-rear-seats.jpg`,
-  PREMIUM_ELECTRIC_VAN: `${FLEET}/generic-mercedes.jpg`,
-  PREMIUM_MINIVAN: `${FLEET}/generic-mercedes.jpg`,
-  GROUP_SHUTTLE: `${FLEET}/generic-mercedes.jpg`,
-  LUXURY_COACH: `${FLEET}/generic-mercedes.jpg`,
-};
-export const fleetImage = (code: string) => FLEET_IMAGES[code] ?? `${FLEET}/generic-mercedes.jpg`;
+export const fleetImage = (code: string) => `${S}/fleet-${code.toLowerCase().replace(/_/g, '-')}.jpg`;

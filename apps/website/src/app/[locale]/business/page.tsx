@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CheckList, CtaBand, FaqJsonLd, FaqList, PageHero, Section, Steps, type Faq } from '@/components/page/blocks';
+import { CheckList, CtaBand, FaqJsonLd, FaqList, PageHero, PointList, Section, type Faq } from '@/components/page/blocks';
 import { EnquiryForm } from '@/components/page/enquiry-form';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.business' });
-  return pageMetadata({ locale, path: '/business', title: t('metaTitle'), description: t('text'), image: '/images/site/service-corporate.jpg' });
+  return pageMetadata({ locale, path: '/business', title: t('metaTitle'), description: t('text'), image: '/images/site/business-hero.jpg' });
 }
 
 /**
@@ -27,10 +27,10 @@ export default async function BusinessPage({ params }: { params: Promise<{ local
         eyebrow={t('eyebrow')}
         title={t('title')}
         text={t('text')}
-        image="/images/site/service-corporate.jpg"
+        image="/images/site/business-hero.jpg"
         crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}
       >
-        <a href="#enquiry" className="inline-flex items-center rounded-control bg-site-gold px-6 py-3 text-sm font-semibold text-site-dark hover:brightness-105">
+        <a href="#enquiry" className="btn btn-gold">
           {t('cta')}
         </a>
       </PageHero>
@@ -39,21 +39,23 @@ export default async function BusinessPage({ params }: { params: Promise<{ local
         <CheckList items={t.raw('benefits') as string[]} />
       </Section>
 
-      <Section title={t('useCasesTitle')} tone="warm">
-        <Steps items={t.raw('useCases') as { title: string; text: string }[]} />
+      <Section title={t('useCasesTitle')} tone="dark">
+        <PointList items={t.raw('useCases') as { title: string; text: string }[]} tone="dark" />
       </Section>
 
-      <Section title={t('hotelsTitle')}>
-        <p className="max-w-3xl text-text-muted">{t('hotelsText')}</p>
+      <Section title={t('hotelsTitle')} intro={t('hotelsText')} tone="white">
+        <a href="#enquiry" className="link-line font-semibold text-text">
+          {t('formTitle')}
+        </a>
       </Section>
 
-      <Section id="enquiry" title={t('formTitle')} intro={t('formText')} tone="warm">
+      <Section id="enquiry" title={t('formTitle')} intro={t('formText')}>
         <div className="max-w-3xl">
           <EnquiryForm type="BUSINESS" topic="business" />
         </div>
       </Section>
 
-      <Section title={common('faqTitle')}>
+      <Section title={common('faqTitle')} tone="white">
         <div className="max-w-3xl">
           <FaqList items={faqs} />
         </div>

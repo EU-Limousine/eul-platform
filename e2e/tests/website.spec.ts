@@ -86,4 +86,13 @@ test.describe('Website', () => {
     const broken = await page.$$eval('img', (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
     expect(broken, 'missing photo files must show the placeholder, never a broken image').toEqual([]);
   });
+
+  test('home: the hero route ends at your address in Denmark, and every service is linked', async ({ page }) => {
+    await page.goto(`${URLS.website}/en`);
+    await expect(page.getByRole('img', { name: 'Route from Copenhagen Airport to your address in Denmark' })).toBeVisible();
+    for (const slug of ['airport-transfers', 'hourly-chauffeur', 'city-to-city', 'vip-chauffeur', 'events-weddings', 'tours', 'group-transport']) {
+      await expect(page.locator(`a[href="/en/services/${slug}"]`).first()).toBeAttached();
+    }
+    await expect(page.getByRole('heading', { name: 'From booking to your door' })).toBeAttached();
+  });
 });

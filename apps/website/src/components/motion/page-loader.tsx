@@ -68,4 +68,4 @@ export function PageLoader({ label }: { label: string }) {
 }
 
 /** Runs before the first paint. Kept tiny; removes itself after 4 s as a safety net. */
-export const LOADER_HEAD_SCRIPT = `try{var d=document.documentElement;if(!sessionStorage.getItem('eul-visited')&&!navigator.webdriver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('is-loading');setTimeout(function(){d.classList.remove('is-loading')},4000)}sessionStorage.setItem('eul-visited','1')}catch(e){}`;
+export const LOADER_HEAD_SCRIPT = `try{var d=document.documentElement;d.classList.add('js');if(!sessionStorage.getItem('eul-visited')&&!navigator.webdriver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('is-loading');setTimeout(function(){d.classList.remove('is-loading')},4000)}sessionStorage.setItem('eul-visited','1')}catch(e){}`;

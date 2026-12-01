@@ -23,8 +23,23 @@ test.describe('Website translation files', () => {
     expect(FILES.sort()).toEqual(['da.json', 'de.json', 'en.json', 'es.json', 'fr.json', 'it.json', 'rm.json']);
   });
 
+  test('every language has every English text (legal pages excepted: they need counsel per language)', () => {
+    const keysOf = (file: string) =>
+      new Set(
+        leaves(JSON.parse(readFileSync(path.join(DIR, file), 'utf8')) as Tree)
+          .map(([key]) => key)
+          .filter((key) => !key.startsWith('legal.pages.')),
+      );
+    const english = keysOf('en.json');
+    const missing = FILES.filter((f) => f !== 'en.json').flatMap((file) => {
+      const own = keysOf(file);
+      return [...english].filter((key) => !own.has(key)).map((key) => `${file}: ${key}`);
+    });
+    expect(missing).toEqual([]);
+  });
+
   test('no text promises a fixed price (prices are calculated from the journey details)', () => {
-    const fixed = /fixed price|fixed prices|fast pris|faste pris|Festpreis|prix fixe|precio fijo|prezzo fisso/i;
+    const fixed = /fixed price|fixed prices|fast pris|faste pris|Festpreis|prix fixe|precio fijo|prezzo fisso|pretsch fix/i;
     const found = FILES.flatMap((file) => {
       const tree = JSON.parse(readFileSync(path.join(DIR, file), 'utf8')) as Tree;
       return leaves(tree)
