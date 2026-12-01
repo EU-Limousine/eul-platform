@@ -1,30 +1,41 @@
-import Image from '@/components/site-photo';
-import { ArrowRight, Check, ChevronRight } from 'lucide-react';
+import type { CSSProperties, ReactNode } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import { Reveal } from '@/components/motion/reveal';
+import { ScrollDrawPath } from '@/components/motion/scroll-draw';
+import { SplitTitle } from '@/components/motion/split-title';
+import SitePhoto from '@/components/site-photo';
 import { Link } from '@/i18n/navigation';
-import { Container, GoldLink, OutlineLink } from '../ui';
+import { Container } from '../ui';
 
-/** Building blocks for the content pages (services, business, fleet, about, FAQ, contact…). Tokens only. */
+/**
+ * Building blocks for the content pages (services, business, fleet, about, FAQ, contact…),
+ * in the redesign (designs/website-layout-draft). Tokens only; motion via <Reveal>.
+ */
 
 export interface Crumb {
   href?: string;
   label: string;
 }
 
-/** "Home › Services › Airport transfers". The last crumb is the current page (no link). */
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+/** "Home / Services / Airport transfers". The last crumb is the current page (no link). */
+export function Breadcrumbs({ items, tone = 'dark' }: { items: Crumb[]; tone?: 'dark' | 'light' }) {
   const t = useTranslations('pages.common');
+  const dark = tone === 'dark';
   return (
-    <nav aria-label={t('breadcrumbs')} className="text-xs text-site-on-dark-muted">
-      <ol className="flex flex-wrap items-center gap-1">
+    <nav aria-label={t('breadcrumbs')} className={`text-[0.85rem] ${dark ? 'text-site-on-dark-muted' : 'text-text-muted'}`}>
+      <ol className="flex flex-wrap items-center gap-2">
         {items.map((c, i) => (
-          <li key={c.label} className="flex items-center gap-1">
-            {i > 0 && <ChevronRight size={12} aria-hidden />}
+          <li key={c.label} className="flex items-center gap-2">
+            {i > 0 && <span aria-hidden className="opacity-50">/</span>}
             {c.href ? (
-              <Link href={c.href} className="hover:text-site-gold">{c.label}</Link>
+              <Link href={c.href} className={dark ? 'hover:text-site-on-dark' : 'hover:text-text'}>
+                {c.label}
+              </Link>
             ) : (
-              <span aria-current="page" className="text-site-on-dark">{c.label}</span>
+              <span aria-current="page" className={dark ? 'text-site-on-dark' : 'text-text'}>
+                {c.label}
+              </span>
             )}
           </li>
         ))}
@@ -33,9 +44,12 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-/** Dark page header with an optional background photo. `children` = extra actions under the text. */
+/**
+ * Dark page header: breadcrumbs, a large title that rises word by word, intro text and actions.
+ * `image` shows as a photo beside the text (SitePhoto: placeholder until the file exists).
+ * `eyebrow` is kept for compatibility; the redesign shows no label above titles.
+ */
 export function PageHero({
-  eyebrow,
   title,
   text,
   image,
@@ -50,65 +64,128 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-site-dark text-site-on-dark">
-      {image && (
-        <>
-          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover opacity-45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-site-dark via-site-dark/85 to-site-dark/30" aria-hidden />
-        </>
-      )}
-      <Container className="relative py-16 sm:py-20">
+    <section className="hero-glow relative overflow-hidden bg-site-dark text-site-on-dark">
+      <Container className="relative py-16 sm:py-24">
         {crumbs && <Breadcrumbs items={crumbs} />}
-        <div className="mt-6 max-w-2xl">
-          {eyebrow && <p className="text-xs font-semibold tracking-[0.18em] text-site-gold uppercase">{eyebrow}</p>}
-          <h1 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">{title}</h1>
-          {text && <p className="mt-4 text-lg leading-relaxed text-site-on-dark-muted">{text}</p>}
-          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+        <div className={`mt-7 grid items-end gap-12 ${image ? 'lg:grid-cols-[7fr_4fr]' : ''}`}>
+          <Reveal>
+            <SplitTitle as="h1" text={title} className="max-w-[14em] font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl" />
+            {text && (
+              <p className="rv mt-6 max-w-2xl text-lg leading-relaxed text-site-on-dark-muted" style={{ '--d': '400ms' } as CSSProperties}>
+                {text}
+              </p>
+            )}
+            {children && (
+              <div className="rv mt-9 flex flex-wrap gap-3" style={{ '--d': '600ms' } as CSSProperties}>
+                {children}
+              </div>
+            )}
+          </Reveal>
+          {image && (
+            <Reveal className="hidden lg:block">
+              <div className="rv-clip relative aspect-[3/4] overflow-hidden rounded-sm bg-site-dark-2">
+                <SitePhoto src={image} alt="" fill priority sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+              </div>
+            </Reveal>
+          )}
         </div>
       </Container>
     </section>
   );
 }
 
-/** Standard light section with an optional heading. */
-export function Section({ id, title, intro, children, tone = 'surface' }: { id?: string; title?: string; intro?: string; children: ReactNode; tone?: 'surface' | 'warm' }) {
+const TONES = {
+  surface: 'bg-site-surface text-text',
+  warm: 'bg-site-warm text-text',
+  white: 'bg-site-card text-text',
+  dark: 'bg-site-dark text-site-on-dark',
+} as const;
+
+/** Section with an optional title (left) and intro (right). */
+export function Section({
+  id,
+  title,
+  intro,
+  children,
+  tone = 'surface',
+}: {
+  id?: string;
+  title?: string;
+  intro?: string;
+  children: ReactNode;
+  tone?: keyof typeof TONES;
+}) {
   return (
-    <section id={id} className={`scroll-mt-24 py-16 ${tone === 'warm' ? 'bg-site-warm' : 'bg-site-surface'}`}>
+    <section id={id} className={`section-tone-${tone} scroll-mt-24 py-20 lg:py-28 ${TONES[tone]}`}>
       <Container>
-        {title && <h2 className="font-display text-3xl text-text">{title}</h2>}
-        {intro && <p className="mt-3 max-w-3xl text-text-muted">{intro}</p>}
-        <div className={title || intro ? 'mt-8' : ''}>{children}</div>
+        {(title || intro) && (
+          <Reveal className="mb-12 grid items-end gap-6 lg:grid-cols-[7fr_5fr] lg:gap-16">
+            {title ? <SplitTitle text={title} className="font-display text-3xl leading-[1.1] sm:text-[2.75rem]" /> : <span />}
+            {intro && <p className={`rv max-w-md ${tone === 'dark' ? 'text-site-on-dark-muted' : 'text-text-muted'}`}>{intro}</p>}
+          </Reveal>
+        )}
+        {children}
       </Container>
     </section>
   );
 }
 
-/** Ticked list of short points. */
+/** Short points with a tick, separated by hairlines (two columns on wide screens). */
 export function CheckList({ items }: { items: string[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 rounded-card border border-border bg-site-card p-4 text-sm leading-relaxed text-text">
-          <Check size={18} aria-hidden className="mt-0.5 shrink-0 text-site-gold-text" />
-          {item}
+    <Reveal as="ul" className="grid border-t border-border sm:grid-cols-2 sm:gap-x-12">
+      {items.map((item, i) => (
+        <li key={item} className="rv flex gap-4 border-b border-border py-5" style={{ '--d': `${(i % 6) * 70}ms` } as CSSProperties}>
+          <Check size={20} strokeWidth={1.75} aria-hidden className="mt-0.5 shrink-0 text-site-gold-text" />
+          <span className="leading-relaxed">{item}</span>
         </li>
       ))}
-    </ul>
+    </Reveal>
   );
 }
 
-/** Numbered steps. */
-export function Steps({ items }: { items: { title: string; text: string }[] }) {
+/** Points with a title and a sentence each. For lists that are not a sequence (use Steps for those). */
+export function PointList({ items, tone = 'light' }: { items: { title: string; text: string }[]; tone?: 'light' | 'dark' }) {
+  const dark = tone === 'dark';
+  const line = dark ? 'border-site-line-dark' : 'border-border';
   return (
-    <ol className="grid gap-6 md:grid-cols-3">
-      {items.map((s, i) => (
-        <li key={s.title} className="rounded-card border border-border bg-site-card p-6">
-          <span className="grid size-9 place-items-center rounded-full bg-site-dark font-semibold text-site-gold tabular-nums">{i + 1}</span>
-          <h3 className="mt-4 font-display text-lg text-text">{s.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-text-muted">{s.text}</p>
+    <Reveal as="ul" className={`grid border-t ${line} md:grid-cols-3`}>
+      {items.map((p, i) => (
+        <li
+          key={p.title}
+          className={`rv border-b ${line} py-7 md:pr-8 ${i % 3 !== 0 ? `md:border-l md:pl-8 ${line}` : ''}`}
+          style={{ '--d': `${i * 90}ms` } as CSSProperties}
+        >
+          <span aria-hidden className="mb-4 block h-px w-8 bg-site-gold" />
+          <h3 className="font-display text-xl">{p.title}</h3>
+          <p className={`mt-2 leading-relaxed ${dark ? 'text-site-on-dark-muted' : 'text-text-muted'}`}>{p.text}</p>
         </li>
       ))}
-    </ol>
+    </Reveal>
+  );
+}
+
+/** A real sequence: numbered steps on the route line, which draws itself while scrolling. */
+export function Steps({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <Reveal className="steps-wrap steps-light relative">
+      <div data-draw-box className="steps-line" aria-hidden="true">
+        <svg viewBox="0 0 1000 22" preserveAspectRatio="none" className="h-[22px] w-full overflow-visible">
+          <path className="route-path-ghost" d="M11 11 H 989" />
+          <ScrollDrawPath d="M11 11 H 989" className="route-path" />
+        </svg>
+      </div>
+      <ol className="steps" style={{ '--n': items.length } as CSSProperties}>
+        {items.map((s, i) => (
+          <li key={s.title} className="rv relative" style={{ '--d': `${i * 120}ms` } as CSSProperties}>
+            <span aria-hidden className={`step-marker ${i === items.length - 1 ? 'is-last' : ''}`} />
+            <span className="text-sm font-semibold tabular-nums text-site-gold-text">{i + 1}</span>
+            <h3 className="mt-2 mb-2.5 font-display text-xl">{s.title}</h3>
+            <p className="text-[0.95rem] leading-relaxed text-text-muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Reveal>
   );
 }
 
@@ -117,17 +194,17 @@ export interface Faq {
   a: string;
 }
 
-/** Native <details> accordion (works without JavaScript, keyboard accessible). */
+/** Native <details> accordion (works without JavaScript, keyboard accessible); opens smoothly where supported. */
 export function FaqList({ items }: { items: Faq[] }) {
   return (
-    <div className="divide-y divide-border rounded-card border border-border bg-site-card">
+    <div className="faq border-t border-border">
       {items.map((f) => (
-        <details key={f.q} className="group px-5 py-4">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-text">
+        <details key={f.q} className="group border-b border-border">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg leading-snug text-text [&::-webkit-details-marker]:hidden">
             {f.q}
-            <ChevronRight size={18} aria-hidden className="shrink-0 transition group-open:rotate-90" />
+            <span aria-hidden className="faq-pm relative size-5 shrink-0" />
           </summary>
-          <p className="mt-3 text-sm leading-relaxed text-text-muted">{f.a}</p>
+          <p className="max-w-[62ch] pr-12 pb-6 leading-relaxed text-text-muted">{f.a}</p>
         </details>
       ))}
     </div>
@@ -145,23 +222,46 @@ export function FaqJsonLd({ items }: { items: Faq[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
 
-/** Closing call to action used at the bottom of every content page. */
+const CTA_PATH = 'M-20 100 C 360 100, 520 30, 860 40 S 1300 90, 1460 60';
+
+/** Closing call to action at the bottom of every content page, with the route line underneath. */
 export function CtaBand({ secondaryHref = '/contact' }: { secondaryHref?: string }) {
   const t = useTranslations('pages.common.cta');
   return (
-    <section className="bg-site-dark-2 text-site-on-dark">
-      <Container className="flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-xl">
-          <h2 className="font-display text-3xl">{t('title')}</h2>
-          <p className="mt-2 text-site-on-dark-muted">{t('text')}</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <GoldLink href="/book">
-            {t('book')} <ArrowRight size={16} aria-hidden />
-          </GoldLink>
-          <OutlineLink href={secondaryHref}>{t('contact')}</OutlineLink>
-        </div>
+    <section data-draw-box className="relative overflow-hidden bg-site-dark text-site-on-dark">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] w-full overflow-visible">
+        <path className="route-path-ghost" d={CTA_PATH} />
+        <ScrollDrawPath d={CTA_PATH} className="route-path" />
+      </svg>
+      <Container className="relative grid items-end gap-10 py-24 lg:grid-cols-[7fr_5fr] lg:py-28">
+        <Reveal>
+          <SplitTitle text={t('title')} className="font-display text-4xl leading-[1.05] sm:text-6xl" />
+        </Reveal>
+        <Reveal>
+          <p className="rv mb-6 text-site-on-dark-muted">{t('text')}</p>
+          <div className="rv flex flex-wrap gap-3 lg:justify-end">
+            <Link href="/book" className="btn btn-gold">
+              {t('book')} <ArrowRight size={16} aria-hidden className="btn-ico" />
+            </Link>
+            <Link href={secondaryHref} className="btn btn-ghost-dark">
+              {t('contact')}
+            </Link>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
 }
+
+/** Editorial row: photo on one side, text on the other; alternate with `flip`. */
+export function PhotoRow({ image, flip = false, children }: { image: string; flip?: boolean; children: ReactNode }) {
+  return (
+    <Reveal as="article" className="grid items-center gap-10 border-t border-border py-12 first:border-t-0 lg:grid-cols-12 lg:gap-16 lg:py-16">
+      <div className={`rv-clip relative aspect-[16/10] overflow-hidden rounded-sm bg-site-dark lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+        <SitePhoto src={image} alt="" fill sizes="(min-width: 1024px) 58vw, 100vw" className="photo-zoom object-cover" />
+      </div>
+      <div className="lg:col-span-5">{children}</div>
+    </Reveal>
+  );
+}
+

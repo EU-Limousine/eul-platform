@@ -46,7 +46,7 @@ export function GoldLink({ children, className = '', ...props }: LinkProps & { c
   return (
     <Link
       {...props}
-      className={`inline-flex items-center justify-center gap-2 rounded-control bg-site-gold px-6 py-3 text-sm font-semibold text-site-dark transition hover:brightness-105 ${className}`}
+      className={`btn btn-gold ${className}`}
     >
       {children}
     </Link>
@@ -58,7 +58,7 @@ export function OutlineLink({ children, className = '', ...props }: LinkProps & 
   return (
     <Link
       {...props}
-      className={`inline-flex items-center justify-center gap-2 rounded-control border border-site-on-dark/60 px-6 py-3 text-sm font-semibold text-site-on-dark transition hover:bg-site-on-dark/10 ${className}`}
+      className={`btn btn-ghost-dark ${className}`}
     >
       {children}
     </Link>
@@ -70,7 +70,7 @@ export function ArrowLink({ children, tone = 'light', ...props }: LinkProps & { 
   return (
     <Link
       {...props}
-      className={`inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline ${tone === 'dark' ? 'text-site-gold' : 'text-text'}`}
+      className={`link-line text-sm font-semibold ${tone === 'dark' ? 'text-site-gold' : 'text-text'}`}
     >
       {children} <ArrowRight size={15} aria-hidden />
     </Link>

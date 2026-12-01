@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Image from '@/components/site-photo';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CtaBand, PageHero, Section, Steps } from '@/components/page/blocks';
+import { CtaBand, PageHero, PointList, Section } from '@/components/page/blocks';
+import { Reveal } from '@/components/motion/reveal';
+import { SplitTitle } from '@/components/motion/split-title';
 import { Container } from '@/components/ui';
 import { COMPANY } from '@/config/site';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -30,38 +32,44 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main>
-      <PageHero
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        text={t('text')}
-        image="/images/site/about-noir.jpg"
-        crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}
-      />
+      <PageHero title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
 
-      <section className="bg-site-surface py-16">
-        <Container className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-3xl text-text">{t('promiseTitle')}</h2>
-            <p className="mt-4 leading-relaxed text-text-muted">{t('promiseText')}</p>
-            <p className="mt-4 leading-relaxed text-text-muted">{t('whereText')}</p>
-          </div>
-          <div className="relative aspect-[3/2] overflow-hidden rounded-card">
-            <Image src="/images/site/about-classic.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </div>
+      <section className="bg-site-surface pt-16 lg:pt-24">
+        <Container>
+          <Reveal>
+            <div className="rv-clip relative aspect-[21/9] overflow-hidden rounded-sm bg-site-dark">
+              <Image src="/images/site/about-hero.jpg" alt="" fill sizes="100vw" className="object-cover" />
+            </div>
+          </Reveal>
         </Container>
       </section>
 
-      <Section title={t('howTitle')} tone="warm">
-        <Steps items={t.raw('how') as { title: string; text: string }[]} />
+      <section className="bg-site-surface py-20 lg:py-28">
+        <Container className="grid items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <Reveal>
+            <div className="rv-clip relative aspect-[4/5] overflow-hidden rounded-sm bg-site-dark">
+              <Image src="/images/site/about-chauffeur.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+          </Reveal>
+          <Reveal>
+            <SplitTitle text={t('promiseTitle')} className="font-display text-4xl leading-[1.08] text-text sm:text-5xl" />
+            <p className="rv mt-6 text-lg leading-relaxed text-text-muted">{t('promiseText')}</p>
+            <p className="rv mt-4 leading-relaxed text-text-muted">{t('whereText')}</p>
+          </Reveal>
+        </Container>
+      </section>
+
+      <Section title={t('howTitle')} tone="dark">
+        <PointList items={t.raw('how') as { title: string; text: string }[]} tone="dark" />
       </Section>
 
       {facts.length > 1 && (
-        <Section title={t('factsTitle')}>
-          <dl className="grid max-w-3xl gap-x-8 gap-y-3 sm:grid-cols-[180px_1fr]">
+        <Section title={t('factsTitle')} tone="white">
+          <dl className="grid max-w-3xl border-t border-border sm:grid-cols-[200px_1fr]">
             {facts.map((f) => (
               <div key={f.label} className="contents">
-                <dt className="text-sm text-text-muted">{f.label}</dt>
-                <dd className="text-text">{f.value}</dd>
+                <dt className="border-b border-border py-4 text-sm text-text-muted">{f.label}</dt>
+                <dd className="border-b border-border py-4 text-text">{f.value}</dd>
               </div>
             ))}
           </dl>

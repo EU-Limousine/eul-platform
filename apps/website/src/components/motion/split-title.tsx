@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
 
 /**
- * Heading whose words rise one after another inside a <Reveal>. Screen readers read the full
- * text once (sr-only); the animated words are hidden from them.
+ * Heading whose words rise one after another inside a <Reveal>. The heading is named by
+ * aria-label (read once by screen readers); its text content stays the plain title.
  */
 export function SplitTitle({
   text,
@@ -19,15 +19,15 @@ export function SplitTitle({
 }) {
   const words = text.split(/\s+/).filter(Boolean);
   return (
-    <Tag id={id} className={className}>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {words.map((w, i) => (
-          <span key={`${w}-${i}`} className="split-word">
-            <span style={{ '--i': i, '--d': `${delayMs}ms` } as CSSProperties}>{w}</span>{' '}
+    <Tag id={id} className={className} aria-label={text}>
+      {words.map((w, i) => (
+        <span key={`${w}-${i}`} aria-hidden="true">
+          <span className="split-word">
+            <span style={{ '--i': i, '--d': `${delayMs}ms` } as CSSProperties}>{w}</span>
           </span>
-        ))}
-      </span>
+          {i < words.length - 1 ? ' ' : ''}
+        </span>
+      ))}
     </Tag>
   );
 }

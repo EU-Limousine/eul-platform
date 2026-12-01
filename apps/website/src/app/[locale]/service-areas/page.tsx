@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { MapPin, Plane, Route } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { AreaMap } from '@/components/home/redesign/area-map';
 import { CtaBand, PageHero, Section } from '@/components/page/blocks';
+import { Reveal } from '@/components/motion/reveal';
 import { GoldLink } from '@/components/ui';
 import { pageMetadata } from '@/lib/page-metadata';
 
@@ -21,7 +23,7 @@ export default async function ServiceAreasPage({ params }: { params: Promise<{ l
   const t = await getTranslations('pages.areas');
   const common = await getTranslations('pages.common');
 
-  const cards = [
+  const points = [
     { icon: MapPin, title: t('city.title'), text: t('city.text') },
     { icon: Plane, title: t('airport.title'), text: t('airport.text') },
     { icon: Route, title: t('beyond.title'), text: t('beyond.text') },
@@ -29,26 +31,21 @@ export default async function ServiceAreasPage({ params }: { params: Promise<{ l
 
   return (
     <main>
-      <PageHero
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        text={t('text')}
-        image="/images/site/gallery-4.jpg"
-        crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}
-      >
+      <PageHero title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}>
         <GoldLink href="/book">{common('getPrice')}</GoldLink>
       </PageHero>
-      <Section>
-        <ul className="grid gap-6 md:grid-cols-3">
-          {cards.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="rounded-card border border-border bg-site-card p-6">
-              <Icon size={24} aria-hidden className="text-site-gold-text" />
-              <h2 className="mt-4 font-display text-xl text-text">{title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">{text}</p>
+      <AreaMap showLink={false} />
+      <Section tone="white">
+        <Reveal as="ul" className="grid border-t border-border md:grid-cols-3">
+          {points.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className={`rv border-b border-border py-8 md:pr-8 ${i > 0 ? 'md:border-l md:pl-8' : ''}`}>
+              <Icon size={24} strokeWidth={1.5} aria-hidden className="text-site-gold-text" />
+              <h2 className="mt-4 font-display text-2xl text-text">{title}</h2>
+              <p className="mt-2 leading-relaxed text-text-muted">{text}</p>
             </li>
           ))}
-        </ul>
-        <p className="mt-8 max-w-3xl text-sm text-text-muted">{t('more')}</p>
+        </Reveal>
+        <p className="mt-8 max-w-3xl text-text-muted">{t('more')}</p>
       </Section>
       <CtaBand />
     </main>

@@ -25,9 +25,8 @@ export function photoExists(src: string): boolean {
  */
 export default function SitePhoto(props: ImageProps) {
   const { src, fill, width, height, className, style } = props;
-  if (typeof src !== 'string' || !src.startsWith('/') || photoExists(src)) {
-    return <Image {...props} />;
-  }
+  const missing = typeof src === 'string' && (src === '' || (src.startsWith('/') && !photoExists(src)));
+  if (!missing) return <Image {...props} />;
   return (
     <span
       aria-hidden="true"
