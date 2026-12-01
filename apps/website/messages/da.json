@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "EU Limousine — Førsteklasses chaufførservice i København",
-    "description": "Chaufførservice i København og Københavns Lufthavn (CPH)."
+    "description": "Chaufførservice i København og Københavns Lufthavn (CPH).",
+    "loading": "Indlæser"
   },
   "header": {
     "language": "Sprog",
@@ -43,7 +44,7 @@
         "text": "Uddannede og diskrete"
       },
       "fixedPrice": {
-        "title": "Faste priser",
+        "title": "Klare priser",
         "text": "Kendt før du betaler"
       },
       "punctual": {
@@ -68,7 +69,7 @@
       "passengers": "Passagerer",
       "submit": "Se priser",
       "continue": "Fortsæt til booking",
-      "note": "Du ser den faste pris, før du betaler.",
+      "note": "Du ser prisen for din tur, før du betaler.",
       "modes": {
         "oneWay": "Enkelt tur",
         "hourly": "Pr. time",
@@ -134,7 +135,7 @@
           "text": "Uddannede, punktlige og høflige."
         },
         "fixedPrice": {
-          "title": "Faste priser",
+          "title": "Klare priser",
           "text": "Du ser hele prisen, før du betaler."
         },
         "online": {
@@ -208,7 +209,7 @@
         },
         "pricing": {
           "title": "Gennemsigtige priser",
-          "text": "En fast pris, vist før du betaler."
+          "text": "En pris beregnet til din tur, vist før du betaler."
         },
         "support": {
           "title": "Personlig hjælp",
@@ -281,7 +282,7 @@
       "trip": "{km} km · ca. {duration}",
       "orSimilar": "{model} eller lignende",
       "seats": "Op til {count} passagerer",
-      "priceNote": "Din faste pris beregnes ud fra ruten, bilen og antallet af passagerer i næste trin.",
+      "priceNote": "Din pris beregnes ud fra ruten, tidspunktet, bilen og antallet af passagerer i næste trin.",
       "back": "Tilbage",
       "continue": "Fortsæt",
       "passengers": "{count, plural, one {# passager} other {# passagerer}}"
@@ -365,7 +366,7 @@
       "time": "Tid ({duration})",
       "minimum": "Minimumspris gælder",
       "total": "Samlet pris",
-      "fixedNote": "Fast pris for hele turen.",
+      "fixedNote": "Pris for hele turen, som den er booket.",
       "passengers": "{count, plural, one {# passager} other {# passagerer}}"
     }
   },
@@ -401,7 +402,7 @@
       "suitableVehicles": "Egnede biler",
       "vehicleNote": "Bilen på billedet er et eksempel på klassen. Du får denne klasse eller en tilsvarende bil.",
       "pricingTitle": "Priser",
-      "pricingOnline": "Du ser en fast pris for hele turen, før du betaler. Den beregnes ud fra ruten, bilklassen og antallet af passagerer.",
+      "pricingOnline": "Din pris beregnes ud fra detaljerne om din tur: ruten, dato og tidspunkt, bilklassen og antallet af passagerer. Du ser den, før du betaler.",
       "pricingEnquiry": "Denne service prissættes efter forespørgsel, fordi den afhænger af jeres plan. Send formularen, så svarer vi med et tilbud.",
       "faqTitle": "Spørgsmål",
       "related": "Andre services",
@@ -411,7 +412,7 @@
       },
       "cta": {
         "title": "Klar, når du er",
-        "text": "Få en fast pris på din tur på få trin.",
+        "text": "Indtast din tur, og se din pris på få trin.",
         "book": "Book en tur",
         "contact": "Kontakt os"
       }
@@ -429,13 +430,13 @@
       "items": {
         "airport": {
           "title": "Lufthavnstransfer",
-          "short": "Til og fra Københavns Lufthavn (CPH) til fast pris.",
+          "short": "Til og fra Københavns Lufthavn (CPH), med dit flynummer på bookingen.",
           "metaTitle": "Lufthavnstransfer i København | EU Limousine",
-          "hero": "Til og fra Københavns Lufthavn (CPH) i privat bil med chauffør, til fast pris.",
+          "hero": "Til og fra Københavns Lufthavn (CPH) i privat bil med chauffør. Se din pris, før du betaler.",
           "introTitle": "Det får du",
           "intro": "Book online på få trin. Tilføj dit flynummer, så chaufføren har det med bookingen.",
           "included": [
-            "En fast pris for hele turen, vist før du betaler",
+            "En pris beregnet til din tur, vist før du betaler",
             "Dit flynummer på bookingen",
             "Bekræftelse på e-mail med dit bookingnummer",
             "Chaufførens navn, telefon og bil på e-mail, når en chauffør er tildelt",
@@ -449,7 +450,7 @@
             },
             {
               "title": "Vælg bil og se prisen",
-              "text": "Vælg en bilklasse, der passer til jeres gruppe. Den faste pris beregnes ud fra ruten, før du betaler."
+              "text": "Vælg en bilklasse, der passer til jeres gruppe. Din pris beregnes ud fra detaljerne om turen, før du betaler."
             },
             {
               "title": "Betal og få din bekræftelse",
@@ -467,7 +468,7 @@
             },
             {
               "q": "Hvordan beregnes prisen?",
-              "a": "Ud fra ruten mellem afhentningssted og destination, bilklassen og antallet af passagerer. Du ser den faste pris, før du betaler."
+              "a": "Ud fra detaljerne om turen: ruten mellem afhentningssted og destination, dato og tidspunkt, bilklassen og antallet af passagerer. Du ser prisen, før du betaler."
             }
           ]
         },
@@ -517,13 +518,13 @@
         },
         "cityToCity": {
           "title": "By til by",
-          "short": "Dør-til-dør-ture mellem byer til fast pris.",
+          "short": "Dør-til-dør-ture mellem byer, prissat ud fra detaljerne om turen.",
           "metaTitle": "Chauffør fra København til andre byer | EU Limousine",
           "hero": "Dør-til-dør-ture mellem byer i privat bil med chauffør.",
           "introTitle": "Rejs komfortabelt, dør til dør",
-          "intro": "Indtast afhentningssted og destination i bookingformularen. Du ser bilklasserne og en fast pris, før du betaler.",
+          "intro": "Indtast afhentningssted og destination i bookingformularen. Du ser bilklasserne og prisen for din tur, før du betaler.",
           "included": [
-            "En fast pris beregnet ud fra ruten",
+            "En pris beregnet ud fra rute, tidspunkt og bil",
             "Dør til dør, ingen skift",
             "Bilklasser til 1 til 7 passagerer",
             "Bekræftelse på e-mail med dit bookingnummer"
@@ -535,7 +536,7 @@
             },
             {
               "title": "Vælg bil og se prisen",
-              "text": "Vælg en bilklasse, der passer til jeres gruppe. Den faste pris beregnes ud fra ruten, før du betaler."
+              "text": "Vælg en bilklasse, der passer til jeres gruppe. Din pris beregnes ud fra detaljerne om turen, før du betaler."
             },
             {
               "title": "Betal og få din bekræftelse",
@@ -545,7 +546,7 @@
           "faq": [
             {
               "q": "Hvilke byer kan jeg rejse til?",
-              "a": "Indtast din destination i bookingformularen. Hvis vi kan tilbyde turen, ser du bilerne og en fast pris."
+              "a": "Indtast din destination i bookingformularen. Hvis vi kan tilbyde turen, ser du bilerne og prisen for den."
             },
             {
               "q": "Er prisen pr. person?",
@@ -568,7 +569,7 @@
             "Vores mest komfortable bilklasser",
             "Booking for en gæst, med navn og telefon",
             "Besked til chaufføren med dine ønsker",
-            "En fast pris, før du betaler"
+            "Din pris, før du betaler"
           ],
           "steps": [
             {
@@ -577,7 +578,7 @@
             },
             {
               "title": "Vælg bil og se prisen",
-              "text": "Vælg en bilklasse, der passer til jeres gruppe. Den faste pris beregnes ud fra ruten, før du betaler."
+              "text": "Vælg en bilklasse, der passer til jeres gruppe. Din pris beregnes ud fra detaljerne om turen, før du betaler."
             },
             {
               "title": "Betal og få din bekræftelse",
@@ -743,7 +744,7 @@
       "benefitsIntro": "Hver booking får et bookingnummer og bekræftelser på e-mail, så jeres team altid ved, hvad der er booket.",
       "benefits": [
         "Book for medarbejdere og gæster, med passagerens navn og telefon",
-        "En fast pris, før du betaler",
+        "Prisen for hver tur, vist før du betaler",
         "Bekræftelse på e-mail med bookingnummeret",
         "Chaufførens navn, telefon og bil på e-mail, når en chauffør er tildelt",
         "Besked til chaufføren, fx jeres interne reference",
@@ -805,7 +806,7 @@
       },
       "beyond": {
         "title": "Uden for København",
-        "text": "Indtast din destination i bookingformularen. Hvis vi kan tilbyde turen, ser du bilerne og en fast pris."
+        "text": "Indtast din destination i bookingformularen. Hvis vi kan tilbyde turen, ser du bilerne og prisen for den."
       },
       "more": "Flere danske byer følger. Kontakt os, hvis du har brug for transport andre steder."
     },
@@ -815,7 +816,7 @@
       "text": "En førsteklasses chaufførservice i København.",
       "metaTitle": "Om os | EU Limousine",
       "promiseTitle": "Alt er klaret",
-      "promiseText": "Det er den følelse, vi vil give hver passager. Book på få trin, se en fast pris før du betaler, og vid præcis, hvem der henter dig.",
+      "promiseText": "Det er den følelse, vi vil give hver passager. Book på få trin, se din pris før du betaler, og vid præcis, hvem der henter dig.",
       "whereText": "I dag kører vi i København og i Københavns Lufthavn (CPH) for private rejsende og virksomheder.",
       "howTitle": "Sådan arbejder vi",
       "how": [
@@ -873,7 +874,7 @@
           "items": [
             {
               "q": "Hvordan beregnes prisen?",
-              "a": "Ud fra ruten mellem afhentningssted og destination, bilklassen og antallet af passagerer. Du ser den faste pris, før du betaler."
+              "a": "Ud fra detaljerne om turen: ruten mellem afhentningssted og destination, dato og tidspunkt, bilklassen og antallet af passagerer. Du ser prisen, før du betaler."
             },
             {
               "q": "Er prisen pr. person?",
@@ -950,7 +951,7 @@
       "metaTitle": "Kontakt | EU Limousine",
       "formTitle": "Send os en besked",
       "priceTitle": "Leder du efter en pris?",
-      "priceText": "Du får en fast pris på få trin i bookingformularen.",
+      "priceText": "Se din pris på få trin i bookingformularen.",
       "faqTitle": "Hurtige svar",
       "faqText": "Mange spørgsmål om booking, priser og afhentning i lufthavnen er besvaret under Spørgsmål og svar.",
       "faqLink": "Læs spørgsmål og svar"

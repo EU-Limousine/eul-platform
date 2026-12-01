@@ -218,6 +218,7 @@ export type UserWhereInput = {
   rolesGranted?: Prisma.UserRoleListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
   driver?: Prisma.XOR<Prisma.DriverNullableScalarRelationFilter, Prisma.DriverWhereInput> | null
+  enquiriesHandled?: Prisma.EnquiryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -234,6 +235,7 @@ export type UserOrderByWithRelationInput = {
   rolesGranted?: Prisma.UserRoleOrderByRelationAggregateInput
   refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput
   driver?: Prisma.DriverOrderByWithRelationInput
+  enquiriesHandled?: Prisma.EnquiryOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -253,6 +255,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   rolesGranted?: Prisma.UserRoleListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
   driver?: Prisma.XOR<Prisma.DriverNullableScalarRelationFilter, Prisma.DriverWhereInput> | null
+  enquiriesHandled?: Prisma.EnquiryListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -299,6 +302,7 @@ export type UserCreateInput = {
   rolesGranted?: Prisma.UserRoleCreateNestedManyWithoutGrantedByInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryCreateNestedManyWithoutHandledByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -315,6 +319,7 @@ export type UserUncheckedCreateInput = {
   rolesGranted?: Prisma.UserRoleUncheckedCreateNestedManyWithoutGrantedByInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedCreateNestedManyWithoutHandledByInput
 }
 
 export type UserUpdateInput = {
@@ -331,6 +336,7 @@ export type UserUpdateInput = {
   rolesGranted?: Prisma.UserRoleUpdateManyWithoutGrantedByNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -347,6 +353,7 @@ export type UserUncheckedUpdateInput = {
   rolesGranted?: Prisma.UserRoleUncheckedUpdateManyWithoutGrantedByNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -509,6 +516,22 @@ export type UserUpdateOneRequiredWithoutDriverNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDriverInput, Prisma.UserUpdateWithoutDriverInput>, Prisma.UserUncheckedUpdateWithoutDriverInput>
 }
 
+export type UserCreateNestedOneWithoutEnquiriesHandledInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEnquiriesHandledInput, Prisma.UserUncheckedCreateWithoutEnquiriesHandledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEnquiriesHandledInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutEnquiriesHandledNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEnquiriesHandledInput, Prisma.UserUncheckedCreateWithoutEnquiriesHandledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEnquiriesHandledInput
+  upsert?: Prisma.UserUpsertWithoutEnquiriesHandledInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEnquiriesHandledInput, Prisma.UserUpdateWithoutEnquiriesHandledInput>, Prisma.UserUncheckedUpdateWithoutEnquiriesHandledInput>
+}
+
 export type UserCreateWithoutRolesInput = {
   id?: string
   email: string
@@ -522,6 +545,7 @@ export type UserCreateWithoutRolesInput = {
   rolesGranted?: Prisma.UserRoleCreateNestedManyWithoutGrantedByInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryCreateNestedManyWithoutHandledByInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -537,6 +561,7 @@ export type UserUncheckedCreateWithoutRolesInput = {
   rolesGranted?: Prisma.UserRoleUncheckedCreateNestedManyWithoutGrantedByInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedCreateNestedManyWithoutHandledByInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -557,6 +582,7 @@ export type UserCreateWithoutRolesGrantedInput = {
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryCreateNestedManyWithoutHandledByInput
 }
 
 export type UserUncheckedCreateWithoutRolesGrantedInput = {
@@ -572,6 +598,7 @@ export type UserUncheckedCreateWithoutRolesGrantedInput = {
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedCreateNestedManyWithoutHandledByInput
 }
 
 export type UserCreateOrConnectWithoutRolesGrantedInput = {
@@ -603,6 +630,7 @@ export type UserUpdateWithoutRolesInput = {
   rolesGranted?: Prisma.UserRoleUpdateManyWithoutGrantedByNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -618,6 +646,7 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   rolesGranted?: Prisma.UserRoleUncheckedUpdateManyWithoutGrantedByNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserUpsertWithoutRolesGrantedInput = {
@@ -644,6 +673,7 @@ export type UserUpdateWithoutRolesGrantedInput = {
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesGrantedInput = {
@@ -659,6 +689,7 @@ export type UserUncheckedUpdateWithoutRolesGrantedInput = {
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -674,6 +705,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   rolesGranted?: Prisma.UserRoleCreateNestedManyWithoutGrantedByInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryCreateNestedManyWithoutHandledByInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -689,6 +721,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   rolesGranted?: Prisma.UserRoleUncheckedCreateNestedManyWithoutGrantedByInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedCreateNestedManyWithoutHandledByInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -720,6 +753,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   rolesGranted?: Prisma.UserRoleUpdateManyWithoutGrantedByNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -735,6 +769,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   rolesGranted?: Prisma.UserRoleUncheckedUpdateManyWithoutGrantedByNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserCreateWithoutDriverInput = {
@@ -750,6 +785,7 @@ export type UserCreateWithoutDriverInput = {
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   rolesGranted?: Prisma.UserRoleCreateNestedManyWithoutGrantedByInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryCreateNestedManyWithoutHandledByInput
 }
 
 export type UserUncheckedCreateWithoutDriverInput = {
@@ -765,6 +801,7 @@ export type UserUncheckedCreateWithoutDriverInput = {
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   rolesGranted?: Prisma.UserRoleUncheckedCreateNestedManyWithoutGrantedByInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedCreateNestedManyWithoutHandledByInput
 }
 
 export type UserCreateOrConnectWithoutDriverInput = {
@@ -796,6 +833,7 @@ export type UserUpdateWithoutDriverInput = {
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   rolesGranted?: Prisma.UserRoleUpdateManyWithoutGrantedByNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUpdateManyWithoutHandledByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDriverInput = {
@@ -811,6 +849,87 @@ export type UserUncheckedUpdateWithoutDriverInput = {
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   rolesGranted?: Prisma.UserRoleUncheckedUpdateManyWithoutGrantedByNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  enquiriesHandled?: Prisma.EnquiryUncheckedUpdateManyWithoutHandledByNestedInput
+}
+
+export type UserCreateWithoutEnquiriesHandledInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  phone?: string | null
+  isActive?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  rolesGranted?: Prisma.UserRoleCreateNestedManyWithoutGrantedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEnquiriesHandledInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  phone?: string | null
+  isActive?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  rolesGranted?: Prisma.UserRoleUncheckedCreateNestedManyWithoutGrantedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEnquiriesHandledInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEnquiriesHandledInput, Prisma.UserUncheckedCreateWithoutEnquiriesHandledInput>
+}
+
+export type UserUpsertWithoutEnquiriesHandledInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEnquiriesHandledInput, Prisma.UserUncheckedUpdateWithoutEnquiriesHandledInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEnquiriesHandledInput, Prisma.UserUncheckedCreateWithoutEnquiriesHandledInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEnquiriesHandledInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEnquiriesHandledInput, Prisma.UserUncheckedUpdateWithoutEnquiriesHandledInput>
+}
+
+export type UserUpdateWithoutEnquiriesHandledInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  rolesGranted?: Prisma.UserRoleUpdateManyWithoutGrantedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEnquiriesHandledInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  rolesGranted?: Prisma.UserRoleUncheckedUpdateManyWithoutGrantedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -822,12 +941,14 @@ export type UserCountOutputType = {
   roles: number
   rolesGranted: number
   refreshTokens: number
+  enquiriesHandled: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | UserCountOutputTypeCountRolesArgs
   rolesGranted?: boolean | UserCountOutputTypeCountRolesGrantedArgs
   refreshTokens?: boolean | UserCountOutputTypeCountRefreshTokensArgs
+  enquiriesHandled?: boolean | UserCountOutputTypeCountEnquiriesHandledArgs
 }
 
 /**
@@ -861,6 +982,13 @@ export type UserCountOutputTypeCountRefreshTokensArgs<ExtArgs extends runtime.Ty
   where?: Prisma.RefreshTokenWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEnquiriesHandledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnquiryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -876,6 +1004,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   rolesGranted?: boolean | Prisma.User$rolesGrantedArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
   driver?: boolean | Prisma.User$driverArgs<ExtArgs>
+  enquiriesHandled?: boolean | Prisma.User$enquiriesHandledArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -921,6 +1050,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   rolesGranted?: boolean | Prisma.User$rolesGrantedArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
   driver?: boolean | Prisma.User$driverArgs<ExtArgs>
+  enquiriesHandled?: boolean | Prisma.User$enquiriesHandledArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -933,6 +1063,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     rolesGranted: Prisma.$UserRolePayload<ExtArgs>[]
     refreshTokens: Prisma.$RefreshTokenPayload<ExtArgs>[]
     driver: Prisma.$DriverPayload<ExtArgs> | null
+    enquiriesHandled: Prisma.$EnquiryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1342,6 +1473,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   rolesGranted<T extends Prisma.User$rolesGrantedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rolesGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   refreshTokens<T extends Prisma.User$refreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$refreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   driver<T extends Prisma.User$driverArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$driverArgs<ExtArgs>>): Prisma.Prisma__DriverClient<runtime.Types.Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  enquiriesHandled<T extends Prisma.User$enquiriesHandledArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$enquiriesHandledArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1861,6 +1993,30 @@ export type User$driverArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   include?: Prisma.DriverInclude<ExtArgs> | null
   where?: Prisma.DriverWhereInput
+}
+
+/**
+ * User.enquiriesHandled
+ */
+export type User$enquiriesHandledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Enquiry
+   */
+  select?: Prisma.EnquirySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Enquiry
+   */
+  omit?: Prisma.EnquiryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnquiryInclude<ExtArgs> | null
+  where?: Prisma.EnquiryWhereInput
+  orderBy?: Prisma.EnquiryOrderByWithRelationInput | Prisma.EnquiryOrderByWithRelationInput[]
+  cursor?: Prisma.EnquiryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnquiryScalarFieldEnum | Prisma.EnquiryScalarFieldEnum[]
 }
 
 /**

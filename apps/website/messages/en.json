@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "EU Limousine — Premium chauffeur service in Copenhagen",
-    "description": "Chauffeur service in Copenhagen and Copenhagen Airport (CPH)."
+    "description": "Chauffeur service in Copenhagen and Copenhagen Airport (CPH).",
+    "loading": "Loading"
   },
   "header": {
     "brand": "EU Limousine",
@@ -44,7 +45,7 @@
         "text": "Trained and discreet"
       },
       "fixedPrice": {
-        "title": "Fixed prices",
+        "title": "Clear pricing",
         "text": "Known before you pay"
       },
       "punctual": {
@@ -69,7 +70,7 @@
       "passengers": "Passengers",
       "submit": "See prices",
       "continue": "Continue to book",
-      "note": "You see the fixed price before you pay.",
+      "note": "You see the price for your journey before you pay.",
       "modes": {
         "oneWay": "One way",
         "hourly": "Hourly",
@@ -135,7 +136,7 @@
           "text": "Trained, punctual and courteous."
         },
         "fixedPrice": {
-          "title": "Fixed prices",
+          "title": "Clear pricing",
           "text": "You see the full price before you pay."
         },
         "online": {
@@ -209,7 +210,7 @@
         },
         "pricing": {
           "title": "Transparent pricing",
-          "text": "A fixed price, shown before you pay."
+          "text": "A price calculated for your journey, shown before you pay."
         },
         "support": {
           "title": "Personal support",
@@ -282,7 +283,7 @@
       "trip": "{km} km · about {duration}",
       "orSimilar": "{model} or similar",
       "seats": "Up to {count} passengers",
-      "priceNote": "Your fixed price is calculated from the route, the vehicle and the passengers on the next step.",
+      "priceNote": "Your price is calculated from the route, the time, the vehicle and the passengers on the next step.",
       "back": "Back",
       "continue": "Continue",
       "passengers": "{count, plural, one {# passenger} other {# passengers}}"
@@ -366,7 +367,7 @@
       "time": "Time ({duration})",
       "minimum": "Minimum fare applies",
       "total": "Total price",
-      "fixedNote": "Fixed price for the whole trip.",
+      "fixedNote": "Price for the whole trip as booked.",
       "passengers": "{count, plural, one {# passenger} other {# passengers}}"
     }
   },
@@ -402,7 +403,7 @@
           {
             "h": "3. Booking and payment",
             "p": [
-              "The price shown before payment is the fixed price for the trip as you booked it (route, time, vehicle class and passengers).",
+              "The price shown before payment is calculated for the trip as you booked it (route, time, vehicle class and passengers).",
               "You pay the full price when you book, through [payment provider]. We do not store your card details.",
               "After payment you receive an email that your booking has been received. When a chauffeur has been assigned, you receive a second email with the chauffeur's name, phone number and vehicle."
             ]
@@ -640,7 +641,7 @@
       "suitableVehicles": "Suitable vehicles",
       "vehicleNote": "The vehicle shown is an example of the class. You get this class or a similar vehicle.",
       "pricingTitle": "Pricing",
-      "pricingOnline": "You see a fixed price for the whole trip before you pay. It is calculated from the route, the vehicle class and the number of passengers.",
+      "pricingOnline": "Your price is calculated from your journey details: the route, the date and time, the vehicle class and the number of passengers. You see it before you pay.",
       "pricingEnquiry": "This service is priced on request, because it depends on your plan. Send the form and we will reply with an offer.",
       "faqTitle": "Questions",
       "related": "Other services",
@@ -650,7 +651,7 @@
       },
       "cta": {
         "title": "Ready when you are",
-        "text": "Get a fixed price for your journey in a few steps.",
+        "text": "Enter your journey and see your price in a few steps.",
         "book": "Book a ride",
         "contact": "Contact us"
       }
@@ -668,13 +669,13 @@
       "items": {
         "airport": {
           "title": "Airport transfers",
-          "short": "To and from Copenhagen Airport (CPH) at a fixed price.",
+          "short": "To and from Copenhagen Airport (CPH), with your flight number on the booking.",
           "metaTitle": "Copenhagen airport transfer | EU Limousine",
-          "hero": "To and from Copenhagen Airport (CPH) in a private car with a chauffeur, at a fixed price.",
+          "hero": "To and from Copenhagen Airport (CPH) in a private car with a chauffeur. See your price before you pay.",
           "introTitle": "What you get",
           "intro": "Book online in a few steps. Add your flight number so your chauffeur has it with the booking.",
           "included": [
-            "A fixed price for the whole trip, shown before you pay",
+            "A price calculated for your trip, shown before you pay",
             "Your flight number on the booking",
             "Email confirmation with your booking reference",
             "Your chauffeur's name, phone and vehicle by email once assigned",
@@ -688,7 +689,7 @@
             },
             {
               "title": "Choose a vehicle and see your price",
-              "text": "Pick a vehicle class that fits your group. The fixed price is calculated from the route before you pay."
+              "text": "Pick a vehicle class that fits your group. Your price is calculated from your journey details before you pay."
             },
             {
               "title": "Pay and get your confirmation",
@@ -706,7 +707,7 @@
             },
             {
               "q": "How is the price calculated?",
-              "a": "From the route between your pickup and destination, the vehicle class and the number of passengers. You see the fixed price before you pay."
+              "a": "From your journey details: the route between pickup and destination, the date and time, the vehicle class and the number of passengers. You see the price before you pay."
             }
           ]
         },
@@ -756,13 +757,13 @@
         },
         "cityToCity": {
           "title": "City to city",
-          "short": "Door-to-door journeys between cities, at a fixed price.",
+          "short": "Door-to-door journeys between cities, priced from your journey details.",
           "metaTitle": "City-to-city chauffeur from Copenhagen | EU Limousine",
           "hero": "Door-to-door journeys between cities in a private car with a chauffeur.",
           "introTitle": "Travel in comfort, door to door",
-          "intro": "Enter any pickup and destination in the booking form. You see the vehicle classes and a fixed price before you pay.",
+          "intro": "Enter any pickup and destination in the booking form. You see the vehicle classes and the price for your journey before you pay.",
           "included": [
-            "A fixed price calculated from the route",
+            "A price calculated from your route, time and vehicle",
             "Door-to-door, no transfers",
             "Vehicle classes for 1 to 7 passengers",
             "Email confirmation with your booking reference"
@@ -774,7 +775,7 @@
             },
             {
               "title": "Choose a vehicle and see your price",
-              "text": "Pick a vehicle class that fits your group. The fixed price is calculated from the route before you pay."
+              "text": "Pick a vehicle class that fits your group. Your price is calculated from your journey details before you pay."
             },
             {
               "title": "Pay and get your confirmation",
@@ -784,7 +785,7 @@
           "faq": [
             {
               "q": "Which cities can I travel to?",
-              "a": "Enter your destination in the booking form. If we can offer the journey, you see the vehicles and a fixed price."
+              "a": "Enter your destination in the booking form. If we can offer the journey, you see the vehicles and the price for it."
             },
             {
               "q": "Is the price per person?",
@@ -807,7 +808,7 @@
             "Our most comfortable vehicle classes",
             "Booking for a guest, with their name and phone",
             "Notes for the chauffeur with your wishes",
-            "A fixed price before you pay"
+            "Your price before you pay"
           ],
           "steps": [
             {
@@ -816,7 +817,7 @@
             },
             {
               "title": "Choose a vehicle and see your price",
-              "text": "Pick a vehicle class that fits your group. The fixed price is calculated from the route before you pay."
+              "text": "Pick a vehicle class that fits your group. Your price is calculated from your journey details before you pay."
             },
             {
               "title": "Pay and get your confirmation",
@@ -982,7 +983,7 @@
       "benefitsIntro": "Every booking gets a reference and email confirmations, so your team always knows what is booked.",
       "benefits": [
         "Book for employees and guests, with the passenger's name and phone",
-        "A fixed price before you pay",
+        "The price for each trip, shown before you pay",
         "Email confirmation with the booking reference",
         "Your chauffeur's name, phone and vehicle by email once assigned",
         "Notes for the chauffeur, e.g. your internal reference",
@@ -1044,7 +1045,7 @@
       },
       "beyond": {
         "title": "Beyond Copenhagen",
-        "text": "Enter your destination in the booking form. If we can offer the journey, you see the vehicles and a fixed price."
+        "text": "Enter your destination in the booking form. If we can offer the journey, you see the vehicles and the price for it."
       },
       "more": "More Danish cities will follow. Contact us if you need transport elsewhere."
     },
@@ -1054,7 +1055,7 @@
       "text": "A premium chauffeur service in Copenhagen.",
       "metaTitle": "About us | EU Limousine",
       "promiseTitle": "Everything is taken care of",
-      "promiseText": "That is the feeling we want every passenger to have. Book in a few steps, see a fixed price before you pay, and know exactly who will pick you up.",
+      "promiseText": "That is the feeling we want every passenger to have. Book in a few steps, see your price before you pay, and know exactly who will pick you up.",
       "whereText": "Today we drive in Copenhagen and at Copenhagen Airport (CPH), for private travellers and businesses.",
       "howTitle": "How we work",
       "how": [
@@ -1112,7 +1113,7 @@
           "items": [
             {
               "q": "How is the price calculated?",
-              "a": "From the route between pickup and destination, the vehicle class and the number of passengers. You see the fixed price before you pay."
+              "a": "From your journey details: the route between pickup and destination, the date and time, the vehicle class and the number of passengers. You see the price before you pay."
             },
             {
               "q": "Is the price per person?",
@@ -1189,7 +1190,7 @@
       "metaTitle": "Contact | EU Limousine",
       "formTitle": "Send us a message",
       "priceTitle": "Looking for a price?",
-      "priceText": "You get a fixed price in a few steps in the booking form.",
+      "priceText": "See your price in a few steps in the booking form.",
       "faqTitle": "Quick answers",
       "faqText": "Many questions about booking, prices and airport pickups are answered in our FAQ.",
       "faqLink": "Read the FAQ"

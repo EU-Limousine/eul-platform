@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/site-photo';
 import { Briefcase } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';

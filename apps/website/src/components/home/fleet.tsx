@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/site-photo';
 import { Luggage, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { PublicCategoryDto } from '@eul/api-client';

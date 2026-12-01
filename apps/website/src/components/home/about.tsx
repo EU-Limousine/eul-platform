@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/site-photo';
 import { BadgeCheck, CalendarCheck, Car, Lock, MapPin, ShieldCheck, Star, Tag, Users, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Container } from '../ui';

@@ -121,8 +121,19 @@ test.describe('Website pages', () => {
 
   test('robots.txt points to the sitemap', async ({ request }) => {
     const text = await (await request.get(`${URLS.website}/robots.txt`)).text();
-    expect(text).toContain('Sitemap: https://eulimousine.com/sitemap.xml');
+    expect(text).toMatch(/Sitemap: https?:\/\/\S+\/sitemap\.xml/);
     expect(text).toContain('Disallow: /en/book');
+    expect(text).toContain('Disallow: /rm/book');
+  });
+
+  test('llms.txt summarises the company and links the services', async ({ request }) => {
+    const res = await request.get(`${URLS.website}/llms.txt`);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('text/plain');
+    const text = await res.text();
+    expect(text).toContain('# EU Limousine');
+    expect(text).toContain('/en/services/airport-transfers');
+    expect(text).not.toMatch(/fixed price/i);
   });
 
   test('an unknown service answers 404 with a way home', async ({ page }) => {

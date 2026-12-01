@@ -1,5 +1,6 @@
 import { setRequestLocale } from 'next-intl/server';
 import { HomeClassic, HomeNoir } from '@/components/home/home-pages';
+import { SiteJsonLd } from '@/components/seo/json-ld';
 import { HOME_VARIANT } from '@/config/site';
 import { fetchPublicCategories } from '@/lib/public-api';
 
@@ -14,6 +15,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main>
+      <SiteJsonLd locale={locale} />
       {HOME_VARIANT === 'noir' ? (
         <HomeNoir categories={categories} locale={locale} />
       ) : (
