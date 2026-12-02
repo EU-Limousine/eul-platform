@@ -1,4 +1,4 @@
-import { PUBLIC_EMAIL_PATTERN } from './safe-email';
+import { PUBLIC_EMAIL_PATTERN } from './public-email-pattern';
 
 describe('PUBLIC_EMAIL_PATTERN (audit D2: no mailto parameter smuggling)', () => {
   it.each(['anna@example.com', 'first.last+tag@sub.example.dk'])('accepts %s', (email) => {
