@@ -31,6 +31,7 @@ export type CustomerMinAggregateOutputType = {
   phone: string | null
   role: $Enums.CustomerRole | null
   preferredLanguage: string | null
+  anonymisedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +43,7 @@ export type CustomerMaxAggregateOutputType = {
   phone: string | null
   role: $Enums.CustomerRole | null
   preferredLanguage: string | null
+  anonymisedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type CustomerCountAggregateOutputType = {
   phone: number
   role: number
   preferredLanguage: number
+  anonymisedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +69,7 @@ export type CustomerMinAggregateInputType = {
   phone?: true
   role?: true
   preferredLanguage?: true
+  anonymisedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +81,7 @@ export type CustomerMaxAggregateInputType = {
   phone?: true
   role?: true
   preferredLanguage?: true
+  anonymisedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type CustomerCountAggregateInputType = {
   phone?: true
   role?: true
   preferredLanguage?: true
+  anonymisedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +178,7 @@ export type CustomerGroupByOutputType = {
   phone: string | null
   role: $Enums.CustomerRole
   preferredLanguage: string
+  anonymisedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: CustomerCountAggregateOutputType | null
@@ -204,6 +211,7 @@ export type CustomerWhereInput = {
   phone?: Prisma.StringNullableFilter<"Customer"> | string | null
   role?: Prisma.EnumCustomerRoleFilter<"Customer"> | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFilter<"Customer"> | string
+  anonymisedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   bookings?: Prisma.BookingListRelationFilter
@@ -216,6 +224,7 @@ export type CustomerOrderByWithRelationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   preferredLanguage?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   bookings?: Prisma.BookingOrderByRelationAggregateInput
@@ -231,6 +240,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringNullableFilter<"Customer"> | string | null
   role?: Prisma.EnumCustomerRoleFilter<"Customer"> | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFilter<"Customer"> | string
+  anonymisedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   bookings?: Prisma.BookingListRelationFilter
@@ -243,6 +253,7 @@ export type CustomerOrderByWithAggregationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   preferredLanguage?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CustomerCountOrderByAggregateInput
@@ -260,6 +271,7 @@ export type CustomerScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   role?: Prisma.EnumCustomerRoleWithAggregatesFilter<"Customer"> | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringWithAggregatesFilter<"Customer"> | string
+  anonymisedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Customer"> | Date | string
 }
@@ -271,6 +283,7 @@ export type CustomerCreateInput = {
   phone?: string | null
   role?: $Enums.CustomerRole
   preferredLanguage?: string
+  anonymisedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
@@ -283,6 +296,7 @@ export type CustomerUncheckedCreateInput = {
   phone?: string | null
   role?: $Enums.CustomerRole
   preferredLanguage?: string
+  anonymisedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
@@ -295,6 +309,7 @@ export type CustomerUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
@@ -307,6 +322,7 @@ export type CustomerUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
@@ -319,6 +335,7 @@ export type CustomerCreateManyInput = {
   phone?: string | null
   role?: $Enums.CustomerRole
   preferredLanguage?: string
+  anonymisedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -330,6 +347,7 @@ export type CustomerUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -341,6 +359,7 @@ export type CustomerUncheckedUpdateManyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,6 +371,7 @@ export type CustomerCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   role?: Prisma.SortOrder
   preferredLanguage?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -363,6 +383,7 @@ export type CustomerMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   role?: Prisma.SortOrder
   preferredLanguage?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -374,6 +395,7 @@ export type CustomerMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   role?: Prisma.SortOrder
   preferredLanguage?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -408,6 +430,7 @@ export type CustomerCreateWithoutBookingsInput = {
   phone?: string | null
   role?: $Enums.CustomerRole
   preferredLanguage?: string
+  anonymisedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -419,6 +442,7 @@ export type CustomerUncheckedCreateWithoutBookingsInput = {
   phone?: string | null
   role?: $Enums.CustomerRole
   preferredLanguage?: string
+  anonymisedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -446,6 +470,7 @@ export type CustomerUpdateWithoutBookingsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -457,6 +482,7 @@ export type CustomerUncheckedUpdateWithoutBookingsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -499,6 +525,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   phone?: boolean
   role?: boolean
   preferredLanguage?: boolean
+  anonymisedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   bookings?: boolean | Prisma.Customer$bookingsArgs<ExtArgs>
@@ -512,6 +539,7 @@ export type CustomerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   phone?: boolean
   role?: boolean
   preferredLanguage?: boolean
+  anonymisedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["customer"]>
@@ -523,6 +551,7 @@ export type CustomerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   phone?: boolean
   role?: boolean
   preferredLanguage?: boolean
+  anonymisedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["customer"]>
@@ -534,11 +563,12 @@ export type CustomerSelectScalar = {
   phone?: boolean
   role?: boolean
   preferredLanguage?: boolean
+  anonymisedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "phone" | "role" | "preferredLanguage" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
+export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "phone" | "role" | "preferredLanguage" | "anonymisedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bookings?: boolean | Prisma.Customer$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
@@ -558,6 +588,10 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     phone: string | null
     role: $Enums.CustomerRole
     preferredLanguage: string
+    /**
+     * Set when personal data was erased (GDPR request or retention). Name/email/phone are placeholders then.
+     */
+    anonymisedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["customer"]>
@@ -990,6 +1024,7 @@ export interface CustomerFieldRefs {
   readonly phone: Prisma.FieldRef<"Customer", 'String'>
   readonly role: Prisma.FieldRef<"Customer", 'CustomerRole'>
   readonly preferredLanguage: Prisma.FieldRef<"Customer", 'String'>
+  readonly anonymisedAt: Prisma.FieldRef<"Customer", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Customer", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Customer", 'DateTime'>
 }

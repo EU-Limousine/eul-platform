@@ -64,7 +64,10 @@ export type BookingMinAggregateOutputType = {
   passengerPhone: string | null
   flightNumber: string | null
   notes: string | null
+  contactName: string | null
+  contactPhone: string | null
   language: string | null
+  anonymisedAt: Date | null
   priceMinor: number | null
   currency: $Enums.Currency | null
   createdAt: Date | null
@@ -91,7 +94,10 @@ export type BookingMaxAggregateOutputType = {
   passengerPhone: string | null
   flightNumber: string | null
   notes: string | null
+  contactName: string | null
+  contactPhone: string | null
   language: string | null
+  anonymisedAt: Date | null
   priceMinor: number | null
   currency: $Enums.Currency | null
   createdAt: Date | null
@@ -118,7 +124,10 @@ export type BookingCountAggregateOutputType = {
   passengerPhone: number
   flightNumber: number
   notes: number
+  contactName: number
+  contactPhone: number
   language: number
+  anonymisedAt: number
   priceMinor: number
   currency: number
   priceBreakdown: number
@@ -166,7 +175,10 @@ export type BookingMinAggregateInputType = {
   passengerPhone?: true
   flightNumber?: true
   notes?: true
+  contactName?: true
+  contactPhone?: true
   language?: true
+  anonymisedAt?: true
   priceMinor?: true
   currency?: true
   createdAt?: true
@@ -193,7 +205,10 @@ export type BookingMaxAggregateInputType = {
   passengerPhone?: true
   flightNumber?: true
   notes?: true
+  contactName?: true
+  contactPhone?: true
   language?: true
+  anonymisedAt?: true
   priceMinor?: true
   currency?: true
   createdAt?: true
@@ -220,7 +235,10 @@ export type BookingCountAggregateInputType = {
   passengerPhone?: true
   flightNumber?: true
   notes?: true
+  contactName?: true
+  contactPhone?: true
   language?: true
+  anonymisedAt?: true
   priceMinor?: true
   currency?: true
   priceBreakdown?: true
@@ -335,7 +353,10 @@ export type BookingGroupByOutputType = {
   passengerPhone: string | null
   flightNumber: string | null
   notes: string | null
+  contactName: string | null
+  contactPhone: string | null
   language: string
+  anonymisedAt: Date | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: runtime.JsonValue
@@ -386,7 +407,10 @@ export type BookingWhereInput = {
   passengerPhone?: Prisma.StringNullableFilter<"Booking"> | string | null
   flightNumber?: Prisma.StringNullableFilter<"Booking"> | string | null
   notes?: Prisma.StringNullableFilter<"Booking"> | string | null
+  contactName?: Prisma.StringNullableFilter<"Booking"> | string | null
+  contactPhone?: Prisma.StringNullableFilter<"Booking"> | string | null
   language?: Prisma.StringFilter<"Booking"> | string
+  anonymisedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   priceMinor?: Prisma.IntFilter<"Booking"> | number
   currency?: Prisma.EnumCurrencyFilter<"Booking"> | $Enums.Currency
   priceBreakdown?: Prisma.JsonFilter<"Booking">
@@ -423,7 +447,10 @@ export type BookingOrderByWithRelationInput = {
   passengerPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   flightNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactName?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   language?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   priceBreakdown?: Prisma.SortOrder
@@ -463,7 +490,10 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   passengerPhone?: Prisma.StringNullableFilter<"Booking"> | string | null
   flightNumber?: Prisma.StringNullableFilter<"Booking"> | string | null
   notes?: Prisma.StringNullableFilter<"Booking"> | string | null
+  contactName?: Prisma.StringNullableFilter<"Booking"> | string | null
+  contactPhone?: Prisma.StringNullableFilter<"Booking"> | string | null
   language?: Prisma.StringFilter<"Booking"> | string
+  anonymisedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   priceMinor?: Prisma.IntFilter<"Booking"> | number
   currency?: Prisma.EnumCurrencyFilter<"Booking"> | $Enums.Currency
   priceBreakdown?: Prisma.JsonFilter<"Booking">
@@ -500,7 +530,10 @@ export type BookingOrderByWithAggregationInput = {
   passengerPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   flightNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactName?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   language?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   priceBreakdown?: Prisma.SortOrder
@@ -536,7 +569,10 @@ export type BookingScalarWhereWithAggregatesInput = {
   passengerPhone?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   flightNumber?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
+  contactName?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
+  contactPhone?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   language?: Prisma.StringWithAggregatesFilter<"Booking"> | string
+  anonymisedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
   priceMinor?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   currency?: Prisma.EnumCurrencyWithAggregatesFilter<"Booking"> | $Enums.Currency
   priceBreakdown?: Prisma.JsonWithAggregatesFilter<"Booking">
@@ -561,7 +597,10 @@ export type BookingCreateInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -598,7 +637,10 @@ export type BookingUncheckedCreateInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -629,7 +671,10 @@ export type BookingUpdateInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -666,7 +711,10 @@ export type BookingUncheckedUpdateInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -700,7 +748,10 @@ export type BookingCreateManyInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -725,7 +776,10 @@ export type BookingUpdateManyMutationInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -753,7 +807,10 @@ export type BookingUncheckedUpdateManyInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -801,7 +858,10 @@ export type BookingCountOrderByAggregateInput = {
   passengerPhone?: Prisma.SortOrder
   flightNumber?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  contactName?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
   language?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   priceBreakdown?: Prisma.SortOrder
@@ -838,7 +898,10 @@ export type BookingMaxOrderByAggregateInput = {
   passengerPhone?: Prisma.SortOrder
   flightNumber?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  contactName?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
   language?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -865,7 +928,10 @@ export type BookingMinOrderByAggregateInput = {
   passengerPhone?: Prisma.SortOrder
   flightNumber?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  contactName?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
   language?: Prisma.SortOrder
+  anonymisedAt?: Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1110,7 +1176,10 @@ export type BookingCreateWithoutCustomerInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1145,7 +1214,10 @@ export type BookingUncheckedCreateWithoutCustomerInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1208,7 +1280,10 @@ export type BookingScalarWhereInput = {
   passengerPhone?: Prisma.StringNullableFilter<"Booking"> | string | null
   flightNumber?: Prisma.StringNullableFilter<"Booking"> | string | null
   notes?: Prisma.StringNullableFilter<"Booking"> | string | null
+  contactName?: Prisma.StringNullableFilter<"Booking"> | string | null
+  contactPhone?: Prisma.StringNullableFilter<"Booking"> | string | null
   language?: Prisma.StringFilter<"Booking"> | string
+  anonymisedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   priceMinor?: Prisma.IntFilter<"Booking"> | number
   currency?: Prisma.EnumCurrencyFilter<"Booking"> | $Enums.Currency
   priceBreakdown?: Prisma.JsonFilter<"Booking">
@@ -1233,7 +1308,10 @@ export type BookingCreateWithoutCategoryInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1268,7 +1346,10 @@ export type BookingUncheckedCreateWithoutCategoryInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1325,7 +1406,10 @@ export type BookingCreateWithoutQuoteInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1360,7 +1444,10 @@ export type BookingUncheckedCreateWithoutQuoteInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1407,7 +1494,10 @@ export type BookingUpdateWithoutQuoteInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1442,7 +1532,10 @@ export type BookingUncheckedUpdateWithoutQuoteInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1473,7 +1566,10 @@ export type BookingCreateWithoutCheckoutInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1509,7 +1605,10 @@ export type BookingUncheckedCreateWithoutCheckoutInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1555,7 +1654,10 @@ export type BookingUpdateWithoutCheckoutInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1591,7 +1693,10 @@ export type BookingUncheckedUpdateWithoutCheckoutInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1621,7 +1726,10 @@ export type BookingCreateWithoutPaymentInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1657,7 +1765,10 @@ export type BookingUncheckedCreateWithoutPaymentInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1703,7 +1814,10 @@ export type BookingUpdateWithoutPaymentInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1739,7 +1853,10 @@ export type BookingUncheckedUpdateWithoutPaymentInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1769,7 +1886,10 @@ export type BookingCreateWithoutStatusHistoryInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1805,7 +1925,10 @@ export type BookingUncheckedCreateWithoutStatusHistoryInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1851,7 +1974,10 @@ export type BookingUpdateWithoutStatusHistoryInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1887,7 +2013,10 @@ export type BookingUncheckedUpdateWithoutStatusHistoryInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1917,7 +2046,10 @@ export type BookingCreateWithoutOffersInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1953,7 +2085,10 @@ export type BookingUncheckedCreateWithoutOffersInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -1999,7 +2134,10 @@ export type BookingUpdateWithoutOffersInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2035,7 +2173,10 @@ export type BookingUncheckedUpdateWithoutOffersInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2065,7 +2206,10 @@ export type BookingCreateWithoutAssignmentInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2101,7 +2245,10 @@ export type BookingUncheckedCreateWithoutAssignmentInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2147,7 +2294,10 @@ export type BookingUpdateWithoutAssignmentInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2183,7 +2333,10 @@ export type BookingUncheckedUpdateWithoutAssignmentInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2213,7 +2366,10 @@ export type BookingCreateWithoutNotificationsInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2249,7 +2405,10 @@ export type BookingUncheckedCreateWithoutNotificationsInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2295,7 +2454,10 @@ export type BookingUpdateWithoutNotificationsInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2331,7 +2493,10 @@ export type BookingUncheckedUpdateWithoutNotificationsInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2363,7 +2528,10 @@ export type BookingCreateManyCustomerInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2388,7 +2556,10 @@ export type BookingUpdateWithoutCustomerInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2423,7 +2594,10 @@ export type BookingUncheckedUpdateWithoutCustomerInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2456,7 +2630,10 @@ export type BookingUncheckedUpdateManyWithoutCustomerInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2483,7 +2660,10 @@ export type BookingCreateManyCategoryInput = {
   passengerPhone?: string | null
   flightNumber?: string | null
   notes?: string | null
+  contactName?: string | null
+  contactPhone?: string | null
   language?: string
+  anonymisedAt?: Date | string | null
   priceMinor: number
   currency: $Enums.Currency
   priceBreakdown: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2508,7 +2688,10 @@ export type BookingUpdateWithoutCategoryInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2543,7 +2726,10 @@ export type BookingUncheckedUpdateWithoutCategoryInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2576,7 +2762,10 @@ export type BookingUncheckedUpdateManyWithoutCategoryInput = {
   passengerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flightNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   priceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   priceBreakdown?: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -2653,7 +2842,10 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   passengerPhone?: boolean
   flightNumber?: boolean
   notes?: boolean
+  contactName?: boolean
+  contactPhone?: boolean
   language?: boolean
+  anonymisedAt?: boolean
   priceMinor?: boolean
   currency?: boolean
   priceBreakdown?: boolean
@@ -2691,7 +2883,10 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   passengerPhone?: boolean
   flightNumber?: boolean
   notes?: boolean
+  contactName?: boolean
+  contactPhone?: boolean
   language?: boolean
+  anonymisedAt?: boolean
   priceMinor?: boolean
   currency?: boolean
   priceBreakdown?: boolean
@@ -2722,7 +2917,10 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   passengerPhone?: boolean
   flightNumber?: boolean
   notes?: boolean
+  contactName?: boolean
+  contactPhone?: boolean
   language?: boolean
+  anonymisedAt?: boolean
   priceMinor?: boolean
   currency?: boolean
   priceBreakdown?: boolean
@@ -2753,7 +2951,10 @@ export type BookingSelectScalar = {
   passengerPhone?: boolean
   flightNumber?: boolean
   notes?: boolean
+  contactName?: boolean
+  contactPhone?: boolean
   language?: boolean
+  anonymisedAt?: boolean
   priceMinor?: boolean
   currency?: boolean
   priceBreakdown?: boolean
@@ -2761,7 +2962,7 @@ export type BookingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reference" | "status" | "type" | "customerId" | "quoteId" | "categoryId" | "pickupAddress" | "pickupLat" | "pickupLng" | "dropoffAddress" | "dropoffLat" | "dropoffLng" | "pickupAt" | "passengers" | "passengerName" | "passengerPhone" | "flightNumber" | "notes" | "language" | "priceMinor" | "currency" | "priceBreakdown" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reference" | "status" | "type" | "customerId" | "quoteId" | "categoryId" | "pickupAddress" | "pickupLat" | "pickupLng" | "dropoffAddress" | "dropoffLat" | "dropoffLng" | "pickupAt" | "passengers" | "passengerName" | "passengerPhone" | "flightNumber" | "notes" | "contactName" | "contactPhone" | "language" | "anonymisedAt" | "priceMinor" | "currency" | "priceBreakdown" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   quote?: boolean | Prisma.QuoteDefaultArgs<ExtArgs>
@@ -2818,7 +3019,17 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     passengerPhone: string | null
     flightNumber: string | null
     notes: string | null
+    /**
+     * Who booked, as typed on THIS booking. The shared customer row is never overwritten by a
+     * later guest checkout with the same email (audit M4); old bookings fall back to the customer row.
+     */
+    contactName: string | null
+    contactPhone: string | null
     language: string
+    /**
+     * Set when personal data was removed (GDPR request or retention); amounts and dates are kept.
+     */
+    anonymisedAt: Date | null
     priceMinor: number
     currency: $Enums.Currency
     priceBreakdown: runtime.JsonValue
@@ -3275,7 +3486,10 @@ export interface BookingFieldRefs {
   readonly passengerPhone: Prisma.FieldRef<"Booking", 'String'>
   readonly flightNumber: Prisma.FieldRef<"Booking", 'String'>
   readonly notes: Prisma.FieldRef<"Booking", 'String'>
+  readonly contactName: Prisma.FieldRef<"Booking", 'String'>
+  readonly contactPhone: Prisma.FieldRef<"Booking", 'String'>
   readonly language: Prisma.FieldRef<"Booking", 'String'>
+  readonly anonymisedAt: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly priceMinor: Prisma.FieldRef<"Booking", 'Int'>
   readonly currency: Prisma.FieldRef<"Booking", 'Currency'>
   readonly priceBreakdown: Prisma.FieldRef<"Booking", 'Json'>

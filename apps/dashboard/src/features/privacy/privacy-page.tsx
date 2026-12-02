@@ -88,7 +88,13 @@ export function PrivacyPage() {
           )}
           {erased && (
             <p role="status" className="rounded-control bg-success-bg px-3 py-2 text-sm text-text">
-              {t('privacy.erase.done', { ...erased.counts })}
+              {t('privacy.erase.done', {
+                bookings: erased.counts.bookings,
+                checkouts: erased.counts.checkouts,
+                enquiries: erased.counts.enquiries,
+                notifications: erased.counts.notifications,
+                auditEntries: erased.counts.auditEntries,
+              })}
             </p>
           )}
         </div>
