@@ -33,7 +33,7 @@ export function EnquiryDialog({ enquiry, onOpenChange, onSaved }: Props) {
   const subject = enquiry.bookingReference
     ? t('enquiries.replySubjectWithRef', { reference: enquiry.bookingReference })
     : t('enquiries.replySubject');
-  const mailto = `mailto:${enquiry.email}?subject=${encodeURIComponent(subject)}`;
+  const mailto = `mailto:${encodeURIComponent(enquiry.email)}?subject=${encodeURIComponent(subject)}`;
 
   return (
     <Modal

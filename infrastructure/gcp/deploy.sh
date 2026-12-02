@@ -13,6 +13,14 @@ BACKEND="${IMAGE_BASE}/backend:${TAG}"
 WEB="${IMAGE_BASE}/web:${TAG}"
 DASHBOARD="${IMAGE_BASE}/dashboard:${TAG}"
 
+# Production never runs test-only settings: no fake payments, no pre-launch mode (audit H1/I2).
+# The API also refuses them at start (DEPLOY_ENV=production); this stops the release before anything changes.
+if [ "$EUL_ENV" = "production" ] && { [ "$PAYMENT_PROVIDER" = "fake" ] || [ "$PRELAUNCH_MODE" = "true" ]; }; then
+  echo "Refusing to deploy production with PAYMENT_PROVIDER=${PAYMENT_PROVIDER} / PRELAUNCH_MODE=${PRELAUNCH_MODE}."
+  echo "Production is deployed only once a real payment provider is integrated (D-01)."
+  exit 1
+fi
+
 # Before the load balancer exists the run.app URLs stay public (health checks only).
 # Once it exists, only the load balancer may reach the public services.
 if gcloud compute url-maps describe "$LB_NAME" --global >/dev/null 2>&1; then
@@ -64,7 +72,7 @@ gcloud run deploy eul-api \
   --cpu=1 --memory=1Gi --min-instances="$API_MIN_INSTANCES" --max-instances=5 \
   --concurrency=80 --timeout=3600 --session-affinity --cpu-boost \
   --ingress="$INGRESS" --allow-unauthenticated --labels="${LABELS},component=api" \
-  --set-env-vars="^|^NODE_ENV=production|TZ=UTC|DB_POOL_MAX=5\
+  --set-env-vars="^|^NODE_ENV=production|DEPLOY_ENV=${EUL_ENV}|TZ=UTC|DB_POOL_MAX=5\
 |CORS_ORIGINS=${CORS_ORIGINS}\
 |API_PUBLIC_URL=https://${API_HOST}|WEBSITE_URL=https://${WEB_HOST}\
 |PAYMENT_PROVIDER=${PAYMENT_PROVIDER}|PRELAUNCH_MODE=${PRELAUNCH_MODE}\
@@ -80,7 +88,7 @@ gcloud run deploy eul-worker \
   --service-account="$(sa sa-worker)" "${SQL_FLAGS[@]}" "${VPC_FLAGS[@]}" \
   --cpu=1 --memory=512Mi --min-instances="${WORKER_INSTANCES:-1}" --max-instances=1 --no-cpu-throttling \
   --ingress=internal --no-allow-unauthenticated --labels="${LABELS},component=worker" \
-  --set-env-vars="^|^NODE_ENV=production|TZ=UTC|DB_POOL_MAX=3|SMTP_HOST=${SMTP_HOST}|SMTP_PORT=${SMTP_PORT}|SMTP_USER=${SMTP_USER}|MAIL_FROM=${MAIL_FROM}" \
+  --set-env-vars="^|^NODE_ENV=production|TZ=UTC|DB_POOL_MAX=3|SMTP_HOST=${SMTP_HOST}|SMTP_PORT=${SMTP_PORT}|SMTP_USER=${SMTP_USER}|MAIL_FROM=${MAIL_FROM}|MAIL_ALLOWLIST=${MAIL_ALLOWLIST}" \
   --set-secrets=DATABASE_URL=database-url:latest,REDIS_URL=redis-url:latest,SMTP_PASS=smtp-pass:latest \
   --quiet
 

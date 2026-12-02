@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { isLocale } from '@eul/i18n';
 import { Link } from '@/i18n/navigation';
-import { BookingApiError, createCheckout } from './api';
+import { BookingApiError, createCheckout, isAllowedPaymentUrl } from './api';
 import { newIdempotencyKey, type BookingDraft } from './draft';
 import { formatPickup, formatPrice } from './format';
 import { Alert, BackButton, PrimaryButton } from './ui';
@@ -60,7 +60,7 @@ export function StepPayment({ draft, update, back, restart }: { draft: BookingDr
         },
         checkout.idempotencyKey,
       );
-      if (!result.redirectUrl) throw new BookingApiError(500, 'NO_REDIRECT', t('errors.generic'));
+      if (!result.redirectUrl || !isAllowedPaymentUrl(result.redirectUrl)) throw new BookingApiError(500, 'NO_REDIRECT', t('errors.generic'));
       window.location.assign(result.redirectUrl);
     } catch (e) {
       setPaying(false);

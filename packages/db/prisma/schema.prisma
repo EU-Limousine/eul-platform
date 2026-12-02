@@ -116,6 +116,8 @@ enum NotificationStatus {
   QUEUED
   SENT
   FAILED
+  /// Not sent on purpose: recipient not on MAIL_ALLOWLIST (staging), see audit H1.
+  SUPPRESSED
 }
 
 // ───────────────────────── Staff identity ─────────────────────────

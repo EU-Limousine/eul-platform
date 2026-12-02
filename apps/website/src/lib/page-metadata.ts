@@ -3,6 +3,9 @@ import { routing } from '@/i18n/routing';
 
 export const SITE_URL = (process.env.SITE_URL ?? 'https://eulimousine.com').replace(/\/$/, '');
 
+/** False on staging and previews: search engines must not index them (audit W4). */
+export const IS_PUBLIC_SITE = SITE_URL === 'https://eulimousine.com';
+
 /** `/en` + path, e.g. path '/fleet' → '/en/fleet'; path '' → '/en'. */
 export const localePath = (locale: string, path: string) => `/${locale}${path}`;
 

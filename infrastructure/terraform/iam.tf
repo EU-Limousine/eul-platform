@@ -85,12 +85,15 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   workload_identity_pool_provider_id = "github-provider"
   display_name                       = "GitHub"
   attribute_mapping = {
-    "google.subject"       = "assertion.sub"
-    "attribute.repository" = "assertion.repository"
-    "attribute.ref"        = "assertion.ref"
+    "google.subject"        = "assertion.sub"
+    "attribute.repository"  = "assertion.repository"
+    "attribute.ref"         = "assertion.ref"
+    "attribute.environment" = "assertion.environment"
   }
-  # Only this repository can obtain tokens.
-  attribute_condition = "assertion.repository == '${var.github_repo}'"
+  # Only jobs of this repository that run in THIS project's GitHub environment get tokens
+  # (so GitHub's environment protection rules always apply). Production also requires main.
+  # Audit I1: before this, any workflow on any branch could impersonate the deployer.
+  attribute_condition = local.github_token_condition
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }
@@ -99,5 +102,13 @@ resource "google_iam_workload_identity_pool_provider" "github" {
 resource "google_service_account_iam_member" "github_deployer" {
   service_account_id = google_service_account.sa["sa-deployer"].name
   role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_repo}"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.environment/${var.environment}"
+}
+
+locals {
+  github_token_condition = join(" && ", compact([
+    "assertion.repository == '${var.github_repo}'",
+    "assertion.environment == '${var.environment}'",
+    var.environment == "production" ? "assertion.ref == 'refs/heads/main'" : "",
+  ]))
 }

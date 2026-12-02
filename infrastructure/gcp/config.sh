@@ -30,10 +30,20 @@ case "$EUL_ENV" in
   *) echo "EUL_ENV must be staging or production (got '$EUL_ENV')"; exit 1 ;;
 esac
 
-# Pre-launch: until a payment provider is chosen (D-01) the API runs the fake payment page.
-# Staging always stays pre-launch. Production switches when the real provider is integrated.
+# Pre-launch: until a payment provider is chosen (D-01) staging runs the fake payment page.
+# Production refuses fake payments and pre-launch mode (deploy.sh and the API both check),
+# so set PAYMENT_PROVIDER to the real provider here when it is integrated.
 export PRELAUNCH_MODE="${PRELAUNCH_MODE:-true}"
 export PAYMENT_PROVIDER="${PAYMENT_PROVIDER:-fake}"
+
+# Staging sends system emails only to these recipients (comma-separated addresses or @domains).
+# Anything else is logged as SUPPRESSED, so the public test site can never be used to send
+# "booking paid" emails to strangers (audit H1). Add your own address here to receive test mails.
+# Empty = no filter (production).
+case "$EUL_ENV" in
+  staging) export MAIL_ALLOWLIST="${MAIL_ALLOWLIST:-@${BASE_DOMAIN}}" ;;
+  *) export MAIL_ALLOWLIST="${MAIL_ALLOWLIST:-}" ;;
+esac
 
 export DEFAULT_CURRENCY="EUR"                                # D-05
 export HOME_VARIANT="classic"                                # classic | noir

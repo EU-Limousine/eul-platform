@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { ApiCreatedResponse, ApiHeader, ApiProperty, ApiPropertyOptional, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Transform } from 'class-transformer';
-import { IsEmail, IsEnum, IsIn, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
+import { IsEnum, IsIn, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { EnquiryType } from '@eul/db';
 import { Public } from '../auth/decorators';
 import { TurnstileGuard } from '../common/turnstile.guard';
@@ -12,6 +12,7 @@ import { EmailQueue } from '../notifications/email-queue';
 import { PrismaService } from '../prisma/prisma.service';
 import { EnquiriesController, EnquiriesInboxService } from './enquiries-inbox';
 import { renderEnquiryEmail } from './enquiry-email';
+import { IsPublicEmail } from '../common/safe-email';
 
 const LANGUAGES = ['en', 'da', 'de', 'fr', 'es', 'it', 'rm'] as const;
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
@@ -24,7 +25,7 @@ export class CreateEnquiryDto {
   @ApiProperty({ enum: EnquiryType, enumName: 'EnquiryType' }) @IsEnum(EnquiryType) type!: EnquiryType;
 
   @ApiProperty() @Transform(trim) @IsString() @MinLength(2) @MaxLength(120) name!: string;
-  @ApiProperty() @Transform(trim) @IsEmail() @MaxLength(200) email!: string;
+  @ApiProperty() @Transform(trim) @IsPublicEmail() @MaxLength(200) email!: string;
 
   @ApiPropertyOptional() @Transform(emptyToUndefined) @IsOptional() @Matches(/^\+?[0-9 ()-]{6,20}$/) phone?: string;
   @ApiPropertyOptional() @Transform(emptyToUndefined) @IsOptional() @IsString() @MaxLength(160) company?: string;

@@ -25,15 +25,39 @@ export async function refreshSession(): Promise<boolean> {
   }
 }
 
+/**
+ * Set by logout, cleared by login. If the logout request failed (offline, 5xx) the refresh cookie may
+ * still be valid; this stops the next page load from silently logging the user back in (audit D3).
+ */
+const LOGGED_OUT = 'eul-logged-out';
+function markLoggedOut(on: boolean): void {
+  try {
+    if (on) sessionStorage.setItem(LOGGED_OUT, '1');
+    else sessionStorage.removeItem(LOGGED_OUT);
+  } catch {
+    // storage unavailable: nothing to remember
+  }
+}
+function wasLoggedOut(): boolean {
+  try {
+    return sessionStorage.getItem(LOGGED_OUT) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export async function login(email: string, password: string): Promise<void> {
   const body = await http<TokenResponse>('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password, app: 'dashboard' }),
   });
+  markLoggedOut(false);
   useAuthStore.getState().setSession(body.accessToken, body.user);
 }
 
+/** Ends the session. The caller also clears cached data (queryClient.clear()) so the next user sees nothing. */
 export async function logout(): Promise<void> {
+  markLoggedOut(true);
   try {
     await http<void>('/auth/logout', { method: 'POST' });
   } finally {
@@ -45,6 +69,7 @@ export async function logout(): Promise<void> {
 let restoring: Promise<boolean> | null = null;
 export function ensureSession(): Promise<boolean> {
   if (useAuthStore.getState().accessToken) return Promise.resolve(true);
+  if (wasLoggedOut()) return Promise.resolve(false);
   restoring ??= refreshSession().finally(() => {
     restoring = null;
   });

@@ -11,8 +11,24 @@ import type {
   PlaceSuggestionDto,
   QuoteResponseDto,
 } from '@eul/api-client';
+import { botToken } from './bot-check';
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080').replace(/\/$/, '');
+
+/**
+ * Where the payment step may send the customer (audit W3): the API itself (test payment page)
+ * or a known payment provider. Add the provider's hosted-checkout host when one is integrated (D-01).
+ */
+const PAYMENT_HOSTS = ['checkout.stripe.com'];
+export function isAllowedPaymentUrl(url: string): boolean {
+  try {
+    const u = new URL(url);
+    if (u.origin === new URL(API_URL).origin) return true;
+    return u.protocol === 'https:' && PAYMENT_HOSTS.includes(u.hostname);
+  } catch {
+    return false;
+  }
+}
 
 export class BookingApiError extends Error {
   constructor(
@@ -52,16 +68,21 @@ export function placeDetails(placeId: string, session: string, lang: string) {
   return call<PlaceDetailsDto>(`/public/places/${encodeURIComponent(placeId)}?${params}`);
 }
 
-// TODO(go-live): send the Cloudflare Turnstile token in `x-turnstile-token` (site key per environment).
-export function getQuote(body: CreateQuoteDto) {
-  return call<QuoteResponseDto>('/public/quotes', { method: 'POST', body: JSON.stringify(body) });
+/** Cloudflare Turnstile token for the protected endpoints (quotes, checkouts); none in local dev. */
+async function botHeader(): Promise<Record<string, string>> {
+  const token = await botToken();
+  return token ? { 'x-turnstile-token': token } : {};
 }
 
-export function createCheckout(body: CreateCheckoutDto, idempotencyKey: string) {
+export async function getQuote(body: CreateQuoteDto) {
+  return call<QuoteResponseDto>('/public/quotes', { method: 'POST', body: JSON.stringify(body), headers: await botHeader() });
+}
+
+export async function createCheckout(body: CreateCheckoutDto, idempotencyKey: string) {
   return call<CheckoutCreatedDto>('/public/checkouts', {
     method: 'POST',
     body: JSON.stringify(body),
-    headers: { 'Idempotency-Key': idempotencyKey },
+    headers: { 'Idempotency-Key': idempotencyKey, ...(await botHeader()) },
   });
 }
 

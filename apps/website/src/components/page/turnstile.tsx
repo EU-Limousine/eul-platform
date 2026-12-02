@@ -2,13 +2,14 @@
 
 import { useEffect, useRef } from 'react';
 
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
+export const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 interface TurnstileApi {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
   remove: (id: string) => void;
   reset: (id: string) => void;
+  execute: (id: string) => void;
 }
 declare global {
   interface Window {
@@ -17,7 +18,7 @@ declare global {
 }
 
 let loading: Promise<void> | null = null;
-function loadScript(): Promise<void> {
+export function loadTurnstile(): Promise<void> {
   if (window.turnstile) return Promise.resolve();
   loading ??= new Promise((resolve, reject) => {
     const s = document.createElement('script');
@@ -46,7 +47,7 @@ export function Turnstile({ onToken, resetKey = 0, language }: { onToken: (token
   useEffect(() => {
     if (!turnstileEnabled || !box.current) return;
     let cancelled = false;
-    loadScript()
+    loadTurnstile()
       .then(() => {
         if (cancelled || !box.current || !window.turnstile) return;
         widget.current = window.turnstile.render(box.current, {
