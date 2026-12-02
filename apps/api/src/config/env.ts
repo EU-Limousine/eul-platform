@@ -1,6 +1,11 @@
 /** Typed, validated environment. The API refuses to start with a bad config. */
 export interface Env {
   NODE_ENV: 'development' | 'test' | 'production';
+  /**
+   * Where this API runs (set by infrastructure/gcp/deploy.sh). Production refuses every
+   * test-only setting: the fake payment provider, PRELAUNCH_MODE and Turnstile's test secret.
+   */
+  DEPLOY_ENV: 'local' | 'staging' | 'production';
   PORT: number;
   DATABASE_URL: string;
   REDIS_URL: string;
@@ -57,21 +62,26 @@ export function validateEnv(raw: Record<string, unknown>): Env {
   if (!['development', 'test', 'production'].includes(nodeEnv)) throw new Error('Invalid NODE_ENV');
   const prod = nodeEnv === 'production';
 
+  const deployEnv = str(raw, 'DEPLOY_ENV', 'local') as Env['DEPLOY_ENV'];
+  if (!['local', 'staging', 'production'].includes(deployEnv)) throw new Error('DEPLOY_ENV must be local, staging or production');
+  const live = deployEnv === 'production';
+
   const jwtSecret = str(raw, 'JWT_ACCESS_SECRET');
   if (jwtSecret.length < 32) throw new Error('JWT_ACCESS_SECRET must be at least 32 characters');
 
   const prelaunch = str(raw, 'PRELAUNCH_MODE', 'false') === 'true';
+  if (live && prelaunch) throw new Error('PRELAUNCH_MODE is not allowed when DEPLOY_ENV=production');
   const strict = prod && !prelaunch;
 
   const paymentProvider = str(raw, 'PAYMENT_PROVIDER', 'fake');
-  if (strict && paymentProvider === 'fake') throw new Error('FakePaymentProvider is not allowed in production (D-01)');
+  if ((strict || live) && paymentProvider === 'fake') throw new Error('FakePaymentProvider is not allowed in production (D-01)');
   const fakeSecret = str(raw, 'FAKE_PAYMENT_SECRET', 'dev-only-fake-payment-secret');
   if (prod && paymentProvider === 'fake' && fakeSecret === 'dev-only-fake-payment-secret') {
     throw new Error('Set FAKE_PAYMENT_SECRET (from Secret Manager) when using the fake provider in production');
   }
 
   const turnstileSecret = str(raw, 'TURNSTILE_SECRET');
-  if (strict && turnstileSecret === TURNSTILE_TEST_SECRET) throw new Error('Use a real TURNSTILE_SECRET in production');
+  if ((strict || live) && turnstileSecret === TURNSTILE_TEST_SECRET) throw new Error('Use a real TURNSTILE_SECRET in production');
 
   const mapsKey = str(raw, 'GOOGLE_MAPS_SERVER_KEY', '');
   if (prod && !mapsKey) throw new Error('GOOGLE_MAPS_SERVER_KEY is required in production');
@@ -81,6 +91,7 @@ export function validateEnv(raw: Record<string, unknown>): Env {
 
   return {
     NODE_ENV: nodeEnv,
+    DEPLOY_ENV: deployEnv,
     PORT: int(raw, 'PORT', 8080),
     DATABASE_URL: str(raw, 'DATABASE_URL'),
     REDIS_URL: str(raw, 'REDIS_URL'),

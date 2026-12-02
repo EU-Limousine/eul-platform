@@ -5,6 +5,7 @@ import { NotificationChannel, NotificationStatus } from '@eul/db';
 import { PrismaService } from '../prisma.service';
 import { QUEUE_EMAIL, type EmailJob } from '../queues';
 import { EmailSender } from './email-sender';
+import { mailAllowed } from './mail-allowlist';
 
 /** Sends one email per job and records the outcome in notification_logs. */
 @Processor(QUEUE_EMAIL)
@@ -20,6 +21,10 @@ export class EmailProcessor extends WorkerHost {
 
   async process(job: Job<EmailJob>): Promise<void> {
     const { to, subject, text, html, template, bookingId } = job.data;
+    if (!mailAllowed(to)) {
+      await this.record(job.data, NotificationStatus.SUPPRESSED);
+      return;
+    }
     try {
       await this.sender.send({ to, subject, text, html });
       await this.record(job.data, NotificationStatus.SENT);

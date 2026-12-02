@@ -41,7 +41,8 @@
     "spares": "Spare drivers",
     "openMenu": "Open menu",
     "collapse": "Collapse or expand the menu",
-    "enquiries": "Enquiries"
+    "enquiries": "Enquiries",
+    "privacy": "Privacy requests"
   },
   "common": {
     "notBuilt": "This screen is not built yet.",
@@ -448,5 +449,34 @@
     "reopen": "Reopen",
     "handledBy": "by {{name}}, {{when}}",
     "someone": "a former user"
+  },
+  "privacy": {
+    "title": "Privacy requests",
+    "intro": "When a customer asks for a copy of their data or asks us to delete it (GDPR), look them up by the email address they booked or wrote with. Both actions are recorded in the audit log.",
+    "lookup": "Find a customer's data",
+    "email": "Customer email",
+    "emailHint": "Exactly as they used it on the website.",
+    "export": {
+      "button": "Download their data",
+      "working": "Collecting data…",
+      "done": "Downloaded: {{bookings}} bookings, {{enquiries}} messages, {{checkouts}} unfinished payments. Send the file to the customer by a secure route.",
+      "nothing": "Nothing is stored for this email address.",
+      "failed": "The data could not be collected. Try again."
+    },
+    "erase": {
+      "button": "Erase their data…",
+      "title": "Erase this customer's data",
+      "description": "This cannot be undone.",
+      "removes": "Removes name, email, phone, addresses, passenger details, flight numbers, notes and website messages, also from the notification and audit logs.",
+      "keeps": "Keeps booking reference, date, vehicle class and amount: the bookkeeping law requires them.",
+      "openBookings": "Not possible while the customer has a booking that is not completed or cancelled.",
+      "reason": "Reason",
+      "reasonHint": "For example: \"Customer asked by email on 2 December 2026\". Stored in the audit log.",
+      "typeEmail": "Type {{email}} to confirm",
+      "confirmButton": "Erase permanently",
+      "erasing": "Erasing…",
+      "failed": "The data could not be erased. Nothing was changed.",
+      "done": "Erased: {{bookings}} bookings, {{checkouts}} payments, {{enquiries}} messages, {{notifications}} notification entries, {{auditEntries}} audit entries."
+    }
   }
 }

@@ -152,7 +152,8 @@ export type NotificationChannel = (typeof NotificationChannel)[keyof typeof Noti
 export const NotificationStatus = {
   QUEUED: 'QUEUED',
   SENT: 'SENT',
-  FAILED: 'FAILED'
+  FAILED: 'FAILED',
+  SUPPRESSED: 'SUPPRESSED'
 } as const
 
 export type NotificationStatus = (typeof NotificationStatus)[keyof typeof NotificationStatus]

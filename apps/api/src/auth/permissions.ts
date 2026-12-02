@@ -33,6 +33,8 @@ export const PERMISSIONS = [
   'enquiries.read',
   'enquiries.write',
   'data.export',
+  /** GDPR erasure (Art. 17): anonymise one customer. Irreversible; audited. */
+  'customers.erase',
   'system.read',
   'system.write',
   // Driver only, own records only
@@ -96,6 +98,7 @@ export const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     'enquiries.read',
     'enquiries.write',
     'data.export',
+    'customers.erase',
   ],
   DISPATCHER: [
     'bookings.read',

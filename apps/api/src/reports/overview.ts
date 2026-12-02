@@ -224,7 +224,7 @@ export class OverviewService {
     return rows.map((b) => ({
       id: b.id,
       reference: b.reference,
-      customerName: b.customer.name,
+      customerName: b.contactName ?? b.customer.name,
       categoryName: b.category.name,
       driverName: b.assignment?.driver.user.name ?? null,
       pickupAt: b.pickupAt.toISOString(),

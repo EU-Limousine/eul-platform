@@ -80,6 +80,7 @@ export const Permission = {
   enquiriesread: 'enquiries.read',
   enquirieswrite: 'enquiries.write',
   dataexport: 'data.export',
+  customerserase: 'customers.erase',
   systemread: 'system.read',
   systemwrite: 'system.write',
   tripsread: 'trips.read',
@@ -900,6 +901,60 @@ export interface EnquiryPageDto {
 
 export interface UpdateEnquiryDto {
   status: EnquiryStatus;
+}
+
+export interface PrivacyEmailDto {
+  /** The customer's email address, exactly as they booked or wrote with */
+  email: string;
+}
+
+/**
+ * @nullable
+ */
+export type PrivacyExportDtoCustomer = { [key: string]: unknown } | null;
+
+export type PrivacyExportDtoBookingsItem = { [key: string]: unknown };
+
+export type PrivacyExportDtoCheckoutsItem = { [key: string]: unknown };
+
+export type PrivacyExportDtoEnquiriesItem = { [key: string]: unknown };
+
+export type PrivacyExportDtoNotificationsItem = { [key: string]: unknown };
+
+export interface PrivacyExportDto {
+  exportedAt: string;
+  email: string;
+  /** False when nothing is stored for this address */
+  found: boolean;
+  /** @nullable */
+  customer: PrivacyExportDtoCustomer;
+  bookings: PrivacyExportDtoBookingsItem[];
+  /** Payments that did not (yet) become a booking */
+  checkouts: PrivacyExportDtoCheckoutsItem[];
+  enquiries: PrivacyExportDtoEnquiriesItem[];
+  notifications: PrivacyExportDtoNotificationsItem[];
+}
+
+export interface PrivacyEraseDto {
+  /** The customer's email address, exactly as they booked or wrote with */
+  email: string;
+  /** Why: e.g. "Customer request by email 2026-12-02, ticket 123". Stored in the audit log. */
+  reason: string;
+}
+
+export interface ErasureCountsDto {
+  bookings: number;
+  quotes: number;
+  checkouts: number;
+  enquiries: number;
+  notifications: number;
+  auditEntries: number;
+}
+
+export interface PrivacyEraseResultDto {
+  /** @nullable */
+  customerId: string | null;
+  counts: ErasureCountsDto;
 }
 
 export type HealthCheck200Status = typeof HealthCheck200Status[keyof typeof HealthCheck200Status];
@@ -4832,4 +4887,168 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getEnquiriesUpdateMutationOptions(options), queryClient);
+    }
+
+export const getPrivacyExportUrl = () => {
+
+
+
+
+  return `/privacy/export`
+}
+
+export const privacyExport = async (privacyEmailDto: PrivacyEmailDto, options?: Parameters<typeof http>[1]): Promise<PrivacyExportDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PrivacyExportDto>(getPrivacyExportUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(privacyEmailDto)
+  }
+);}
+
+
+
+
+
+export const getPrivacyExportMutationKey = () => ['privacyExport'] as const;
+
+export const getPrivacyExportMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof privacyExport>>, TError,PrivacyExportMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof privacyExport>>, TError,PrivacyExportMutationVariables, TContext> => {
+
+const mutationKey = getPrivacyExportMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof privacyExport>>, PrivacyExportMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  privacyExport(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PrivacyExportMutationResult = NonNullable<Awaited<ReturnType<typeof privacyExport>>>
+    export type PrivacyExportMutationBody = PrivacyEmailDto
+    export type PrivacyExportMutationError = unknown
+    export type PrivacyExportMutationVariables = {data: PrivacyEmailDto}
+
+    export const usePrivacyExport = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof privacyExport>>, TError,PrivacyExportMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof privacyExport>>,
+        TError,
+        PrivacyExportMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPrivacyExportMutationOptions(options), queryClient);
+    }
+
+export const getPrivacyEraseUrl = () => {
+
+
+
+
+  return `/privacy/erase`
+}
+
+export const privacyErase = async (privacyEraseDto: PrivacyEraseDto, options?: Parameters<typeof http>[1]): Promise<PrivacyEraseResultDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PrivacyEraseResultDto>(getPrivacyEraseUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(privacyEraseDto)
+  }
+);}
+
+
+
+
+
+export const getPrivacyEraseMutationKey = () => ['privacyErase'] as const;
+
+export const getPrivacyEraseMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof privacyErase>>, TError,PrivacyEraseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof privacyErase>>, TError,PrivacyEraseMutationVariables, TContext> => {
+
+const mutationKey = getPrivacyEraseMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof privacyErase>>, PrivacyEraseMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  privacyErase(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PrivacyEraseMutationResult = NonNullable<Awaited<ReturnType<typeof privacyErase>>>
+    export type PrivacyEraseMutationBody = PrivacyEraseDto
+    export type PrivacyEraseMutationError = unknown
+    export type PrivacyEraseMutationVariables = {data: PrivacyEraseDto}
+
+    export const usePrivacyErase = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof privacyErase>>, TError,PrivacyEraseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof privacyErase>>,
+        TError,
+        PrivacyEraseMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPrivacyEraseMutationOptions(options), queryClient);
     }

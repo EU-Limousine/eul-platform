@@ -83,7 +83,7 @@ export class AssignmentService {
     // After commit: customer confirmation with chauffeur details (§4.2 step 10).
     const mail = renderBookingConfirmed({
       language: booking.language,
-      customerName: booking.customer.name,
+      customerName: booking.contactName ?? booking.customer.name,
       reference: booking.reference,
       pickupAt: booking.pickupAt,
       pickupAddress: booking.pickupAddress,

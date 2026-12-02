@@ -155,6 +155,7 @@ export const CustomerScalarFieldEnum = {
   phone: 'phone',
   role: 'role',
   preferredLanguage: 'preferredLanguage',
+  anonymisedAt: 'anonymisedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -351,7 +352,10 @@ export const BookingScalarFieldEnum = {
   passengerPhone: 'passengerPhone',
   flightNumber: 'flightNumber',
   notes: 'notes',
+  contactName: 'contactName',
+  contactPhone: 'contactPhone',
   language: 'language',
+  anonymisedAt: 'anonymisedAt',
   priceMinor: 'priceMinor',
   currency: 'currency',
   priceBreakdown: 'priceBreakdown',

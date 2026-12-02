@@ -116,6 +116,8 @@ enum NotificationStatus {
   QUEUED
   SENT
   FAILED
+  /// Not sent on purpose: recipient not on MAIL_ALLOWLIST (staging), see audit H1.
+  SUPPRESSED
 }
 
 // ───────────────────────── Staff identity ─────────────────────────
@@ -199,6 +201,8 @@ model Customer {
   phone             String?
   role              CustomerRole @default(CUSTOMER)
   preferredLanguage String       @default("en") @map("preferred_language")
+  /// Set when personal data was erased (GDPR request or retention). Name/email/phone are placeholders then.
+  anonymisedAt      DateTime?    @map("anonymised_at") @db.Timestamptz
   createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz
   updatedAt         DateTime     @updatedAt @map("updated_at") @db.Timestamptz
 
@@ -432,7 +436,13 @@ model Booking {
   passengerPhone String?       @map("passenger_phone")
   flightNumber   String?       @map("flight_number")
   notes          String?
+  /// Who booked, as typed on THIS booking. The shared customer row is never overwritten by a
+  /// later guest checkout with the same email (audit M4); old bookings fall back to the customer row.
+  contactName    String?       @map("contact_name")
+  contactPhone   String?       @map("contact_phone")
   language       String        @default("en")
+  /// Set when personal data was removed (GDPR request or retention); amounts and dates are kept.
+  anonymisedAt   DateTime?     @map("anonymised_at") @db.Timestamptz
   // Price snapshot: rate changes never rewrite past bookings
   priceMinor     Int           @map("price_minor")
   currency       Currency
@@ -453,6 +463,7 @@ model Booking {
   @@index([status])
   @@index([pickupAt])
   @@index([customerId])
+  @@index([anonymisedAt, pickupAt])
   @@map("bookings")
 }
 

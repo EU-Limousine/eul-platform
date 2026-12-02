@@ -11,6 +11,7 @@ import { StatusBadge } from '@/shared/ui/status-badge';
 import { useBookingDetail } from './api';
 import { AssignDialog } from './assign-dialog';
 import { ASSIGNABLE } from './status-filters';
+import { mailtoAddress } from '@/shared/lib/format';
 
 export function BookingDetailPage({ bookingId }: { bookingId: string }) {
   const { t } = useTranslation();
@@ -111,7 +112,7 @@ function CustomerCard({ booking: b }: { booking: BookingDetailDto }) {
     <Card title={t('detail.customer')}>
       <dl>
         <Field label={t('detail.name')}>{b.customer.name}</Field>
-        <Field label={t('detail.email')}><a className="underline-offset-2 hover:underline" href={`mailto:${b.customer.email}`}>{b.customer.email}</a></Field>
+        <Field label={t('detail.email')}><a className="underline-offset-2 hover:underline" href={`mailto:${mailtoAddress(b.customer.email)}`}>{b.customer.email}</a></Field>
         <Field label={t('detail.phone')}>{b.customer.phone ?? '—'}</Field>
         {b.passengerName && <Field label={t('detail.passenger')}>{`${b.passengerName}${b.passengerPhone ? ` · ${b.passengerPhone}` : ''}`}</Field>}
         <Field label={t('detail.language')}>{b.language.toUpperCase()}</Field>

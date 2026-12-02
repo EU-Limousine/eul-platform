@@ -7,12 +7,13 @@ import {
   type LucideIcon,
   Radio,
   ScrollText,
+  ShieldCheck,
   Tag,
   UserCog,
   Users,
 } from 'lucide-react';
 
-type AppPath = '/' | '/bookings' | '/enquiries' | '/dispatch' | '/spares' | '/drivers' | '/vehicles' | '/pricing' | '/users' | '/audit';
+type AppPath = '/' | '/bookings' | '/enquiries' | '/dispatch' | '/spares' | '/drivers' | '/vehicles' | '/pricing' | '/users' | '/audit' | '/privacy';
 
 export interface NavItem {
   to: AppPath;
@@ -32,4 +33,5 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/pricing', labelKey: 'nav.pricing', icon: Tag, permission: 'pricing.read' },
   { to: '/users', labelKey: 'nav.users', icon: UserCog, permission: 'users.read' },
   { to: '/audit', labelKey: 'nav.audit', icon: ScrollText, permission: 'audit.read' },
+  { to: '/privacy', labelKey: 'nav.privacy', icon: ShieldCheck, permission: 'data.export' },
 ];

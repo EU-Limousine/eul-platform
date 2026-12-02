@@ -1,7 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import {
-  IsEmail,
   IsIn,
   IsOptional,
   IsString,
@@ -12,6 +11,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { CheckoutStatus, Currency } from '@eul/db';
+import { IsPublicEmail } from '../../common/safe-email';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 const PHONE = /^\+?[0-9 ()-]{6,20}$/;
@@ -20,7 +20,7 @@ const LANGUAGES = ['en', 'da', 'de', 'fr', 'es', 'it', 'rm'] as const;
 
 export class CheckoutCustomerDto {
   @ApiProperty() @Transform(trim) @IsString() @MinLength(1) @MaxLength(120) name!: string;
-  @ApiProperty() @Transform(trim) @IsEmail() @MaxLength(254) email!: string;
+  @ApiProperty() @Transform(trim) @IsPublicEmail() @MaxLength(254) email!: string;
   @ApiProperty({ example: '+45 12 34 56 78' }) @Transform(trim) @Matches(PHONE) phone!: string;
 }
 

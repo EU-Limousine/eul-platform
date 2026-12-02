@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { ChevronDown, LogOut, Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +24,7 @@ function initials(name: string): string {
 export function UserMenu() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const user = useAuthStore((s) => s.user);
   const { theme, toggle } = useTheme();
   if (!user) return null;
@@ -30,8 +32,12 @@ export function UserMenu() {
   const role = user.roles[0] ? t(`roles.${user.roles[0]}`, { defaultValue: user.roles[0] }) : '';
 
   async function onLogout() {
-    await logout();
-    await navigate({ to: '/login' });
+    try {
+      await logout();
+    } finally {
+      queryClient.clear(); // the next person on this PC must not see cached bookings (audit D3)
+      await navigate({ to: '/login' });
+    }
   }
 
   return (

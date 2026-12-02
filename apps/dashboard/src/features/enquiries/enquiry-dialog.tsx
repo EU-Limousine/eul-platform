@@ -10,6 +10,7 @@ import { Modal } from '@/shared/ui/modal';
 import { errorMessage } from '@/shared/ui/states';
 import { useUpdateEnquiry } from './api';
 import { EnquiryStatusBadge } from './enquiry-status-badge';
+import { mailtoAddress } from '@/shared/lib/format';
 
 interface Props {
   enquiry: EnquiryDto | undefined;
@@ -33,7 +34,7 @@ export function EnquiryDialog({ enquiry, onOpenChange, onSaved }: Props) {
   const subject = enquiry.bookingReference
     ? t('enquiries.replySubjectWithRef', { reference: enquiry.bookingReference })
     : t('enquiries.replySubject');
-  const mailto = `mailto:${enquiry.email}?subject=${encodeURIComponent(subject)}`;
+  const mailto = `mailto:${mailtoAddress(enquiry.email)}?subject=${encodeURIComponent(subject)}`;
 
   return (
     <Modal

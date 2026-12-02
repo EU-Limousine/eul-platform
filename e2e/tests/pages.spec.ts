@@ -126,6 +126,14 @@ test.describe('Website pages', () => {
     expect(text).toContain('Disallow: /rm/book');
   });
 
+  test('pages send security headers: no framing, a content security policy (audit W2)', async ({ request }) => {
+    const headers = (await request.get(`${URLS.website}/en`)).headers();
+    expect(headers['x-frame-options']).toBe('DENY');
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    expect(headers['content-security-policy']).toContain("object-src 'none'");
+  });
+
   test('llms.txt summarises the company and links the services', async ({ request }) => {
     const res = await request.get(`${URLS.website}/llms.txt`);
     expect(res.status()).toBe(200);

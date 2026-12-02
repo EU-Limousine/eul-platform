@@ -55,3 +55,11 @@ export function formatMoney(amountMinor: number, currency: string): string {
 export function formatDistance(meters: number): string {
   return `${(meters / 1000).toFixed(1)} km`;
 }
+
+/**
+ * An email address for a mailto: link. Encodes everything except "@", so characters like ? & =
+ * can never add hidden bcc/body parameters (audit D2).
+ */
+export function mailtoAddress(email: string): string {
+  return encodeURIComponent(email).replace(/%40/g, '@');
+}

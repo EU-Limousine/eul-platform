@@ -59,10 +59,10 @@ fi
 
 if has turnstile-secret; then ok "turnstile-secret has a value (kept)"; else
   echo "  Cloudflare Turnstile SECRET key. Leave EMPTY on staging (Cloudflare's test key is used,"
-  echo "  so automated tests are never stopped). Production needs a real key before launch."
+  echo "  so automated tests are never stopped). Production needs a real key: the test key is refused."
   T="$(ask 'Turnstile secret')"
   if [ -z "$T" ]; then
-    [ "$PRELAUNCH_MODE" = "true" ] || { echo "A real Turnstile secret is required when PRELAUNCH_MODE=false"; exit 1; }
+    [ "$EUL_ENV" = "staging" ] || { echo "Production needs a real Turnstile secret (the test key is refused)"; exit 1; }
     T="$TURNSTILE_TEST_SECRET"
   fi
   put turnstile-secret "$T"; unset T

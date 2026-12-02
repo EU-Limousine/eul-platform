@@ -2,8 +2,9 @@
 
 import { useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
+import { BookingBotCheck } from './bot-check';
 import { BookingStepper, STEPS, type Step } from './booking-stepper';
 import { selectedOption, useBookingDraft, type BookingDraft } from './draft';
 import { StepDetails } from './step-details';
@@ -26,6 +27,7 @@ function allowedStep(draft: BookingDraft, wanted: Step): Step {
  */
 export function BookingFlow() {
   const t = useTranslations('booking');
+  const locale = useLocale();
   const router = useRouter();
   const params = useSearchParams();
   const { draft, update } = useBookingDraft();
@@ -60,6 +62,7 @@ export function BookingFlow() {
           <StepPayment draft={draft} update={update} back={() => go('details')} restart={() => go('journey')} />
         )}
       </div>
+      <BookingBotCheck language={locale} />
     </div>
   );
 }
