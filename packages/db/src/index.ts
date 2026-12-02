@@ -2,6 +2,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from './generated/prisma/client.js';
 
 export * from './generated/prisma/client.js';
+export * from './privacy.js';
 
 /** One client per process. Pool size per instance comes from DB_POOL_MAX. */
 export function createPrismaClient(databaseUrl = process.env.DATABASE_URL): PrismaClient {

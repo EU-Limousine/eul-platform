@@ -279,7 +279,9 @@ export class CheckoutsService {
         return await this.prisma.db.$transaction(async (tx) => {
           const customer = await tx.customer.upsert({
             where: { email: checkout.customerEmail },
-            update: { name: checkout.customerName, phone: checkout.customerPhone ?? undefined },
+            // Never overwrite: anyone who knows an email could otherwise change that customer's
+            // name and phone (audit M4). What was typed for this booking is stored on the booking.
+            update: {},
             create: {
               email: checkout.customerEmail,
               name: checkout.customerName,
@@ -308,6 +310,8 @@ export class CheckoutsService {
               passengerPhone: checkout.passengerPhone,
               flightNumber: checkout.flightNumber,
               notes: checkout.notes,
+              contactName: checkout.customerName,
+              contactPhone: checkout.customerPhone,
               language: checkout.language,
               priceMinor: quote.amountMinor,
               currency: quote.currency,

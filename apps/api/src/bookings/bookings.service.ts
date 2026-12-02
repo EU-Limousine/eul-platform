@@ -27,7 +27,7 @@ function toListItem(b: ListRow): BookingListItemDto {
     dropoffAddress: b.dropoffAddress,
     categoryName: b.category.name,
     passengers: b.passengers,
-    customerName: b.customer.name,
+    customerName: b.contactName ?? b.customer.name, // what was typed on this booking (audit M4)
     priceMinor: b.priceMinor,
     currency: b.currency,
     driverName: b.assignment?.driver.user.name ?? null,
@@ -49,6 +49,7 @@ export class BookingsService {
         ? {
             OR: [
               { reference: { contains: q.search, mode: 'insensitive' } },
+              { contactName: { contains: q.search, mode: 'insensitive' } },
               { customer: { name: { contains: q.search, mode: 'insensitive' } } },
               { customer: { email: { contains: q.search, mode: 'insensitive' } } },
             ],
@@ -102,7 +103,12 @@ export class BookingsService {
 
     return {
       ...toListItem({ ...b, customer: { name: b.customer.name } }),
-      customer: { id: b.customer.id, name: b.customer.name, email: b.customer.email, phone: b.customer.phone },
+      customer: {
+        id: b.customer.id,
+        name: b.contactName ?? b.customer.name,
+        email: b.customer.email,
+        phone: b.contactPhone ?? b.customer.phone,
+      },
       passengerName: b.passengerName,
       passengerPhone: b.passengerPhone,
       flightNumber: b.flightNumber,

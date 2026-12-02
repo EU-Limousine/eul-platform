@@ -9,6 +9,7 @@ import { EnquiriesPage } from '@/features/enquiries/enquiries-page';
 import { validateEnquiriesSearch } from '@/features/enquiries/enquiries-search';
 import { OverviewPage } from '@/features/overview/overview-page';
 import { PricingPage } from '@/features/pricing/pricing-page';
+import { PrivacyPage } from '@/features/privacy/privacy-page';
 import { SparesPage } from '@/features/spares/spares-page';
 import { VehiclesPage } from '@/features/vehicles/vehicles-page';
 import { validateListSearch } from '@/shared/lib/list-search';
@@ -106,6 +107,7 @@ const routeTree = rootRoute.addChildren([
     vehiclesRoute,
     sparesRoute,
     createRoute({ getParentRoute: () => appRoute, path: '/pricing', component: PricingPage }),
+    createRoute({ getParentRoute: () => appRoute, path: '/privacy', component: PrivacyPage }),
     page('/dispatch', 'nav.dispatch'),
     page('/users', 'nav.users'),
     page('/audit', 'nav.audit'),

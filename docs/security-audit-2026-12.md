@@ -17,6 +17,7 @@ Status: ✅ fixed · 🟡 decision needed · ⏳ planned (batch) · ➖ accepted
 | D3 | Logout keeps cached data / silent re-login | ✅ | Query cache cleared on logout; a logged-out tab never refreshes silently. |
 | I11 | Staging e2e mails bounce at @example.com | ✅ | Suppressed by `MAIL_ALLOWLIST`. |
 | Low | docker-compose services on 0.0.0.0 | ✅ | Bound to 127.0.0.1. |
+| M4 | Guest checkout overwrites the customer's name/phone | ✅ | The customer row is never updated by a checkout; each booking stores the name and phone typed for it (`contact_name`, `contact_phone`). |
 | I4 | Release gate can be forged from a PR; 0 reviewers | 🟡 | Needs a second GitHub person to approve releases (CODEOWNERS on `.github/` + 1 review on `main`). Decide who. |
 | I5 | Untested merge result can ship | ➖ | Releases come from `develop` only; hotfixes are synced back automatically. "Require up to date" would block every release PR (main's merge commit is never in develop). |
 
@@ -24,8 +25,7 @@ Status: ✅ fixed · 🟡 decision needed · ⏳ planned (batch) · ➖ accepted
 
 H2 (server-side coordinates from place IDs + service area, L6), H3 (orphan payments, NEEDS_REVIEW, 5xx on unknown payment),
 H4 (one pending checkout per quote), M10 (reject late payments), W-F1 (clear stale quote on edit),
-M9 (only confirmed prices), I3 / M1 / M8 (Redis STANDARD_HA + persistence + TLS or an outbox; no double email),
-M4 (guest checkout must not overwrite customer data), F4 (translated API errors), L4, L9.
+M9 (only confirmed prices), I3 / M1 / M8 (Redis STANDARD_HA + persistence + TLS or an outbox; no double email), F4 (translated API errors), L4, L9.
 
 ## Batch 3: soon after
 
@@ -39,3 +39,14 @@ ESLint (lint is a no-op today), `npm audit fix` (non-breaking only, never `--for
 Prisma migration drift check and Docker build in CI, tests for auth / checkout / assignment, CLAUDE.md in the repo,
 pin GitHub Actions to SHAs, non-root nginx, slimmer API image, deployer `cloudsql.viewer` in production.
 F3 (legal pages untranslated) waits for the lawyer.
+
+## GDPR follow-up (same day)
+
+| Gap | Status | What changed |
+|---|---|---|
+| No export / erasure of personal data (Art. 15, 17, 20) | ✅ | Dashboard **Privacy requests** screen + `POST /privacy/export` (`data.export`) and `POST /privacy/erase` (`customers.erase`, Admin / Super Admin). Erasure anonymises; bookkeeping fields stay. Audited without personal data. |
+| No retention policy; audit log keeps copies | ✅ | Nightly retention job in the worker (periods in env, decision D-26). Erasure scrubs the customer's email and phone from audit before/after. |
+| Customer data changeable by anyone knowing the email (M4) | ✅ | See M4 above. |
+| Privacy policy and terms only in English (F3) | 🟡 | Lawyer: final texts in Danish (and the other languages). |
+| DPAs, Art. 30 record, breach procedure | 🟡 | Management: checklist and draft record in `docs/gdpr.md`. |
+| PCI-DSS | ➖ | Not in scope until D-01; the provider's hosted checkout keeps card data off our servers. |

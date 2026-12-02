@@ -9,3 +9,6 @@ export interface EmailJob {
   template: string; // e.g. "booking-received", "booking-confirmed"
   bookingId?: string;
 }
+
+/** Housekeeping jobs scheduled by the worker itself (GDPR retention). Not used by the API. */
+export const QUEUE_MAINTENANCE = 'maintenance';
