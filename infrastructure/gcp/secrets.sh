@@ -51,6 +51,14 @@ if has smtp-pass; then ok "smtp-pass has a value (kept)"; else
   put smtp-pass "$(ask 'SMTP password')"
 fi
 
+if [ "$PAYMENT_PROVIDER" = "frisbii" ]; then
+  if has frisbii-api-key; then ok "frisbii-api-key has a value (kept; add a new version to replace it)"; else
+    echo "  Flatpay Online / Frisbii PRIVATE API key for ${EUL_ENV} (priv_…; the TEST key for staging, LIVE for production)."
+    put frisbii-api-key "$(ask 'Frisbii private API key')"
+  fi
+  echo "  Next: bash infrastructure/gcp/frisbii-setup.sh (webhook URL + webhook secret)"
+fi
+
 if has google-maps-server-key; then ok "google-maps-server-key has a value (kept)"; else
   echo "  Google Maps SERVER key of THIS project (APIs & Services → Credentials;"
   echo "  restrict it to Places API (New) + Routes API)."

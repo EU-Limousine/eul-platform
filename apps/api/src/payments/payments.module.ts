@@ -1,10 +1,11 @@
-import { Global, Module } from '@nestjs/common';
+import { Global, Logger, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Env } from '../config/env';
 import { PAYMENT_PROVIDER, type PaymentProvider } from './payment-provider';
 import { FakePaymentProvider } from './providers/fake.provider';
+import { FrisbiiProvider } from './providers/frisbii.provider';
 
-/** Picks the provider named in PAYMENT_PROVIDER. Real providers are added here once D-01 is decided. */
+/** Picks the provider named in PAYMENT_PROVIDER: `frisbii` (Flatpay Online, D-01) or `fake` (dev, tests, pre-launch staging). */
 @Global()
 @Module({
   providers: [
@@ -19,7 +20,15 @@ import { FakePaymentProvider } from './providers/fake.provider';
             config.get('API_PUBLIC_URL', { infer: true }),
           );
         }
-        // TODO(decision D-01): add the real provider adapter (CLAUDE.md §4.10 checklist).
+        if (name === 'frisbii') {
+          const logger = new Logger('Frisbii');
+          return new FrisbiiProvider({
+            apiKey: config.get('FRISBII_API_KEY', { infer: true }),
+            webhookSecret: config.get('FRISBII_WEBHOOK_SECRET', { infer: true }),
+            apiPublicUrl: config.get('API_PUBLIC_URL', { infer: true }),
+            warn: (message) => logger.warn(message),
+          });
+        }
         throw new Error(`Unknown PAYMENT_PROVIDER "${name}"`);
       },
     },

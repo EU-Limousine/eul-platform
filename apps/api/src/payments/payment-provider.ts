@@ -1,6 +1,6 @@
 /**
- * The only payment contract the platform knows (CLAUDE.md §4.10). Provider is D-01 (open).
- * Adding the real provider = one new file in ./providers implementing this + config.
+ * The only payment contract the platform knows (CLAUDE.md §4.10). Provider: Flatpay Online, which runs
+ * on Frisbii (D-01, December 2026). A provider = one file in ./providers implementing this + config.
  * Nothing outside payments/ ever sees a provider's own types or statuses.
  */
 export interface Money {
@@ -27,6 +27,8 @@ export interface CreatePaymentInput {
   customerPhone?: string;
   returnUrl: string;
   idempotencyKey: string;
+  /** Website language of the customer (en, da, de, fr, es, it, rm), for the provider's payment page. */
+  language?: string;
 }
 
 export interface PaymentProvider {
@@ -39,8 +41,11 @@ export interface PaymentProvider {
     reason: string;
     idempotencyKey: string;
   }): Promise<{ providerRefundId: string; status: 'PENDING' | 'SUCCEEDED' | 'FAILED' }>;
-  /** Throws if the signature is invalid. */
-  parseWebhook(rawBody: Buffer, headers: Record<string, string>): ProviderEvent;
+  /**
+   * Turns a provider callback into a verified event. Throws InvalidWebhookSignatureError if it cannot be
+   * trusted (bad signature, or the provider's API does not confirm it). May call the provider (async).
+   */
+  parseWebhook(rawBody: Buffer, headers: Record<string, string>): ProviderEvent | Promise<ProviderEvent>;
 }
 
 /** Nest injection token for the active provider. */

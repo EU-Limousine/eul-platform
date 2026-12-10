@@ -54,7 +54,7 @@ These are not code; the audit could not check them. Keep signed copies in the co
    | Google Maps Platform | addresses typed in the booking form (Places, Routes) | Part of the Google Cloud / Maps terms; confirm in the console |
    | Hostinger | staff mailboxes; transactional email if Hostinger SMTP is chosen (D-20) | Request / accept Hostinger's DPA |
    | Cloudflare | DNS and Turnstile (IP address, browser signals) | Cloudflare's DPA, accepted in the dashboard |
-   | Payment provider (D-01: Stripe / AltaPay / …) | name, email, payment | Part of the merchant agreement; check it names the DPA |
+   | Flatpay (payment provider, D-01), with its platform partner Frisbii | name, email, phone, amount; card / MobilePay data only on Frisbii's payment page | Part of the Flatpay agreement; ask for their DPA covering Frisbii, and the sub-processor list |
    | GitHub | source code only (no customer data) | Not needed for customer data |
    | Sentry (when added) | error reports, scrubbed | Their DPA, before enabling |
 2. **Record of processing activities (Art. 30)**: template in section 5.

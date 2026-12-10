@@ -66,4 +66,7 @@ jobs:
           docker push "$IMAGE_BASE/dashboard:$TAG"
 
       - name: Migrate and deploy
+        env:
+          # fake or frisbii, per GitHub environment (Settings → Environments → Variables). Empty = config.sh default.
+          PAYMENT_PROVIDER: ${{ vars.PAYMENT_PROVIDER }}
         run: bash infrastructure/gcp/deploy.sh "$TAG" ${{ inputs.seed && '--seed' || '' }}

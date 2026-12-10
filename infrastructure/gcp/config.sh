@@ -30,11 +30,15 @@ case "$EUL_ENV" in
   *) echo "EUL_ENV must be staging or production (got '$EUL_ENV')"; exit 1 ;;
 esac
 
-# Pre-launch: until a payment provider is chosen (D-01) staging runs the fake payment page.
-# Production refuses fake payments and pre-launch mode (deploy.sh and the API both check),
-# so set PAYMENT_PROVIDER to the real provider here when it is integrated.
-export PRELAUNCH_MODE="${PRELAUNCH_MODE:-true}"
-export PAYMENT_PROVIDER="${PAYMENT_PROVIDER:-fake}"
+# Payments (D-01: Flatpay Online, which runs on Frisbii). PAYMENT_PROVIDER comes from the GitHub
+# environment's Variables (deploy-env.yml) or the shell. Keys are Secret Manager secrets:
+# frisbii-api-key (secrets.sh) and frisbii-webhook-secret (frisbii-setup.sh).
+#   staging:    fake (test payment page) or frisbii with Flatpay's TEST key
+#   production: frisbii with the LIVE key. Production refuses fake payments and pre-launch mode.
+case "$EUL_ENV" in
+  production) export PRELAUNCH_MODE="${PRELAUNCH_MODE:-false}"; export PAYMENT_PROVIDER="${PAYMENT_PROVIDER:-frisbii}" ;;
+  *)          export PRELAUNCH_MODE="${PRELAUNCH_MODE:-true}";  export PAYMENT_PROVIDER="${PAYMENT_PROVIDER:-fake}" ;;
+esac
 
 # Staging sends system emails only to these recipients (comma-separated addresses or @domains).
 # Anything else is logged as SUPPRESSED, so the public test site can never be used to send

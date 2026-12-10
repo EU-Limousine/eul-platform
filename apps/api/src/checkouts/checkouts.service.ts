@@ -95,6 +95,7 @@ export class CheckoutsService {
       customerPhone: checkout.customerPhone ?? undefined,
       returnUrl,
       idempotencyKey: checkout.id,
+      language: checkout.language,
     });
 
     await this.prisma.db.checkoutSession.update({
@@ -134,6 +135,17 @@ export class CheckoutsService {
     }
   }
 
+  /** Where to send a customer back to after the provider's payment page (never taken from the request). */
+  async returnUrlFor(checkoutId: string): Promise<string> {
+    const website = this.config.get('WEBSITE_URL', { infer: true });
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const checkout = uuid.test(checkoutId)
+      ? await this.prisma.db.checkoutSession.findUnique({ where: { id: checkoutId }, select: { id: true, language: true } })
+      : null;
+    if (!checkout) return `${website}/en`;
+    return `${website}/${checkout.language}/book/confirmation?checkout=${checkout.id}`;
+  }
+
   // ───────── Return page polls this until the booking reference exists ─────────
 
   async status(checkoutId: string): Promise<CheckoutStatusDto> {
@@ -165,7 +177,7 @@ export class CheckoutsService {
 
     let event: ProviderEvent;
     try {
-      event = this.provider.parseWebhook(rawBody, headers);
+      event = await this.provider.parseWebhook(rawBody, headers);
     } catch (error) {
       if (error instanceof InvalidWebhookSignatureError) {
         throw new BadRequestException({ code: 'WEBHOOK_INVALID', message: 'Invalid webhook.' });

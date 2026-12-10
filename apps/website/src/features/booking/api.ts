@@ -16,10 +16,10 @@ import { botToken } from './bot-check';
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080').replace(/\/$/, '');
 
 /**
- * Where the payment step may send the customer (audit W3): the API itself (test payment page)
- * or a known payment provider. Add the provider's hosted-checkout host when one is integrated (D-01).
+ * Where the payment step may send the customer (audit W3): the API itself (test payment page on
+ * staging) or Frisbii's hosted payment page (Flatpay Online, D-01).
  */
-const PAYMENT_HOSTS = ['checkout.stripe.com'];
+const PAYMENT_HOSTS = ['checkout.frisbii.com', 'checkout.reepay.com'];
 export function isAllowedPaymentUrl(url: string): boolean {
   try {
     const u = new URL(url);

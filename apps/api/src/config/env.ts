@@ -26,6 +26,10 @@ export interface Env {
   PRELAUNCH_MODE: boolean;
   /** Signs fake-provider webhooks. Dev/test only. */
   FAKE_PAYMENT_SECRET: string;
+  /** Flatpay Online / Frisbii private API key (`priv_…`), Secret Manager `frisbii-api-key`. PAYMENT_PROVIDER=frisbii. */
+  FRISBII_API_KEY: string;
+  /** Frisbii webhook secret, Secret Manager `frisbii-webhook-secret`. Required in production. */
+  FRISBII_WEBHOOK_SECRET: string;
   TURNSTILE_SECRET: string;
   /** Server-side key for the Google Routes API. Empty = straight-line estimate (dev only). */
   GOOGLE_MAPS_SERVER_KEY: string;
@@ -75,6 +79,13 @@ export function validateEnv(raw: Record<string, unknown>): Env {
 
   const paymentProvider = str(raw, 'PAYMENT_PROVIDER', 'fake');
   if ((strict || live) && paymentProvider === 'fake') throw new Error('FakePaymentProvider is not allowed in production (D-01)');
+  if (!['fake', 'frisbii'].includes(paymentProvider)) throw new Error('PAYMENT_PROVIDER must be fake or frisbii');
+  const frisbiiApiKey = str(raw, 'FRISBII_API_KEY', '');
+  const frisbiiWebhookSecret = str(raw, 'FRISBII_WEBHOOK_SECRET', '');
+  if (paymentProvider === 'frisbii') {
+    if (!/^priv_\S+$/.test(frisbiiApiKey)) throw new Error('PAYMENT_PROVIDER=frisbii needs FRISBII_API_KEY (the private key, priv_…)');
+    if (live && !frisbiiWebhookSecret) throw new Error('Production needs FRISBII_WEBHOOK_SECRET so webhook signatures are checked');
+  }
   const fakeSecret = str(raw, 'FAKE_PAYMENT_SECRET', 'dev-only-fake-payment-secret');
   if (prod && paymentProvider === 'fake' && fakeSecret === 'dev-only-fake-payment-secret') {
     throw new Error('Set FAKE_PAYMENT_SECRET (from Secret Manager) when using the fake provider in production');
@@ -107,6 +118,8 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     PAYMENT_PROVIDER: paymentProvider,
     PRELAUNCH_MODE: prelaunch,
     FAKE_PAYMENT_SECRET: fakeSecret,
+    FRISBII_API_KEY: frisbiiApiKey,
+    FRISBII_WEBHOOK_SECRET: frisbiiWebhookSecret,
     TURNSTILE_SECRET: turnstileSecret,
     GOOGLE_MAPS_SERVER_KEY: mapsKey,
     DEFAULT_CURRENCY: currency,
