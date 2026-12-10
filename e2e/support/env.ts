@@ -31,7 +31,12 @@ function readDotEnv(): Record<string, string> {
   const values: Record<string, string> = {};
   for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
     const match = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/.exec(line);
-    if (match?.[1]) values[match[1]] = (match[2] ?? '').replace(/^["']|["']$/g, '');
+    if (!match?.[1]) continue;
+    const raw = (match[2] ?? '').trim();
+    // Same rules as dotenv (used by the seed): quoted values are taken whole, in an unquoted value
+    // everything from "#" on is a comment. Otherwise a password with "#" differs between seed and tests.
+    const quoted = /^(["'`])(.*)\1$/.exec(raw);
+    values[match[1]] = quoted ? (quoted[2] ?? '') : (raw.split('#')[0] ?? '').trim();
   }
   return values;
 }

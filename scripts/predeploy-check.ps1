@@ -47,7 +47,10 @@ if ($alreadyUp) {
   Write-Host 'All apps are already running; using them.'
 } else {
   Write-Host 'Starting "npx turbo run dev" in a new window (leave it open)...'
-  $devProcess = Start-Process pwsh -PassThru -ArgumentList '-NoExit', '-Command', "Set-Location '$PWD'; npx turbo run dev"
+  # Hand the new window this window's Node folder: with Windows Terminal as the default console the new
+  # window does not inherit our PATH, so 'npx' would be missing there (fresh nvm installs).
+  $nodeDir = Split-Path (Get-Command node).Source
+  $devProcess = Start-Process pwsh -PassThru -ArgumentList '-NoExit', '-Command', "`$env:Path = '$nodeDir;' + `$env:Path; Set-Location '$PWD'; npx turbo run dev"
 }
 $results['2. Start apps'] = 'OK'
 
