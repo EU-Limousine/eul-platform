@@ -11,7 +11,8 @@ Temporary stock photos (Unsplash licence, free for commercial use, no attributio
 | service-events-weddings.jpg | Daniel Salgado, Unsplash |
 | service-tours.jpg | Arya Winarto, Unsplash |
 | business-hero.jpg | Oliur, Unsplash |
-| about-hero.jpg | Razvan Mirel, Unsplash |
+| about-hero.jpg | Filip Andrejevic, Unsplash |
+| hero-home.jpg | Razvan Mirel, Unsplash |
 | fleet-electric.jpg | Supplied by management (Fleet-Cars.zip, Mercedes EQS screenshot). Low resolution; confirm we may use it. |
 
 Still missing (placeholder shown): service-group-transport, fleet-business, fleet-first, fleet-premium-electric-van, fleet-premium-minivan, fleet-group-shuttle, fleet-luxury-coach, about-chauffeur.
