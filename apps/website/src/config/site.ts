@@ -15,16 +15,16 @@ export const HOME_VARIANT: HomeVariant = fromEnv === 'noir' || fromEnv === 'clas
  */
 export const COMPANY = {
   name: 'EU Limousine',
-  phone: '', // e.g. '+45 12 34 56 78'
-  email: '', // e.g. 'bookings@eulimousine.com'
+  phone: '+45 60 200 114',
+  email: 'info@eulimousine.com', // e.g. 'bookings@eulimousine.com'
   address: '', // e.g. 'Street 1, 1000 København, Denmark'
   mapsUrl: '', // Google Maps link for "Get directions"
   social: {
-    facebook: '',
-    instagram: '',
-    linkedin: '',
-    youtube: '',
-    x: '',
+    facebook: 'https://www.facebook.com/eulimousine',
+    instagram: 'https://www.instagram.com/eulimousine',
+    linkedin: 'https://www.linkedin.com/company/eulimousine',
+    youtube: 'https://www.youtube.com/channel/eulimousine',
+    x: 'https://www.x.com/eulimousine',
   },
 };
 
