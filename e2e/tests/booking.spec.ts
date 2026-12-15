@@ -68,7 +68,16 @@ test.describe('Booking flow', () => {
     const field = page.locator('#passengers');
     await page.getByRole('button', { name: 'More passengers' }).click();
     await expect(field).toHaveValue('2');
-    // Delete the 2 and type 1: must be 1, not 11.
+    // Click the field and type 1: the 2 is replaced, never 21 or 12.
+    await field.click();
+    await field.pressSequentially('1');
+    await expect(field).toHaveValue('1');
+    // Clear it completely and type 3: an empty field is allowed while typing.
+    await field.press('End');
+    await field.press('Backspace');
+    await expect(field).toHaveValue('');
+    await field.pressSequentially('3');
+    await expect(field).toHaveValue('3');
     await field.press('Backspace');
     await field.pressSequentially('1');
     await expect(field).toHaveValue('1');

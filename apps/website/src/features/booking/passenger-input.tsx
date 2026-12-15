@@ -65,6 +65,10 @@ export function PassengerInput({
           const n = Number(digits);
           if (digits && n >= MIN_PASSENGERS) onChange(clamp(n));
         }}
+        // Select the number on focus and on click (a click would otherwise drop the caret in the
+        // middle), so typing replaces it: deleting "2" and typing "1" can never give "12" or "21".
+        onFocus={(e) => e.currentTarget.select()}
+        onClick={(e) => e.currentTarget.select()}
         onBlur={() => setText(String(value))}
         className={`w-full min-w-0 bg-transparent text-center tabular-nums outline-none ${dark ? 'py-2.5 text-sm' : 'py-3 text-base'}`}
       />
