@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "EU Limousine — Premium chauffeur service in Copenhagen",
-    "description": "Chauffeur service in Copenhagen and Copenhagen Airport (CPH).",
+    "description": "Premium chauffeur service in Copenhagen: airport transfers to and from CPH, business travel, chauffeur by the hour and events. See your price and book online.",
     "loading": "Loading"
   },
   "header": {
@@ -282,9 +282,10 @@
         "title": "Copenhagen and the airport",
         "text": "We drive in Copenhagen and to and from Copenhagen Airport. City-to-city rides start or end here.",
         "link": "Where we drive",
-        "mapLabel": "Map showing Copenhagen and Copenhagen Airport",
+        "mapLabel": "Map of Copenhagen, Amager and Copenhagen Airport (CPH) with the route between the city and the airport",
         "city": "Copenhagen",
-        "airport": "Kastrup"
+        "airport": "Kastrup",
+        "sweden": "Sweden"
       },
       "faq": {
         "title": "Questions before you book",
@@ -331,7 +332,15 @@
         "noVehicles": "No vehicle class is available for this number of passengers in this currency. Try another currency or contact us.",
         "generic": "We could not get prices. Please try again."
       },
-      "currency": "Currency"
+      "currency": "Currency",
+      "fewer": "Fewer passengers",
+      "more": "More passengers",
+      "popular": {
+        "title": "Popular places",
+        "airport": "Copenhagen Airport (CPH)",
+        "station": "Copenhagen Central Station",
+        "nyhavn": "Nyhavn"
+      }
     },
     "vehicle": {
       "title": "Choose your vehicle",
@@ -1075,6 +1084,27 @@
         {
           "q": "Can we add our own reference?",
           "a": "Yes, write it in the notes for the chauffeur when you book."
+        }
+      ],
+      "bookCta": "Book a ride",
+      "heroPoints": [
+        "Price shown before you pay",
+        "Booking reference by email",
+        "Chauffeur details once assigned"
+      ],
+      "hotelsBook": "Book for a guest",
+      "hotelsPoints": [
+        {
+          "title": "Book for your guest",
+          "text": "Enter the guest's name and phone when you book. The confirmation goes to your email."
+        },
+        {
+          "title": "From your door or CPH",
+          "text": "We pick guests up at your hotel or at Copenhagen Airport."
+        },
+        {
+          "title": "Regular guest transport",
+          "text": "Tell us what you need in the form below and our team replies by email."
         }
       ]
     },

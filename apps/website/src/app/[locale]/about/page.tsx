@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from '@/components/site-photo';
+import SitePhoto from '@/components/site-photo';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CtaBand, PageHero, PointList, Section } from '@/components/page/blocks';
 import { Reveal } from '@/components/motion/reveal';
@@ -32,13 +32,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main>
-      <PageHero title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
+      <PageHero title={t('title')} text={t('text')} image="/images/site/hero-about.jpg" crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
 
       <section className="bg-site-surface pt-16 lg:pt-24">
         <Container>
           <Reveal>
             <div className="rv-clip relative aspect-[21/9] overflow-hidden rounded-sm bg-site-dark">
-              <Image src="/images/site/about-hero.jpg" alt="" fill sizes="100vw" className="object-cover" />
+              <SitePhoto src="/images/site/about-hero.jpg" alt="" fill sizes="100vw" className="object-cover" />
             </div>
           </Reveal>
         </Container>
@@ -48,7 +48,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <Container className="grid items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <Reveal>
             <div className="rv-clip relative aspect-[4/5] overflow-hidden rounded-sm bg-site-dark">
-              <Image src="/images/site/about-chauffeur.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              <SitePhoto src="/images/site/about-chauffeur.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </div>
           </Reveal>
           <Reveal>

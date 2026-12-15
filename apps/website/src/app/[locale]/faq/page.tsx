@@ -25,6 +25,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         eyebrow={t('eyebrow')}
         title={t('title')}
         text={t('text')}
+        image="/images/site/hero-faq.jpg"
         crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}
       />
       <Section>

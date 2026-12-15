@@ -5,6 +5,7 @@ import { ArrowRight, CalendarDays, Clock, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { saveDraft, type Place } from '@/features/booking/draft';
 import { copenhagenToday } from '@/features/booking/format';
+import { PassengerInput } from '@/features/booking/passenger-input';
 import { PlaceInput } from '@/features/booking/place-input';
 import { useRouter } from '@/i18n/navigation';
 
@@ -72,7 +73,7 @@ export function QuickBooking({ variant, modes = ['oneWay'] }: { variant: 'bar' |
         </div>
       )}
 
-      <div className={card ? 'space-y-3' : 'grid gap-3 md:grid-cols-2 lg:grid-cols-[1.4fr_1.4fr_1fr_0.8fr_0.7fr_auto] lg:items-end'}>
+      <div className={card ? 'space-y-3' : 'grid gap-3 md:grid-cols-2 lg:grid-cols-[1.4fr_1.4fr_1fr_0.8fr_0.9fr_auto] lg:items-end'}>
         <PlaceInput id={`${variant}-pickup`} label={t('pickup')} value={pickup} onChange={setPickup} tone="dark" />
         <PlaceInput id={`${variant}-dropoff`} label={t('dropoff')} value={dropoff} onChange={setDropoff} tone="dark" />
 
@@ -98,16 +99,7 @@ export function QuickBooking({ variant, modes = ['oneWay'] }: { variant: 'bar' |
             <Users size={13} aria-hidden className="mr-1 inline text-site-gold" />
             {t('passengers')}
           </label>
-          <input
-            id={`${variant}-passengers`}
-            type="number"
-            min={1}
-            max={60}
-            inputMode="numeric"
-            value={passengers}
-            onChange={(e) => setPassengers(Math.max(1, Number(e.target.value) || 1))}
-            className={dark}
-          />
+          <PassengerInput id={`${variant}-passengers`} value={passengers} onChange={setPassengers} tone="dark" />
         </div>
 
         <button

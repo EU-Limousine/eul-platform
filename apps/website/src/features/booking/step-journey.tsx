@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { BookingApiError, getQuote } from './api';
 import { CURRENCIES, defaultCurrency, type BookingDraft } from './draft';
 import { copenhagenToUtcIso, copenhagenToday } from './format';
+import { PassengerInput } from './passenger-input';
 import { PlaceInput } from './place-input';
 import { Alert, Field, PrimaryButton, fieldClass } from './ui';
 import { quoteRequest } from './use-price';
@@ -115,17 +116,9 @@ export function StepJourney({
       </div>
 
       <Field id="passengers" label={t('passengers')} error={errors.passengers}>
-        <input
-          id="passengers"
-          type="number"
-          inputMode="numeric"
-          min={1}
-          max={60}
-          value={draft.passengers}
-          aria-invalid={!!errors.passengers}
-          onChange={(e) => update({ passengers: Number(e.target.value) })}
-          className={`${fieldClass} max-w-[120px]`}
-        />
+        <div className="max-w-[160px]">
+          <PassengerInput id="passengers" value={draft.passengers} onChange={(passengers) => update({ passengers })} invalid={!!errors.passengers} describedBy={errors.passengers ? 'passengers-error' : undefined} />
+        </div>
       </Field>
 
       <fieldset>

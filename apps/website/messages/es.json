@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "EU Limousine — Servicio de chófer premium en Copenhague",
-    "description": "Servicio de chófer en Copenhague y en el aeropuerto de Copenhague (CPH).",
+    "description": "Servicio de chófer premium en Copenhague: traslados al y desde el aeropuerto CPH, viajes de negocios, chófer por horas y eventos. Consulte su precio y reserve en línea.",
     "loading": "Cargando"
   },
   "header": {
@@ -282,9 +282,10 @@
         "title": "Copenhague y el aeropuerto",
         "text": "Circulamos por Copenhague y desde y hacia el aeropuerto de Copenhague. Los trayectos entre ciudades empiezan o terminan aquí.",
         "link": "Dónde operamos",
-        "mapLabel": "Mapa de Copenhague y del aeropuerto de Copenhague",
+        "mapLabel": "Mapa de Copenhague, Amager y el aeropuerto de Copenhague (CPH) con la ruta entre la ciudad y el aeropuerto",
         "city": "Copenhague",
-        "airport": "Kastrup"
+        "airport": "Kastrup",
+        "sweden": "Suecia"
       },
       "faq": {
         "title": "Preguntas antes de reservar",
@@ -331,7 +332,15 @@
         "noVehicles": "No hay ninguna categoría de vehículo disponible para este número de pasajeros en esta moneda. Pruebe con otra moneda o contáctenos.",
         "generic": "No hemos podido obtener los precios. Inténtelo de nuevo."
       },
-      "currency": "Moneda"
+      "currency": "Moneda",
+      "fewer": "Menos pasajeros",
+      "more": "Más pasajeros",
+      "popular": {
+        "title": "Lugares populares",
+        "airport": "Aeropuerto de Copenhague (CPH)",
+        "station": "Estación Central de Copenhague",
+        "nyhavn": "Nyhavn"
+      }
     },
     "vehicle": {
       "title": "Elija su vehículo",
@@ -838,6 +847,27 @@
         {
           "q": "¿Podemos añadir nuestra propia referencia?",
           "a": "Sí, escríbala en las notas para el chófer al reservar."
+        }
+      ],
+      "bookCta": "Reservar un trayecto",
+      "heroPoints": [
+        "Precio visible antes de pagar",
+        "Referencia de reserva por correo",
+        "Datos del chófer en cuanto se asigna"
+      ],
+      "hotelsBook": "Reservar para un huésped",
+      "hotelsPoints": [
+        {
+          "title": "Reserve para su huésped",
+          "text": "Indique el nombre y el teléfono del huésped al reservar. La confirmación llega a su correo."
+        },
+        {
+          "title": "Desde su puerta o CPH",
+          "text": "Recogemos a los huéspedes en su hotel o en el aeropuerto de Copenhague."
+        },
+        {
+          "title": "Traslados regulares de huéspedes",
+          "text": "Cuéntenos lo que necesita en el formulario de abajo y nuestro equipo responde por correo."
         }
       ]
     },

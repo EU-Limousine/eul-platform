@@ -29,7 +29,7 @@ export default async function FleetPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main>
-      <PageHero title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}>
+      <PageHero title={t('title')} text={t('text')} image="/images/site/hero-fleet.jpg" imagePosition="65% center" crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}>
         <GoldLink href="/book">{common('getPrice')}</GoldLink>
       </PageHero>
 

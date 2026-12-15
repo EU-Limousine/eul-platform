@@ -7,6 +7,9 @@ export const SITE_URL = (process.env.SITE_URL ?? 'https://eulimousine.com').repl
 export const IS_PUBLIC_SITE = SITE_URL === 'https://eulimousine.com';
 
 /** `/en` + path, e.g. path '/fleet' → '/en/fleet'; path '' → '/en'. */
+/** Shown when a link is shared and the page has no photo of its own (1200 × 630). */
+export const DEFAULT_SHARE_IMAGE = '/images/site/og-default.jpg';
+
 export const localePath = (locale: string, path: string) => `/${locale}${path}`;
 
 /**
@@ -29,6 +32,7 @@ export function pageMetadata({
   image?: string;
 }): Metadata {
   const languages = Object.fromEntries(routing.locales.map((l) => [l, `${SITE_URL}${localePath(l, path)}`]));
+  const shareImage = image ?? DEFAULT_SHARE_IMAGE;
   return {
     title,
     description,
@@ -40,8 +44,9 @@ export function pageMetadata({
       siteName: 'EU Limousine',
       locale,
       type: 'website',
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [{ url: shareImage }],
     },
+    twitter: { card: 'summary_large_image', title, description, images: [shareImage] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

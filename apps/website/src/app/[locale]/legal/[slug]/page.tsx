@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLegalPage(slug)) return {};
   const t = await getTranslations({ locale, namespace: 'legal' });
   // Drafts stay out of search engines. TODO(go-live): remove `robots` once the texts are final.
-  return { title: t(`titles.${slug}`), robots: { index: false, follow: true } };
+  return { title: `${t(`titles.${slug}`)} | EU Limousine`, robots: { index: false, follow: true } };
 }
 
 export default async function LegalPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

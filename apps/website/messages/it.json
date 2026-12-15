@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "EU Limousine — Servizio di autista premium a Copenaghen",
-    "description": "Servizio di autista a Copenaghen e all'aeroporto di Copenaghen (CPH).",
+    "description": "Servizio di autista premium a Copenaghen: transfer da e per l'aeroporto CPH, viaggi d'affari, autista a ore ed eventi. Vedi il prezzo e prenota online.",
     "loading": "Caricamento"
   },
   "header": {
@@ -282,9 +282,10 @@
         "title": "Copenaghen e l'aeroporto",
         "text": "Operiamo a Copenaghen e da e per l'aeroporto di Copenaghen. I viaggi tra città partono o arrivano qui.",
         "link": "Dove operiamo",
-        "mapLabel": "Mappa di Copenaghen e dell'aeroporto di Copenaghen",
+        "mapLabel": "Mappa di Copenaghen, Amager e dell'aeroporto di Copenaghen (CPH) con il percorso tra la città e l'aeroporto",
         "city": "Copenaghen",
-        "airport": "Kastrup"
+        "airport": "Kastrup",
+        "sweden": "Svezia"
       },
       "faq": {
         "title": "Domande prima di prenotare",
@@ -331,7 +332,15 @@
         "noVehicles": "Nessuna categoria di veicolo è disponibile per questo numero di passeggeri in questa valuta. Provi un'altra valuta o ci contatti.",
         "generic": "Non siamo riusciti a ottenere i prezzi. Riprovi."
       },
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "fewer": "Meno passeggeri",
+      "more": "Più passeggeri",
+      "popular": {
+        "title": "Luoghi popolari",
+        "airport": "Aeroporto di Copenaghen (CPH)",
+        "station": "Stazione Centrale di Copenaghen",
+        "nyhavn": "Nyhavn"
+      }
     },
     "vehicle": {
       "title": "Scelga il Suo veicolo",
@@ -838,6 +847,27 @@
         {
           "q": "Possiamo aggiungere un nostro riferimento?",
           "a": "Sì, lo scriva nelle note per l'autista al momento della prenotazione."
+        }
+      ],
+      "bookCta": "Prenota una corsa",
+      "heroPoints": [
+        "Prezzo visibile prima di pagare",
+        "Codice di prenotazione via e-mail",
+        "Dati dell'autista appena assegnato"
+      ],
+      "hotelsBook": "Prenota per un ospite",
+      "hotelsPoints": [
+        {
+          "title": "Prenota per il tuo ospite",
+          "text": "Inserisci nome e telefono dell'ospite quando prenoti. La conferma arriva alla tua e-mail."
+        },
+        {
+          "title": "Dalla tua porta o da CPH",
+          "text": "Prendiamo gli ospiti in hotel o all'aeroporto di Copenaghen."
+        },
+        {
+          "title": "Trasporto ospiti regolare",
+          "text": "Descrivi le tue esigenze nel modulo qui sotto e il nostro team risponde via e-mail."
         }
       ]
     },

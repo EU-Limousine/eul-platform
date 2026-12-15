@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "EU Limousine — Servetsch da schofför premium a Copenhagen",
-    "description": "Servetsch da schofför a Copenhagen ed a l'eroport da Copenhagen (CPH).",
+    "description": "Servetsch da chauffeur premium a Copenhagen: transfers da e tar l'aeroport CPH, viadis da fatschenta, chauffeur per ura ed occurrenzas. Vesair Voss pretsch e reservar online.",
     "loading": "Vegn chargià"
   },
   "header": {
@@ -282,9 +282,10 @@
         "title": "Copenhagen e l'eroport",
         "text": "Nus manain a Copenhagen e da e fin a l'eroport da Copenhagen. Viadis tranter citads cumenzan u finan qua.",
         "link": "Nua che nus manain",
-        "mapLabel": "Charta da Copenhagen e da l'eroport da Copenhagen",
+        "mapLabel": "Charta da Copenhagen, Amager e da l'aeroport da Copenhagen (CPH) cun la ruta tranter la citad e l'aeroport",
         "city": "Copenhagen",
-        "airport": "Kastrup"
+        "airport": "Kastrup",
+        "sweden": "Svezia"
       },
       "faq": {
         "title": "Dumondas avant la reservaziun",
@@ -331,7 +332,15 @@
         "noVehicles": "Per quest dumber da passagiers n'è nagina classa da vehichels disponibla en questa valuta. Empruvai in'autra valuta u contactai nus.",
         "generic": "Nus n'avain betg pudì survegnir ils pretschs. Empruvai anc ina giada."
       },
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "fewer": "Main passagiers",
+      "more": "Dapli passagiers",
+      "popular": {
+        "title": "Lieus populars",
+        "airport": "Aeroport da Copenhagen (CPH)",
+        "station": "Staziun centrala da Copenhagen",
+        "nyhavn": "Nyhavn"
+      }
     },
     "vehicle": {
       "title": "Tschernai Voss vehichel",
@@ -838,6 +847,27 @@
         {
           "q": "Pudain nus agiuntar nossa atgna referenza?",
           "a": "Gea, scrivai ella tar la reservaziun en las remartgas per il schofför."
+        }
+      ],
+      "bookCta": "Reservar in viadi",
+      "heroPoints": [
+        "Pretsch visibel avant che pajar",
+        "Numer da reservaziun per e-mail",
+        "Datas dal chauffeur suenter l'attribuziun"
+      ],
+      "hotelsBook": "Reservar per in giast",
+      "hotelsPoints": [
+        {
+          "title": "Reservar per Voss giast",
+          "text": "Inditgai num e telefon dal giast cura che Vus reservais. La conferma arriva a Voss e-mail."
+        },
+        {
+          "title": "Da Vossa porta u da CPH",
+          "text": "Nus pigliain giasts a Voss hotel u a l'aeroport da Copenhagen."
+        },
+        {
+          "title": "Transport regular da giasts",
+          "text": "Descrivai Voss basegn en il formular sutvart, noss team respunda per e-mail."
         }
       ]
     },

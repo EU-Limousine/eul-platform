@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CheckList, CtaBand, FaqJsonLd, FaqList, PageHero, PointList, Section, type Faq } from '@/components/page/blocks';
+import { CircleCheck } from 'lucide-react';
 import { EnquiryForm } from '@/components/page/enquiry-form';
+import { HotelsSection } from '@/components/page/hotels-section';
+import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.business' });
-  return pageMetadata({ locale, path: '/business', title: t('metaTitle'), description: t('text'), image: '/images/site/business-hero.jpg' });
+  return pageMetadata({ locale, path: '/business', title: t('metaTitle'), description: t('text'), image: '/images/site/hero-business.jpg' });
 }
 
 /**
@@ -27,12 +30,26 @@ export default async function BusinessPage({ params }: { params: Promise<{ local
         eyebrow={t('eyebrow')}
         title={t('title')}
         text={t('text')}
-        image="/images/site/business-hero.jpg"
+        image="/images/site/hero-business.jpg"
+        imagePosition="70% center"
         crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}
+        footer={
+          <ul className="grid gap-4 text-sm sm:grid-cols-3">
+            {(t.raw('heroPoints') as string[]).map((point) => (
+              <li key={point} className="flex items-center gap-3">
+                <CircleCheck size={18} strokeWidth={1.75} aria-hidden className="shrink-0 text-site-gold" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        }
       >
         <a href="#enquiry" className="btn btn-gold">
           {t('cta')}
         </a>
+        <Link href="/book" className="btn btn-ghost-dark">
+          {t('bookCta')}
+        </Link>
       </PageHero>
 
       <Section title={t('benefitsTitle')} intro={t('benefitsIntro')}>
@@ -43,11 +60,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ local
         <PointList items={t.raw('useCases') as { title: string; text: string }[]} tone="dark" />
       </Section>
 
-      <Section title={t('hotelsTitle')} intro={t('hotelsText')} tone="white">
-        <a href="#enquiry" className="link-line font-semibold text-text">
-          {t('formTitle')}
-        </a>
-      </Section>
+      <HotelsSection />
 
       <Section id="enquiry" title={t('formTitle')} intro={t('formText')}>
         <div className="max-w-3xl">

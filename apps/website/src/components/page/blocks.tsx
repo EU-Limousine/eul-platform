@@ -1,11 +1,13 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Reveal } from '@/components/motion/reveal';
 import { ScrollDrawPath } from '@/components/motion/scroll-draw';
 import { SplitTitle } from '@/components/motion/split-title';
+import { JsonLd } from '@/components/seo/json-ld';
 import SitePhoto from '@/components/site-photo';
 import { Link } from '@/i18n/navigation';
+import { SITE_URL } from '@/lib/page-metadata';
 import { Container } from '../ui';
 
 /**
@@ -21,7 +23,19 @@ export interface Crumb {
 /** "Home / Services / Airport transfers". The last crumb is the current page (no link). */
 export function Breadcrumbs({ items, tone = 'dark' }: { items: Crumb[]; tone?: 'dark' | 'light' }) {
   const t = useTranslations('pages.common');
+  const locale = useLocale();
   const dark = tone === 'dark';
+  // Same trail for search engines (BreadcrumbList); the current page has no URL.
+  const trail = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: `${SITE_URL}/${locale}${c.href === '/' ? '' : c.href}` } : {}),
+    })),
+  };
   return (
     <nav aria-label={t('breadcrumbs')} className={`text-[0.85rem] ${dark ? 'text-site-on-dark-muted' : 'text-text-muted'}`}>
       <ol className="flex flex-wrap items-center gap-2">
@@ -40,55 +54,67 @@ export function Breadcrumbs({ items, tone = 'dark' }: { items: Crumb[]; tone?: '
           </li>
         ))}
       </ol>
+      <JsonLd data={trail} />
     </nav>
   );
 }
 
 /**
  * Dark page header: breadcrumbs, a large title that rises word by word, intro text and actions.
- * `image` shows as a photo beside the text (SitePhoto: placeholder until the file exists).
- * `eyebrow` is kept for compatibility; the redesign shows no label above titles.
+ * `image` is a full-width photo behind the text, darkened so the text stays readable
+ * (SitePhoto: a plain dark header until the file exists). `footer` sits under a hairline at the
+ * bottom (e.g. three short facts). `eyebrow` is kept for compatibility; no label is shown above titles.
  */
 export function PageHero({
   title,
   text,
   image,
+  imagePosition = 'center',
   crumbs,
   children,
+  footer,
 }: {
   eyebrow?: string;
   title: string;
   text?: string;
   image?: string;
+  /** CSS object-position for the photo, e.g. '70% center' to keep the subject on the right. */
+  imagePosition?: string;
   crumbs?: Crumb[];
   children?: ReactNode;
+  footer?: ReactNode;
 }) {
   return (
-    <section className="hero-glow relative overflow-hidden bg-site-dark text-site-on-dark">
-      <Container className="relative py-16 sm:py-24">
+    <section className="hero-glow relative isolate overflow-hidden bg-site-dark text-site-on-dark">
+      {image && (
+        <>
+          <SitePhoto src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover" style={{ objectPosition: imagePosition }} />
+          {/* Phones: even veil (text runs full width). Desktop: solid behind the text, photo shows on the right. */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-site-dark/75 lg:hidden" />
+          <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-site-dark via-site-dark/80 to-site-dark/25 lg:block" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-site-dark to-transparent" />
+        </>
+      )}
+      <Container className={`relative flex flex-col py-16 sm:py-20 ${image ? 'min-h-[480px] sm:min-h-[560px] lg:min-h-[620px]' : ''}`}>
         {crumbs && <Breadcrumbs items={crumbs} />}
-        <div className={`mt-7 grid items-end gap-12 ${image ? 'lg:grid-cols-[7fr_4fr]' : ''}`}>
-          <Reveal>
-            <SplitTitle as="h1" text={title} className="max-w-[14em] font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl" />
-            {text && (
-              <p className="rv mt-6 max-w-2xl text-lg leading-relaxed text-site-on-dark-muted" style={{ '--d': '400ms' } as CSSProperties}>
-                {text}
-              </p>
-            )}
-            {children && (
-              <div className="rv mt-9 flex flex-wrap gap-3" style={{ '--d': '600ms' } as CSSProperties}>
-                {children}
-              </div>
-            )}
-          </Reveal>
-          {image && (
-            <Reveal className="hidden lg:block">
-              <div className="rv-clip relative aspect-[3/4] overflow-hidden rounded-sm bg-site-dark-2">
-                <SitePhoto src={image} alt="" fill priority sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-              </div>
-            </Reveal>
+        <Reveal className="mt-auto pt-14">
+          <SplitTitle as="h1" text={title} className="max-w-[14em] font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl" />
+          {text && (
+            <p className="rv mt-6 max-w-2xl text-lg leading-relaxed text-site-on-dark-muted" style={{ '--d': '400ms' } as CSSProperties}>
+              {text}
+            </p>
           )}
-        </div>
+          {children && (
+            <div className="rv mt-9 flex flex-wrap gap-3" style={{ '--d': '600ms' } as CSSProperties}>
+              {children}
+            </div>
+          )}
+          {footer && (
+            <div className="rv mt-12 border-t border-site-line-dark pt-6" style={{ '--d': '800ms' } as CSSProperties}>
+              {footer}
+            </div>
+          )}
+        </Reveal>
       </Container>
     </section>
   );
