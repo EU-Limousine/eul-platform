@@ -32,6 +32,7 @@ competitor images). Real EU Limousine cars and chauffeurs, Copenhagen settings.
 | 18 | `about-hero.jpg` | 3000 × 1290 (wide) | About, top | An EU Limousine car on a Copenhagen street at dusk |
 | 19 | `about-chauffeur.jpg` | 1600 × 2000 (portrait) | About, chauffeurs | A real chauffeur, portrait, natural light (with their consent) |
 | 20 | `og-default.jpg` | 1200 × 630 | Shared links (Facebook, LinkedIn, WhatsApp) | Best car photo with space for the logo |
+| 21 | `hero-home.jpg` | 2560 × 1440 (wide) | Home, top (behind the headline) | Copenhagen at dusk or night, calm and dark on the left so the headline stays readable |
 
 **Brand files:** `logo.svg` (full logo), `logo-mark.svg` (symbol only, square) and `favicon.png`
 (512 × 512). The current logo in the repo is a temporary PNG cut from a design (`logo-temp.png`).

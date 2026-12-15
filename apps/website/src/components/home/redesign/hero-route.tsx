@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
+import SitePhoto from '@/components/site-photo';
 import { Reveal } from '@/components/motion/reveal';
 import { SplitTitle } from '@/components/motion/split-title';
 import { Container } from '../../ui';
@@ -7,15 +8,22 @@ import { HIGHLIGHTS } from '../content';
 import { Highlights } from '../heroes';
 import { QuickBooking } from '../quick-booking';
 
+/** Background photo; see docs/website-images.md. Missing file → plain dark hero. */
+const HERO_PHOTO = '/images/site/hero-home.jpg';
+
 const ROUTE = 'M52 262 C 150 262, 170 150, 250 140 S 352 92, 372 58';
 
-/** Hero: headline, the route from CPH to "your address in Denmark" drawing itself, and the booking bar. */
+/** Hero: Copenhagen photo behind the headline, the route from CPH to "your address in Denmark" drawing itself, and the booking bar. */
 export function HeroRoute() {
   const t = useTranslations('home.hero.classic');
   const r = useTranslations('home.redesign.heroRoute');
   return (
     <section className="bg-site-surface">
       <div className="hero-glow relative overflow-hidden bg-site-dark pt-16 pb-40 text-site-on-dark sm:pt-24 lg:pb-44">
+        <SitePhoto src={HERO_PHOTO} alt="" fill priority sizes="100vw" className="object-cover object-[70%_center]" />
+        {/* Keeps the headline and route readable: solid on the left, photo shows through on the right. */}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-site-dark via-site-dark/85 to-site-dark/55" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-site-dark to-transparent" />
         <Container className="relative grid items-end gap-12 lg:grid-cols-[7fr_5fr]">
           <Reveal>
             <SplitTitle as="h1" text={t('title')} className="max-w-[11.5em] font-display text-[2.75rem] leading-[1.03] sm:text-6xl lg:text-[5.25rem]" />

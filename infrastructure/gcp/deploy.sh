@@ -65,6 +65,13 @@ if [ "$SEED" = "--seed" ]; then
   gcloud run jobs execute eul-seed --region="$REGION" --wait
 fi
 
+# Payment secrets: only the active provider's secrets are mounted (the others may not exist).
+case "$PAYMENT_PROVIDER" in
+  frisbii) PAYMENT_SECRETS="FRISBII_API_KEY=frisbii-api-key:latest,FRISBII_WEBHOOK_SECRET=frisbii-webhook-secret:latest" ;;
+  fake)    PAYMENT_SECRETS="FAKE_PAYMENT_SECRET=fake-payment-secret:latest" ;;
+  *)       echo "Unknown PAYMENT_PROVIDER=${PAYMENT_PROVIDER} (fake or frisbii)"; exit 1 ;;
+esac
+
 log "2/5 API (eul-api)"
 gcloud run deploy eul-api \
   --image="$BACKEND" --region="$REGION" \
@@ -77,7 +84,7 @@ gcloud run deploy eul-api \
 |API_PUBLIC_URL=https://${API_HOST}|WEBSITE_URL=https://${WEB_HOST}\
 |PAYMENT_PROVIDER=${PAYMENT_PROVIDER}|PRELAUNCH_MODE=${PRELAUNCH_MODE}\
 |DEFAULT_CURRENCY=${DEFAULT_CURRENCY}|ENQUIRY_EMAIL=${ENQUIRY_EMAIL}" \
-  --set-secrets=DATABASE_URL=database-url:latest,REDIS_URL=redis-url:latest,JWT_ACCESS_SECRET=jwt-access-secret:latest,TURNSTILE_SECRET=turnstile-secret:latest,GOOGLE_MAPS_SERVER_KEY=google-maps-server-key:latest,FAKE_PAYMENT_SECRET=fake-payment-secret:latest \
+  --set-secrets=DATABASE_URL=database-url:latest,REDIS_URL=redis-url:latest,JWT_ACCESS_SECRET=jwt-access-secret:latest,TURNSTILE_SECRET=turnstile-secret:latest,GOOGLE_MAPS_SERVER_KEY=google-maps-server-key:latest,${PAYMENT_SECRETS} \
   --quiet
 
 log "3/5 Worker (eul-worker): always on, private"

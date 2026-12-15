@@ -21,6 +21,8 @@ locals {
     "turnstile-secret"       = ["sa-api"]
     "google-maps-server-key" = ["sa-api"]
     "fake-payment-secret"    = ["sa-api"]
+    "frisbii-api-key"        = ["sa-api"]
+    "frisbii-webhook-secret" = ["sa-api"]
     "smtp-pass"              = ["sa-worker"]
     "seed-admin-password"    = ["sa-migrate"]
   }
