@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "EU Limousine — Premium-Chauffeurservice in Kopenhagen",
-    "description": "Chauffeurservice in Kopenhagen und am Flughafen Kopenhagen (CPH).",
+    "description": "Premium-Chauffeurservice in Kopenhagen: Flughafentransfers von und zum CPH, Geschäftsreisen, Chauffeur auf Stundenbasis und Events. Preis sehen und online buchen.",
     "loading": "Wird geladen"
   },
   "header": {
@@ -282,9 +282,10 @@
         "title": "Kopenhagen und der Flughafen",
         "text": "Wir fahren in Kopenhagen sowie zum und vom Flughafen Kopenhagen. Fahrten zwischen Städten beginnen oder enden hier.",
         "link": "Wo wir fahren",
-        "mapLabel": "Karte mit Kopenhagen und dem Flughafen Kopenhagen",
+        "mapLabel": "Karte von Kopenhagen, Amager und dem Flughafen Kopenhagen (CPH) mit der Strecke zwischen Stadt und Flughafen",
         "city": "Kopenhagen",
-        "airport": "Kastrup"
+        "airport": "Kastrup",
+        "sweden": "Schweden"
       },
       "faq": {
         "title": "Fragen vor der Buchung",
@@ -331,7 +332,15 @@
         "noVehicles": "Für diese Anzahl Fahrgäste ist in dieser Währung keine Fahrzeugklasse verfügbar. Wählen Sie eine andere Währung oder kontaktieren Sie uns.",
         "generic": "Wir konnten keine Preise abrufen. Bitte versuchen Sie es erneut."
       },
-      "currency": "Währung"
+      "currency": "Währung",
+      "fewer": "Weniger Fahrgäste",
+      "more": "Mehr Fahrgäste",
+      "popular": {
+        "title": "Beliebte Orte",
+        "airport": "Flughafen Kopenhagen (CPH)",
+        "station": "Kopenhagen Hauptbahnhof",
+        "nyhavn": "Nyhavn"
+      }
     },
     "vehicle": {
       "title": "Wählen Sie Ihr Fahrzeug",
@@ -838,6 +847,27 @@
         {
           "q": "Können wir unsere eigene Referenz angeben?",
           "a": "Ja, schreiben Sie sie bei der Buchung in die Hinweise für den Chauffeur."
+        }
+      ],
+      "bookCta": "Fahrt buchen",
+      "heroPoints": [
+        "Preis vor der Zahlung sichtbar",
+        "Buchungsnummer per E-Mail",
+        "Chauffeur-Details nach der Zuteilung"
+      ],
+      "hotelsBook": "Für einen Gast buchen",
+      "hotelsPoints": [
+        {
+          "title": "Für Ihren Gast buchen",
+          "text": "Geben Sie bei der Buchung Name und Telefon des Gastes an. Die Bestätigung geht an Ihre E-Mail."
+        },
+        {
+          "title": "Ab Ihrer Tür oder ab CPH",
+          "text": "Wir holen Gäste an Ihrem Hotel oder am Flughafen Kopenhagen ab."
+        },
+        {
+          "title": "Regelmäßige Gästefahrten",
+          "text": "Beschreiben Sie Ihren Bedarf im Formular unten, unser Team antwortet per E-Mail."
         }
       ]
     },

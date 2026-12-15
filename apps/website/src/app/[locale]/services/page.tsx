@@ -22,7 +22,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
   return (
     <main>
-      <PageHero title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
+      <PageHero title={t('title')} text={t('text')} image="/images/site/hero-services.jpg" imagePosition="75% center" crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
       <Section>
         {SERVICE_PAGES.map((s, i) => (
           <PhotoRow key={s.slug} image={s.image ?? ''} flip={i % 2 === 1}>

@@ -19,7 +19,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const common = await getTranslations('pages.common');
   return (
     <main>
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
+      <PageHero eyebrow={t('eyebrow')} title={t('title')} text={t('text')} image="/images/site/hero-blog.jpg" crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
       <Section>
         <p className="rounded-card border border-dashed border-border bg-site-card p-8 text-center text-text-muted">{t('empty')}</p>
       </Section>

@@ -7,7 +7,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'booking' });
   // The booking flow is personal and step-based: keep it out of search results.
-  return { title: t('title'), robots: { index: false, follow: true } };
+  return { title: `${t('title')} | EU Limousine`, robots: { index: false, follow: true } };
 }
 
 export default async function BookPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -126,6 +126,21 @@ test.describe('Website pages', () => {
     expect(text).toContain('Disallow: /rm/book');
   });
 
+  test('favicon, app icons and share details are present', async ({ page, request }) => {
+    for (const path of ['/favicon.ico', '/icon.svg', '/apple-icon.png', '/icons/icon-192.png', '/icons/icon-512.png']) {
+      expect((await request.get(`${URLS.website}${path}`)).status(), path).toBe(200);
+    }
+    const manifest = (await (await request.get(`${URLS.website}/manifest.webmanifest`)).json()) as { icons?: unknown[] };
+    expect(manifest.icons?.length).toBeGreaterThanOrEqual(2);
+
+    await page.goto(`${URLS.website}/en/business`);
+    await expect(page.locator('link[rel="icon"]').first()).toHaveAttribute('href', /icon|favicon/);
+    await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', /\/images\/site\//);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.some((j) => j.includes('"BreadcrumbList"'))).toBe(true);
+  });
+
   test('pages send security headers: no framing, a content security policy (audit W2)', async ({ request }) => {
     const headers = (await request.get(`${URLS.website}/en`)).headers();
     expect(headers['x-frame-options']).toBe('DENY');

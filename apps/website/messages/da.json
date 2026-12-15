@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "EU Limousine — Førsteklasses chaufførservice i København",
-    "description": "Chaufførservice i København og Københavns Lufthavn (CPH).",
+    "description": "Premium chaufførservice i København: lufthavnstransfer til og fra CPH, erhvervskørsel, chauffør pr. time og events. Se din pris og book online.",
     "loading": "Indlæser"
   },
   "header": {
@@ -282,9 +282,10 @@
         "title": "København og lufthavnen",
         "text": "Vi kører i København og til og fra Københavns Lufthavn. Ture mellem byer starter eller slutter her.",
         "link": "Hvor vi kører",
-        "mapLabel": "Kort over København og Københavns Lufthavn",
+        "mapLabel": "Kort over København, Amager og Københavns Lufthavn (CPH) med ruten mellem byen og lufthavnen",
         "city": "København",
-        "airport": "Kastrup"
+        "airport": "Kastrup",
+        "sweden": "Sverige"
       },
       "faq": {
         "title": "Spørgsmål, før du booker",
@@ -331,7 +332,15 @@
         "noVehicles": "Ingen biltype er tilgængelig for dette antal passagerer i denne valuta. Prøv en anden valuta eller kontakt os.",
         "generic": "Vi kunne ikke hente priser. Prøv igen."
       },
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "fewer": "Færre passagerer",
+      "more": "Flere passagerer",
+      "popular": {
+        "title": "Populære steder",
+        "airport": "Københavns Lufthavn (CPH)",
+        "station": "København H",
+        "nyhavn": "Nyhavn"
+      }
     },
     "vehicle": {
       "title": "Vælg din bil",
@@ -838,6 +847,27 @@
         {
           "q": "Kan vi tilføje vores egen reference?",
           "a": "Ja, skriv den i beskeden til chaufføren, når du booker."
+        }
+      ],
+      "bookCta": "Book en tur",
+      "heroPoints": [
+        "Prisen vises, før du betaler",
+        "Bookingnummer på e-mail",
+        "Chaufførens oplysninger, når turen er tildelt"
+      ],
+      "hotelsBook": "Book til en gæst",
+      "hotelsPoints": [
+        {
+          "title": "Book til din gæst",
+          "text": "Skriv gæstens navn og telefon, når du booker. Bekræftelsen sendes til din e-mail."
+        },
+        {
+          "title": "Fra jeres dør eller CPH",
+          "text": "Vi henter gæster på hotellet eller i Københavns Lufthavn."
+        },
+        {
+          "title": "Fast gæstetransport",
+          "text": "Fortæl os, hvad I har brug for, i formularen nedenfor, så svarer vores team på e-mail."
         }
       ]
     },

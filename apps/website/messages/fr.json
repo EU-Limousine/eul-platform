@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "EU Limousine — Service de chauffeur haut de gamme à Copenhague",
-    "description": "Service de chauffeur à Copenhague et à l'aéroport de Copenhague (CPH).",
+    "description": "Service de chauffeur haut de gamme à Copenhague : transferts depuis et vers l'aéroport CPH, voyages d'affaires, chauffeur à l'heure et événements. Voyez votre prix et réservez en ligne.",
     "loading": "Chargement"
   },
   "header": {
@@ -282,9 +282,10 @@
         "title": "Copenhague et l'aéroport",
         "text": "Nous roulons à Copenhague et depuis et vers l'aéroport de Copenhague. Les trajets entre villes partent ou arrivent ici.",
         "link": "Où nous roulons",
-        "mapLabel": "Carte de Copenhague et de l'aéroport de Copenhague",
+        "mapLabel": "Carte de Copenhague, d'Amager et de l'aéroport de Copenhague (CPH) avec le trajet entre la ville et l'aéroport",
         "city": "Copenhague",
-        "airport": "Kastrup"
+        "airport": "Kastrup",
+        "sweden": "Suède"
       },
       "faq": {
         "title": "Vos questions avant de réserver",
@@ -331,7 +332,15 @@
         "noVehicles": "Aucune catégorie de véhicule n'est disponible pour ce nombre de passagers dans cette devise. Essayez une autre devise ou contactez-nous.",
         "generic": "Nous n'avons pas pu obtenir les prix. Veuillez réessayer."
       },
-      "currency": "Devise"
+      "currency": "Devise",
+      "fewer": "Moins de passagers",
+      "more": "Plus de passagers",
+      "popular": {
+        "title": "Lieux populaires",
+        "airport": "Aéroport de Copenhague (CPH)",
+        "station": "Gare centrale de Copenhague",
+        "nyhavn": "Nyhavn"
+      }
     },
     "vehicle": {
       "title": "Choisissez votre véhicule",
@@ -838,6 +847,27 @@
         {
           "q": "Pouvons-nous ajouter notre propre référence ?",
           "a": "Oui, écrivez-la dans les remarques pour le chauffeur lors de la réservation."
+        }
+      ],
+      "bookCta": "Réserver un trajet",
+      "heroPoints": [
+        "Prix affiché avant le paiement",
+        "Référence de réservation par e-mail",
+        "Coordonnées du chauffeur dès l'attribution"
+      ],
+      "hotelsBook": "Réserver pour un client",
+      "hotelsPoints": [
+        {
+          "title": "Réservez pour votre client",
+          "text": "Indiquez le nom et le téléphone du client lors de la réservation. La confirmation arrive sur votre e-mail."
+        },
+        {
+          "title": "Depuis votre porte ou CPH",
+          "text": "Nous prenons vos clients à l'hôtel ou à l'aéroport de Copenhague."
+        },
+        {
+          "title": "Transport régulier de clients",
+          "text": "Décrivez votre besoin dans le formulaire ci-dessous, notre équipe répond par e-mail."
         }
       ]
     },

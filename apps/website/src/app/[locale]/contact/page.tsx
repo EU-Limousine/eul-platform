@@ -24,7 +24,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <main>
-      <PageHero title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
+      <PageHero title={t('title')} text={t('text')} image="/images/site/hero-contact.jpg" imagePosition="70% center" crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]} />
       <Section>
         <div className="grid items-start gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Reveal className="space-y-10">

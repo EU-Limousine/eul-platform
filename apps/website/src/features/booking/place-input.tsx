@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { MapPin, Plane, TrainFront } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { PlaceSuggestionDto } from '@eul/api-client';
 import { placeDetails, searchPlaces } from './api';
@@ -8,6 +9,18 @@ import type { Place } from './draft';
 import { fieldClass } from './ui';
 
 const newSession = () => crypto.randomUUID().replace(/-/g, '');
+
+/**
+ * Shown as soon as the field is clicked, before anything is typed. Each is looked up through the
+ * same address search (English names: they match on Google and in the offline dev list).
+ */
+const POPULAR = [
+  { key: 'airport', query: 'Copenhagen Airport', Icon: Plane },
+  { key: 'station', query: 'Copenhagen Central Station', Icon: TrainFront },
+  { key: 'nyhavn', query: 'Nyhavn', Icon: MapPin },
+] as const;
+
+type Item = { id: string; main: string; secondary?: string; Icon?: (typeof POPULAR)[number]['Icon']; pick: () => void };
 
 /** Address search through our API (Google Places on the server). Keyboard: ↑ ↓ Enter Esc. */
 export function PlaceInput({
@@ -35,13 +48,16 @@ export function PlaceInput({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [failed, setFailed] = useState(false);
+  const [focused, setFocused] = useState(false);
   const session = useRef(newSession());
+  /** True while a choice is being looked up: the label shown meanwhile must not start a new search. */
+  const picking = useRef(false);
 
   useEffect(() => setText(value?.address ?? ''), [value?.address]);
 
   // Search 250 ms after typing stops; cancel older requests.
   useEffect(() => {
-    if (value && text === value.address) return;
+    if (picking.current || (value && text === value.address)) return;
     if (text.trim().length < 2) {
       setSuggestions([]);
       return;
@@ -64,6 +80,7 @@ export function PlaceInput({
   }, [text, value, locale]);
 
   async function choose(s: PlaceSuggestionDto) {
+    picking.current = true;
     setOpen(false);
     setText(s.mainText);
     try {
@@ -74,23 +91,52 @@ export function PlaceInput({
       setFailed(true);
     } finally {
       session.current = newSession(); // a session ends with the details call
+      picking.current = false;
     }
   }
 
+  async function choosePopular(query: string, label: string) {
+    picking.current = true;
+    setOpen(false);
+    setText(label);
+    try {
+      const [first] = await searchPlaces(query, session.current, locale);
+      if (first) return await choose(first);
+      setFailed(true);
+    } catch {
+      setFailed(true);
+    }
+    picking.current = false;
+  }
+
+  // Nothing typed yet → popular places; otherwise the search results.
+  const showPopular = !value && text.trim().length < 2;
+  const items: Item[] = showPopular
+    ? POPULAR.map((p) => ({ id: p.key, main: t(`popular.${p.key}`), Icon: p.Icon, pick: () => void choosePopular(p.query, t(`popular.${p.key}`)) }))
+    : suggestions.map((s) => ({ id: s.placeId, main: s.mainText, secondary: s.secondaryText ?? undefined, pick: () => void choose(s) }));
+  const listOpen = (open || (focused && showPopular)) && items.length > 0;
+
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-    if (!open || suggestions.length === 0) return;
+    if (!listOpen) {
+      if (e.key === 'ArrowDown' && items.length > 0) {
+        e.preventDefault();
+        setOpen(true);
+        setActive(0);
+      }
+      return;
+    }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActive((i) => Math.min(i + 1, suggestions.length - 1));
+      setActive((i) => Math.min(i + 1, items.length - 1));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((i) => Math.max(i - 1, 0));
     } else if (e.key === 'Enter' && active >= 0) {
       e.preventDefault();
-      const s = suggestions[active];
-      if (s) void choose(s);
+      items[active]?.pick();
     } else if (e.key === 'Escape') {
       setOpen(false);
+      setFocused(false);
     }
   }
 
@@ -106,7 +152,7 @@ export function PlaceInput({
         type="text"
         role="combobox"
         autoComplete="off"
-        aria-expanded={open && suggestions.length > 0}
+        aria-expanded={listOpen}
         aria-controls={listId}
         aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
         aria-invalid={!!shownError}
@@ -118,30 +164,49 @@ export function PlaceInput({
           if (value) onChange(undefined); // typing again clears the chosen place
         }}
         onKeyDown={onKeyDown}
-        onFocus={() => suggestions.length > 0 && !value && setOpen(true)}
-        onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+        onFocus={() => {
+          setFocused(true);
+          setActive(-1);
+          if (!value) setOpen(true);
+        }}
+        onClick={() => !value && setOpen(true)}
+        onBlur={() =>
+          window.setTimeout(() => {
+            setOpen(false);
+            setFocused(false);
+          }, 150)
+        }
         className={
           dark
             ? 'w-full rounded-control border border-site-line-dark bg-site-dark-3 px-3 py-2.5 text-sm text-site-on-dark placeholder:text-site-on-dark-muted'
             : fieldClass
         }
       />
-      {open && suggestions.length > 0 && (
-        <ul id={listId} role="listbox" className="absolute z-20 mt-1 w-full overflow-hidden rounded-control border border-border bg-surface shadow-lg">
-          {suggestions.map((s, i) => (
+      {listOpen && (
+        <ul id={listId} role="listbox" className="absolute top-full z-30 mt-1 max-h-80 w-full overflow-auto rounded-control border border-border bg-surface py-1 shadow-xl">
+          {showPopular && (
+            <li role="presentation" className="px-3 pt-2 pb-1 text-xs font-medium text-text-muted">
+              {t('popular.title')}
+            </li>
+          )}
+          {items.map((item, i) => (
             <li
-              key={s.placeId}
+              key={item.id}
               id={`${listId}-${i}`}
               role="option"
               aria-selected={i === active}
               onMouseDown={(e) => {
                 e.preventDefault();
-                void choose(s);
+                item.pick();
               }}
-              className={`cursor-pointer px-3 py-2.5 ${i === active ? 'bg-canvas' : 'hover:bg-canvas'}`}
+              onMouseEnter={() => setActive(i)}
+              className={`flex cursor-pointer items-start gap-3 px-3 py-2.5 ${i === active ? 'bg-canvas' : ''}`}
             >
-              <span className="block text-sm font-medium text-text">{s.mainText}</span>
-              {s.secondaryText && <span className="block text-xs text-text-muted">{s.secondaryText}</span>}
+              {item.Icon ? <item.Icon size={16} aria-hidden className="mt-0.5 shrink-0 text-site-gold-strong" /> : <MapPin size={16} aria-hidden className="mt-0.5 shrink-0 text-text-muted" />}
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-medium text-text">{item.main}</span>
+                {item.secondary && <span className="block truncate text-xs text-text-muted">{item.secondary}</span>}
+              </span>
             </li>
           ))}
         </ul>

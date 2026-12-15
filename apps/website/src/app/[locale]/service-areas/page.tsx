@@ -31,7 +31,7 @@ export default async function ServiceAreasPage({ params }: { params: Promise<{ l
 
   return (
     <main>
-      <PageHero title={t('title')} text={t('text')} crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}>
+      <PageHero title={t('title')} text={t('text')} image="/images/site/hero-areas.jpg" crumbs={[{ href: '/', label: common('home') }, { label: t('eyebrow') }]}>
         <GoldLink href="/book">{common('getPrice')}</GoldLink>
       </PageHero>
       <AreaMap showLink={false} />
