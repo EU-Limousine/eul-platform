@@ -230,7 +230,8 @@
       "luggage": "Luggage",
       "vehicles": "Vehicles",
       "data": "Fleet data",
-      "vehicle": "Vehicle"
+      "vehicle": "Vehicle",
+      "photo": "Photo"
     },
     "fields": {
       "category": "Class",
