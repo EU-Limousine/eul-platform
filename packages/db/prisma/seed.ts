@@ -11,14 +11,16 @@ import { createPrismaClient, Currency, StaffRole } from '../src/index.js';
 const prisma = createPrismaClient();
 
 // Source: fleet spreadsheet. Unconfirmed demo data (D-09). "Starting Price" in EUR → base fare.
+// Names follow the class names customers know from Blacklane and SIXT ride (docs/vehicle-classes.md).
+// Codes never change: photos (fleet-<code>.jpg) and prices are keyed on them.
 const categories = [
-  { code: 'ELECTRIC', name: 'Electric car', exampleModel: 'Mercedes EQE', maxPassengers: 3, luggageNote: '3 bags', startingEur: 120 },
   { code: 'BUSINESS', name: 'Business Class', exampleModel: 'Mercedes E-Class', maxPassengers: 3, luggageNote: '3 bags', startingEur: 120 },
   { code: 'FIRST', name: 'First Class', exampleModel: 'Mercedes S-Class', maxPassengers: 2, luggageNote: '2 bags', startingEur: 135 },
-  { code: 'PREMIUM_ELECTRIC_VAN', name: 'Premium Electric Van', exampleModel: 'Mercedes V-Class', maxPassengers: 7, luggageNote: '6 luggage + 5 small luggage', startingEur: 140 },
-  { code: 'PREMIUM_MINIVAN', name: 'Premium Minivan', exampleModel: 'Mercedes V-Class', maxPassengers: 7, luggageNote: '6 luggage + 5 small luggage', startingEur: 140 },
-  { code: 'GROUP_SHUTTLE', name: 'Group Shuttle', exampleModel: 'Mercedes Sprinter', maxPassengers: 16, luggageNote: 'Small bags capacity', startingEur: 270 },
-  { code: 'LUXURY_COACH', name: 'Luxury Coach', exampleModel: 'Mercedes Coach', maxPassengers: 50, luggageNote: 'Large luggage capacity', startingEur: null },
+  { code: 'ELECTRIC', name: 'Electric Class', exampleModel: 'Mercedes EQE', maxPassengers: 3, luggageNote: '3 bags', startingEur: 120 },
+  { code: 'PREMIUM_MINIVAN', name: 'Business Van', exampleModel: 'Mercedes V-Class', maxPassengers: 7, luggageNote: '6 luggage + 5 small luggage', startingEur: 140 },
+  { code: 'PREMIUM_ELECTRIC_VAN', name: 'Electric Van', exampleModel: 'Mercedes EQV', maxPassengers: 7, luggageNote: '6 luggage + 5 small luggage', startingEur: 140 },
+  { code: 'GROUP_SPRINTER', name: 'Minibus', exampleModel: 'Mercedes Sprinter', maxPassengers: 16, luggageNote: 'Small bags capacity', startingEur: 270 },
+  { code: 'LUXURY_BUS', name: 'Luxury Bus', exampleModel: 'Mercedes coach', maxPassengers: 50, luggageNote: 'Large luggage capacity', startingEur: null },
 ] as const;
 
 async function seedAdmin(): Promise<void> {
