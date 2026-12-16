@@ -5,6 +5,7 @@ import { Luggage, Users } from 'lucide-react';
 import type { BookingDraft } from './draft';
 import { formatDuration } from './format';
 import { BackButton, PrimaryButton } from './ui';
+import { VehicleThumb } from './vehicle-thumb';
 
 /**
  * Step 2: choose a vehicle class. Only classes that fit the passengers are listed.
@@ -43,6 +44,7 @@ export function StepVehicle({ draft, update, next, back }: { draft: BookingDraft
                     checked={checked}
                     onChange={() => update({ categoryId: o.category.id, quoteId: o.quoteId, checkout: undefined })}
                   />
+                  <VehicleThumb code={o.category.code} />
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium text-text">{o.category.name}</span>
                     {o.category.exampleModel && (

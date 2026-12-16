@@ -17,12 +17,23 @@ real EU Limousine photos exist. To replace one, save the new photo under the sam
 | about-hero, hero-blog | Filip Andrejevic, Unsplash |
 | hero-about, hotels-concierge | Mantas Hesthaven, Unsplash |
 | hero-contact | Aznan Nasmi, Unsplash (number plate removed) |
-| fleet-electric | Supplied by management (Fleet-Cars.zip, Mercedes EQS screenshot). Low resolution; confirm we may use it. |
 
-Still missing (a dark placeholder is shown): service-group-transport, fleet-business, fleet-first,
-fleet-premium-electric-van, fleet-premium-minivan, fleet-group-shuttle, fleet-luxury-coach,
-about-chauffeur.
+All photo slots now have a file.
 
 Favicon and app icons (`apps/website/src/app/favicon.ico`, `icon.svg`, `apple-icon.png`,
 `apps/website/public/icons/*`) are drawn from the crown-and-wheel mark in the current logo.
 Replace them when the final logo is decided (D-11).
+
+## Fleet photos (supplied by management, December 2026)
+
+Studio photos with the EU Limousine plate, from `Converted.zip`. Padded to 16:10 on their white
+background. The same files (480 px wide) are in `apps/dashboard/public/fleet/`.
+
+| File | Photo |
+|---|---|
+| fleet-electric.jpg | Electric Car EQE Sedan |
+| fleet-business.jpg, fleet-first.jpg | S Class Business & First Class (same photo for both classes) |
+| fleet-premium-electric-van.jpg | Premium Electric Van |
+| fleet-premium-minivan.jpg | Premium Van |
+| fleet-group-shuttle.jpg | Group Shuttle |
+| fleet-luxury-coach.jpg | Luxury Coach |

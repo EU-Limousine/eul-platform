@@ -12,6 +12,7 @@ import { Pagination } from '@/shared/ui/pagination';
 import { SearchInput } from '@/shared/ui/search-input';
 import { EmptyState, ErrorState, SkeletonRows } from '@/shared/ui/states';
 import { useCategories, useVehicles } from './api';
+import { CategoryPhoto } from './category-photo';
 import { VehicleFormDialog } from './vehicle-form-dialog';
 
 const PAGE_SIZE = 25;
@@ -64,6 +65,7 @@ export function VehiclesPage({ search }: { search: ListSearch }) {
           <table className="w-full text-left text-sm">
             <thead className="text-xs text-text-muted">
               <tr className="border-b border-border">
+                <th className="w-24 py-2 pr-4 font-medium"><span className="sr-only">{t('vehicles.cols.photo')}</span></th>
                 <th className="py-2 pr-4 font-medium">{t('vehicles.fields.category')}</th>
                 <th className="py-2 pr-4 font-medium">{t('vehicles.cols.example')}</th>
                 <th className="py-2 pr-4 font-medium">{t('vehicles.cols.seats')}</th>
@@ -75,6 +77,7 @@ export function VehiclesPage({ search }: { search: ListSearch }) {
             <tbody>
               {categories.data.map((c) => (
                 <tr key={c.id} className="border-b border-border last:border-0">
+                  <td className="py-2 pr-4"><CategoryPhoto code={c.code} /></td>
                   <td className="py-2.5 pr-4 font-medium">{c.name}{!c.isActive && <span className="ml-2 text-xs text-text-muted">({t('common.inactive')})</span>}</td>
                   <td className="py-2.5 pr-4">{c.exampleModel ?? '—'}</td>
                   <td className="py-2.5 pr-4 tabular-nums">{c.maxPassengers}</td>
