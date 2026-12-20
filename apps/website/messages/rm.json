@@ -414,7 +414,10 @@
       "pendingTitle": "Nus confermain anc Voss pajament",
       "pendingHint": "Vus retschavais in e-mail uschespert ch'el è confermà. Vus na stuais betg pajar anc ina giada.",
       "notFound": "Nus n'avain betg chattà questa reservaziun.",
-      "startBooking": "Cumenzar ina nova reservaziun"
+      "startBooking": "Cumenzar ina nova reservaziun",
+      "whatsappSend": "Trametter mia reservaziun sin WhatsApp",
+      "whatsappHint": "Avra WhatsApp cun las datas da Vossa reservaziun, uschia pudais Vus ans scriver directamain.",
+      "whatsappMessage": "Allegra EU Limousine, jau hai gist reservà {reference}: partenza {pickup}, da {from} a {to}."
     },
     "price": {
       "title": "Voss viadi e Voss pretsch",
@@ -1125,5 +1128,40 @@
         "text": "Els servan a mesirar nossa reclama ed a mussar offertas adattadas sin autras websites."
       }
     }
+  },
+  "chat": {
+    "open": "Chattar cun nus",
+    "close": "Serrar il chat",
+    "restart": "Cumenzar da nov",
+    "subtitle": "Agid svelt per reservaziuns e dumondas",
+    "greeting": "Allegra! Co pudain nus gidar a Vus oz?",
+    "menu": {
+      "book": "Reservar u vesair in pretsch",
+      "faq": "Far ina dumonda",
+      "message": "Ans trametter in messadi",
+      "whatsapp": "Scriver sin WhatsApp",
+      "call": "Telefonar a nus"
+    },
+    "where": "Nua va il viadi?",
+    "trip": {
+      "fromAirport": "Da l'aeroport da Copenhagen (CPH)",
+      "toAirport": "A l'aeroport da Copenhagen (CPH)",
+      "other": "In auter viadi"
+    },
+    "when": "Cura duain nus vegnir a prender Vus, e quants passagiers?",
+    "date": "Data",
+    "time": "Ura",
+    "passengers": "Passagiers",
+    "seePrices": "Vinavant als pretschs",
+    "opening": "Il formular vegn avert…",
+    "handoffOne": "Il formular s'avra cun l'aeroport gia endatà. Inditgai l'autra adressa per vesair ils pretschs.",
+    "handoffBoth": "Il formular s'avra cun questas indicaziuns. Inditgai las adressas da partenza e da destinaziun per vesair ils pretschs.",
+    "faqIntro": "Tschernai in tema:",
+    "faqPick": "Tge dumonda?",
+    "otherTopic": "In auter tema",
+    "notAnswered": "Mia dumonda n'è betg qua",
+    "messageIntro": "Scrivai a nus qua, noss team respunda per e-mail.",
+    "whatsappLabel": "Scrivai a nus sin WhatsApp",
+    "whatsappText": "Allegra EU Limousine, jau hai ina dumonda davart in viadi."
   }
 }

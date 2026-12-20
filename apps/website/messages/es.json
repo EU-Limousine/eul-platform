@@ -414,7 +414,10 @@
       "pendingTitle": "Todavía estamos confirmando su pago",
       "pendingHint": "Recibirá un correo en cuanto se confirme. No necesita volver a pagar.",
       "notFound": "No hemos encontrado esta reserva.",
-      "startBooking": "Empezar una nueva reserva"
+      "startBooking": "Empezar una nueva reserva",
+      "whatsappSend": "Enviar mi reserva por WhatsApp",
+      "whatsappHint": "Abre WhatsApp con los datos de tu reserva para que nos escribas directamente.",
+      "whatsappMessage": "Hola EU Limousine, acabo de reservar {reference}: recogida {pickup}, de {from} a {to}."
     },
     "price": {
       "title": "Su trayecto y su precio",
@@ -1125,5 +1128,40 @@
         "text": "Sirven para medir nuestra publicidad y mostrar ofertas relevantes en otros sitios web."
       }
     }
+  },
+  "chat": {
+    "open": "Chatea con nosotros",
+    "close": "Cerrar chat",
+    "restart": "Empezar de nuevo",
+    "subtitle": "Ayuda rápida con reservas y preguntas",
+    "greeting": "¡Hola! ¿Cómo podemos ayudarte hoy?",
+    "menu": {
+      "book": "Reservar o ver un precio",
+      "faq": "Hacer una pregunta",
+      "message": "Envíanos un mensaje",
+      "whatsapp": "Escribir por WhatsApp",
+      "call": "Llámanos"
+    },
+    "where": "¿Cuál es el trayecto?",
+    "trip": {
+      "fromAirport": "Desde el aeropuerto de Copenhague (CPH)",
+      "toAirport": "Al aeropuerto de Copenhague (CPH)",
+      "other": "Otro trayecto"
+    },
+    "when": "¿Cuándo te recogemos y cuántos pasajeros sois?",
+    "date": "Fecha",
+    "time": "Hora",
+    "passengers": "Pasajeros",
+    "seePrices": "Ver precios",
+    "opening": "Abriendo el formulario…",
+    "handoffOne": "El formulario se abre con el aeropuerto ya puesto. Añade la otra dirección para ver los precios.",
+    "handoffBoth": "El formulario se abre con estos datos. Añade las direcciones de recogida y destino para ver los precios.",
+    "faqIntro": "Elige un tema:",
+    "faqPick": "¿Qué pregunta?",
+    "otherTopic": "Otro tema",
+    "notAnswered": "Mi pregunta no está aquí",
+    "messageIntro": "Escríbenos aquí y nuestro equipo te responde por correo.",
+    "whatsappLabel": "Escríbenos por WhatsApp",
+    "whatsappText": "Hola EU Limousine, tengo una pregunta sobre un trayecto."
   }
 }

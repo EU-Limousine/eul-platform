@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle2, Clock, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, MessageCircle, XCircle } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { CheckoutStatusDto } from '@eul/api-client';
 import { Link } from '@/i18n/navigation';
+import { hasWhatsApp, whatsappUrl } from '@/lib/whatsapp';
 import { checkoutStatus } from './api';
 import { clearDraft, forgetCheckout } from './draft';
 import { formatPickup, formatPrice } from './format';
@@ -86,6 +87,26 @@ export function BookingConfirmation() {
             <Row label={t('paid')} value={formatPrice(status.amountMinor, status.currency, locale)} />
           </dl>
           <p className="rounded-control bg-canvas px-4 py-3 text-sm text-text">{t('nextSteps')}</p>
+          {hasWhatsApp && (
+            <div className="rounded-card border border-border p-4 text-center">
+              <a
+                href={whatsappUrl(
+                  t('whatsappMessage', {
+                    reference: status.bookingReference ?? '',
+                    pickup: formatPickup(status.pickupAt, locale),
+                    from: status.pickupAddress,
+                    to: status.dropoffAddress,
+                  }),
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-control bg-[#075E54] px-5 py-3 text-sm font-medium text-white"
+              >
+                <MessageCircle size={18} aria-hidden /> {t('whatsappSend')}
+              </a>
+              <p className="mt-2 text-xs text-text-muted">{t('whatsappHint')}</p>
+            </div>
+          )}
           <div className="text-center">
             <Link href="/" className="text-sm underline underline-offset-4">{t('home')}</Link>
           </div>

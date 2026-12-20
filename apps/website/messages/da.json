@@ -414,7 +414,10 @@
       "pendingTitle": "Vi bekræfter stadig din betaling",
       "pendingHint": "Du får en e-mail, så snart den er bekræftet. Du skal ikke betale igen.",
       "notFound": "Vi kunne ikke finde denne booking.",
-      "startBooking": "Start en ny booking"
+      "startBooking": "Start en ny booking",
+      "whatsappSend": "Send min booking på WhatsApp",
+      "whatsappHint": "Åbner WhatsApp med dine bookingoplysninger, så du kan skrive direkte til os.",
+      "whatsappMessage": "Hej EU Limousine, jeg har lige booket {reference}: afhentning {pickup}, fra {from} til {to}."
     },
     "price": {
       "title": "Din tur og pris",
@@ -1125,5 +1128,40 @@
         "text": "Bruges til at måle vores annoncering og vise relevante tilbud på andre hjemmesider."
       }
     }
+  },
+  "chat": {
+    "open": "Chat med os",
+    "close": "Luk chat",
+    "restart": "Start forfra",
+    "subtitle": "Hurtig hjælp til booking og spørgsmål",
+    "greeting": "Hej! Hvordan kan vi hjælpe dig i dag?",
+    "menu": {
+      "book": "Book en tur eller se en pris",
+      "faq": "Stil et spørgsmål",
+      "message": "Send os en besked",
+      "whatsapp": "Skriv på WhatsApp",
+      "call": "Ring til os"
+    },
+    "where": "Hvor går turen?",
+    "trip": {
+      "fromAirport": "Fra Københavns Lufthavn (CPH)",
+      "toAirport": "Til Københavns Lufthavn (CPH)",
+      "other": "En anden tur"
+    },
+    "when": "Hvornår skal vi hente dig, og hvor mange passagerer?",
+    "date": "Dato",
+    "time": "Tidspunkt",
+    "passengers": "Passagerer",
+    "seePrices": "Videre til priser",
+    "opening": "Åbner bookingformularen…",
+    "handoffOne": "Bookingformularen åbner med lufthavnen udfyldt. Tilføj din anden adresse for at se priser.",
+    "handoffBoth": "Bookingformularen åbner med disse oplysninger. Tilføj afhentnings- og destinationsadresse for at se priser.",
+    "faqIntro": "Vælg et emne:",
+    "faqPick": "Hvilket spørgsmål?",
+    "otherTopic": "Et andet emne",
+    "notAnswered": "Mit spørgsmål er ikke her",
+    "messageIntro": "Skriv til os her, så svarer vores team på e-mail.",
+    "whatsappLabel": "Skriv til os på WhatsApp",
+    "whatsappText": "Hej EU Limousine, jeg har et spørgsmål om en tur."
   }
 }
