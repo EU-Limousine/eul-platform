@@ -17,6 +17,8 @@ export const COMPANY = {
   name: 'EU Limousine',
   phone: '+45 60 200 114',
   email: 'info@eulimousine.com', // e.g. 'bookings@eulimousine.com'
+  /** WhatsApp number for the chat button and "send to WhatsApp" links. Empty = no WhatsApp buttons. */
+  whatsapp: '+45 60 200 114',
   address: '', // e.g. 'Street 1, 1000 København, Denmark'
   mapsUrl: '', // Google Maps link for "Get directions"
   social: {

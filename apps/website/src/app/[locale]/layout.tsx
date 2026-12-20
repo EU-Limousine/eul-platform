@@ -9,6 +9,7 @@ import { LOADER_HEAD_SCRIPT, PageLoader } from '@/components/motion/page-loader'
 import { PageTransition } from '@/components/motion/page-transition';
 import { ScrollCar } from '@/components/motion/scroll-car';
 import { SiteFooter } from '@/components/site-footer';
+import { ContactDock } from '@/features/chat/contact-dock';
 import { SiteHeader } from '@/components/site-header';
 import { HOME_VARIANT } from '@/config/site';
 import { ConsentProvider } from '@/features/consent/consent-provider';
@@ -93,6 +94,7 @@ export default async function LocaleLayout({
             <SiteHeader />
             {children}
             <SiteFooter />
+            <ContactDock />
           </ConsentProvider>
         </NextIntlClientProvider>
       </body>

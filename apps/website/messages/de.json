@@ -414,7 +414,10 @@
       "pendingTitle": "Wir bestätigen Ihre Zahlung noch",
       "pendingHint": "Sie erhalten eine E-Mail, sobald sie bestätigt ist. Sie müssen nicht erneut bezahlen.",
       "notFound": "Wir konnten diese Buchung nicht finden.",
-      "startBooking": "Neue Buchung beginnen"
+      "startBooking": "Neue Buchung beginnen",
+      "whatsappSend": "Buchung per WhatsApp senden",
+      "whatsappHint": "Öffnet WhatsApp mit Ihren Buchungsdaten, damit Sie uns direkt schreiben können.",
+      "whatsappMessage": "Hallo EU Limousine, ich habe gerade {reference} gebucht: Abholung {pickup}, von {from} nach {to}."
     },
     "price": {
       "title": "Ihre Fahrt und Ihr Preis",
@@ -1125,5 +1128,40 @@
         "text": "Dienen dazu, unsere Werbung zu messen und passende Angebote auf anderen Websites zu zeigen."
       }
     }
+  },
+  "chat": {
+    "open": "Chatten Sie mit uns",
+    "close": "Chat schließen",
+    "restart": "Neu beginnen",
+    "subtitle": "Schnelle Hilfe bei Buchung und Fragen",
+    "greeting": "Hallo! Wie können wir Ihnen heute helfen?",
+    "menu": {
+      "book": "Fahrt buchen oder Preis sehen",
+      "faq": "Eine Frage stellen",
+      "message": "Nachricht senden",
+      "whatsapp": "Auf WhatsApp schreiben",
+      "call": "Rufen Sie uns an"
+    },
+    "where": "Wohin geht die Fahrt?",
+    "trip": {
+      "fromAirport": "Vom Flughafen Kopenhagen (CPH)",
+      "toAirport": "Zum Flughafen Kopenhagen (CPH)",
+      "other": "Eine andere Fahrt"
+    },
+    "when": "Wann sollen wir Sie abholen, und wie viele Fahrgäste?",
+    "date": "Datum",
+    "time": "Uhrzeit",
+    "passengers": "Fahrgäste",
+    "seePrices": "Weiter zu den Preisen",
+    "opening": "Buchungsformular wird geöffnet…",
+    "handoffOne": "Das Buchungsformular öffnet sich mit dem Flughafen. Geben Sie die zweite Adresse ein, um Preise zu sehen.",
+    "handoffBoth": "Das Buchungsformular öffnet sich mit diesen Angaben. Geben Sie Abhol- und Zieladresse ein, um Preise zu sehen.",
+    "faqIntro": "Wählen Sie ein Thema:",
+    "faqPick": "Welche Frage?",
+    "otherTopic": "Ein anderes Thema",
+    "notAnswered": "Meine Frage ist nicht dabei",
+    "messageIntro": "Schreiben Sie uns hier, unser Team antwortet per E-Mail.",
+    "whatsappLabel": "Schreiben Sie uns auf WhatsApp",
+    "whatsappText": "Hallo EU Limousine, ich habe eine Frage zu einer Fahrt."
   }
 }

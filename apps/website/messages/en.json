@@ -414,7 +414,10 @@
       "pendingTitle": "We are still confirming your payment",
       "pendingHint": "You will receive an email as soon as it is confirmed. You do not need to pay again.",
       "notFound": "We could not find this booking.",
-      "startBooking": "Start a new booking"
+      "startBooking": "Start a new booking",
+      "whatsappSend": "Send my booking on WhatsApp",
+      "whatsappHint": "Opens WhatsApp with your booking details, so you can message us directly.",
+      "whatsappMessage": "Hello EU Limousine, I have just booked {reference}: pickup {pickup}, from {from} to {to}."
     },
     "price": {
       "title": "Your trip and price",
@@ -1362,5 +1365,40 @@
         "text": "Used to measure our advertising and show relevant offers on other websites."
       }
     }
+  },
+  "chat": {
+    "open": "Chat with us",
+    "close": "Close chat",
+    "restart": "Start over",
+    "subtitle": "Quick help with booking and questions",
+    "greeting": "Hello! How can we help you today?",
+    "menu": {
+      "book": "Book a ride or get a price",
+      "faq": "Ask a question",
+      "message": "Send us a message",
+      "whatsapp": "Chat on WhatsApp",
+      "call": "Call us"
+    },
+    "where": "Where is the trip?",
+    "trip": {
+      "fromAirport": "From Copenhagen Airport (CPH)",
+      "toAirport": "To Copenhagen Airport (CPH)",
+      "other": "Another trip"
+    },
+    "when": "When should we pick you up, and how many passengers?",
+    "date": "Date",
+    "time": "Time",
+    "passengers": "Passengers",
+    "seePrices": "Continue to prices",
+    "opening": "Opening the booking form…",
+    "handoffOne": "The booking form opens with the airport filled in. Add your other address to see prices.",
+    "handoffBoth": "The booking form opens with these details. Add the pickup and drop-off addresses to see prices.",
+    "faqIntro": "Choose a topic:",
+    "faqPick": "Which question?",
+    "otherTopic": "Another topic",
+    "notAnswered": "My question isn't here",
+    "messageIntro": "Write to us here and our team replies by email.",
+    "whatsappLabel": "Chat with us on WhatsApp",
+    "whatsappText": "Hello EU Limousine, I have a question about a ride."
   }
 }

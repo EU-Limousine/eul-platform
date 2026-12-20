@@ -414,7 +414,10 @@
       "pendingTitle": "Nous confirmons encore votre paiement",
       "pendingHint": "Vous recevrez un e-mail dès qu'il sera confirmé. Vous n'avez pas besoin de payer à nouveau.",
       "notFound": "Nous n'avons pas trouvé cette réservation.",
-      "startBooking": "Commencer une nouvelle réservation"
+      "startBooking": "Commencer une nouvelle réservation",
+      "whatsappSend": "Envoyer ma réservation sur WhatsApp",
+      "whatsappHint": "Ouvre WhatsApp avec les détails de votre réservation pour nous écrire directement.",
+      "whatsappMessage": "Bonjour EU Limousine, je viens de réserver {reference} : prise en charge {pickup}, de {from} à {to}."
     },
     "price": {
       "title": "Votre trajet et votre prix",
@@ -1125,5 +1128,40 @@
         "text": "Ils servent à mesurer nos publicités et à afficher des offres pertinentes sur d'autres sites."
       }
     }
+  },
+  "chat": {
+    "open": "Discuter avec nous",
+    "close": "Fermer le chat",
+    "restart": "Recommencer",
+    "subtitle": "Aide rapide pour réserver et pour vos questions",
+    "greeting": "Bonjour ! Comment pouvons-nous vous aider aujourd'hui ?",
+    "menu": {
+      "book": "Réserver ou voir un prix",
+      "faq": "Poser une question",
+      "message": "Nous envoyer un message",
+      "whatsapp": "Écrire sur WhatsApp",
+      "call": "Nous appeler"
+    },
+    "where": "Quel est le trajet ?",
+    "trip": {
+      "fromAirport": "Depuis l'aéroport de Copenhague (CPH)",
+      "toAirport": "Vers l'aéroport de Copenhague (CPH)",
+      "other": "Un autre trajet"
+    },
+    "when": "Quand devons-nous venir vous chercher, et combien de passagers ?",
+    "date": "Date",
+    "time": "Heure",
+    "passengers": "Passagers",
+    "seePrices": "Voir les prix",
+    "opening": "Ouverture du formulaire…",
+    "handoffOne": "Le formulaire s'ouvre avec l'aéroport déjà rempli. Ajoutez l'autre adresse pour voir les prix.",
+    "handoffBoth": "Le formulaire s'ouvre avec ces informations. Ajoutez les adresses de départ et d'arrivée pour voir les prix.",
+    "faqIntro": "Choisissez un sujet :",
+    "faqPick": "Quelle question ?",
+    "otherTopic": "Un autre sujet",
+    "notAnswered": "Ma question n'y est pas",
+    "messageIntro": "Écrivez-nous ici, notre équipe répond par e-mail.",
+    "whatsappLabel": "Écrivez-nous sur WhatsApp",
+    "whatsappText": "Bonjour EU Limousine, j'ai une question sur un trajet."
   }
 }

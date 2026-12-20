@@ -23,7 +23,19 @@ const fieldClass =
  * Contact / business / event-and-group form → POST /public/enquiries.
  * Staff get an email; nothing is promised automatically. The API validates everything again.
  */
-export function EnquiryForm({ type, topic }: { type: CreateEnquiryDto['type']; topic?: string }) {
+export function EnquiryForm({
+  type,
+  topic,
+  compact = false,
+  idPrefix = 'enq',
+}: {
+  type: CreateEnquiryDto['type'];
+  topic?: string;
+  /** One column, no card frame: for narrow places such as the chat panel. */
+  compact?: boolean;
+  /** Field ids start with this; use a different one when two forms can be on the same page. */
+  idPrefix?: string;
+}) {
   const t = useTranslations('pages.enquiry');
   const locale = useLocale();
   const [v, setV] = useState<Values>(EMPTY);
@@ -37,6 +49,7 @@ export function EnquiryForm({ type, topic }: { type: CreateEnquiryDto['type']; t
   const business = type === 'BUSINESS';
   const general = type === 'GENERAL';
   const set = (patch: Partial<Values>) => setV((prev) => ({ ...prev, ...patch }));
+  const pair = compact ? 'grid gap-4' : 'grid gap-4 sm:grid-cols-2';
 
   function validate(): Partial<Record<Field, string>> {
     const e: Partial<Record<Field, string>> = {};
@@ -102,7 +115,7 @@ export function EnquiryForm({ type, topic }: { type: CreateEnquiryDto['type']; t
 
   if (sent) {
     return (
-      <div role="status" className="rounded-card border border-border bg-site-card p-6">
+      <div role="status" className={compact ? 'py-2' : 'rounded-card border border-border bg-site-card p-6'}>
         <CheckCircle2 aria-hidden className="text-success" size={28} />
         <h3 className="mt-3 font-display text-xl text-text">{t('sentTitle')}</h3>
         <p className="mt-2 text-sm text-text-muted">{t('sentText')}</p>
@@ -112,40 +125,44 @@ export function EnquiryForm({ type, topic }: { type: CreateEnquiryDto['type']; t
 
   const input = (key: Field, label: string, opts: { type?: string; autoComplete?: string; optional?: boolean } = {}) => (
     <div className="space-y-1.5">
-      <label htmlFor={`enq-${key}`} className="block text-sm font-medium text-text">
+      <label htmlFor={`${idPrefix}-${key}`} className="block text-sm font-medium text-text">
         {label}
         {opts.optional && <span className="font-normal text-text-muted"> ({t('optional')})</span>}
       </label>
       <input
-        id={`enq-${key}`}
+        id={`${idPrefix}-${key}`}
         type={opts.type ?? 'text'}
         autoComplete={opts.autoComplete}
         value={v[key]}
         onChange={(e) => set({ [key]: e.target.value } as Partial<Values>)}
         aria-invalid={!!errors[key]}
-        aria-describedby={errors[key] ? `enq-${key}-error` : undefined}
+        aria-describedby={errors[key] ? `${idPrefix}-${key}-error` : undefined}
         className={fieldClass}
       />
-      {errors[key] && <p id={`enq-${key}-error`} role="alert" className="text-sm text-danger">{errors[key]}</p>}
+      {errors[key] && <p id={`${idPrefix}-${key}-error`} role="alert" className="text-sm text-danger">{errors[key]}</p>}
     </div>
   );
 
   return (
-    <form noValidate onSubmit={(e) => void submit(e)} className="relative space-y-4 rounded-card border border-border bg-site-card p-6">
+    <form
+      noValidate
+      onSubmit={(e) => void submit(e)}
+      className={compact ? 'relative space-y-4' : 'relative space-y-4 rounded-card border border-border bg-site-card p-6'}
+    >
       {business && input('company', t('company'), { autoComplete: 'organization' })}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={pair}>
         {input('name', t('name'), { autoComplete: 'name' })}
         {input('email', t('email'), { type: 'email', autoComplete: 'email' })}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={pair}>
         {input('phone', t('phone'), { type: 'tel', autoComplete: 'tel', optional: true })}
         {general && input('bookingReference', t('reference'), { optional: true })}
         {business && (
           <div className="space-y-1.5">
-            <label htmlFor="enq-volume" className="block text-sm font-medium text-text">
+            <label htmlFor={`${idPrefix}-volume`} className="block text-sm font-medium text-text">
               {t('volume')} <span className="font-normal text-text-muted">({t('optional')})</span>
             </label>
-            <select id="enq-volume" value={v.volume} onChange={(e) => set({ volume: e.target.value })} className={fieldClass}>
+            <select id={`${idPrefix}-volume`} value={v.volume} onChange={(e) => set({ volume: e.target.value })} className={fieldClass}>
               <option value="">{t('volumes.choose')}</option>
               {(['few', 'some', 'many'] as const).map((k) => (
                 <option key={k} value={k}>{t(`volumes.${k}`)}</option>
@@ -155,25 +172,25 @@ export function EnquiryForm({ type, topic }: { type: CreateEnquiryDto['type']; t
         )}
       </div>
       <div className="space-y-1.5">
-        <label htmlFor="enq-message" className="block text-sm font-medium text-text">{t('message')}</label>
+        <label htmlFor={`${idPrefix}-message`} className="block text-sm font-medium text-text">{t('message')}</label>
         <textarea
-          id="enq-message"
+          id={`${idPrefix}-message`}
           rows={5}
           maxLength={4000}
           value={v.message}
           placeholder={t(`placeholders.${type}`)}
           onChange={(e) => set({ message: e.target.value })}
           aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? 'enq-message-error' : undefined}
+          aria-describedby={errors.message ? `${idPrefix}-message-error` : undefined}
           className={fieldClass}
         />
-        {errors.message && <p id="enq-message-error" role="alert" className="text-sm text-danger">{errors.message}</p>}
+        {errors.message && <p id={`${idPrefix}-message-error`} role="alert" className="text-sm text-danger">{errors.message}</p>}
       </div>
 
       {/* Honeypot: hidden from people and screen readers; bots fill it. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden">
-        <label htmlFor="enq-website">Website</label>
-        <input id="enq-website" tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set({ website: e.target.value })} />
+        <label htmlFor={`${idPrefix}-website`}>Website</label>
+        <input id={`${idPrefix}-website`} tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set({ website: e.target.value })} />
       </div>
 
       <Turnstile onToken={setToken} resetKey={resetKey} language={locale} />
