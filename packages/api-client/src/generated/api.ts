@@ -152,6 +152,8 @@ export interface VehicleCategoryDto {
   isActive: boolean;
   /** False until management confirms real fleet data (D-09) */
   isConfirmed: boolean;
+  /** No online price; quote on request */
+  quoteOnly: boolean;
   vehicleCount: number;
 }
 
@@ -254,6 +256,8 @@ export interface PublicCategoryDto {
      */
   fromPriceMinor?: number | null;
   currency?: Currency | null;
+  /** No online price: the website asks for a quote instead of a booking */
+  quoteOnly: boolean;
 }
 
 export type DriverType = typeof DriverType[keyof typeof DriverType];

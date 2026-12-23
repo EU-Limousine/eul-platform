@@ -9,9 +9,6 @@ import { Link } from '@/i18n/navigation';
 import { Container } from '../../ui';
 import { fleetImage } from '../content';
 
-/** Classes the booking flow cannot price yet; their card asks for a quote instead. */
-const QUOTE_ONLY = ['LUXURY_COACH'];
-
 /** Vehicle classes from the API on a draggable rail. No classes → section hidden. */
 export function FleetRail({ categories }: { categories: PublicCategoryDto[] }) {
   const t = useTranslations('home.redesign.fleet');
@@ -33,7 +30,8 @@ export function FleetRail({ categories }: { categories: PublicCategoryDto[] }) {
           }
         >
           {categories.map((c) => {
-            const quote = QUOTE_ONLY.includes(c.code);
+            // Group Coach, Luxury Bus: no online price, the card asks for a quote instead.
+            const quote = c.quoteOnly;
             return (
               <li key={c.id} className="flex flex-col overflow-hidden rounded-card border border-border bg-site-card">
                 <div className="relative aspect-[16/10] bg-site-dark">

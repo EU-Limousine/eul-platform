@@ -18,16 +18,16 @@ export interface ServicePage {
   booking: 'online' | 'enquiry' | 'both';
 }
 
-const SEDANS = ['ELECTRIC', 'BUSINESS', 'FIRST'];
+const SEDANS = ['BUSINESS', 'ELECTRIC'];
 const VANS = ['PREMIUM_ELECTRIC_VAN', 'PREMIUM_MINIVAN'];
-const GROUPS = ['GROUP_SHUTTLE', 'LUXURY_COACH'];
+const GROUPS = ['GROUP_SPRINTER', 'LUXURY_BUS'];
 const S = '/images/site';
 
 export const SERVICE_PAGES: ServicePage[] = [
   { slug: 'airport-transfers', key: 'airport', icon: Plane, image: `${S}/service-airport-transfers.jpg`, vehicles: [...SEDANS, ...VANS], booking: 'online' },
   { slug: 'hourly-chauffeur', key: 'hourly', icon: Clock, image: `${S}/service-hourly-chauffeur.jpg`, vehicles: [...SEDANS, ...VANS], booking: 'enquiry' },
   { slug: 'city-to-city', key: 'cityToCity', icon: Route, image: `${S}/service-city-to-city.jpg`, vehicles: [...SEDANS, ...VANS], booking: 'online' },
-  { slug: 'vip-chauffeur', key: 'vip', icon: Crown, image: `${S}/service-vip-chauffeur.jpg`, vehicles: ['FIRST', 'ELECTRIC'], booking: 'online' },
+  { slug: 'vip-chauffeur', key: 'vip', icon: Crown, image: `${S}/service-vip-chauffeur.jpg`, vehicles: ['BUSINESS', 'ELECTRIC'], booking: 'online' },
   { slug: 'events-weddings', key: 'events', icon: Gem, image: `${S}/service-events-weddings.jpg`, vehicles: [...SEDANS, ...VANS], booking: 'both' },
   { slug: 'tours', key: 'tours', icon: Landmark, image: `${S}/service-tours.jpg`, vehicles: [...SEDANS, ...VANS], booking: 'enquiry' },
   { slug: 'group-transport', key: 'group', icon: Users, image: `${S}/service-group-transport.jpg`, vehicles: [...VANS, ...GROUPS], booking: 'both' },

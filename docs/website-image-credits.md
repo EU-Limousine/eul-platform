@@ -32,8 +32,8 @@ background. The same files (480 px wide) are in `apps/dashboard/public/fleet/`.
 | File | Photo |
 |---|---|
 | fleet-electric.jpg | Electric Car EQE Sedan |
-| fleet-business.jpg, fleet-first.jpg | S Class Business & First Class (same photo for both classes) |
+| fleet-business.jpg | S Class Business & First Class (Business / First Class) |
 | fleet-premium-electric-van.jpg | Premium Electric Van |
 | fleet-premium-minivan.jpg | Premium Van |
-| fleet-group-shuttle.jpg | Group Shuttle |
-| fleet-luxury-coach.jpg | Luxury Coach |
+| fleet-group-sprinter.jpg | Group Shuttle |
+| fleet-luxury-bus.jpg | Luxury Coach |

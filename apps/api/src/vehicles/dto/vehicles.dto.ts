@@ -29,6 +29,7 @@ export class VehicleCategoryDto {
   @ApiProperty() sortOrder!: number;
   @ApiProperty() isActive!: boolean;
   @ApiProperty({ description: 'False until management confirms real fleet data (D-09)' }) isConfirmed!: boolean;
+  @ApiProperty({ description: 'No online price; quote on request' }) quoteOnly!: boolean;
   @ApiProperty() vehicleCount!: number;
 }
 

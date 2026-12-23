@@ -32,6 +32,7 @@ function toCategoryDto(c: CategoryRow): VehicleCategoryDto {
     sortOrder: c.sortOrder,
     isActive: c.isActive,
     isConfirmed: c.isConfirmed,
+    quoteOnly: c.quoteOnly,
     vehicleCount: c._count.vehicles,
   };
 }

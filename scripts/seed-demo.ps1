@@ -40,11 +40,11 @@ $cats = @{}
 $demoVehicles = @(
   @{ code = 'ELECTRIC';             make = 'Mercedes-Benz'; model = 'EQS 350';  plate = 'DEMO 01' },
   @{ code = 'BUSINESS';             make = 'Mercedes-Benz'; model = 'E-Class';  plate = 'DEMO 02' },
-  @{ code = 'FIRST';                make = 'Mercedes-Benz'; model = 'S-Class';  plate = 'DEMO 03' },
+  @{ code = 'BUSINESS';             make = 'Mercedes-Benz'; model = 'S-Class';  plate = 'DEMO 03' },
   @{ code = 'PREMIUM_ELECTRIC_VAN'; make = 'Mercedes-Benz'; model = 'EQV';      plate = 'DEMO 04' },
   @{ code = 'PREMIUM_MINIVAN';      make = 'Mercedes-Benz'; model = 'V-Class';  plate = 'DEMO 05' },
-  @{ code = 'GROUP_SHUTTLE';        make = 'Mercedes-Benz'; model = 'Sprinter'; plate = 'DEMO 06' },
-  @{ code = 'LUXURY_COACH';         make = 'Mercedes-Benz'; model = 'Tourismo'; plate = 'DEMO 07' }
+  @{ code = 'GROUP_SPRINTER';       make = 'Mercedes-Benz'; model = 'Sprinter'; plate = 'DEMO 06' },
+  @{ code = 'LUXURY_BUS';           make = 'Mercedes-Benz'; model = 'Tourismo'; plate = 'DEMO 07' }
 )
 $existing = (Call GET '/vehicles?search=DEMO&pageSize=100').items
 $plateToId = @{}

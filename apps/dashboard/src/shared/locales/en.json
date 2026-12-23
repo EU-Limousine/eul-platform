@@ -241,7 +241,8 @@
       "color": "Colour",
       "notes": "Notes",
       "active": "Active (can be used for rides)"
-    }
+    },
+    "quoteOnly": "quote only"
   },
   "drivers": {
     "title": "Drivers",
