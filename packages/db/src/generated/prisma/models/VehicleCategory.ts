@@ -47,6 +47,7 @@ export type VehicleCategoryMinAggregateOutputType = {
   sortOrder: number | null
   isActive: boolean | null
   isConfirmed: boolean | null
+  quoteOnly: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +63,7 @@ export type VehicleCategoryMaxAggregateOutputType = {
   sortOrder: number | null
   isActive: boolean | null
   isConfirmed: boolean | null
+  quoteOnly: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -77,6 +79,7 @@ export type VehicleCategoryCountAggregateOutputType = {
   sortOrder: number
   isActive: number
   isConfirmed: number
+  quoteOnly: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -104,6 +107,7 @@ export type VehicleCategoryMinAggregateInputType = {
   sortOrder?: true
   isActive?: true
   isConfirmed?: true
+  quoteOnly?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -119,6 +123,7 @@ export type VehicleCategoryMaxAggregateInputType = {
   sortOrder?: true
   isActive?: true
   isConfirmed?: true
+  quoteOnly?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -134,6 +139,7 @@ export type VehicleCategoryCountAggregateInputType = {
   sortOrder?: true
   isActive?: true
   isConfirmed?: true
+  quoteOnly?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -236,6 +242,7 @@ export type VehicleCategoryGroupByOutputType = {
   sortOrder: number
   isActive: boolean
   isConfirmed: boolean
+  quoteOnly: boolean
   createdAt: Date
   updatedAt: Date
   _count: VehicleCategoryCountAggregateOutputType | null
@@ -274,6 +281,7 @@ export type VehicleCategoryWhereInput = {
   sortOrder?: Prisma.IntFilter<"VehicleCategory"> | number
   isActive?: Prisma.BoolFilter<"VehicleCategory"> | boolean
   isConfirmed?: Prisma.BoolFilter<"VehicleCategory"> | boolean
+  quoteOnly?: Prisma.BoolFilter<"VehicleCategory"> | boolean
   createdAt?: Prisma.DateTimeFilter<"VehicleCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VehicleCategory"> | Date | string
   vehicles?: Prisma.VehicleListRelationFilter
@@ -293,6 +301,7 @@ export type VehicleCategoryOrderByWithRelationInput = {
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
+  quoteOnly?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   vehicles?: Prisma.VehicleOrderByRelationAggregateInput
@@ -315,6 +324,7 @@ export type VehicleCategoryWhereUniqueInput = Prisma.AtLeast<{
   sortOrder?: Prisma.IntFilter<"VehicleCategory"> | number
   isActive?: Prisma.BoolFilter<"VehicleCategory"> | boolean
   isConfirmed?: Prisma.BoolFilter<"VehicleCategory"> | boolean
+  quoteOnly?: Prisma.BoolFilter<"VehicleCategory"> | boolean
   createdAt?: Prisma.DateTimeFilter<"VehicleCategory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VehicleCategory"> | Date | string
   vehicles?: Prisma.VehicleListRelationFilter
@@ -334,6 +344,7 @@ export type VehicleCategoryOrderByWithAggregationInput = {
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
+  quoteOnly?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.VehicleCategoryCountOrderByAggregateInput
@@ -357,6 +368,7 @@ export type VehicleCategoryScalarWhereWithAggregatesInput = {
   sortOrder?: Prisma.IntWithAggregatesFilter<"VehicleCategory"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"VehicleCategory"> | boolean
   isConfirmed?: Prisma.BoolWithAggregatesFilter<"VehicleCategory"> | boolean
+  quoteOnly?: Prisma.BoolWithAggregatesFilter<"VehicleCategory"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"VehicleCategory"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"VehicleCategory"> | Date | string
 }
@@ -372,6 +384,7 @@ export type VehicleCategoryCreateInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicles?: Prisma.VehicleCreateNestedManyWithoutCategoryInput
@@ -391,6 +404,7 @@ export type VehicleCategoryUncheckedCreateInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutCategoryInput
@@ -410,6 +424,7 @@ export type VehicleCategoryUpdateInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicles?: Prisma.VehicleUpdateManyWithoutCategoryNestedInput
@@ -429,6 +444,7 @@ export type VehicleCategoryUncheckedUpdateInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutCategoryNestedInput
@@ -448,6 +464,7 @@ export type VehicleCategoryCreateManyInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -463,6 +480,7 @@ export type VehicleCategoryUpdateManyMutationInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -478,6 +496,7 @@ export type VehicleCategoryUncheckedUpdateManyInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -493,6 +512,7 @@ export type VehicleCategoryCountOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
+  quoteOnly?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -513,6 +533,7 @@ export type VehicleCategoryMaxOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
+  quoteOnly?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -528,6 +549,7 @@ export type VehicleCategoryMinOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
+  quoteOnly?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -617,6 +639,7 @@ export type VehicleCategoryCreateWithoutVehiclesInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutCategoryInput
@@ -635,6 +658,7 @@ export type VehicleCategoryUncheckedCreateWithoutVehiclesInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCategoryInput
@@ -669,6 +693,7 @@ export type VehicleCategoryUpdateWithoutVehiclesInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutCategoryNestedInput
@@ -687,6 +712,7 @@ export type VehicleCategoryUncheckedUpdateWithoutVehiclesInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutCategoryNestedInput
@@ -705,6 +731,7 @@ export type VehicleCategoryCreateWithoutPricingRulesInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicles?: Prisma.VehicleCreateNestedManyWithoutCategoryInput
@@ -723,6 +750,7 @@ export type VehicleCategoryUncheckedCreateWithoutPricingRulesInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutCategoryInput
@@ -757,6 +785,7 @@ export type VehicleCategoryUpdateWithoutPricingRulesInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicles?: Prisma.VehicleUpdateManyWithoutCategoryNestedInput
@@ -775,6 +804,7 @@ export type VehicleCategoryUncheckedUpdateWithoutPricingRulesInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutCategoryNestedInput
@@ -793,6 +823,7 @@ export type VehicleCategoryCreateWithoutQuotesInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicles?: Prisma.VehicleCreateNestedManyWithoutCategoryInput
@@ -811,6 +842,7 @@ export type VehicleCategoryUncheckedCreateWithoutQuotesInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutCategoryInput
@@ -845,6 +877,7 @@ export type VehicleCategoryUpdateWithoutQuotesInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicles?: Prisma.VehicleUpdateManyWithoutCategoryNestedInput
@@ -863,6 +896,7 @@ export type VehicleCategoryUncheckedUpdateWithoutQuotesInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutCategoryNestedInput
@@ -881,6 +915,7 @@ export type VehicleCategoryCreateWithoutBookingsInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicles?: Prisma.VehicleCreateNestedManyWithoutCategoryInput
@@ -899,6 +934,7 @@ export type VehicleCategoryUncheckedCreateWithoutBookingsInput = {
   sortOrder?: number
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutCategoryInput
@@ -933,6 +969,7 @@ export type VehicleCategoryUpdateWithoutBookingsInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicles?: Prisma.VehicleUpdateManyWithoutCategoryNestedInput
@@ -951,6 +988,7 @@ export type VehicleCategoryUncheckedUpdateWithoutBookingsInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  quoteOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutCategoryNestedInput
@@ -1027,6 +1065,7 @@ export type VehicleCategorySelect<ExtArgs extends runtime.Types.Extensions.Inter
   sortOrder?: boolean
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   vehicles?: boolean | Prisma.VehicleCategory$vehiclesArgs<ExtArgs>
@@ -1047,6 +1086,7 @@ export type VehicleCategorySelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   sortOrder?: boolean
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["vehicleCategory"]>
@@ -1062,6 +1102,7 @@ export type VehicleCategorySelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   sortOrder?: boolean
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["vehicleCategory"]>
@@ -1077,11 +1118,12 @@ export type VehicleCategorySelectScalar = {
   sortOrder?: boolean
   isActive?: boolean
   isConfirmed?: boolean
+  quoteOnly?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type VehicleCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "exampleModel" | "maxPassengers" | "luggageNote" | "description" | "sortOrder" | "isActive" | "isConfirmed" | "createdAt" | "updatedAt", ExtArgs["result"]["vehicleCategory"]>
+export type VehicleCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "exampleModel" | "maxPassengers" | "luggageNote" | "description" | "sortOrder" | "isActive" | "isConfirmed" | "quoteOnly" | "createdAt" | "updatedAt", ExtArgs["result"]["vehicleCategory"]>
 export type VehicleCategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   vehicles?: boolean | Prisma.VehicleCategory$vehiclesArgs<ExtArgs>
   pricingRules?: boolean | Prisma.VehicleCategory$pricingRulesArgs<ExtArgs>
@@ -1111,6 +1153,10 @@ export type $VehicleCategoryPayload<ExtArgs extends runtime.Types.Extensions.Int
     sortOrder: number
     isActive: boolean
     isConfirmed: boolean
+    /**
+     * No online price: the website shows "Get a quote" and the booking flow leaves the class out.
+     */
+    quoteOnly: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["vehicleCategory"]>
@@ -1550,6 +1596,7 @@ export interface VehicleCategoryFieldRefs {
   readonly sortOrder: Prisma.FieldRef<"VehicleCategory", 'Int'>
   readonly isActive: Prisma.FieldRef<"VehicleCategory", 'Boolean'>
   readonly isConfirmed: Prisma.FieldRef<"VehicleCategory", 'Boolean'>
+  readonly quoteOnly: Prisma.FieldRef<"VehicleCategory", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"VehicleCategory", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"VehicleCategory", 'DateTime'>
 }

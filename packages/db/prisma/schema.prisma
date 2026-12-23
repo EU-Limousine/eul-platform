@@ -224,6 +224,8 @@ model VehicleCategory {
   sortOrder     Int      @default(0) @map("sort_order")
   isActive      Boolean  @default(true) @map("is_active")
   isConfirmed   Boolean  @default(false) @map("is_confirmed") // D-09: false until management confirms real fleet data
+  /// No online price: the website shows "Get a quote" and the booking flow leaves the class out.
+  quoteOnly     Boolean  @default(false) @map("quote_only")
   createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz
 

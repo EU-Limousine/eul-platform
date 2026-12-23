@@ -36,7 +36,7 @@ export default async function FleetPage({ params }: { params: Promise<{ locale: 
       <Section>
         {categories.length > 0 ? (
           categories.map((c, i) => {
-            const quote = c.code === 'LUXURY_COACH';
+            const quote = c.quoteOnly;
             return (
               <PhotoRow key={c.id} image={fleetImage(c.code)} flip={i % 2 === 1}>
                 <SplitTitle text={c.name} className="font-display text-4xl leading-tight text-text sm:text-5xl" />

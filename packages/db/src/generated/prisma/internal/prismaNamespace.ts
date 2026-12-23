@@ -2188,6 +2188,7 @@ export const VehicleCategoryScalarFieldEnum = {
   sortOrder: 'sortOrder',
   isActive: 'isActive',
   isConfirmed: 'isConfirmed',
+  quoteOnly: 'quoteOnly',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

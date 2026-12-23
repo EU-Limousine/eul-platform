@@ -21,6 +21,7 @@ export class PublicCategoryDto {
   @ApiPropertyOptional({ nullable: true, type: Number, description: 'Minimum fare in minor units — only when the price is CONFIRMED' })
   fromPriceMinor!: number | null;
   @ApiPropertyOptional({ enum: Currency, enumName: 'Currency', nullable: true }) currency!: Currency | null;
+  @ApiProperty({ description: 'No online price: the website asks for a quote instead of a booking' }) quoteOnly!: boolean;
 }
 
 /**
@@ -47,8 +48,9 @@ export class PublicCategoriesService {
         maxPassengers: c.maxPassengers,
         luggageNote: c.luggageNote,
         description: c.description,
-        fromPriceMinor: rule ? rule.minimumFareMinor || rule.baseFareMinor : null,
-        currency: rule?.currency ?? null,
+        fromPriceMinor: c.quoteOnly || !rule ? null : rule.minimumFareMinor || rule.baseFareMinor,
+        currency: c.quoteOnly ? null : (rule?.currency ?? null),
+        quoteOnly: c.quoteOnly,
       };
     });
   }

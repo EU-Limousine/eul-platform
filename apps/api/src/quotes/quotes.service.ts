@@ -48,6 +48,7 @@ export class QuotesService {
     const categories = await this.prisma.db.vehicleCategory.findMany({
       where: {
         isActive: true,
+        quoteOnly: false, // Group Coach, Luxury Bus: priced by the team on request
         maxPassengers: { gte: dto.passengers },
         pricingRules: { some: { currency, isActive: true } },
       },

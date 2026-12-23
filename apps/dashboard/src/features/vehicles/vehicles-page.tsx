@@ -78,7 +78,7 @@ export function VehiclesPage({ search }: { search: ListSearch }) {
               {categories.data.map((c) => (
                 <tr key={c.id} className="border-b border-border last:border-0">
                   <td className="py-2 pr-4"><CategoryPhoto code={c.code} /></td>
-                  <td className="py-2.5 pr-4 font-medium">{c.name}{!c.isActive && <span className="ml-2 text-xs text-text-muted">({t('common.inactive')})</span>}</td>
+                  <td className="py-2.5 pr-4 font-medium">{c.name}{!c.isActive && <span className="ml-2 text-xs text-text-muted">({t('common.inactive')})</span>}{c.quoteOnly && <span className="ml-2 text-xs text-text-muted">({t('vehicles.quoteOnly')})</span>}</td>
                   <td className="py-2.5 pr-4">{c.exampleModel ?? '—'}</td>
                   <td className="py-2.5 pr-4 tabular-nums">{c.maxPassengers}</td>
                   <td className="py-2.5 pr-4">{c.luggageNote ?? '—'}</td>

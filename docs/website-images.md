@@ -22,11 +22,11 @@ competitor images). Real EU Limousine cars and chauffeurs, Copenhagen settings.
 | 8 | `service-group-transport.jpg` | 2400 × 1600 | Services, Group page | Van or minibus with a group boarding |
 | 9 | `fleet-electric.jpg` | 2400 × 1500 | Fleet, home rail, booking | Mercedes EQE, side profile, clean background |
 | 10 | `fleet-business.jpg` | 2400 × 1500 | Fleet, home rail, booking | Mercedes E-Class, side profile |
-| 11 | `fleet-first.jpg` | 2400 × 1500 | Fleet, home rail, booking | Mercedes S-Class, side profile |
+| 11 | ~~`fleet-first.jpg`~~ | — | No longer used (First Class joined Business, 21 Dec 2026) | — |
 | 12 | `fleet-premium-electric-van.jpg` | 2400 × 1500 | Fleet, home rail, booking | Electric V-Class (EQV), side profile |
 | 13 | `fleet-premium-minivan.jpg` | 2400 × 1500 | Fleet, home rail, booking | V-Class, side profile |
-| 14 | `fleet-group-shuttle.jpg` | 2400 × 1500 | Fleet, home rail, booking | Sprinter, side profile |
-| 15 | `fleet-luxury-coach.jpg` | 2400 × 1500 | Fleet, home rail | Coach, side profile |
+| 14 | `fleet-group-sprinter.jpg` | 2400 × 1500 | Fleet, home rail, booking | Sprinter, side profile |
+| 15 | `fleet-luxury-bus.jpg` | 2400 × 1500 | Fleet, home rail | Coach, side profile |
 | 16 | ~~`business-hero.jpg`~~ | — | No longer used (the Business header now uses `hero-business.jpg`) | — |
 | 17 | ~~`business-guest-arrival.jpg`~~ | — | Not used by any page | — |
 | 18 | `about-hero.jpg` | 3000 × 1290 (wide) | About, top | An EU Limousine car on a Copenhagen street at dusk |
