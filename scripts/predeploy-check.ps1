@@ -45,12 +45,14 @@ $alreadyUp = @($urls.Values | Where-Object { Up $_ }).Count -eq $urls.Count
 Step '2. Start the apps'
 if ($alreadyUp) {
   Write-Host 'All apps are already running; using them.'
+  Write-Host 'Note: the booking tests need the fake payment page. If your API runs with PAYMENT_PROVIDER=frisbii, they are skipped.' -ForegroundColor Yellow
 } else {
   Write-Host 'Starting "npx turbo run dev" in a new window (leave it open)...'
   # Hand the new window this window's Node folder: with Windows Terminal as the default console the new
   # window does not inherit our PATH, so 'npx' would be missing there (fresh nvm installs).
+  # PAYMENT_PROVIDER=fake: the automatic tests pay on the fake test page, whatever .env says (Frisbii is tested by hand).
   $nodeDir = Split-Path (Get-Command node).Source
-  $devProcess = Start-Process pwsh -PassThru -ArgumentList '-NoExit', '-Command', "`$env:Path = '$nodeDir;' + `$env:Path; Set-Location '$PWD'; npx turbo run dev"
+  $devProcess = Start-Process pwsh -PassThru -ArgumentList '-NoExit', '-Command', "`$env:Path = '$nodeDir;' + `$env:Path; Set-Location '$PWD'; `$env:PAYMENT_PROVIDER = 'fake'; npx turbo run dev"
 }
 $results['2. Start apps'] = 'OK'
 

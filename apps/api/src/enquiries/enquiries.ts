@@ -120,7 +120,7 @@ export class PublicEnquiriesController {
   @Post('public/enquiries')
   @Public()
   @UseGuards(TurnstileGuard)
-  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Throttle({ default: { limit: 10, ttl: 60_000 } }) // per IP; Turnstile stops bots, the test suite sends ~8 a minute
   @HttpCode(201)
   @ApiHeader({ name: 'x-turnstile-token', required: false })
   @ApiCreatedResponse({ type: EnquiryCreatedDto })

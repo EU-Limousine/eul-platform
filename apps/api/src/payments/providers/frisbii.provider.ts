@@ -83,8 +83,21 @@ export function validSignature(secret: string, timestamp: string, id: string, si
 interface Charge {
   handle: string;
   state: string;
+  /** Amount taken from the customer, surcharge included. */
   amount: number;
   currency: string;
+  /**
+   * Card fee Frisbii added on top of our price (Flatpay "surcharge"; only company cards and cards from
+   * outside Europe, never private EU cards). Not ours: it is taken off before comparing with the quote.
+   * TODO(verify): field name not in Frisbii's public docs; confirm with a company test card in the test account.
+   */
+  surcharge_fee?: number;
+}
+
+/** What the customer paid for the ride itself: the charged amount minus any card surcharge. */
+export function rideAmount(charge: { amount: number; surcharge_fee?: number }): number {
+  const fee = charge.surcharge_fee ?? 0;
+  return Number.isInteger(fee) && fee > 0 && fee < charge.amount ? charge.amount - fee : charge.amount;
 }
 
 const CURRENCIES: Money['currency'][] = ['DKK', 'EUR', 'USD'];
@@ -171,6 +184,8 @@ export class FrisbiiProvider implements PaymentProvider {
 
     const status = mapChargeState(charge.state);
     if (charge.state === 'authorized') this.config.warn?.(`Frisbii charge ${handle} is authorized but not settled`);
+    const amountMinor = rideAmount(charge);
+    if (amountMinor !== charge.amount) this.config.warn?.(`Frisbii charge ${handle} includes a card surcharge of ${charge.amount - amountMinor}`);
 
     return {
       // Same charge + same state = same event (webhooks are retried; return + webhook both arrive).
@@ -178,7 +193,7 @@ export class FrisbiiProvider implements PaymentProvider {
       type: `charge.${charge.state}`,
       providerPaymentId: handle,
       status,
-      amount: { amountMinor: charge.amount, currency },
+      amount: { amountMinor, currency },
     };
   }
 

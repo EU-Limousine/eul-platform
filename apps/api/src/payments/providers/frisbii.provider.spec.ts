@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { InvalidWebhookSignatureError } from '../payment-provider';
-import { FrisbiiProvider, mapChargeState, validSignature } from './frisbii.provider';
+import { FrisbiiProvider, mapChargeState, rideAmount, validSignature } from './frisbii.provider';
 
 const CHECKOUT = '0b6f4e3a-2f0e-4c39-9a51-6a3f4b1f2c11';
 const SECRET = 'whsec_test';
@@ -99,6 +99,20 @@ describe('FrisbiiProvider', () => {
     mockFetch({ body: { ...settled, state: 'failed' } });
     const event = await provider().parseWebhook(Buffer.from(JSON.stringify({ invoice: CHECKOUT })));
     expect(event.status).toBe('FAILED');
+  });
+
+  it('compares the ride price without the card surcharge (company and non-EU cards)', async () => {
+    mockFetch({ body: { ...settled, amount: 46_346, surcharge_fee: 1_346 } });
+    const event = await provider().parseWebhook(Buffer.from(JSON.stringify({ invoice: CHECKOUT })));
+    expect(event.amount).toEqual({ amountMinor: 45000, currency: 'DKK' });
+  });
+
+  it('ignores a surcharge field that makes no sense', () => {
+    expect(rideAmount({ amount: 45000 })).toBe(45000);
+    expect(rideAmount({ amount: 45000, surcharge_fee: 0 })).toBe(45000);
+    expect(rideAmount({ amount: 45000, surcharge_fee: -5 })).toBe(45000);
+    expect(rideAmount({ amount: 45000, surcharge_fee: 45000 })).toBe(45000);
+    expect(rideAmount({ amount: 45000, surcharge_fee: 12.5 })).toBe(45000);
   });
 
   it('rejects unknown charges and bad input', async () => {

@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { URLS } from './env';
 
 /** YYYY-MM-DD in Copenhagen, `days` from today. */
@@ -73,7 +73,13 @@ export async function bookUntilPayment(page: Page, input: BookingInput): Promise
   await expect(page.getByText(input.name)).toBeVisible();
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: /^Pay / }).click();
-  await expect(page).toHaveTitle('Test payment');
+  // The automatic tests pay on the fake provider's test page. With PAYMENT_PROVIDER=frisbii the customer
+  // lands on Frisbii's real payment page instead: that is tested by hand (docs/payments-frisbii.md).
+  await expect.poll(() => page.title(), { timeout: 20_000 }).toMatch(/^(Test payment|Frisbii Checkout)$/);
+  test.skip(
+    /(^|\.)(frisbii|reepay)\.com$/.test(new URL(page.url()).hostname),
+    'The API runs with PAYMENT_PROVIDER=frisbii. Set PAYMENT_PROVIDER=fake in .env, restart the apps, and run the tests again.',
+  );
   return className;
 }
 
