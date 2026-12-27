@@ -5,7 +5,12 @@
  */
 import type {
   CompanyOrderCreatedDto,
+  InvitePortalUserDto,
   PortalClassPriceDto,
+  PortalQuoteRequestCreatedDto,
+  PortalQuoteRequestDto,
+  PortalUserDto,
+  UpdatePortalUserDto,
   PortalLinkInfoDto,
   PortalMeDto,
   PortalOrderDto,
@@ -129,3 +134,16 @@ export const placeOrder = (order: PortalOrderDto) =>
 
 export const listRides = (when: 'upcoming' | 'past', page: number, pageSize = 20) =>
   authed<PortalRidePageDto>(`/portal/rides?when=${when}&page=${page}&pageSize=${pageSize}`);
+
+export const requestQuote = (q: PortalQuoteRequestDto) =>
+  authed<PortalQuoteRequestCreatedDto>('/portal/quote-requests', {
+    method: 'POST',
+    body: JSON.stringify({ ...q, pickup: place(q.pickup), dropoff: place(q.dropoff) }),
+  });
+
+// Company admins: colleagues' portal access.
+export const listUsers = () => authed<PortalUserDto[]>('/portal/users');
+export const inviteUser = (dto: InvitePortalUserDto) => authed<PortalUserDto>('/portal/users', { method: 'POST', body: JSON.stringify(dto) });
+export const resendInvite = (id: string) => authed<void>(`/portal/users/${encodeURIComponent(id)}/resend`, { method: 'POST' });
+export const updateUser = (id: string, dto: UpdatePortalUserDto) =>
+  authed<PortalUserDto>(`/portal/users/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(dto) });

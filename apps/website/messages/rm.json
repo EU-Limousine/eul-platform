@@ -1233,7 +1233,8 @@
       "label": "Menu dal portal",
       "overview": "Survista",
       "book": "Reservar",
-      "rides": "Tes viadis"
+      "rides": "Tes viadis",
+      "users": "Utilisaders"
     },
     "overview": {
       "book": "Reservar viadis",
@@ -1287,7 +1288,7 @@
       "classHint": "Endatescha il viadi per vesair voss pretschs.",
       "pricing": "Chargiar voss pretschs…",
       "noClasses": "Naginas classas disponiblas per quest viadi. Clamai nus per plaschair.",
-      "quoteOnly": "Pretsch sin dumonda: contactai nus",
+      "quoteOnly": "Pretsch sin dumonda",
       "tooSmall": "Fin {max} passagiers: memia pitschen",
       "upTo": "Fin {max} passagiers",
       "guestName": "Num dal giast",
@@ -1319,7 +1320,60 @@
         "flight": "Il numer da sgol para fallà (p.ex. SK1234).",
         "prices": "Ils pretschs n’han betg pudì vegnir chargiads. Emprova pli tard.",
         "check": "Controllescha ils champs marcads.",
-        "rejected": "In dals viadis n’ha betg pudì vegnir reservà. Controllescha las indicaziuns u clamai nus."
+        "rejected": "In dals viadis n’ha betg pudì vegnir reservà. Controllescha las indicaziuns u clamai nus.",
+        "quote": "La dumonda n’ha betg pudì vegnir tramessa. Emprova anc ina giada u clamai nus."
+      },
+      "requestQuote": "Dumandar ina offerta",
+      "quoteSending": "Trametter…",
+      "quoteSent": "Dumonda d’offerta tramessa",
+      "quoteSentHint": "Noss team respunda per e-mail"
+    },
+    "users": {
+      "metaTitle": "Portal per firmas: utilisaders",
+      "title": "Utilisaders",
+      "intro": "Tgi tar {company} po reservar en il portal. Persunas envidadas retschavan in e-mail per tscherner lur pled-clav.",
+      "adminOnly": "Mo administraturs da la firma pon administrar utilisaders.",
+      "loading": "Chargiar utilisaders…",
+      "you": "ti",
+      "rides": "{count, plural, =0 {nagins viadis} one {# viadi} other {# viadis}}",
+      "status": {
+        "NOT_INVITED": "Betg envidà",
+        "INVITED": "Envidà",
+        "ACTIVE": "Activ",
+        "DISABLED": "Nagin access"
+      },
+      "roleFor": "Rolla per {name}",
+      "roleChanged": "Rolla midada per {name}.",
+      "resend": "Trametter danovamain l’invit",
+      "resent": "In nov invit è sin via tar {name}.",
+      "invite": "Envidar",
+      "invited": "Invit tramess a {name}.",
+      "remove": "Allontanar l’access",
+      "removed": "{name} n’ha nagin access pli. Ils viadis restan sin il quint.",
+      "reinvite": "Dar danovamain access",
+      "inviteTitle": "Envidar in collega",
+      "name": "Num",
+      "email": "E-mail",
+      "role": "Rolla",
+      "roleHint": "Persunas che reserveschan vesan pretschs e lur atgns viadis. Administraturs vesan tut ils viadis ed administreschan utilisaders.",
+      "language": "Lingua da l’e-mail",
+      "send": "Trametter l’invit",
+      "sending": "Trametter…",
+      "errors": {
+        "name": "Endatescha in num.",
+        "email": "Endatescha ina adressa d’e-mail valaivla.",
+        "alreadyActive": "Questa persuna ha gia access.",
+        "otherCompany": "Quest e-mail tutga tar in auter quint da firma. Contactai nus.",
+        "self": "Ti na pos betg midar tes agen access."
+      },
+      "languages": {
+        "en": "English",
+        "da": "Dansk",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "it": "Italiano",
+        "rm": "Rumantsch"
       }
     }
   }

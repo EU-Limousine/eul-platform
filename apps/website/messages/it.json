@@ -1233,7 +1233,8 @@
       "label": "Menu del portale",
       "overview": "Panoramica",
       "book": "Prenota",
-      "rides": "Le tue corse"
+      "rides": "Le tue corse",
+      "users": "Utenti"
     },
     "overview": {
       "book": "Prenota corse",
@@ -1287,7 +1288,7 @@
       "classHint": "Inserisci il percorso per vedere i tuoi prezzi.",
       "pricing": "Calcolo dei tuoi prezzi…",
       "noClasses": "Nessuna classe disponibile per questa corsa. Chiamaci, per favore.",
-      "quoteOnly": "Prezzo su richiesta: contattaci",
+      "quoteOnly": "Prezzo su richiesta",
       "tooSmall": "Fino a {max} passeggeri: troppo piccolo",
       "upTo": "Fino a {max} passeggeri",
       "guestName": "Nome dell’ospite",
@@ -1319,7 +1320,60 @@
         "flight": "Il numero di volo sembra errato (es. SK1234).",
         "prices": "Impossibile caricare i prezzi. Riprova tra poco.",
         "check": "Controlla i campi segnalati.",
-        "rejected": "Una delle corse non è stata prenotata. Controlla i dati o chiamaci."
+        "rejected": "Una delle corse non è stata prenotata. Controlla i dati o chiamaci.",
+        "quote": "Impossibile inviare la richiesta. Riprova o chiamaci."
+      },
+      "requestQuote": "Richiedi un preventivo",
+      "quoteSending": "Invio…",
+      "quoteSent": "Richiesta di preventivo inviata",
+      "quoteSentHint": "Il nostro team risponde via e-mail"
+    },
+    "users": {
+      "metaTitle": "Portale aziende: utenti",
+      "title": "Utenti",
+      "intro": "Chi in {company} può prenotare nel portale. Le persone invitate ricevono un’e-mail per scegliere la password.",
+      "adminOnly": "Solo gli amministratori aziendali gestiscono gli utenti.",
+      "loading": "Caricamento utenti…",
+      "you": "tu",
+      "rides": "{count, plural, =0 {nessuna corsa} one {# corsa} other {# corse}}",
+      "status": {
+        "NOT_INVITED": "Non invitato",
+        "INVITED": "Invitato",
+        "ACTIVE": "Attivo",
+        "DISABLED": "Senza accesso"
+      },
+      "roleFor": "Ruolo di {name}",
+      "roleChanged": "Ruolo modificato per {name}.",
+      "resend": "Invia di nuovo l’invito",
+      "resent": "Un nuovo invito è in arrivo a {name}.",
+      "invite": "Invita",
+      "invited": "Invito inviato a {name}.",
+      "remove": "Rimuovi accesso",
+      "removed": "{name} non ha più accesso. Le sue corse restano sul conto.",
+      "reinvite": "Ridai accesso",
+      "inviteTitle": "Invita un collega",
+      "name": "Nome",
+      "email": "E-mail",
+      "role": "Ruolo",
+      "roleHint": "Chi prenota vede i prezzi e le proprie corse. Gli amministratori vedono tutte le corse e gestiscono gli utenti.",
+      "language": "Lingua dell’e-mail",
+      "send": "Invia invito",
+      "sending": "Invio…",
+      "errors": {
+        "name": "Inserisci un nome.",
+        "email": "Inserisci un indirizzo e-mail valido.",
+        "alreadyActive": "Questa persona ha già accesso.",
+        "otherCompany": "Questa e-mail appartiene a un altro conto aziendale. Contattaci.",
+        "self": "Non puoi modificare il tuo accesso."
+      },
+      "languages": {
+        "en": "English",
+        "da": "Dansk",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "it": "Italiano",
+        "rm": "Rumantsch"
       }
     }
   }

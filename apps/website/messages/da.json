@@ -1233,7 +1233,8 @@
       "label": "Portalmenu",
       "overview": "Oversigt",
       "book": "Book ture",
-      "rides": "Dine ture"
+      "rides": "Dine ture",
+      "users": "Brugere"
     },
     "overview": {
       "book": "Book ture",
@@ -1287,7 +1288,7 @@
       "classHint": "Angiv turen for at se jeres priser.",
       "pricing": "Henter jeres priser…",
       "noClasses": "Ingen bilklasser er ledige til denne tur. Ring venligst til os.",
-      "quoteOnly": "Pris efter aftale: kontakt os",
+      "quoteOnly": "Pris efter aftale",
       "tooSmall": "Op til {max} passagerer: for lille",
       "upTo": "Op til {max} passagerer",
       "guestName": "Gæstens navn",
@@ -1319,7 +1320,60 @@
         "flight": "Flynummeret ser forkert ud (f.eks. SK1234).",
         "prices": "Priserne kunne ikke hentes. Prøv igen om lidt.",
         "check": "Tjek de markerede felter.",
-        "rejected": "En af turene kunne ikke bookes. Tjek oplysningerne eller ring til os."
+        "rejected": "En af turene kunne ikke bookes. Tjek oplysningerne eller ring til os.",
+        "quote": "Forespørgslen kunne ikke sendes. Prøv igen eller ring til os."
+      },
+      "requestQuote": "Bed om et tilbud",
+      "quoteSending": "Sender…",
+      "quoteSent": "Tilbudsforespørgsel sendt",
+      "quoteSentHint": "Vores team svarer på e-mail"
+    },
+    "users": {
+      "metaTitle": "Erhvervsportal: brugere",
+      "title": "Brugere",
+      "intro": "Hvem hos {company} kan booke i portalen. Personer, du inviterer, får en e-mail, hvor de vælger adgangskode.",
+      "adminOnly": "Kun virksomhedsadministratorer kan styre brugere.",
+      "loading": "Henter brugere…",
+      "you": "dig",
+      "rides": "{count, plural, =0 {ingen ture} one {# tur} other {# ture}}",
+      "status": {
+        "NOT_INVITED": "Ikke inviteret",
+        "INVITED": "Inviteret",
+        "ACTIVE": "Aktiv",
+        "DISABLED": "Ingen adgang"
+      },
+      "roleFor": "Rolle for {name}",
+      "roleChanged": "Rollen er ændret for {name}.",
+      "resend": "Send invitation igen",
+      "resent": "En ny invitation er på vej til {name}.",
+      "invite": "Inviter",
+      "invited": "Invitation sendt til {name}.",
+      "remove": "Fjern adgang",
+      "removed": "{name} har ikke længere adgang. Turene bliver på kontoen.",
+      "reinvite": "Giv adgang igen",
+      "inviteTitle": "Inviter en kollega",
+      "name": "Navn",
+      "email": "E-mail",
+      "role": "Rolle",
+      "roleHint": "Bookere ser priser og deres egne ture. Virksomhedsadministratorer ser alle ture og styrer brugere.",
+      "language": "Sprog i e-mailen",
+      "send": "Send invitation",
+      "sending": "Sender…",
+      "errors": {
+        "name": "Angiv et navn.",
+        "email": "Angiv en gyldig e-mailadresse.",
+        "alreadyActive": "Personen har allerede adgang.",
+        "otherCompany": "E-mailen hører til en anden erhvervskonto. Kontakt os.",
+        "self": "Du kan ikke ændre din egen adgang."
+      },
+      "languages": {
+        "en": "English",
+        "da": "Dansk",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "it": "Italiano",
+        "rm": "Rumantsch"
       }
     }
   }

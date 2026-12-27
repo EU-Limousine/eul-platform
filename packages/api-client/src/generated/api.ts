@@ -1344,6 +1344,21 @@ export interface PortalRidePageDto {
   pageSize: number;
 }
 
+export interface PortalQuoteRequestDto {
+  /** Vehicle class (Group Coach, Luxury Bus) */
+  categoryId: string;
+  pickup: PlaceDto;
+  dropoff: PlaceDto;
+  pickupAt: string;
+  passengers: number;
+  passengerName?: string;
+  notes?: string;
+}
+
+export interface PortalQuoteRequestCreatedDto {
+  id: string;
+}
+
 export interface PrivacyEmailDto {
   /** The customer's email address, exactly as they booked or wrote with */
   email: string;
@@ -7049,6 +7064,415 @@ export function usePortalBookingsList<TData = Awaited<ReturnType<typeof portalBo
 
 
 
+
+export const getPortalTeamListUsersUrl = () => {
+
+
+
+
+  return `/portal/users`
+}
+
+export const portalTeamListUsers = async ( options?: Parameters<typeof http>[1]): Promise<PortalUserDto[]> => {
+
+  return http<PortalUserDto[]>(getPortalTeamListUsersUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPortalTeamListUsersQueryKey = () => {
+    return [
+    `/portal/users`
+    ] as const;
+    }
+
+
+export const getPortalTeamListUsersQueryOptions = <TData = Awaited<ReturnType<typeof portalTeamListUsers>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalTeamListUsers>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPortalTeamListUsersQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof portalTeamListUsers>>> = ({ signal }) => portalTeamListUsers({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof portalTeamListUsers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PortalTeamListUsersQueryResult = NonNullable<Awaited<ReturnType<typeof portalTeamListUsers>>>
+export type PortalTeamListUsersQueryError = unknown
+
+
+export function usePortalTeamListUsers<TData = Awaited<ReturnType<typeof portalTeamListUsers>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalTeamListUsers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof portalTeamListUsers>>,
+          TError,
+          Awaited<ReturnType<typeof portalTeamListUsers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalTeamListUsers<TData = Awaited<ReturnType<typeof portalTeamListUsers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalTeamListUsers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof portalTeamListUsers>>,
+          TError,
+          Awaited<ReturnType<typeof portalTeamListUsers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalTeamListUsers<TData = Awaited<ReturnType<typeof portalTeamListUsers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalTeamListUsers>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalTeamListUsers<TData = Awaited<ReturnType<typeof portalTeamListUsers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalTeamListUsers>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPortalTeamListUsersQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPortalTeamInviteUrl = () => {
+
+
+
+
+  return `/portal/users`
+}
+
+export const portalTeamInvite = async (invitePortalUserDto: InvitePortalUserDto, options?: Parameters<typeof http>[1]): Promise<PortalUserDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalUserDto>(getPortalTeamInviteUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(invitePortalUserDto)
+  }
+);}
+
+
+
+
+
+export const getPortalTeamInviteMutationKey = () => ['portalTeamInvite'] as const;
+
+export const getPortalTeamInviteMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalTeamInvite>>, TError,PortalTeamInviteMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalTeamInvite>>, TError,PortalTeamInviteMutationVariables, TContext> => {
+
+const mutationKey = getPortalTeamInviteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalTeamInvite>>, PortalTeamInviteMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  portalTeamInvite(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalTeamInviteMutationResult = NonNullable<Awaited<ReturnType<typeof portalTeamInvite>>>
+    export type PortalTeamInviteMutationBody = InvitePortalUserDto
+    export type PortalTeamInviteMutationError = unknown
+    export type PortalTeamInviteMutationVariables = {data: InvitePortalUserDto}
+
+    export const usePortalTeamInvite = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalTeamInvite>>, TError,PortalTeamInviteMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalTeamInvite>>,
+        TError,
+        PortalTeamInviteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalTeamInviteMutationOptions(options), queryClient);
+    }
+
+export const getPortalTeamResendUrl = (customerId: string,) => {
+
+
+
+
+  return `/portal/users/${customerId}/resend`
+}
+
+export const portalTeamResend = async (customerId: string, options?: Parameters<typeof http>[1]): Promise<void> => {
+
+  return http<void>(getPortalTeamResendUrl(customerId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getPortalTeamResendMutationKey = () => ['portalTeamResend'] as const;
+
+export const getPortalTeamResendMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalTeamResend>>, TError,PortalTeamResendMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalTeamResend>>, TError,PortalTeamResendMutationVariables, TContext> => {
+
+const mutationKey = getPortalTeamResendMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalTeamResend>>, PortalTeamResendMutationVariables> = (props) => {
+          const {customerId} = props ?? {};
+
+          return  portalTeamResend(customerId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalTeamResendMutationResult = NonNullable<Awaited<ReturnType<typeof portalTeamResend>>>
+
+    export type PortalTeamResendMutationError = unknown
+    export type PortalTeamResendMutationVariables = {customerId: string}
+
+    export const usePortalTeamResend = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalTeamResend>>, TError,PortalTeamResendMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalTeamResend>>,
+        TError,
+        PortalTeamResendMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalTeamResendMutationOptions(options), queryClient);
+    }
+
+export const getPortalTeamUpdateUrl = (customerId: string,) => {
+
+
+
+
+  return `/portal/users/${customerId}`
+}
+
+export const portalTeamUpdate = async (customerId: string,
+    updatePortalUserDto: UpdatePortalUserDto, options?: Parameters<typeof http>[1]): Promise<PortalUserDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalUserDto>(getPortalTeamUpdateUrl(customerId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updatePortalUserDto)
+  }
+);}
+
+
+
+
+
+export const getPortalTeamUpdateMutationKey = () => ['portalTeamUpdate'] as const;
+
+export const getPortalTeamUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalTeamUpdate>>, TError,PortalTeamUpdateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalTeamUpdate>>, TError,PortalTeamUpdateMutationVariables, TContext> => {
+
+const mutationKey = getPortalTeamUpdateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalTeamUpdate>>, PortalTeamUpdateMutationVariables> = (props) => {
+          const {customerId,data} = props ?? {};
+
+          return  portalTeamUpdate(customerId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalTeamUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof portalTeamUpdate>>>
+    export type PortalTeamUpdateMutationBody = UpdatePortalUserDto
+    export type PortalTeamUpdateMutationError = unknown
+    export type PortalTeamUpdateMutationVariables = {customerId: string;data: UpdatePortalUserDto}
+
+    export const usePortalTeamUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalTeamUpdate>>, TError,PortalTeamUpdateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalTeamUpdate>>,
+        TError,
+        PortalTeamUpdateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalTeamUpdateMutationOptions(options), queryClient);
+    }
+
+export const getPortalTeamRequestQuoteUrl = () => {
+
+
+
+
+  return `/portal/quote-requests`
+}
+
+export const portalTeamRequestQuote = async (portalQuoteRequestDto: PortalQuoteRequestDto, options?: Parameters<typeof http>[1]): Promise<PortalQuoteRequestCreatedDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalQuoteRequestCreatedDto>(getPortalTeamRequestQuoteUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(portalQuoteRequestDto)
+  }
+);}
+
+
+
+
+
+export const getPortalTeamRequestQuoteMutationKey = () => ['portalTeamRequestQuote'] as const;
+
+export const getPortalTeamRequestQuoteMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalTeamRequestQuote>>, TError,PortalTeamRequestQuoteMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalTeamRequestQuote>>, TError,PortalTeamRequestQuoteMutationVariables, TContext> => {
+
+const mutationKey = getPortalTeamRequestQuoteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalTeamRequestQuote>>, PortalTeamRequestQuoteMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  portalTeamRequestQuote(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalTeamRequestQuoteMutationResult = NonNullable<Awaited<ReturnType<typeof portalTeamRequestQuote>>>
+    export type PortalTeamRequestQuoteMutationBody = PortalQuoteRequestDto
+    export type PortalTeamRequestQuoteMutationError = unknown
+    export type PortalTeamRequestQuoteMutationVariables = {data: PortalQuoteRequestDto}
+
+    export const usePortalTeamRequestQuote = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalTeamRequestQuote>>, TError,PortalTeamRequestQuoteMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalTeamRequestQuote>>,
+        TError,
+        PortalTeamRequestQuoteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalTeamRequestQuoteMutationOptions(options), queryClient);
+    }
 
 export const getPrivacyExportUrl = () => {
 

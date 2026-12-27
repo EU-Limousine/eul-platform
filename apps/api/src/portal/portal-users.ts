@@ -42,6 +42,18 @@ function toDto(c: Customer & { _count: { bookings: number } }): PortalUserDto {
 
 const withCount = { _count: { select: { bookings: true } } } as const;
 
+/** Who changes portal access: a staff member, or a company admin in the portal. */
+export interface AccessActor {
+  /** Staff user id; null for a company admin (no staff account). */
+  userId: string | null;
+  /** Audit label for portal people, e.g. "portal:<customer id>". */
+  label?: string;
+  /** Shown in the invite email: "EU Limousine" or the colleague's name. */
+  invitedBy: string;
+}
+
+export const staffActor = (user: AuthUser): AccessActor => ({ userId: user.id, invitedBy: 'EU Limousine' });
+
 /**
  * Who of a business client may use the company portal (docs/business-accounts.md, slice 4).
  * Everyone who books for the client is listed; staff invite them, change their role or remove access.
@@ -65,7 +77,7 @@ export class PortalUsersService {
   }
 
   /** Gives a person portal access and emails them a link to choose a password (7 days). */
-  async invite(actor: AuthUser, companyId: string, dto: InvitePortalUserDto, requestId: string): Promise<PortalUserDto> {
+  async invite(actor: AccessActor, companyId: string, dto: InvitePortalUserDto, requestId: string): Promise<PortalUserDto> {
     const company = await this.company(companyId);
     if (!company.isActive) {
       throw new UnprocessableEntityException({ code: 'COMPANY_INACTIVE', message: 'This business client is switched off. Switch it on to invite people.' });
@@ -102,9 +114,10 @@ export class PortalUsersService {
           include: withCount,
         });
 
-    await this.sendInvite(customer, company.name, language);
+    await this.sendInvite(customer, company.name, language, actor.invitedBy);
     await this.audit.log({
-      actorId: actor.id,
+      actorId: actor.userId,
+      actorLabel: actor.label,
       action: 'portal.invite',
       entityType: 'customer',
       entityId: customer.id,
@@ -115,19 +128,20 @@ export class PortalUsersService {
   }
 
   /** A new invite link for someone who has not chosen a password yet (the old link stops working). */
-  async resend(actor: AuthUser, companyId: string, customerId: string, requestId: string): Promise<void> {
+  async resend(actor: AccessActor, companyId: string, customerId: string, requestId: string): Promise<void> {
     const company = await this.company(companyId);
     const customer = await this.booker(companyId, customerId);
     if (portalStatus(customer) !== 'INVITED') {
       throw new ConflictException({ code: 'PORTAL_NOT_INVITED', message: 'Only people who have not chosen a password yet can get a new invite.' });
     }
     await this.prisma.db.customer.update({ where: { id: customer.id }, data: { portalInvitedAt: new Date() } });
-    await this.sendInvite(customer, company.name, customer.preferredLanguage);
-    await this.audit.log({ actorId: actor.id, action: 'portal.invite.resend', entityType: 'customer', entityId: customer.id, requestId });
+    await this.sendInvite(customer, company.name, customer.preferredLanguage, actor.invitedBy);
+    await this.audit.log({ actorId: actor.userId,
+      actorLabel: actor.label, action: 'portal.invite.resend', entityType: 'customer', entityId: customer.id, requestId });
   }
 
   /** Change role, or remove / restore access. Removing access signs the person out everywhere at once. */
-  async update(actor: AuthUser, companyId: string, customerId: string, dto: UpdatePortalUserDto, requestId: string): Promise<PortalUserDto> {
+  async update(actor: AccessActor, companyId: string, customerId: string, dto: UpdatePortalUserDto, requestId: string): Promise<PortalUserDto> {
     const before = await this.booker(companyId, customerId);
     const now = new Date();
     const updated = await this.prisma.db.$transaction(async (tx) => {
@@ -145,7 +159,8 @@ export class PortalUsersService {
       });
       await this.audit.log(
         {
-          actorId: actor.id,
+          actorId: actor.userId,
+      actorLabel: actor.label,
           action: 'portal.user.update',
           entityType: 'customer',
           entityId: customerId,
@@ -160,9 +175,9 @@ export class PortalUsersService {
     return toDto(updated);
   }
 
-  private async sendInvite(customer: Customer, companyName: string, language: string): Promise<void> {
+  private async sendInvite(customer: Customer, companyName: string, language: string, invitedBy: string): Promise<void> {
     const link = await this.portal.createLink(customer.id, PortalTokenPurpose.INVITE, language);
-    await this.portal.send(customer.email, renderPortalInvite({ name: customer.name, companyName, invitedBy: 'EU Limousine', link }), 'portal-invite');
+    await this.portal.send(customer.email, renderPortalInvite({ name: customer.name, companyName, invitedBy, link }), 'portal-invite');
   }
 
   private async company(id: string) {
@@ -200,7 +215,7 @@ export class PortalUsersController {
     @Body() dto: InvitePortalUserDto,
     @RequestId() requestId: string,
   ): Promise<PortalUserDto> {
-    return this.users.invite(user, companyId, dto, requestId);
+    return this.users.invite(staffActor(user), companyId, dto, requestId);
   }
 
   @Post(':customerId/resend')
@@ -213,7 +228,7 @@ export class PortalUsersController {
     @Param('customerId', ParseUUIDPipe) customerId: string,
     @RequestId() requestId: string,
   ): Promise<void> {
-    return this.users.resend(user, companyId, customerId, requestId);
+    return this.users.resend(staffActor(user), companyId, customerId, requestId);
   }
 
   @Patch(':customerId')
@@ -226,6 +241,6 @@ export class PortalUsersController {
     @Body() dto: UpdatePortalUserDto,
     @RequestId() requestId: string,
   ): Promise<PortalUserDto> {
-    return this.users.update(user, companyId, customerId, dto, requestId);
+    return this.users.update(staffActor(user), companyId, customerId, dto, requestId);
   }
 }
