@@ -1,6 +1,7 @@
 import { renderBookingConfirmed } from './booking-confirmed';
 import { renderBookingReceived } from './booking-received';
 import { renderOrderReceived } from './order-received';
+import { renderPortalInvite, renderPortalReset } from './portal-emails';
 
 const base = {
   language: 'en',
@@ -54,5 +55,19 @@ describe('email templates', () => {
     expect(mail.text).toMatch(/Total: DKK\s?3,400\.00/);
     expect(mail.text.toLowerCase()).not.toContain('confirmed');
     expect(mail.html).toContain('Hotel &lt;A&gt;');
+  });
+
+  it('portal invite and reset carry the link, escape names and say how long the link works', () => {
+    const link = 'https://eulimousine.com/en/portal/set-password#invite=abc_123';
+    const invite = renderPortalInvite({ name: 'Ann <Desk>', companyName: 'Hotel Test', invitedBy: 'EU Limousine', link });
+    expect(invite.subject).toContain('Hotel Test');
+    expect(invite.text).toContain(link);
+    expect(invite.text).toContain('7 days');
+    expect(invite.html).toContain('Ann &lt;Desk&gt;');
+    expect(invite.html).toContain(`href="${link}"`);
+    const reset = renderPortalReset({ name: 'Ann', link: link.replace('invite', 'reset') });
+    expect(reset.subject).toMatch(/reset/i);
+    expect(reset.text).toContain('#reset=abc_123');
+    expect(reset.text).toContain('1 hour');
   });
 });

@@ -1,6 +1,10 @@
 /** Business clients ↔ API (Orval-generated hooks). Fix names here only if generation differs. */
 import { useQueryClient } from '@tanstack/react-query';
 import {
+  usePortalUsersInvite,
+  usePortalUsersList,
+  usePortalUsersResend,
+  usePortalUsersUpdate,
   useBookingsList,
   useCompaniesCreate,
   useCompaniesCreateOrder,
@@ -60,4 +64,29 @@ export function useCreateOrder() {
       },
     },
   });
+}
+
+// ───────── Portal users (slice 4) ─────────
+
+export const usePortalUsers = (companyId: string) => usePortalUsersList(companyId);
+
+/** Refreshes the portal users list (and the company's counts) after a change. No optimistic updates. */
+function useRefreshPortalUsers(companyId: string) {
+  const queryClient = useQueryClient();
+  return () => queryClient.invalidateQueries({ predicate: ({ queryKey }) => String(queryKey[0]).startsWith(`/companies/${companyId}`) });
+}
+
+export function useInvitePortalUser(companyId: string) {
+  const refresh = useRefreshPortalUsers(companyId);
+  return usePortalUsersInvite({ mutation: { onSuccess: refresh } });
+}
+
+export function useResendPortalInvite(companyId: string) {
+  const refresh = useRefreshPortalUsers(companyId);
+  return usePortalUsersResend({ mutation: { onSuccess: refresh } });
+}
+
+export function useUpdatePortalUser(companyId: string) {
+  const refresh = useRefreshPortalUsers(companyId);
+  return usePortalUsersUpdate({ mutation: { onSuccess: refresh } });
 }

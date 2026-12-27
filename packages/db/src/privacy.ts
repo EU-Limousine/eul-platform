@@ -138,8 +138,11 @@ export async function eraseEmail(db: Db, rawEmail: string, now = new Date()): Pr
   if (customer) {
     await db.customer.update({
       where: { id: customer.id },
-      data: { email: erasedEmail(customer.id), name: ERASED, phone: null, anonymisedAt: now },
+      data: { email: erasedEmail(customer.id), name: ERASED, phone: null, anonymisedAt: now, passwordHash: null, portalDisabledAt: now },
     });
+    // Company portal: no way back in after erasure.
+    await db.portalToken.deleteMany({ where: { customerId: customer.id } });
+    await db.portalRefreshToken.deleteMany({ where: { customerId: customer.id } });
   }
 
   return {

@@ -1120,6 +1120,145 @@ export interface CompanyOrderCreatedDto {
   currency: Currency;
 }
 
+export interface PortalLoginDto {
+  email: string;
+  password: string;
+}
+
+export type PortalRole = typeof PortalRole[keyof typeof PortalRole];
+
+
+export const PortalRole = {
+  CORPORATE_ADMIN: 'CORPORATE_ADMIN',
+  CORPORATE_USER: 'CORPORATE_USER',
+} as const;
+
+export interface PortalCompanyDto {
+  id: string;
+  name: string;
+  billingMode: BillingMode;
+  currency: Currency;
+  /** 1000 = 10 % */
+  discountBps: number;
+}
+
+export interface PortalMeDto {
+  id: string;
+  name: string;
+  email: string;
+  role: PortalRole;
+  language: string;
+  company: PortalCompanyDto;
+}
+
+export interface PortalTokenResponseDto {
+  accessToken: string;
+  /** Seconds until the access token expires */
+  expiresIn: number;
+  user: PortalMeDto;
+}
+
+export interface PortalLinkTokenDto {
+  /** Token from the invite or reset link */
+  token: string;
+}
+
+export type PortalLinkInfoDtoPurpose = typeof PortalLinkInfoDtoPurpose[keyof typeof PortalLinkInfoDtoPurpose];
+
+
+export const PortalLinkInfoDtoPurpose = {
+  INVITE: 'INVITE',
+  RESET: 'RESET',
+} as const;
+
+export interface PortalLinkInfoDto {
+  purpose: PortalLinkInfoDtoPurpose;
+  name: string;
+  email: string;
+  companyName: string;
+}
+
+export interface PortalSetPasswordDto {
+  /** Token from the invite or reset link */
+  token: string;
+  /**
+     * @minLength 12
+     * @maxLength 200
+     */
+  password: string;
+}
+
+export interface PortalForgotPasswordDto {
+  email: string;
+}
+
+export type CustomerRole = typeof CustomerRole[keyof typeof CustomerRole];
+
+
+export const CustomerRole = {
+  CUSTOMER: 'CUSTOMER',
+  CORPORATE_USER: 'CORPORATE_USER',
+  CORPORATE_ADMIN: 'CORPORATE_ADMIN',
+} as const;
+
+export type PortalStatus = typeof PortalStatus[keyof typeof PortalStatus];
+
+
+export const PortalStatus = {
+  NOT_INVITED: 'NOT_INVITED',
+  INVITED: 'INVITED',
+  ACTIVE: 'ACTIVE',
+  DISABLED: 'DISABLED',
+} as const;
+
+export interface PortalUserDto {
+  id: string;
+  name: string;
+  email: string;
+  /** @nullable */
+  phone?: string | null;
+  role: CustomerRole;
+  status: PortalStatus;
+  /** @nullable */
+  invitedAt?: string | null;
+  /** @nullable */
+  activatedAt?: string | null;
+  /** @nullable */
+  lastLoginAt?: string | null;
+  /** Rides this person booked on the account */
+  bookingCount: number;
+}
+
+/**
+ * Language of the invite email and portal
+ */
+export type InvitePortalUserDtoLanguage = typeof InvitePortalUserDtoLanguage[keyof typeof InvitePortalUserDtoLanguage];
+
+
+export const InvitePortalUserDtoLanguage = {
+  en: 'en',
+  da: 'da',
+  de: 'de',
+  fr: 'fr',
+  es: 'es',
+  it: 'it',
+  rm: 'rm',
+} as const;
+
+export interface InvitePortalUserDto {
+  name: string;
+  email: string;
+  role: PortalRole;
+  /** Language of the invite email and portal */
+  language?: InvitePortalUserDtoLanguage;
+}
+
+export interface UpdatePortalUserDto {
+  role?: PortalRole;
+  /** false = remove portal access (signs them out everywhere) */
+  active?: boolean;
+}
+
 export interface PrivacyEmailDto {
   /** The customer's email address, exactly as they booked or wrote with */
   email: string;
@@ -5650,6 +5789,896 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getCompaniesCreateOrderMutationOptions(options), queryClient);
+    }
+
+export const getPortalAuthLoginUrl = () => {
+
+
+
+
+  return `/portal/auth/login`
+}
+
+export const portalAuthLogin = async (portalLoginDto: PortalLoginDto, options?: Parameters<typeof http>[1]): Promise<PortalTokenResponseDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalTokenResponseDto>(getPortalAuthLoginUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(portalLoginDto)
+  }
+);}
+
+
+
+
+
+export const getPortalAuthLoginMutationKey = () => ['portalAuthLogin'] as const;
+
+export const getPortalAuthLoginMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthLogin>>, TError,PortalAuthLoginMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalAuthLogin>>, TError,PortalAuthLoginMutationVariables, TContext> => {
+
+const mutationKey = getPortalAuthLoginMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalAuthLogin>>, PortalAuthLoginMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  portalAuthLogin(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalAuthLoginMutationResult = NonNullable<Awaited<ReturnType<typeof portalAuthLogin>>>
+    export type PortalAuthLoginMutationBody = PortalLoginDto
+    export type PortalAuthLoginMutationError = unknown
+    export type PortalAuthLoginMutationVariables = {data: PortalLoginDto}
+
+    export const usePortalAuthLogin = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthLogin>>, TError,PortalAuthLoginMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalAuthLogin>>,
+        TError,
+        PortalAuthLoginMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalAuthLoginMutationOptions(options), queryClient);
+    }
+
+export const getPortalAuthRefreshUrl = () => {
+
+
+
+
+  return `/portal/auth/refresh`
+}
+
+export const portalAuthRefresh = async ( options?: Parameters<typeof http>[1]): Promise<PortalTokenResponseDto> => {
+
+  return http<PortalTokenResponseDto>(getPortalAuthRefreshUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getPortalAuthRefreshMutationKey = () => ['portalAuthRefresh'] as const;
+
+export const getPortalAuthRefreshMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthRefresh>>, TError,void, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalAuthRefresh>>, TError,void, TContext> => {
+
+const mutationKey = getPortalAuthRefreshMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalAuthRefresh>>, void> = () => {
+
+
+          return  portalAuthRefresh(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalAuthRefreshMutationResult = NonNullable<Awaited<ReturnType<typeof portalAuthRefresh>>>
+
+    export type PortalAuthRefreshMutationError = unknown
+
+
+    export const usePortalAuthRefresh = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthRefresh>>, TError,void, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalAuthRefresh>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getPortalAuthRefreshMutationOptions(options), queryClient);
+    }
+
+export const getPortalAuthLogoutUrl = () => {
+
+
+
+
+  return `/portal/auth/logout`
+}
+
+export const portalAuthLogout = async ( options?: Parameters<typeof http>[1]): Promise<void> => {
+
+  return http<void>(getPortalAuthLogoutUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getPortalAuthLogoutMutationKey = () => ['portalAuthLogout'] as const;
+
+export const getPortalAuthLogoutMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthLogout>>, TError,void, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalAuthLogout>>, TError,void, TContext> => {
+
+const mutationKey = getPortalAuthLogoutMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalAuthLogout>>, void> = () => {
+
+
+          return  portalAuthLogout(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalAuthLogoutMutationResult = NonNullable<Awaited<ReturnType<typeof portalAuthLogout>>>
+
+    export type PortalAuthLogoutMutationError = unknown
+
+
+    export const usePortalAuthLogout = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthLogout>>, TError,void, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalAuthLogout>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getPortalAuthLogoutMutationOptions(options), queryClient);
+    }
+
+export const getPortalAuthMeUrl = () => {
+
+
+
+
+  return `/portal/auth/me`
+}
+
+export const portalAuthMe = async ( options?: Parameters<typeof http>[1]): Promise<PortalMeDto> => {
+
+  return http<PortalMeDto>(getPortalAuthMeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPortalAuthMeQueryKey = () => {
+    return [
+    `/portal/auth/me`
+    ] as const;
+    }
+
+
+export const getPortalAuthMeQueryOptions = <TData = Awaited<ReturnType<typeof portalAuthMe>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalAuthMe>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPortalAuthMeQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof portalAuthMe>>> = ({ signal }) => portalAuthMe({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof portalAuthMe>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PortalAuthMeQueryResult = NonNullable<Awaited<ReturnType<typeof portalAuthMe>>>
+export type PortalAuthMeQueryError = unknown
+
+
+export function usePortalAuthMe<TData = Awaited<ReturnType<typeof portalAuthMe>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalAuthMe>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof portalAuthMe>>,
+          TError,
+          Awaited<ReturnType<typeof portalAuthMe>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalAuthMe<TData = Awaited<ReturnType<typeof portalAuthMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalAuthMe>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof portalAuthMe>>,
+          TError,
+          Awaited<ReturnType<typeof portalAuthMe>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalAuthMe<TData = Awaited<ReturnType<typeof portalAuthMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalAuthMe>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalAuthMe<TData = Awaited<ReturnType<typeof portalAuthMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalAuthMe>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPortalAuthMeQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPortalAuthLinkUrl = () => {
+
+
+
+
+  return `/portal/auth/link`
+}
+
+export const portalAuthLink = async (portalLinkTokenDto: PortalLinkTokenDto, options?: Parameters<typeof http>[1]): Promise<PortalLinkInfoDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalLinkInfoDto>(getPortalAuthLinkUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(portalLinkTokenDto)
+  }
+);}
+
+
+
+
+
+export const getPortalAuthLinkMutationKey = () => ['portalAuthLink'] as const;
+
+export const getPortalAuthLinkMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthLink>>, TError,PortalAuthLinkMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalAuthLink>>, TError,PortalAuthLinkMutationVariables, TContext> => {
+
+const mutationKey = getPortalAuthLinkMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalAuthLink>>, PortalAuthLinkMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  portalAuthLink(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalAuthLinkMutationResult = NonNullable<Awaited<ReturnType<typeof portalAuthLink>>>
+    export type PortalAuthLinkMutationBody = PortalLinkTokenDto
+    export type PortalAuthLinkMutationError = unknown
+    export type PortalAuthLinkMutationVariables = {data: PortalLinkTokenDto}
+
+    export const usePortalAuthLink = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthLink>>, TError,PortalAuthLinkMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalAuthLink>>,
+        TError,
+        PortalAuthLinkMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalAuthLinkMutationOptions(options), queryClient);
+    }
+
+export const getPortalAuthSetPasswordUrl = () => {
+
+
+
+
+  return `/portal/auth/set-password`
+}
+
+export const portalAuthSetPassword = async (portalSetPasswordDto: PortalSetPasswordDto, options?: Parameters<typeof http>[1]): Promise<PortalTokenResponseDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalTokenResponseDto>(getPortalAuthSetPasswordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(portalSetPasswordDto)
+  }
+);}
+
+
+
+
+
+export const getPortalAuthSetPasswordMutationKey = () => ['portalAuthSetPassword'] as const;
+
+export const getPortalAuthSetPasswordMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthSetPassword>>, TError,PortalAuthSetPasswordMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalAuthSetPassword>>, TError,PortalAuthSetPasswordMutationVariables, TContext> => {
+
+const mutationKey = getPortalAuthSetPasswordMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalAuthSetPassword>>, PortalAuthSetPasswordMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  portalAuthSetPassword(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalAuthSetPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof portalAuthSetPassword>>>
+    export type PortalAuthSetPasswordMutationBody = PortalSetPasswordDto
+    export type PortalAuthSetPasswordMutationError = unknown
+    export type PortalAuthSetPasswordMutationVariables = {data: PortalSetPasswordDto}
+
+    export const usePortalAuthSetPassword = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthSetPassword>>, TError,PortalAuthSetPasswordMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalAuthSetPassword>>,
+        TError,
+        PortalAuthSetPasswordMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalAuthSetPasswordMutationOptions(options), queryClient);
+    }
+
+export const getPortalAuthForgotPasswordUrl = () => {
+
+
+
+
+  return `/portal/auth/forgot-password`
+}
+
+export const portalAuthForgotPassword = async (portalForgotPasswordDto: PortalForgotPasswordDto, options?: Parameters<typeof http>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<void>(getPortalAuthForgotPasswordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(portalForgotPasswordDto)
+  }
+);}
+
+
+
+
+
+export const getPortalAuthForgotPasswordMutationKey = () => ['portalAuthForgotPassword'] as const;
+
+export const getPortalAuthForgotPasswordMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthForgotPassword>>, TError,PortalAuthForgotPasswordMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalAuthForgotPassword>>, TError,PortalAuthForgotPasswordMutationVariables, TContext> => {
+
+const mutationKey = getPortalAuthForgotPasswordMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalAuthForgotPassword>>, PortalAuthForgotPasswordMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  portalAuthForgotPassword(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalAuthForgotPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof portalAuthForgotPassword>>>
+    export type PortalAuthForgotPasswordMutationBody = PortalForgotPasswordDto
+    export type PortalAuthForgotPasswordMutationError = unknown
+    export type PortalAuthForgotPasswordMutationVariables = {data: PortalForgotPasswordDto}
+
+    export const usePortalAuthForgotPassword = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalAuthForgotPassword>>, TError,PortalAuthForgotPasswordMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalAuthForgotPassword>>,
+        TError,
+        PortalAuthForgotPasswordMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalAuthForgotPasswordMutationOptions(options), queryClient);
+    }
+
+export const getPortalUsersListUrl = (companyId: string,) => {
+
+
+
+
+  return `/companies/${companyId}/portal-users`
+}
+
+export const portalUsersList = async (companyId: string, options?: Parameters<typeof http>[1]): Promise<PortalUserDto[]> => {
+
+  return http<PortalUserDto[]>(getPortalUsersListUrl(companyId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPortalUsersListQueryKey = (companyId: string,) => {
+    return [
+    `/companies/${companyId}/portal-users`
+    ] as const;
+    }
+
+
+export const getPortalUsersListQueryOptions = <TData = Awaited<ReturnType<typeof portalUsersList>>, TError = unknown>(companyId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalUsersList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPortalUsersListQueryKey(companyId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof portalUsersList>>> = ({ signal }) => portalUsersList(companyId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: companyId !== null && companyId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof portalUsersList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PortalUsersListQueryResult = NonNullable<Awaited<ReturnType<typeof portalUsersList>>>
+export type PortalUsersListQueryError = unknown
+
+
+export function usePortalUsersList<TData = Awaited<ReturnType<typeof portalUsersList>>, TError = unknown>(
+ companyId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalUsersList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof portalUsersList>>,
+          TError,
+          Awaited<ReturnType<typeof portalUsersList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalUsersList<TData = Awaited<ReturnType<typeof portalUsersList>>, TError = unknown>(
+ companyId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalUsersList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof portalUsersList>>,
+          TError,
+          Awaited<ReturnType<typeof portalUsersList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalUsersList<TData = Awaited<ReturnType<typeof portalUsersList>>, TError = unknown>(
+ companyId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalUsersList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalUsersList<TData = Awaited<ReturnType<typeof portalUsersList>>, TError = unknown>(
+ companyId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalUsersList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPortalUsersListQueryOptions(companyId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPortalUsersInviteUrl = (companyId: string,) => {
+
+
+
+
+  return `/companies/${companyId}/portal-users`
+}
+
+export const portalUsersInvite = async (companyId: string,
+    invitePortalUserDto: InvitePortalUserDto, options?: Parameters<typeof http>[1]): Promise<PortalUserDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalUserDto>(getPortalUsersInviteUrl(companyId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(invitePortalUserDto)
+  }
+);}
+
+
+
+
+
+export const getPortalUsersInviteMutationKey = () => ['portalUsersInvite'] as const;
+
+export const getPortalUsersInviteMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalUsersInvite>>, TError,PortalUsersInviteMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalUsersInvite>>, TError,PortalUsersInviteMutationVariables, TContext> => {
+
+const mutationKey = getPortalUsersInviteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalUsersInvite>>, PortalUsersInviteMutationVariables> = (props) => {
+          const {companyId,data} = props ?? {};
+
+          return  portalUsersInvite(companyId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalUsersInviteMutationResult = NonNullable<Awaited<ReturnType<typeof portalUsersInvite>>>
+    export type PortalUsersInviteMutationBody = InvitePortalUserDto
+    export type PortalUsersInviteMutationError = unknown
+    export type PortalUsersInviteMutationVariables = {companyId: string;data: InvitePortalUserDto}
+
+    export const usePortalUsersInvite = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalUsersInvite>>, TError,PortalUsersInviteMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalUsersInvite>>,
+        TError,
+        PortalUsersInviteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalUsersInviteMutationOptions(options), queryClient);
+    }
+
+export const getPortalUsersResendUrl = (companyId: string,
+    customerId: string,) => {
+
+
+
+
+  return `/companies/${companyId}/portal-users/${customerId}/resend`
+}
+
+export const portalUsersResend = async (companyId: string,
+    customerId: string, options?: Parameters<typeof http>[1]): Promise<void> => {
+
+  return http<void>(getPortalUsersResendUrl(companyId,customerId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getPortalUsersResendMutationKey = () => ['portalUsersResend'] as const;
+
+export const getPortalUsersResendMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalUsersResend>>, TError,PortalUsersResendMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalUsersResend>>, TError,PortalUsersResendMutationVariables, TContext> => {
+
+const mutationKey = getPortalUsersResendMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalUsersResend>>, PortalUsersResendMutationVariables> = (props) => {
+          const {companyId,customerId} = props ?? {};
+
+          return  portalUsersResend(companyId,customerId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalUsersResendMutationResult = NonNullable<Awaited<ReturnType<typeof portalUsersResend>>>
+
+    export type PortalUsersResendMutationError = unknown
+    export type PortalUsersResendMutationVariables = {companyId: string;customerId: string}
+
+    export const usePortalUsersResend = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalUsersResend>>, TError,PortalUsersResendMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalUsersResend>>,
+        TError,
+        PortalUsersResendMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalUsersResendMutationOptions(options), queryClient);
+    }
+
+export const getPortalUsersUpdateUrl = (companyId: string,
+    customerId: string,) => {
+
+
+
+
+  return `/companies/${companyId}/portal-users/${customerId}`
+}
+
+export const portalUsersUpdate = async (companyId: string,
+    customerId: string,
+    updatePortalUserDto: UpdatePortalUserDto, options?: Parameters<typeof http>[1]): Promise<PortalUserDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalUserDto>(getPortalUsersUpdateUrl(companyId,customerId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updatePortalUserDto)
+  }
+);}
+
+
+
+
+
+export const getPortalUsersUpdateMutationKey = () => ['portalUsersUpdate'] as const;
+
+export const getPortalUsersUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalUsersUpdate>>, TError,PortalUsersUpdateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalUsersUpdate>>, TError,PortalUsersUpdateMutationVariables, TContext> => {
+
+const mutationKey = getPortalUsersUpdateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalUsersUpdate>>, PortalUsersUpdateMutationVariables> = (props) => {
+          const {companyId,customerId,data} = props ?? {};
+
+          return  portalUsersUpdate(companyId,customerId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalUsersUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof portalUsersUpdate>>>
+    export type PortalUsersUpdateMutationBody = UpdatePortalUserDto
+    export type PortalUsersUpdateMutationError = unknown
+    export type PortalUsersUpdateMutationVariables = {companyId: string;customerId: string;data: UpdatePortalUserDto}
+
+    export const usePortalUsersUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalUsersUpdate>>, TError,PortalUsersUpdateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalUsersUpdate>>,
+        TError,
+        PortalUsersUpdateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalUsersUpdateMutationOptions(options), queryClient);
     }
 
 export const getPrivacyExportUrl = () => {

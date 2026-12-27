@@ -7,7 +7,7 @@ import type { NextFunction, Request, Response } from 'express';
  *    after the browser asks us first (CORS preflight), and CORS only answers our own origins. A plain
  *    HTML form (urlencoded, multipart, text/plain) would skip that question, so it is refused.
  *    Bodiless POSTs (the fake payment page's buttons) carry no data and are allowed.
- * 2. The staff login cookie lives on /auth. A browser always sends an Origin header with a POST;
+ * 2. The login cookies live on /auth (staff) and /portal/auth (company portal). A browser always sends an Origin header with a POST;
  *    if it is not one of our origins, the request is refused. Requests without Origin come from
  *    non-browser clients (curl, the future driver app), which cannot be tricked into sending cookies.
  */
@@ -33,7 +33,8 @@ export function csrfProtection(allowedOrigins: readonly string[]) {
       return;
     }
     const origin = req.headers.origin;
-    if (req.path.startsWith('/auth/') && req.method !== 'GET' && origin && !allowed.has(origin)) {
+    const cookiePath = req.path.startsWith('/auth/') || req.path.startsWith('/portal/auth/');
+    if (cookiePath && req.method !== 'GET' && origin && !allowed.has(origin)) {
       res.status(403).json({ code: 'FORBIDDEN_ORIGIN', message: 'This request is not allowed from this website.' });
       return;
     }

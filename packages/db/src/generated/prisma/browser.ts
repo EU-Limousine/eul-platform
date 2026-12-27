@@ -43,6 +43,16 @@ export type AuditLog = Prisma.AuditLogModel
  */
 export type Customer = Prisma.CustomerModel
 /**
+ * Model PortalToken
+ * * One-time link for the company portal. Only the SHA-256 of the token is stored.
+ */
+export type PortalToken = Prisma.PortalTokenModel
+/**
+ * Model PortalRefreshToken
+ * * Company portal login sessions; same rotation rules as staff refresh tokens, separate table and cookie.
+ */
+export type PortalRefreshToken = Prisma.PortalRefreshTokenModel
+/**
  * Model Company
  * A hotel, company or agency that books with us on agreed terms.
  */

@@ -1,6 +1,6 @@
 # Business accounts (hotels, companies, agencies)
 
-Management decision of 21 December 2026. Status: **slices 1–2 built** (class changes; accounts, bookings on account, requests). Slices 3–5 to do.
+Management decision of 21 December 2026. Status: **slices 1, 2 and 4 built** (class changes; accounts, bookings on account, requests; portal sign-in). Slices 3 and 5 to do.
 
 ## What it does
 
@@ -87,6 +87,31 @@ API: `GET/POST /companies`, `GET/PATCH /companies/:id`, `POST /companies/:id/ord
 `PATCH /enquiries/:id/company`, filters `companyId` / `orderReference` on `GET /bookings` and
 `companyId` on `GET /enquiries`. Database: migration `20261222090000_business_accounts`.
 
+## Built in slice 4 (28 December 2026)
+
+- **Dashboard → business client → Portal users**: everyone who books for the client, with status
+  (Not invited, Invited, Active, No access). Admins (`companies.write`) invite (company admin or booker,
+  email language), send the invite again, switch role, or remove access (signs the person out at once;
+  their rides stay on the account). Re-inviting someone whose access was removed makes them choose a
+  new password.
+- **Emails**: invite (link valid 7 days) and password reset (1 hour). The link's token is in the
+  `#fragment`, so it never reaches a server log; only its SHA-256 is stored, and it works once.
+  New links make older ones stop working. English for now, like the other emails.
+- **Website → /portal** (7 languages, not in search results): sign in, forgot password (same answer
+  for every email), choose password from the link, and a first portal page (who is signed in, for which
+  company, payment and discount). Footer link "Business login". Booking, rides, invoices and users
+  come in slice 5.
+- **Security**: separate from staff logins — token audience `portal` (staff tokens are refused and
+  vice versa), cookie `eul_prt` on `/portal/auth` (HttpOnly, Secure, SameSite=Lax), own session table
+  with the same rotation and reuse detection, argon2 passwords (12+ characters, not the email),
+  rate limits, timing-safe login, CSRF origin check also on `/portal/auth`. GDPR erase removes the
+  password and every portal session and link.
+
+API: `/portal/auth/{login,refresh,logout,me,link,set-password,forgot-password}`,
+`/companies/:id/portal-users` (GET, POST, `/:customerId/resend`, PATCH `/:customerId`).
+Migration `20261228090000_portal_login`. Tests: `portal-rules.spec.ts`, templates, CSRF,
+`e2e/tests/portal-login.spec.ts`.
+
 ## Build order
 
 | Slice | Content | Depends on |
@@ -94,7 +119,7 @@ API: `GET/POST /companies`, `GET/PATCH /companies/:id`, `POST /companies/:id/ord
 | 1 ✅ | Class changes: Business / First Class, Group Coach and Luxury Bus quote only, "Get a quote" on the home page | — |
 | 2 ✅ | Company accounts + staff booking on account (several vehicles per order) + requests linked | 1 |
 | 3 | Monthly invoices: drafts, PDF, email, paid / overdue | 2, invoice details below |
-| 4 | Portal login: company users, invites, password reset | 2 |
+| 4 ✅ | Portal login: company users, invites, password reset | 2 |
 | 5 | Portal: book on account, rides, invoices, requests, users | 3, 4 |
 
 Each slice: database migration, API with permissions and tests, dashboard or website screens in all

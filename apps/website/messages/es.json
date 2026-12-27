@@ -458,7 +458,8 @@
     "contactUs": "Contáctenos",
     "directions": "Cómo llegar",
     "contactTodo": "[Datos de contacto — añadirlos en src/config/site.ts]",
-    "rights": "© {year} EU Limousine. Todos los derechos reservados."
+    "rights": "© {year} EU Limousine. Todos los derechos reservados.",
+    "businessLogin": "Acceso empresas"
   },
   "pages": {
     "common": {
@@ -1163,5 +1164,76 @@
     "messageIntro": "Escríbenos aquí y nuestro equipo te responde por correo.",
     "whatsappLabel": "Escríbenos por WhatsApp",
     "whatsappText": "Hola EU Limousine, tengo una pregunta sobre un trayecto."
+  },
+  "portal": {
+    "eyebrow": "Portal de empresas",
+    "login": {
+      "metaTitle": "Portal de empresas: iniciar sesión",
+      "title": "Iniciar sesión",
+      "text": "Para hoteles, empresas y agencias con una cuenta de empresa en EU Limousine.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión…",
+      "forgot": "¿Ha olvidado la contraseña?",
+      "missing": "Introduzca su correo y su contraseña.",
+      "invalid": "El correo o la contraseña no son correctos.",
+      "noAccount": "¿Aún no tiene cuenta de empresa?",
+      "contactLink": "Contáctenos"
+    },
+    "forgot": {
+      "metaTitle": "Portal de empresas: restablecer contraseña",
+      "title": "Restablecer la contraseña",
+      "text": "Introduzca el correo que usa en el portal. Si tiene una cuenta, le enviaremos un enlace para elegir una nueva contraseña.",
+      "submit": "Enviar enlace",
+      "invalidEmail": "Introduzca un correo electrónico válido.",
+      "sent": "Si {email} tiene una cuenta en el portal, le hemos enviado un enlace. Es válido durante 1 hora.",
+      "back": "Volver a iniciar sesión"
+    },
+    "setPassword": {
+      "metaTitle": "Portal de empresas: elegir contraseña",
+      "checking": "Comprobando su enlace…",
+      "titleInvite": "Bienvenido al portal de empresas",
+      "titleReset": "Elija una nueva contraseña",
+      "textInvite": "{name}, elija una contraseña para {company}.",
+      "textReset": "{name}, elija una nueva contraseña.",
+      "password": "Nueva contraseña",
+      "confirm": "Repita la contraseña",
+      "hint": "Al menos 12 caracteres. No use su correo electrónico.",
+      "tooShort": "Use al menos 12 caracteres.",
+      "mismatch": "Las contraseñas no coinciden.",
+      "submit": "Guardar contraseña e iniciar sesión",
+      "linkInvalidTitle": "Este enlace ya no funciona",
+      "linkInvalid": "Este enlace ha caducado o ya se ha usado. Solicite uno nuevo.",
+      "requestNew": "Recibir un nuevo enlace"
+    },
+    "home": {
+      "metaTitle": "Portal de empresas",
+      "loading": "Cargando su portal…",
+      "title": "Bienvenido, {name}",
+      "signOut": "Cerrar sesión",
+      "soonTitle": "Pronto podrá reservar en el portal",
+      "soonText": "Pronto podrá reservar aquí trayectos a cargo de su empresa y ver sus trayectos y facturas. Mientras tanto, nuestro equipo reserva por usted:",
+      "call": "Llamar al {phone}",
+      "email": "Escribir a {email}",
+      "account": "Su cuenta",
+      "company": "Empresa",
+      "signedInAs": "Sesión iniciada como",
+      "role": "Función",
+      "roles": {
+        "CORPORATE_ADMIN": "Administrador de la empresa",
+        "CORPORATE_USER": "Reservas"
+      },
+      "payment": "Pago",
+      "billing": {
+        "INVOICE": "Factura mensual",
+        "CARD": "Tarjeta en cada reserva"
+      },
+      "discount": "Descuento acordado"
+    },
+    "errors": {
+      "generic": "Algo ha salido mal. Inténtelo de nuevo.",
+      "rateLimited": "Demasiados intentos. Espere un minuto e inténtelo de nuevo."
+    }
   }
 }

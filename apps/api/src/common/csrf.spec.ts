@@ -61,6 +61,11 @@ describe('login cookie endpoints', () => {
     expect(r).toMatchObject({ status: 403, passed: false });
   });
 
+  it('protects the company portal cookie the same way', () => {
+    expect(run({ path: '/portal/auth/refresh', headers: { ...json, origin: 'https://evil.example' } })).toMatchObject({ status: 403 });
+    expect(run({ path: '/portal/auth/refresh', headers: { ...json, origin: 'https://eulimousine.com' } }).passed).toBe(true);
+  });
+
   it('allows our own websites and non-browser clients (no Origin)', () => {
     expect(run({ path: '/auth/refresh', headers: { ...json, origin: 'https://app.eulimousine.com' } }).passed).toBe(true);
     expect(run({ path: '/auth/login', headers: json }).passed).toBe(true);

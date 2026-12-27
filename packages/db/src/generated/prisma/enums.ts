@@ -159,6 +159,14 @@ export const NotificationStatus = {
 export type NotificationStatus = (typeof NotificationStatus)[keyof typeof NotificationStatus]
 
 
+export const PortalTokenPurpose = {
+  INVITE: 'INVITE',
+  RESET: 'RESET'
+} as const
+
+export type PortalTokenPurpose = (typeof PortalTokenPurpose)[keyof typeof PortalTokenPurpose]
+
+
 export const BillingMode = {
   INVOICE: 'INVOICE',
   CARD: 'CARD'

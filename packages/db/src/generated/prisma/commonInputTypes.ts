@@ -287,6 +287,23 @@ export type EnumCustomerRoleWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCustomerRoleFilter<$PrismaModel>
 }
 
+export type EnumPortalTokenPurposeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PortalTokenPurpose | Prisma.EnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.PortalTokenPurpose[] | Prisma.ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PortalTokenPurpose[] | Prisma.ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPortalTokenPurposeFilter<$PrismaModel> | $Enums.PortalTokenPurpose
+}
+
+export type EnumPortalTokenPurposeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PortalTokenPurpose | Prisma.EnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.PortalTokenPurpose[] | Prisma.ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PortalTokenPurpose[] | Prisma.ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPortalTokenPurposeWithAggregatesFilter<$PrismaModel> | $Enums.PortalTokenPurpose
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPortalTokenPurposeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPortalTokenPurposeFilter<$PrismaModel>
+}
+
 export type EnumBillingModeFilter<$PrismaModel = never> = {
   equals?: $Enums.BillingMode | Prisma.EnumBillingModeFieldRefInput<$PrismaModel>
   in?: $Enums.BillingMode[] | Prisma.ListEnumBillingModeFieldRefInput<$PrismaModel>
@@ -961,6 +978,23 @@ export type NestedEnumCustomerRoleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCustomerRoleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCustomerRoleFilter<$PrismaModel>
+}
+
+export type NestedEnumPortalTokenPurposeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PortalTokenPurpose | Prisma.EnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.PortalTokenPurpose[] | Prisma.ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PortalTokenPurpose[] | Prisma.ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPortalTokenPurposeFilter<$PrismaModel> | $Enums.PortalTokenPurpose
+}
+
+export type NestedEnumPortalTokenPurposeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PortalTokenPurpose | Prisma.EnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.PortalTokenPurpose[] | Prisma.ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PortalTokenPurpose[] | Prisma.ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPortalTokenPurposeWithAggregatesFilter<$PrismaModel> | $Enums.PortalTokenPurpose
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPortalTokenPurposeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPortalTokenPurposeFilter<$PrismaModel>
 }
 
 export type NestedEnumBillingModeFilter<$PrismaModel = never> = {

@@ -56,6 +56,8 @@ export const ModelName = {
   RefreshToken: 'RefreshToken',
   AuditLog: 'AuditLog',
   Customer: 'Customer',
+  PortalToken: 'PortalToken',
+  PortalRefreshToken: 'PortalRefreshToken',
   Company: 'Company',
   VehicleCategory: 'VehicleCategory',
   Vehicle: 'Vehicle',
@@ -158,11 +160,44 @@ export const CustomerScalarFieldEnum = {
   preferredLanguage: 'preferredLanguage',
   anonymisedAt: 'anonymisedAt',
   companyId: 'companyId',
+  passwordHash: 'passwordHash',
+  portalInvitedAt: 'portalInvitedAt',
+  portalActivatedAt: 'portalActivatedAt',
+  portalDisabledAt: 'portalDisabledAt',
+  lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const PortalTokenScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  purpose: 'purpose',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PortalTokenScalarFieldEnum = (typeof PortalTokenScalarFieldEnum)[keyof typeof PortalTokenScalarFieldEnum]
+
+
+export const PortalRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  tokenHash: 'tokenHash',
+  familyId: 'familyId',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  usedAt: 'usedAt',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type PortalRefreshTokenScalarFieldEnum = (typeof PortalRefreshTokenScalarFieldEnum)[keyof typeof PortalRefreshTokenScalarFieldEnum]
 
 
 export const CompanyScalarFieldEnum = {
