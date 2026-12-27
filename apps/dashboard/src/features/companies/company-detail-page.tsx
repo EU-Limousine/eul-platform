@@ -13,6 +13,7 @@ import { StatusBadge } from '@/shared/ui/status-badge';
 import { useCompany, useCompanyRequests, useCompanyRides } from './api';
 import { CompanyFormDialog } from './company-form-dialog';
 import { formatDiscount } from './company-format';
+import { PortalUsersCard } from './portal-users-card';
 
 /** One business client: agreed terms, its rides and its requests. */
 export function CompanyDetailPage({ companyId }: { companyId: string }) {
@@ -61,6 +62,7 @@ export function CompanyDetailPage({ companyId }: { companyId: string }) {
             <div className="space-y-5">
               <RidesCard companyId={companyId} companyName={company.data.name} />
               <RequestsCard companyId={companyId} />
+              <PortalUsersCard companyId={companyId} companyActive={company.data.isActive} />
             </div>
             <div className="space-y-5">
               <TermsCard company={company.data} />

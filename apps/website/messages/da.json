@@ -458,7 +458,8 @@
     "contactUs": "Kontakt os",
     "directions": "Rutevejledning",
     "contactTodo": "[Kontaktoplysninger — tilføj dem i src/config/site.ts]",
-    "rights": "© {year} EU Limousine. Alle rettigheder forbeholdes."
+    "rights": "© {year} EU Limousine. Alle rettigheder forbeholdes.",
+    "businessLogin": "Erhvervslogin"
   },
   "pages": {
     "common": {
@@ -1163,5 +1164,76 @@
     "messageIntro": "Skriv til os her, så svarer vores team på e-mail.",
     "whatsappLabel": "Skriv til os på WhatsApp",
     "whatsappText": "Hej EU Limousine, jeg har et spørgsmål om en tur."
+  },
+  "portal": {
+    "eyebrow": "Erhvervsportal",
+    "login": {
+      "metaTitle": "Erhvervsportal: log ind",
+      "title": "Log ind",
+      "text": "For hoteller, virksomheder og bureauer med en erhvervskonto hos EU Limousine.",
+      "email": "E-mail",
+      "password": "Adgangskode",
+      "submit": "Log ind",
+      "submitting": "Logger ind…",
+      "forgot": "Glemt adgangskoden?",
+      "missing": "Skriv din e-mail og adgangskode.",
+      "invalid": "E-mail eller adgangskode er forkert.",
+      "noAccount": "Har I endnu ikke en erhvervskonto?",
+      "contactLink": "Kontakt os"
+    },
+    "forgot": {
+      "metaTitle": "Erhvervsportal: nulstil adgangskode",
+      "title": "Nulstil din adgangskode",
+      "text": "Skriv den e-mail, du bruger til portalen. Hvis den har en konto, sender vi dig et link, så du kan vælge en ny adgangskode.",
+      "submit": "Send link",
+      "invalidEmail": "Skriv en gyldig e-mailadresse.",
+      "sent": "Hvis {email} har en portalkonto, er et link på vej. Det virker i 1 time.",
+      "back": "Tilbage til log ind"
+    },
+    "setPassword": {
+      "metaTitle": "Erhvervsportal: vælg adgangskode",
+      "checking": "Tjekker dit link…",
+      "titleInvite": "Velkommen til erhvervsportalen",
+      "titleReset": "Vælg en ny adgangskode",
+      "textInvite": "{name}, vælg en adgangskode til {company}.",
+      "textReset": "{name}, vælg en ny adgangskode.",
+      "password": "Ny adgangskode",
+      "confirm": "Gentag adgangskode",
+      "hint": "Mindst 12 tegn. Brug ikke din e-mailadresse.",
+      "tooShort": "Brug mindst 12 tegn.",
+      "mismatch": "Adgangskoderne er ikke ens.",
+      "submit": "Gem adgangskode og log ind",
+      "linkInvalidTitle": "Linket virker ikke længere",
+      "linkInvalid": "Linket er udløbet eller allerede brugt. Bed om et nyt.",
+      "requestNew": "Få et nyt link"
+    },
+    "home": {
+      "metaTitle": "Erhvervsportal",
+      "loading": "Indlæser din portal…",
+      "title": "Velkommen, {name}",
+      "signOut": "Log ud",
+      "soonTitle": "Booking i portalen kommer snart",
+      "soonText": "Snart kan I booke ture på virksomhedens konto her og se jeres ture og fakturaer. Indtil da booker vores team for jer:",
+      "call": "Ring {phone}",
+      "email": "Skriv til {email}",
+      "account": "Din konto",
+      "company": "Virksomhed",
+      "signedInAs": "Logget ind som",
+      "role": "Rolle",
+      "roles": {
+        "CORPORATE_ADMIN": "Virksomhedsadministrator",
+        "CORPORATE_USER": "Booker"
+      },
+      "payment": "Betaling",
+      "billing": {
+        "INVOICE": "Månedlig faktura",
+        "CARD": "Kort pr. booking"
+      },
+      "discount": "Aftalt rabat"
+    },
+    "errors": {
+      "generic": "Noget gik galt. Prøv igen.",
+      "rateLimited": "For mange forsøg. Vent et minut, og prøv igen."
+    }
   }
 }

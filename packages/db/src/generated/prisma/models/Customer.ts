@@ -33,6 +33,11 @@ export type CustomerMinAggregateOutputType = {
   preferredLanguage: string | null
   anonymisedAt: Date | null
   companyId: string | null
+  passwordHash: string | null
+  portalInvitedAt: Date | null
+  portalActivatedAt: Date | null
+  portalDisabledAt: Date | null
+  lastLoginAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +51,11 @@ export type CustomerMaxAggregateOutputType = {
   preferredLanguage: string | null
   anonymisedAt: Date | null
   companyId: string | null
+  passwordHash: string | null
+  portalInvitedAt: Date | null
+  portalActivatedAt: Date | null
+  portalDisabledAt: Date | null
+  lastLoginAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,6 +69,11 @@ export type CustomerCountAggregateOutputType = {
   preferredLanguage: number
   anonymisedAt: number
   companyId: number
+  passwordHash: number
+  portalInvitedAt: number
+  portalActivatedAt: number
+  portalDisabledAt: number
+  lastLoginAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,6 +89,11 @@ export type CustomerMinAggregateInputType = {
   preferredLanguage?: true
   anonymisedAt?: true
   companyId?: true
+  passwordHash?: true
+  portalInvitedAt?: true
+  portalActivatedAt?: true
+  portalDisabledAt?: true
+  lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +107,11 @@ export type CustomerMaxAggregateInputType = {
   preferredLanguage?: true
   anonymisedAt?: true
   companyId?: true
+  passwordHash?: true
+  portalInvitedAt?: true
+  portalActivatedAt?: true
+  portalDisabledAt?: true
+  lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +125,11 @@ export type CustomerCountAggregateInputType = {
   preferredLanguage?: true
   anonymisedAt?: true
   companyId?: true
+  passwordHash?: true
+  portalInvitedAt?: true
+  portalActivatedAt?: true
+  portalDisabledAt?: true
+  lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -186,6 +216,11 @@ export type CustomerGroupByOutputType = {
   preferredLanguage: string
   anonymisedAt: Date | null
   companyId: string | null
+  passwordHash: string | null
+  portalInvitedAt: Date | null
+  portalActivatedAt: Date | null
+  portalDisabledAt: Date | null
+  lastLoginAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: CustomerCountAggregateOutputType | null
@@ -220,10 +255,17 @@ export type CustomerWhereInput = {
   preferredLanguage?: Prisma.StringFilter<"Customer"> | string
   anonymisedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
   companyId?: Prisma.UuidNullableFilter<"Customer"> | string | null
+  passwordHash?: Prisma.StringNullableFilter<"Customer"> | string | null
+  portalInvitedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  portalActivatedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  portalDisabledAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   bookings?: Prisma.BookingListRelationFilter
+  portalTokens?: Prisma.PortalTokenListRelationFilter
+  portalRefreshTokens?: Prisma.PortalRefreshTokenListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -235,10 +277,17 @@ export type CustomerOrderByWithRelationInput = {
   preferredLanguage?: Prisma.SortOrder
   anonymisedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   companyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  portalInvitedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  portalActivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  portalDisabledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
   bookings?: Prisma.BookingOrderByRelationAggregateInput
+  portalTokens?: Prisma.PortalTokenOrderByRelationAggregateInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -253,10 +302,17 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   preferredLanguage?: Prisma.StringFilter<"Customer"> | string
   anonymisedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
   companyId?: Prisma.UuidNullableFilter<"Customer"> | string | null
+  passwordHash?: Prisma.StringNullableFilter<"Customer"> | string | null
+  portalInvitedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  portalActivatedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  portalDisabledAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   bookings?: Prisma.BookingListRelationFilter
+  portalTokens?: Prisma.PortalTokenListRelationFilter
+  portalRefreshTokens?: Prisma.PortalRefreshTokenListRelationFilter
 }, "id" | "email">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -268,6 +324,11 @@ export type CustomerOrderByWithAggregationInput = {
   preferredLanguage?: Prisma.SortOrder
   anonymisedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   companyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  portalInvitedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  portalActivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  portalDisabledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CustomerCountOrderByAggregateInput
@@ -287,6 +348,11 @@ export type CustomerScalarWhereWithAggregatesInput = {
   preferredLanguage?: Prisma.StringWithAggregatesFilter<"Customer"> | string
   anonymisedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
   companyId?: Prisma.UuidNullableWithAggregatesFilter<"Customer"> | string | null
+  passwordHash?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
+  portalInvitedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
+  portalActivatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
+  portalDisabledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
+  lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Customer"> | Date | string
 }
@@ -299,10 +365,17 @@ export type CustomerCreateInput = {
   role?: $Enums.CustomerRole
   preferredLanguage?: string
   anonymisedAt?: Date | string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company?: Prisma.CompanyCreateNestedOneWithoutCustomersInput
   bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
+  portalTokens?: Prisma.PortalTokenCreateNestedManyWithoutCustomerInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -314,9 +387,16 @@ export type CustomerUncheckedCreateInput = {
   preferredLanguage?: string
   anonymisedAt?: Date | string | null
   companyId?: string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
+  portalTokens?: Prisma.PortalTokenUncheckedCreateNestedManyWithoutCustomerInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -327,10 +407,17 @@ export type CustomerUpdateInput = {
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneWithoutCustomersNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
+  portalTokens?: Prisma.PortalTokenUpdateManyWithoutCustomerNestedInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -342,9 +429,16 @@ export type CustomerUncheckedUpdateInput = {
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
+  portalTokens?: Prisma.PortalTokenUncheckedUpdateManyWithoutCustomerNestedInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -356,6 +450,11 @@ export type CustomerCreateManyInput = {
   preferredLanguage?: string
   anonymisedAt?: Date | string | null
   companyId?: string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -368,6 +467,11 @@ export type CustomerUpdateManyMutationInput = {
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -381,6 +485,11 @@ export type CustomerUncheckedUpdateManyInput = {
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -394,6 +503,11 @@ export type CustomerCountOrderByAggregateInput = {
   preferredLanguage?: Prisma.SortOrder
   anonymisedAt?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  portalInvitedAt?: Prisma.SortOrder
+  portalActivatedAt?: Prisma.SortOrder
+  portalDisabledAt?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -407,6 +521,11 @@ export type CustomerMaxOrderByAggregateInput = {
   preferredLanguage?: Prisma.SortOrder
   anonymisedAt?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  portalInvitedAt?: Prisma.SortOrder
+  portalActivatedAt?: Prisma.SortOrder
+  portalDisabledAt?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -420,8 +539,18 @@ export type CustomerMinOrderByAggregateInput = {
   preferredLanguage?: Prisma.SortOrder
   anonymisedAt?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  portalInvitedAt?: Prisma.SortOrder
+  portalActivatedAt?: Prisma.SortOrder
+  portalDisabledAt?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type CustomerScalarRelationFilter = {
+  is?: Prisma.CustomerWhereInput
+  isNot?: Prisma.CustomerWhereInput
 }
 
 export type CustomerListRelationFilter = {
@@ -434,13 +563,36 @@ export type CustomerOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type CustomerScalarRelationFilter = {
-  is?: Prisma.CustomerWhereInput
-  isNot?: Prisma.CustomerWhereInput
-}
-
 export type EnumCustomerRoleFieldUpdateOperationsInput = {
   set?: $Enums.CustomerRole
+}
+
+export type CustomerCreateNestedOneWithoutPortalTokensInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutPortalTokensInput, Prisma.CustomerUncheckedCreateWithoutPortalTokensInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutPortalTokensInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutPortalTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutPortalTokensInput, Prisma.CustomerUncheckedCreateWithoutPortalTokensInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutPortalTokensInput
+  upsert?: Prisma.CustomerUpsertWithoutPortalTokensInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutPortalTokensInput, Prisma.CustomerUpdateWithoutPortalTokensInput>, Prisma.CustomerUncheckedUpdateWithoutPortalTokensInput>
+}
+
+export type CustomerCreateNestedOneWithoutPortalRefreshTokensInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutPortalRefreshTokensInput, Prisma.CustomerUncheckedCreateWithoutPortalRefreshTokensInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutPortalRefreshTokensInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutPortalRefreshTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutPortalRefreshTokensInput, Prisma.CustomerUncheckedCreateWithoutPortalRefreshTokensInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutPortalRefreshTokensInput
+  upsert?: Prisma.CustomerUpsertWithoutPortalRefreshTokensInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutPortalRefreshTokensInput, Prisma.CustomerUpdateWithoutPortalRefreshTokensInput>, Prisma.CustomerUncheckedUpdateWithoutPortalRefreshTokensInput>
 }
 
 export type CustomerCreateNestedManyWithoutCompanyInput = {
@@ -499,6 +651,198 @@ export type CustomerUpdateOneRequiredWithoutBookingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutBookingsInput, Prisma.CustomerUpdateWithoutBookingsInput>, Prisma.CustomerUncheckedUpdateWithoutBookingsInput>
 }
 
+export type CustomerCreateWithoutPortalTokensInput = {
+  id?: string
+  email: string
+  name: string
+  phone?: string | null
+  role?: $Enums.CustomerRole
+  preferredLanguage?: string
+  anonymisedAt?: Date | string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company?: Prisma.CompanyCreateNestedOneWithoutCustomersInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutPortalTokensInput = {
+  id?: string
+  email: string
+  name: string
+  phone?: string | null
+  role?: $Enums.CustomerRole
+  preferredLanguage?: string
+  anonymisedAt?: Date | string | null
+  companyId?: string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutPortalTokensInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutPortalTokensInput, Prisma.CustomerUncheckedCreateWithoutPortalTokensInput>
+}
+
+export type CustomerUpsertWithoutPortalTokensInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutPortalTokensInput, Prisma.CustomerUncheckedUpdateWithoutPortalTokensInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutPortalTokensInput, Prisma.CustomerUncheckedCreateWithoutPortalTokensInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutPortalTokensInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutPortalTokensInput, Prisma.CustomerUncheckedUpdateWithoutPortalTokensInput>
+}
+
+export type CustomerUpdateWithoutPortalTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneWithoutCustomersNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutPortalTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutPortalRefreshTokensInput = {
+  id?: string
+  email: string
+  name: string
+  phone?: string | null
+  role?: $Enums.CustomerRole
+  preferredLanguage?: string
+  anonymisedAt?: Date | string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company?: Prisma.CompanyCreateNestedOneWithoutCustomersInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
+  portalTokens?: Prisma.PortalTokenCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutPortalRefreshTokensInput = {
+  id?: string
+  email: string
+  name: string
+  phone?: string | null
+  role?: $Enums.CustomerRole
+  preferredLanguage?: string
+  anonymisedAt?: Date | string | null
+  companyId?: string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
+  portalTokens?: Prisma.PortalTokenUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutPortalRefreshTokensInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutPortalRefreshTokensInput, Prisma.CustomerUncheckedCreateWithoutPortalRefreshTokensInput>
+}
+
+export type CustomerUpsertWithoutPortalRefreshTokensInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutPortalRefreshTokensInput, Prisma.CustomerUncheckedUpdateWithoutPortalRefreshTokensInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutPortalRefreshTokensInput, Prisma.CustomerUncheckedCreateWithoutPortalRefreshTokensInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutPortalRefreshTokensInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutPortalRefreshTokensInput, Prisma.CustomerUncheckedUpdateWithoutPortalRefreshTokensInput>
+}
+
+export type CustomerUpdateWithoutPortalRefreshTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneWithoutCustomersNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
+  portalTokens?: Prisma.PortalTokenUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutPortalRefreshTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
+  portalTokens?: Prisma.PortalTokenUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
 export type CustomerCreateWithoutCompanyInput = {
   id?: string
   email: string
@@ -507,9 +851,16 @@ export type CustomerCreateWithoutCompanyInput = {
   role?: $Enums.CustomerRole
   preferredLanguage?: string
   anonymisedAt?: Date | string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
+  portalTokens?: Prisma.PortalTokenCreateNestedManyWithoutCustomerInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutCompanyInput = {
@@ -520,9 +871,16 @@ export type CustomerUncheckedCreateWithoutCompanyInput = {
   role?: $Enums.CustomerRole
   preferredLanguage?: string
   anonymisedAt?: Date | string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
+  portalTokens?: Prisma.PortalTokenUncheckedCreateNestedManyWithoutCustomerInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutCompanyInput = {
@@ -563,6 +921,11 @@ export type CustomerScalarWhereInput = {
   preferredLanguage?: Prisma.StringFilter<"Customer"> | string
   anonymisedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
   companyId?: Prisma.UuidNullableFilter<"Customer"> | string | null
+  passwordHash?: Prisma.StringNullableFilter<"Customer"> | string | null
+  portalInvitedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  portalActivatedAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  portalDisabledAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"Customer"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
 }
@@ -575,9 +938,16 @@ export type CustomerCreateWithoutBookingsInput = {
   role?: $Enums.CustomerRole
   preferredLanguage?: string
   anonymisedAt?: Date | string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company?: Prisma.CompanyCreateNestedOneWithoutCustomersInput
+  portalTokens?: Prisma.PortalTokenCreateNestedManyWithoutCustomerInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutBookingsInput = {
@@ -589,8 +959,15 @@ export type CustomerUncheckedCreateWithoutBookingsInput = {
   preferredLanguage?: string
   anonymisedAt?: Date | string | null
   companyId?: string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  portalTokens?: Prisma.PortalTokenUncheckedCreateNestedManyWithoutCustomerInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutBookingsInput = {
@@ -617,9 +994,16 @@ export type CustomerUpdateWithoutBookingsInput = {
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneWithoutCustomersNestedInput
+  portalTokens?: Prisma.PortalTokenUpdateManyWithoutCustomerNestedInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutBookingsInput = {
@@ -631,8 +1015,15 @@ export type CustomerUncheckedUpdateWithoutBookingsInput = {
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  portalTokens?: Prisma.PortalTokenUncheckedUpdateManyWithoutCustomerNestedInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyCompanyInput = {
@@ -643,6 +1034,11 @@ export type CustomerCreateManyCompanyInput = {
   role?: $Enums.CustomerRole
   preferredLanguage?: string
   anonymisedAt?: Date | string | null
+  passwordHash?: string | null
+  portalInvitedAt?: Date | string | null
+  portalActivatedAt?: Date | string | null
+  portalDisabledAt?: Date | string | null
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -655,9 +1051,16 @@ export type CustomerUpdateWithoutCompanyInput = {
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
+  portalTokens?: Prisma.PortalTokenUpdateManyWithoutCustomerNestedInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutCompanyInput = {
@@ -668,9 +1071,16 @@ export type CustomerUncheckedUpdateWithoutCompanyInput = {
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
+  portalTokens?: Prisma.PortalTokenUncheckedUpdateManyWithoutCustomerNestedInput
+  portalRefreshTokens?: Prisma.PortalRefreshTokenUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateManyWithoutCompanyInput = {
@@ -681,6 +1091,11 @@ export type CustomerUncheckedUpdateManyWithoutCompanyInput = {
   role?: Prisma.EnumCustomerRoleFieldUpdateOperationsInput | $Enums.CustomerRole
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   anonymisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalInvitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalActivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalDisabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -692,10 +1107,14 @@ export type CustomerUncheckedUpdateManyWithoutCompanyInput = {
 
 export type CustomerCountOutputType = {
   bookings: number
+  portalTokens: number
+  portalRefreshTokens: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bookings?: boolean | CustomerCountOutputTypeCountBookingsArgs
+  portalTokens?: boolean | CustomerCountOutputTypeCountPortalTokensArgs
+  portalRefreshTokens?: boolean | CustomerCountOutputTypeCountPortalRefreshTokensArgs
 }
 
 /**
@@ -715,6 +1134,20 @@ export type CustomerCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.BookingWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountPortalTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PortalTokenWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountPortalRefreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PortalRefreshTokenWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -725,10 +1158,17 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   preferredLanguage?: boolean
   anonymisedAt?: boolean
   companyId?: boolean
+  passwordHash?: boolean
+  portalInvitedAt?: boolean
+  portalActivatedAt?: boolean
+  portalDisabledAt?: boolean
+  lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.Customer$companyArgs<ExtArgs>
   bookings?: boolean | Prisma.Customer$bookingsArgs<ExtArgs>
+  portalTokens?: boolean | Prisma.Customer$portalTokensArgs<ExtArgs>
+  portalRefreshTokens?: boolean | Prisma.Customer$portalRefreshTokensArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -741,6 +1181,11 @@ export type CustomerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   preferredLanguage?: boolean
   anonymisedAt?: boolean
   companyId?: boolean
+  passwordHash?: boolean
+  portalInvitedAt?: boolean
+  portalActivatedAt?: boolean
+  portalDisabledAt?: boolean
+  lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.Customer$companyArgs<ExtArgs>
@@ -755,6 +1200,11 @@ export type CustomerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   preferredLanguage?: boolean
   anonymisedAt?: boolean
   companyId?: boolean
+  passwordHash?: boolean
+  portalInvitedAt?: boolean
+  portalActivatedAt?: boolean
+  portalDisabledAt?: boolean
+  lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.Customer$companyArgs<ExtArgs>
@@ -769,14 +1219,21 @@ export type CustomerSelectScalar = {
   preferredLanguage?: boolean
   anonymisedAt?: boolean
   companyId?: boolean
+  passwordHash?: boolean
+  portalInvitedAt?: boolean
+  portalActivatedAt?: boolean
+  portalDisabledAt?: boolean
+  lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "phone" | "role" | "preferredLanguage" | "anonymisedAt" | "companyId" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
+export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "phone" | "role" | "preferredLanguage" | "anonymisedAt" | "companyId" | "passwordHash" | "portalInvitedAt" | "portalActivatedAt" | "portalDisabledAt" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.Customer$companyArgs<ExtArgs>
   bookings?: boolean | Prisma.Customer$bookingsArgs<ExtArgs>
+  portalTokens?: boolean | Prisma.Customer$portalTokensArgs<ExtArgs>
+  portalRefreshTokens?: boolean | Prisma.Customer$portalRefreshTokensArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -791,6 +1248,8 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     company: Prisma.$CompanyPayload<ExtArgs> | null
     bookings: Prisma.$BookingPayload<ExtArgs>[]
+    portalTokens: Prisma.$PortalTokenPayload<ExtArgs>[]
+    portalRefreshTokens: Prisma.$PortalRefreshTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -807,6 +1266,17 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
      * Set for people who book for a business client (hotel, company). Their bookings go on its account.
      */
     companyId: string | null
+    /**
+     * Company portal (docs/business-accounts.md, slice 4). Null until the invite is accepted.
+     */
+    passwordHash: string | null
+    portalInvitedAt: Date | null
+    portalActivatedAt: Date | null
+    /**
+     * Set when staff or the company admin removed portal access (or on GDPR erase).
+     */
+    portalDisabledAt: Date | null
+    lastLoginAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["customer"]>
@@ -1205,6 +1675,8 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   company<T extends Prisma.Customer$companyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$companyArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bookings<T extends Prisma.Customer$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  portalTokens<T extends Prisma.Customer$portalTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$portalTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortalTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  portalRefreshTokens<T extends Prisma.Customer$portalRefreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$portalRefreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortalRefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1242,6 +1714,11 @@ export interface CustomerFieldRefs {
   readonly preferredLanguage: Prisma.FieldRef<"Customer", 'String'>
   readonly anonymisedAt: Prisma.FieldRef<"Customer", 'DateTime'>
   readonly companyId: Prisma.FieldRef<"Customer", 'String'>
+  readonly passwordHash: Prisma.FieldRef<"Customer", 'String'>
+  readonly portalInvitedAt: Prisma.FieldRef<"Customer", 'DateTime'>
+  readonly portalActivatedAt: Prisma.FieldRef<"Customer", 'DateTime'>
+  readonly portalDisabledAt: Prisma.FieldRef<"Customer", 'DateTime'>
+  readonly lastLoginAt: Prisma.FieldRef<"Customer", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Customer", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Customer", 'DateTime'>
 }
@@ -1685,6 +2162,54 @@ export type Customer$bookingsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.BookingScalarFieldEnum | Prisma.BookingScalarFieldEnum[]
+}
+
+/**
+ * Customer.portalTokens
+ */
+export type Customer$portalTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PortalToken
+   */
+  select?: Prisma.PortalTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PortalToken
+   */
+  omit?: Prisma.PortalTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortalTokenInclude<ExtArgs> | null
+  where?: Prisma.PortalTokenWhereInput
+  orderBy?: Prisma.PortalTokenOrderByWithRelationInput | Prisma.PortalTokenOrderByWithRelationInput[]
+  cursor?: Prisma.PortalTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PortalTokenScalarFieldEnum | Prisma.PortalTokenScalarFieldEnum[]
+}
+
+/**
+ * Customer.portalRefreshTokens
+ */
+export type Customer$portalRefreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PortalRefreshToken
+   */
+  select?: Prisma.PortalRefreshTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PortalRefreshToken
+   */
+  omit?: Prisma.PortalRefreshTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortalRefreshTokenInclude<ExtArgs> | null
+  where?: Prisma.PortalRefreshTokenWhereInput
+  orderBy?: Prisma.PortalRefreshTokenOrderByWithRelationInput | Prisma.PortalRefreshTokenOrderByWithRelationInput[]
+  cursor?: Prisma.PortalRefreshTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PortalRefreshTokenScalarFieldEnum | Prisma.PortalRefreshTokenScalarFieldEnum[]
 }
 
 /**

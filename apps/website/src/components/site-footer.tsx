@@ -66,6 +66,7 @@ export function SiteFooter() {
             </li>
           ))}
           <li><Link href="/book" className="hover:text-site-gold">{t('bookOnline')}</Link></li>
+          <li><Link href="/portal/login" className="hover:text-site-gold">{t('businessLogin')}</Link></li>
         </FooterColumn>
 
         <FooterColumn title={t('services')}>

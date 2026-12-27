@@ -458,7 +458,8 @@
     "contactUs": "Contattaci",
     "directions": "Indicazioni stradali",
     "contactTodo": "[Recapiti — da aggiungere in src/config/site.ts]",
-    "rights": "© {year} EU Limousine. Tutti i diritti riservati."
+    "rights": "© {year} EU Limousine. Tutti i diritti riservati.",
+    "businessLogin": "Accesso aziende"
   },
   "pages": {
     "common": {
@@ -1163,5 +1164,76 @@
     "messageIntro": "Scrivici qui e il nostro team risponde via e-mail.",
     "whatsappLabel": "Scrivici su WhatsApp",
     "whatsappText": "Ciao EU Limousine, ho una domanda su una corsa."
+  },
+  "portal": {
+    "eyebrow": "Portale aziende",
+    "login": {
+      "metaTitle": "Portale aziende: accedi",
+      "title": "Accedi",
+      "text": "Per hotel, aziende e agenzie con un conto aziendale EU Limousine.",
+      "email": "E-mail",
+      "password": "Password",
+      "submit": "Accedi",
+      "submitting": "Accesso in corso…",
+      "forgot": "Password dimenticata?",
+      "missing": "Inserisca e-mail e password.",
+      "invalid": "E-mail o password non corretti.",
+      "noAccount": "Non avete ancora un conto aziendale?",
+      "contactLink": "Contattateci"
+    },
+    "forgot": {
+      "metaTitle": "Portale aziende: reimposta password",
+      "title": "Reimposti la password",
+      "text": "Inserisca l’e-mail che usa per il portale. Se ha un account, Le inviamo un link per scegliere una nuova password.",
+      "submit": "Invia link",
+      "invalidEmail": "Inserisca un indirizzo e-mail valido.",
+      "sent": "Se {email} ha un account sul portale, il link è in arrivo. È valido 1 ora.",
+      "back": "Torna all’accesso"
+    },
+    "setPassword": {
+      "metaTitle": "Portale aziende: scegli una password",
+      "checking": "Verifica del link…",
+      "titleInvite": "Benvenuto nel portale aziende",
+      "titleReset": "Scelga una nuova password",
+      "textInvite": "{name}, scelga una password per {company}.",
+      "textReset": "{name}, scelga una nuova password.",
+      "password": "Nuova password",
+      "confirm": "Ripeta la password",
+      "hint": "Almeno 12 caratteri. Non usi il Suo indirizzo e-mail.",
+      "tooShort": "Usi almeno 12 caratteri.",
+      "mismatch": "Le password non coincidono.",
+      "submit": "Salva la password e accedi",
+      "linkInvalidTitle": "Questo link non è più valido",
+      "linkInvalid": "Il link è scaduto o è già stato usato. Ne chieda uno nuovo.",
+      "requestNew": "Ricevi un nuovo link"
+    },
+    "home": {
+      "metaTitle": "Portale aziende",
+      "loading": "Caricamento del portale…",
+      "title": "Benvenuto, {name}",
+      "signOut": "Esci",
+      "soonTitle": "La prenotazione nel portale arriverà presto",
+      "soonText": "Presto potrà prenotare qui le corse sul conto della Sua azienda e vedere corse e fatture. Nel frattempo prenota per Lei il nostro team:",
+      "call": "Chiami il {phone}",
+      "email": "Scriva a {email}",
+      "account": "Il Suo account",
+      "company": "Azienda",
+      "signedInAs": "Accesso come",
+      "role": "Ruolo",
+      "roles": {
+        "CORPORATE_ADMIN": "Amministratore aziendale",
+        "CORPORATE_USER": "Prenotazioni"
+      },
+      "payment": "Pagamento",
+      "billing": {
+        "INVOICE": "Fattura mensile",
+        "CARD": "Carta per ogni prenotazione"
+      },
+      "discount": "Sconto concordato"
+    },
+    "errors": {
+      "generic": "Qualcosa è andato storto. Riprovi.",
+      "rateLimited": "Troppi tentativi. Attenda un minuto e riprovi."
+    }
   }
 }

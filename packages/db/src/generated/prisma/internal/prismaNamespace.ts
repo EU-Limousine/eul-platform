@@ -402,6 +402,8 @@ export const ModelName = {
   RefreshToken: 'RefreshToken',
   AuditLog: 'AuditLog',
   Customer: 'Customer',
+  PortalToken: 'PortalToken',
+  PortalRefreshToken: 'PortalRefreshToken',
   Company: 'Company',
   VehicleCategory: 'VehicleCategory',
   Vehicle: 'Vehicle',
@@ -435,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userRole" | "refreshToken" | "auditLog" | "customer" | "company" | "vehicleCategory" | "vehicle" | "driver" | "driverSpareDay" | "pricingRule" | "quote" | "checkoutSession" | "payment" | "paymentEvent" | "refund" | "booking" | "bookingStatusHistory" | "bookingDriverNotification" | "bookingAssignment" | "dispatchSettings" | "notificationLog" | "enquiry"
+    modelProps: "user" | "userRole" | "refreshToken" | "auditLog" | "customer" | "portalToken" | "portalRefreshToken" | "company" | "vehicleCategory" | "vehicle" | "driver" | "driverSpareDay" | "pricingRule" | "quote" | "checkoutSession" | "payment" | "paymentEvent" | "refund" | "booking" | "bookingStatusHistory" | "bookingDriverNotification" | "bookingAssignment" | "dispatchSettings" | "notificationLog" | "enquiry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -806,6 +808,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CustomerCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CustomerCountAggregateOutputType> | number
+        }
+      }
+    }
+    PortalToken: {
+      payload: Prisma.$PortalTokenPayload<ExtArgs>
+      fields: Prisma.PortalTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PortalTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PortalTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.PortalTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PortalTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>
+        }
+        findMany: {
+          args: Prisma.PortalTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>[]
+        }
+        create: {
+          args: Prisma.PortalTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>
+        }
+        createMany: {
+          args: Prisma.PortalTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PortalTokenCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>[]
+        }
+        delete: {
+          args: Prisma.PortalTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>
+        }
+        update: {
+          args: Prisma.PortalTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.PortalTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PortalTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PortalTokenUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>[]
+        }
+        upsert: {
+          args: Prisma.PortalTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.PortalTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePortalToken>
+        }
+        groupBy: {
+          args: Prisma.PortalTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PortalTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PortalTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PortalTokenCountAggregateOutputType> | number
+        }
+      }
+    }
+    PortalRefreshToken: {
+      payload: Prisma.$PortalRefreshTokenPayload<ExtArgs>
+      fields: Prisma.PortalRefreshTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PortalRefreshTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PortalRefreshTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.PortalRefreshTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PortalRefreshTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>
+        }
+        findMany: {
+          args: Prisma.PortalRefreshTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>[]
+        }
+        create: {
+          args: Prisma.PortalRefreshTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>
+        }
+        createMany: {
+          args: Prisma.PortalRefreshTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PortalRefreshTokenCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>[]
+        }
+        delete: {
+          args: Prisma.PortalRefreshTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>
+        }
+        update: {
+          args: Prisma.PortalRefreshTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.PortalRefreshTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PortalRefreshTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PortalRefreshTokenUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>[]
+        }
+        upsert: {
+          args: Prisma.PortalRefreshTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PortalRefreshTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.PortalRefreshTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePortalRefreshToken>
+        }
+        groupBy: {
+          args: Prisma.PortalRefreshTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PortalRefreshTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PortalRefreshTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PortalRefreshTokenCountAggregateOutputType> | number
         }
       }
     }
@@ -2246,11 +2396,44 @@ export const CustomerScalarFieldEnum = {
   preferredLanguage: 'preferredLanguage',
   anonymisedAt: 'anonymisedAt',
   companyId: 'companyId',
+  passwordHash: 'passwordHash',
+  portalInvitedAt: 'portalInvitedAt',
+  portalActivatedAt: 'portalActivatedAt',
+  portalDisabledAt: 'portalDisabledAt',
+  lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const PortalTokenScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  purpose: 'purpose',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PortalTokenScalarFieldEnum = (typeof PortalTokenScalarFieldEnum)[keyof typeof PortalTokenScalarFieldEnum]
+
+
+export const PortalRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  tokenHash: 'tokenHash',
+  familyId: 'familyId',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  usedAt: 'usedAt',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type PortalRefreshTokenScalarFieldEnum = (typeof PortalRefreshTokenScalarFieldEnum)[keyof typeof PortalRefreshTokenScalarFieldEnum]
 
 
 export const CompanyScalarFieldEnum = {
@@ -2711,6 +2894,20 @@ export type ListEnumCustomerRoleFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'PortalTokenPurpose'
+ */
+export type EnumPortalTokenPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PortalTokenPurpose'>
+    
+
+
+/**
+ * Reference to a field of type 'PortalTokenPurpose[]'
+ */
+export type ListEnumPortalTokenPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PortalTokenPurpose[]'>
+    
+
+
+/**
  * Reference to a field of type 'BillingMode'
  */
 export type EnumBillingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingMode'>
@@ -3117,6 +3314,8 @@ export type GlobalOmitConfig = {
   refreshToken?: Prisma.RefreshTokenOmit
   auditLog?: Prisma.AuditLogOmit
   customer?: Prisma.CustomerOmit
+  portalToken?: Prisma.PortalTokenOmit
+  portalRefreshToken?: Prisma.PortalRefreshTokenOmit
   company?: Prisma.CompanyOmit
   vehicleCategory?: Prisma.VehicleCategoryOmit
   vehicle?: Prisma.VehicleOmit

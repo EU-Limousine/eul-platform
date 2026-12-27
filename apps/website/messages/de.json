@@ -458,7 +458,8 @@
     "contactUs": "Kontakt",
     "directions": "Route planen",
     "contactTodo": "[Kontaktdaten — in src/config/site.ts eintragen]",
-    "rights": "© {year} EU Limousine. Alle Rechte vorbehalten."
+    "rights": "© {year} EU Limousine. Alle Rechte vorbehalten.",
+    "businessLogin": "Business-Login"
   },
   "pages": {
     "common": {
@@ -1163,5 +1164,76 @@
     "messageIntro": "Schreiben Sie uns hier, unser Team antwortet per E-Mail.",
     "whatsappLabel": "Schreiben Sie uns auf WhatsApp",
     "whatsappText": "Hallo EU Limousine, ich habe eine Frage zu einer Fahrt."
+  },
+  "portal": {
+    "eyebrow": "Business-Portal",
+    "login": {
+      "metaTitle": "Business-Portal: Anmelden",
+      "title": "Anmelden",
+      "text": "Für Hotels, Unternehmen und Agenturen mit einem Geschäftskonto bei EU Limousine.",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "submitting": "Anmeldung…",
+      "forgot": "Passwort vergessen?",
+      "missing": "Geben Sie E-Mail und Passwort ein.",
+      "invalid": "E-Mail oder Passwort ist falsch.",
+      "noAccount": "Noch kein Geschäftskonto?",
+      "contactLink": "Kontaktieren Sie uns"
+    },
+    "forgot": {
+      "metaTitle": "Business-Portal: Passwort zurücksetzen",
+      "title": "Passwort zurücksetzen",
+      "text": "Geben Sie die E-Mail ein, die Sie für das Portal nutzen. Wenn es dazu ein Konto gibt, senden wir Ihnen einen Link für ein neues Passwort.",
+      "submit": "Link senden",
+      "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "sent": "Wenn {email} ein Portalkonto hat, ist ein Link unterwegs. Er gilt 1 Stunde.",
+      "back": "Zurück zur Anmeldung"
+    },
+    "setPassword": {
+      "metaTitle": "Business-Portal: Passwort wählen",
+      "checking": "Ihr Link wird geprüft…",
+      "titleInvite": "Willkommen im Business-Portal",
+      "titleReset": "Neues Passwort wählen",
+      "textInvite": "{name}, wählen Sie ein Passwort für {company}.",
+      "textReset": "{name}, wählen Sie ein neues Passwort.",
+      "password": "Neues Passwort",
+      "confirm": "Passwort wiederholen",
+      "hint": "Mindestens 12 Zeichen. Verwenden Sie nicht Ihre E-Mail-Adresse.",
+      "tooShort": "Verwenden Sie mindestens 12 Zeichen.",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "submit": "Passwort speichern und anmelden",
+      "linkInvalidTitle": "Dieser Link gilt nicht mehr",
+      "linkInvalid": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
+      "requestNew": "Neuen Link anfordern"
+    },
+    "home": {
+      "metaTitle": "Business-Portal",
+      "loading": "Ihr Portal wird geladen…",
+      "title": "Willkommen, {name}",
+      "signOut": "Abmelden",
+      "soonTitle": "Buchen im Portal kommt bald",
+      "soonText": "Bald können Sie hier Fahrten auf das Konto Ihres Unternehmens buchen und Ihre Fahrten und Rechnungen sehen. Bis dahin bucht unser Team für Sie:",
+      "call": "Anrufen: {phone}",
+      "email": "E-Mail an {email}",
+      "account": "Ihr Konto",
+      "company": "Unternehmen",
+      "signedInAs": "Angemeldet als",
+      "role": "Rolle",
+      "roles": {
+        "CORPORATE_ADMIN": "Unternehmens-Admin",
+        "CORPORATE_USER": "Bucher"
+      },
+      "payment": "Zahlung",
+      "billing": {
+        "INVOICE": "Monatliche Rechnung",
+        "CARD": "Karte pro Buchung"
+      },
+      "discount": "Vereinbarter Rabatt"
+    },
+    "errors": {
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "rateLimited": "Zu viele Versuche. Warten Sie eine Minute und versuchen Sie es erneut."
+    }
   }
 }

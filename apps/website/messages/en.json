@@ -695,7 +695,8 @@
     "contactUs": "Contact us",
     "directions": "Get directions",
     "contactTodo": "[Contact details — add them in src/config/site.ts]",
-    "rights": "© {year} EU Limousine. All rights reserved."
+    "rights": "© {year} EU Limousine. All rights reserved.",
+    "businessLogin": "Business login"
   },
   "pages": {
     "common": {
@@ -1400,5 +1401,76 @@
     "messageIntro": "Write to us here and our team replies by email.",
     "whatsappLabel": "Chat with us on WhatsApp",
     "whatsappText": "Hello EU Limousine, I have a question about a ride."
+  },
+  "portal": {
+    "eyebrow": "Business portal",
+    "login": {
+      "metaTitle": "Business portal: sign in",
+      "title": "Sign in",
+      "text": "For hotels, companies and agencies with an EU Limousine business account.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot your password?",
+      "missing": "Enter your email and password.",
+      "invalid": "Email or password is incorrect.",
+      "noAccount": "No business account yet?",
+      "contactLink": "Contact us"
+    },
+    "forgot": {
+      "metaTitle": "Business portal: reset password",
+      "title": "Reset your password",
+      "text": "Enter the email you use for the portal. If it has an account, we send you a link to choose a new password.",
+      "submit": "Send link",
+      "invalidEmail": "Enter a valid email address.",
+      "sent": "If {email} has a portal account, a link is on its way. It works for 1 hour.",
+      "back": "Back to sign in"
+    },
+    "setPassword": {
+      "metaTitle": "Business portal: choose a password",
+      "checking": "Checking your link…",
+      "titleInvite": "Welcome to the business portal",
+      "titleReset": "Choose a new password",
+      "textInvite": "{name}, choose a password for {company}.",
+      "textReset": "{name}, choose a new password.",
+      "password": "New password",
+      "confirm": "Repeat password",
+      "hint": "At least 12 characters. Do not use your email address.",
+      "tooShort": "Use at least 12 characters.",
+      "mismatch": "The passwords are not the same.",
+      "submit": "Save password and sign in",
+      "linkInvalidTitle": "This link no longer works",
+      "linkInvalid": "This link has expired or was already used. Ask for a new one.",
+      "requestNew": "Get a new link"
+    },
+    "home": {
+      "metaTitle": "Business portal",
+      "loading": "Loading your portal…",
+      "title": "Welcome, {name}",
+      "signOut": "Sign out",
+      "soonTitle": "Booking in the portal is coming soon",
+      "soonText": "Soon you can book rides on your company’s account here and see your rides and invoices. Until then, our team books for you:",
+      "call": "Call {phone}",
+      "email": "Email {email}",
+      "account": "Your account",
+      "company": "Company",
+      "signedInAs": "Signed in as",
+      "role": "Role",
+      "roles": {
+        "CORPORATE_ADMIN": "Company admin",
+        "CORPORATE_USER": "Booker"
+      },
+      "payment": "Payment",
+      "billing": {
+        "INVOICE": "Monthly invoice",
+        "CARD": "Card per booking"
+      },
+      "discount": "Agreed discount"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "rateLimited": "Too many attempts. Wait a minute and try again."
+    }
   }
 }

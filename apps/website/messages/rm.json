@@ -458,7 +458,8 @@
     "contactUs": "Contactai nus",
     "directions": "Planisar la ruta",
     "contactTodo": "[Datas da contact — da completar en src/config/site.ts]",
-    "rights": "© {year} EU Limousine. Tut ils dretgs resalvads."
+    "rights": "© {year} EU Limousine. Tut ils dretgs resalvads.",
+    "businessLogin": "Login per interpresas"
   },
   "pages": {
     "common": {
@@ -1163,5 +1164,76 @@
     "messageIntro": "Scrivai a nus qua, noss team respunda per e-mail.",
     "whatsappLabel": "Scrivai a nus sin WhatsApp",
     "whatsappText": "Allegra EU Limousine, jau hai ina dumonda davart in viadi."
+  },
+  "portal": {
+    "eyebrow": "Portal per interpresas",
+    "login": {
+      "metaTitle": "Portal per interpresas: s'annunziar",
+      "title": "S'annunziar",
+      "text": "Per hotels, interpresas ed agenturas cun in conto d'interpresa tar EU Limousine.",
+      "email": "E-mail",
+      "password": "Pled-clav",
+      "submit": "S'annunziar",
+      "submitting": "Annunzia…",
+      "forgot": "Emblidà il pled-clav?",
+      "missing": "Endatai Vossa e-mail e Voss pled-clav.",
+      "invalid": "L'e-mail u il pled-clav n'è betg correct.",
+      "noAccount": "Anc nagin conto d'interpresa?",
+      "contactLink": "Contactai nus"
+    },
+    "forgot": {
+      "metaTitle": "Portal per interpresas: reinizialisar il pled-clav",
+      "title": "Reinizialisar il pled-clav",
+      "text": "Endatai l'e-mail che Vus duvrais per il portal. Sch'ella ha in conto, Vus tramettain nus ina colliaziun per tscherner in nov pled-clav.",
+      "submit": "Trametter la colliaziun",
+      "invalidEmail": "Endatai ina adressa d'e-mail valaivla.",
+      "sent": "Sche {email} ha in conto dal portal, è ina colliaziun sin via. Ella vala 1 ura.",
+      "back": "Enavos a l'annunzia"
+    },
+    "setPassword": {
+      "metaTitle": "Portal per interpresas: tscherner in pled-clav",
+      "checking": "Controllar Vossa colliaziun…",
+      "titleInvite": "Bainvegni al portal per interpresas",
+      "titleReset": "Tscherner in nov pled-clav",
+      "textInvite": "{name}, tschernai in pled-clav per {company}.",
+      "textReset": "{name}, tschernai in nov pled-clav.",
+      "password": "Nov pled-clav",
+      "confirm": "Repeter il pled-clav",
+      "hint": "Almain 12 caracters. Na duvrai betg Vossa adressa d'e-mail.",
+      "tooShort": "Duvrai almain 12 caracters.",
+      "mismatch": "Ils pleds-clav n'èn betg identics.",
+      "submit": "Memorisar il pled-clav e s'annunziar",
+      "linkInvalidTitle": "Questa colliaziun na funcziunescha betg pli",
+      "linkInvalid": "Questa colliaziun è scadida u gia duvrada. Dumandai ina nova.",
+      "requestNew": "Retschaiver ina nova colliaziun"
+    },
+    "home": {
+      "metaTitle": "Portal per interpresas",
+      "loading": "Chargiar Voss portal…",
+      "title": "Bainvegni, {name}",
+      "signOut": "S'deconnectar",
+      "soonTitle": "Reservar en il portal vegn prest",
+      "soonText": "Prest pudais Vus reservar qua viadis sin il conto da Vossa interpresa e vesair Voss viadis e quints. Fin lura reservescha noss team per Vus:",
+      "call": "Telefonar {phone}",
+      "email": "Scriver a {email}",
+      "account": "Voss conto",
+      "company": "Interpresa",
+      "signedInAs": "Annunzià sco",
+      "role": "Rolla",
+      "roles": {
+        "CORPORATE_ADMIN": "Administratur da l'interpresa",
+        "CORPORATE_USER": "Reservader"
+      },
+      "payment": "Pajament",
+      "billing": {
+        "INVOICE": "Quint mensil",
+        "CARD": "Carta per mintga reservaziun"
+      },
+      "discount": "Rabat cunvegnì"
+    },
+    "errors": {
+      "generic": "Insatge è ì mal. Empruvai anc ina giada.",
+      "rateLimited": "Memia bleras emprovas. Spetgai ina minuta ed empruvai anc ina giada."
+    }
   }
 }

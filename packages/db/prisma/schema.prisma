@@ -205,14 +205,65 @@ model Customer {
   anonymisedAt      DateTime?    @map("anonymised_at") @db.Timestamptz
   /// Set for people who book for a business client (hotel, company). Their bookings go on its account.
   companyId         String?      @map("company_id") @db.Uuid
+  /// Company portal (docs/business-accounts.md, slice 4). Null until the invite is accepted.
+  passwordHash      String?      @map("password_hash")
+  portalInvitedAt   DateTime?    @map("portal_invited_at") @db.Timestamptz
+  portalActivatedAt DateTime?    @map("portal_activated_at") @db.Timestamptz
+  /// Set when staff or the company admin removed portal access (or on GDPR erase).
+  portalDisabledAt  DateTime?    @map("portal_disabled_at") @db.Timestamptz
+  lastLoginAt       DateTime?    @map("last_login_at") @db.Timestamptz
   createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz
   updatedAt         DateTime     @updatedAt @map("updated_at") @db.Timestamptz
 
-  company  Company?  @relation(fields: [companyId], references: [id])
-  bookings Booking[]
+  company              Company?             @relation(fields: [companyId], references: [id])
+  bookings             Booking[]
+  portalTokens         PortalToken[]
+  portalRefreshTokens  PortalRefreshToken[]
 
   @@index([companyId])
   @@map("customers")
+}
+
+enum PortalTokenPurpose {
+  /// Link in the invite email: sets the first password
+  INVITE
+  /// Link in the "forgot password" email
+  RESET
+}
+
+/** One-time link for the company portal. Only the SHA-256 of the token is stored. */
+model PortalToken {
+  id         String             @id @default(uuid()) @db.Uuid
+  customerId String             @map("customer_id") @db.Uuid
+  purpose    PortalTokenPurpose
+  tokenHash  String             @unique @map("token_hash")
+  expiresAt  DateTime           @map("expires_at") @db.Timestamptz
+  usedAt     DateTime?          @map("used_at") @db.Timestamptz
+  createdAt  DateTime           @default(now()) @map("created_at") @db.Timestamptz
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId, purpose])
+  @@map("portal_tokens")
+}
+
+/** Company portal login sessions; same rotation rules as staff refresh tokens, separate table and cookie. */
+model PortalRefreshToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  customerId String    @map("customer_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  familyId   String    @map("family_id") @db.Uuid
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz
+  usedAt     DateTime? @map("used_at") @db.Timestamptz
+  userAgent  String?   @map("user_agent")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+  @@index([customerId])
+  @@map("portal_refresh_tokens")
 }
 
 // ───────────────────────── Business clients (docs/business-accounts.md) ─────────────────────────

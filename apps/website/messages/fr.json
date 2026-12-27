@@ -458,7 +458,8 @@
     "contactUs": "Nous contacter",
     "directions": "Itinéraire",
     "contactTodo": "[Coordonnées — à ajouter dans src/config/site.ts]",
-    "rights": "© {year} EU Limousine. Tous droits réservés."
+    "rights": "© {year} EU Limousine. Tous droits réservés.",
+    "businessLogin": "Espace entreprise"
   },
   "pages": {
     "common": {
@@ -1163,5 +1164,76 @@
     "messageIntro": "Écrivez-nous ici, notre équipe répond par e-mail.",
     "whatsappLabel": "Écrivez-nous sur WhatsApp",
     "whatsappText": "Bonjour EU Limousine, j'ai une question sur un trajet."
+  },
+  "portal": {
+    "eyebrow": "Portail entreprise",
+    "login": {
+      "metaTitle": "Portail entreprise : connexion",
+      "title": "Connexion",
+      "text": "Pour les hôtels, entreprises et agences disposant d’un compte entreprise EU Limousine.",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "forgot": "Mot de passe oublié ?",
+      "missing": "Saisissez votre e-mail et votre mot de passe.",
+      "invalid": "E-mail ou mot de passe incorrect.",
+      "noAccount": "Pas encore de compte entreprise ?",
+      "contactLink": "Contactez-nous"
+    },
+    "forgot": {
+      "metaTitle": "Portail entreprise : réinitialiser le mot de passe",
+      "title": "Réinitialiser votre mot de passe",
+      "text": "Saisissez l’e-mail que vous utilisez pour le portail. S’il correspond à un compte, nous vous envoyons un lien pour choisir un nouveau mot de passe.",
+      "submit": "Envoyer le lien",
+      "invalidEmail": "Saisissez une adresse e-mail valide.",
+      "sent": "Si {email} a un compte sur le portail, un lien est en route. Il est valable 1 heure.",
+      "back": "Retour à la connexion"
+    },
+    "setPassword": {
+      "metaTitle": "Portail entreprise : choisir un mot de passe",
+      "checking": "Vérification de votre lien…",
+      "titleInvite": "Bienvenue sur le portail entreprise",
+      "titleReset": "Choisir un nouveau mot de passe",
+      "textInvite": "{name}, choisissez un mot de passe pour {company}.",
+      "textReset": "{name}, choisissez un nouveau mot de passe.",
+      "password": "Nouveau mot de passe",
+      "confirm": "Répéter le mot de passe",
+      "hint": "Au moins 12 caractères. N’utilisez pas votre adresse e-mail.",
+      "tooShort": "Utilisez au moins 12 caractères.",
+      "mismatch": "Les mots de passe ne sont pas identiques.",
+      "submit": "Enregistrer et se connecter",
+      "linkInvalidTitle": "Ce lien ne fonctionne plus",
+      "linkInvalid": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
+      "requestNew": "Recevoir un nouveau lien"
+    },
+    "home": {
+      "metaTitle": "Portail entreprise",
+      "loading": "Chargement de votre portail…",
+      "title": "Bienvenue, {name}",
+      "signOut": "Se déconnecter",
+      "soonTitle": "La réservation dans le portail arrive bientôt",
+      "soonText": "Bientôt, vous pourrez réserver ici des trajets sur le compte de votre entreprise et voir vos trajets et factures. D’ici là, notre équipe réserve pour vous :",
+      "call": "Appeler le {phone}",
+      "email": "Écrire à {email}",
+      "account": "Votre compte",
+      "company": "Entreprise",
+      "signedInAs": "Connecté en tant que",
+      "role": "Rôle",
+      "roles": {
+        "CORPORATE_ADMIN": "Administrateur de l’entreprise",
+        "CORPORATE_USER": "Réservataire"
+      },
+      "payment": "Paiement",
+      "billing": {
+        "INVOICE": "Facture mensuelle",
+        "CARD": "Carte à chaque réservation"
+      },
+      "discount": "Remise convenue"
+    },
+    "errors": {
+      "generic": "Une erreur s’est produite. Veuillez réessayer.",
+      "rateLimited": "Trop de tentatives. Attendez une minute et réessayez."
+    }
   }
 }

@@ -587,6 +587,43 @@
       "total": "Total",
       "another": "Book more rides",
       "backTo": "Back to {{name}}"
+    },
+    "portal": {
+      "title": "Portal users",
+      "intro": "People who may sign in to the business portal on the website. Everyone who has booked for this client is listed.",
+      "empty": "No bookers yet. Invite the first person who will book for this client.",
+      "invite": "Invite",
+      "inviteTitle": "Invite to the business portal",
+      "inviteHint": "They get an email with a link to choose a password. The link works for 7 days.",
+      "send": "Send invite",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "language": "Email language",
+      "roleHint": "A company admin will also manage the company’s portal users (coming with the portal screens).",
+      "roles": {
+        "CORPORATE_ADMIN": "Company admin",
+        "CORPORATE_USER": "Booker"
+      },
+      "status": {
+        "ACTIVE": "Active",
+        "INVITED": "Invited",
+        "DISABLED": "No access",
+        "NOT_INVITED": "Not invited"
+      },
+      "lastLogin": "Last sign-in {{date}}",
+      "invitedOn": "Invited {{date}}",
+      "rides_one": "{{count}} ride",
+      "rides_other": "{{count}} rides",
+      "giveAccess": "Give portal access",
+      "resend": "Send invite again",
+      "resent": "A new invite is on its way.",
+      "make": {
+        "CORPORATE_ADMIN": "Make company admin",
+        "CORPORATE_USER": "Make booker"
+      },
+      "remove": "Remove access",
+      "removeConfirm": "Remove portal access for {{name}}? They are signed out at once. Their rides stay on the account."
     }
   }
 }
