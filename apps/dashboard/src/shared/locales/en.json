@@ -42,7 +42,8 @@
     "openMenu": "Open menu",
     "collapse": "Collapse or expand the menu",
     "enquiries": "Enquiries",
-    "privacy": "Privacy requests"
+    "privacy": "Privacy requests",
+    "companies": "Business clients"
   },
   "common": {
     "notBuilt": "This screen is not built yet.",
@@ -135,7 +136,7 @@
   },
   "bookings": {
     "title": "Bookings",
-    "subtitle": "All paid bookings, soonest pickup first",
+    "subtitle": "All bookings, soonest pickup first",
     "autoRefresh": "Updates automatically",
     "empty": "No bookings match these filters.",
     "sameDay": "Same day",
@@ -154,7 +155,7 @@
     "filters": {
       "status": "Filter by status",
       "search": "Search bookings",
-      "searchPlaceholder": "Reference, customer name or email",
+      "searchPlaceholder": "Reference, order, customer, email or company",
       "from": "Pickup from",
       "to": "Pickup to"
     },
@@ -196,7 +197,12 @@
     "paymentStatus": "Status",
     "provider": "Provider",
     "history": "History",
-    "system": "System"
+    "system": "System",
+    "company": "Business client",
+    "order": "Order",
+    "costCentre": "Cost centre / PO",
+    "bookedBy": "Booked by",
+    "onAccount": "On account (invoiced to the client)"
   },
   "assign": {
     "button": "Assign chauffeur",
@@ -431,7 +437,8 @@
       "company": "Company",
       "reference": "Booking reference",
       "topic": "Sent from",
-      "language": "Website language"
+      "language": "Website language",
+      "businessClient": "Business client"
     },
     "topics": {
       "contact": "Contact page",
@@ -450,7 +457,9 @@
     "markHandled": "Mark handled",
     "reopen": "Reopen",
     "handledBy": "by {{name}}, {{when}}",
-    "someone": "a former user"
+    "someone": "a former user",
+    "noCompany": "Not linked",
+    "openCompany": "Open account"
   },
   "privacy": {
     "title": "Privacy requests",
@@ -479,6 +488,105 @@
       "erasing": "Erasing…",
       "failed": "The data could not be erased. Nothing was changed.",
       "done": "Erased: {{bookings}} bookings, {{checkouts}} payments, {{enquiries}} messages, {{notifications}} notification entries, {{auditEntries}} audit entries."
+    }
+  },
+  "companies": {
+    "title": "Business clients",
+    "intro": "Hotels, companies and agencies that book on agreed terms.",
+    "add": "Add business client",
+    "addHint": "Rides booked for this client are priced with its discount and, when it pays by invoice, go on its monthly invoice.",
+    "edit": "Edit business client",
+    "search": "Search business clients",
+    "searchPlaceholder": "Name, CVR or email",
+    "empty": "No business clients yet. Add the first one to book rides on account.",
+    "noMatch": "No business client matches this search.",
+    "backToList": "All business clients",
+    "bookRides": "Book rides",
+    "rides": "Rides",
+    "allRides": "Open in Bookings",
+    "noRides": "No rides booked on this account yet.",
+    "openRequests": "Open requests",
+    "requests": "Requests",
+    "noRequests": "No requests from this client yet. Website messages from its bookers appear here.",
+    "requestStatus": {
+      "NEW": "New",
+      "HANDLED": "Handled"
+    },
+    "onAccount": "On account",
+    "terms": "Agreed terms",
+    "contact": "Contact and billing",
+    "since": "Client since",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "billingEmailHint": "Invoices are sent here.",
+    "discountHint": "Taken off the website price. Not used for Group Coach and Luxury Bus: those are priced per ride.",
+    "notesHint": "For the team only. The client never sees it.",
+    "billingModes": {
+      "INVOICE": "Monthly invoice",
+      "CARD": "Card per booking"
+    },
+    "billingModeHints": {
+      "INVOICE": "Rides go on account; one invoice per month.",
+      "CARD": "The client pays each booking by card in its portal. Rides our team books for it still go on account."
+    },
+    "fields": {
+      "name": "Company name",
+      "vatNumber": "CVR / VAT number",
+      "billingEmail": "Billing email",
+      "billingAddress": "Billing address",
+      "contactName": "Contact person",
+      "contactPhone": "Contact phone",
+      "billingMode": "Payment",
+      "paymentTermsDays": "Payment terms (days)",
+      "discount": "Discount",
+      "discountPercent": "Discount (%)",
+      "currency": "Currency",
+      "notes": "Internal note",
+      "active": "Active"
+    },
+    "order": {
+      "title": "Book rides for {{name}}",
+      "intro": "Each vehicle becomes its own booking for dispatch; they share one order number. Prices in {{currency}}, website price minus {{discount}} unless you type the agreed price.",
+      "inactive": "This business client is switched off. Switch it on to book rides.",
+      "booker": "Booked by",
+      "bookerName": "Name",
+      "bookerEmail": "Email",
+      "bookerPhone": "Phone",
+      "costCentre": "Cost centre / PO",
+      "costCentreHint": "Printed on the invoice.",
+      "language": "Email language",
+      "sendEmail": "Email the order to the booker",
+      "vehicle": "Vehicle {{n}}",
+      "removeVehicle": "Remove vehicle {{n}}",
+      "class": "Vehicle class",
+      "passengers": "Passengers",
+      "seats_one": "{{count}} seat",
+      "seats_other": "{{count}} seats",
+      "from": "From",
+      "to": "To",
+      "date": "Date",
+      "time": "Pickup time",
+      "timeHint": "Copenhagen time",
+      "flight": "Flight number",
+      "passengerName": "Guest name",
+      "passengerPhone": "Guest phone",
+      "notes": "Note for the chauffeur",
+      "priceOptional": "Agreed price ({{currency}}, optional)",
+      "priceRequired": "Agreed price ({{currency}})",
+      "priceListHint": "Empty: website price minus {{discount}}.",
+      "priceQuoteHint": "No online price for this class: enter the price agreed with the client.",
+      "priceNeeded": "Enter the price agreed for this {{name}}.",
+      "addressPlaceholder": "Search an address",
+      "addressFailed": "Address search is not available right now. Please try again.",
+      "addVehicle": "Add another vehicle",
+      "submit_one": "Book {{count}} ride on account",
+      "submit_other": "Book {{count}} rides on account",
+      "doneTitle": "Order {{reference}} booked",
+      "doneText_one": "{{count}} ride is booked on the account of {{name}} and waits for a chauffeur in Bookings.",
+      "doneText_other": "{{count}} rides are booked on the account of {{name}} and wait for chauffeurs in Bookings.",
+      "total": "Total",
+      "another": "Book more rides",
+      "backTo": "Back to {{name}}"
     }
   }
 }

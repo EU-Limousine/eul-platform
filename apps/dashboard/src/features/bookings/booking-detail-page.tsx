@@ -115,6 +115,22 @@ function CustomerCard({ booking: b }: { booking: BookingDetailDto }) {
         <Field label={t('detail.email')}><a className="underline-offset-2 hover:underline" href={`mailto:${mailtoAddress(b.customer.email)}`}>{b.customer.email}</a></Field>
         <Field label={t('detail.phone')}>{b.customer.phone ?? '—'}</Field>
         {b.passengerName && <Field label={t('detail.passenger')}>{`${b.passengerName}${b.passengerPhone ? ` · ${b.passengerPhone}` : ''}`}</Field>}
+        {b.company && (
+          <Field label={t('detail.company')}>
+            <Link to="/companies/$companyId" params={{ companyId: b.company.id }} className="font-medium underline-offset-2 hover:underline">
+              {b.company.name}
+            </Link>
+          </Field>
+        )}
+        {b.orderReference && (
+          <Field label={t('detail.order')}>
+            <Link to="/bookings" search={{ q: b.orderReference }} className="tabular-nums underline-offset-2 hover:underline">
+              {b.orderReference}
+            </Link>
+          </Field>
+        )}
+        {b.costCentre && <Field label={t('detail.costCentre')}>{b.costCentre}</Field>}
+        {b.bookedByName && <Field label={t('detail.bookedBy')}>{b.bookedByName}</Field>}
         <Field label={t('detail.language')}>{b.language.toUpperCase()}</Field>
       </dl>
     </Card>
@@ -127,8 +143,14 @@ function PaymentCard({ booking: b }: { booking: BookingDetailDto }) {
     <Card title={t('detail.payment')}>
       <dl>
         <Field label={t('detail.price')}><span className="tabular-nums">{formatMoney(b.priceMinor, b.currency)}</span></Field>
-        <Field label={t('detail.paymentStatus')}>{b.payment ? t(`payment.${b.payment.status}`) : '—'}</Field>
-        <Field label={t('detail.provider')}>{b.payment?.provider ?? '—'}</Field>
+        {b.onAccount ? (
+          <Field label={t('detail.paymentStatus')}>{t('detail.onAccount')}</Field>
+        ) : (
+          <>
+            <Field label={t('detail.paymentStatus')}>{b.payment ? t(`payment.${b.payment.status}`) : '—'}</Field>
+            <Field label={t('detail.provider')}>{b.payment?.provider ?? '—'}</Field>
+          </>
+        )}
       </dl>
     </Card>
   );

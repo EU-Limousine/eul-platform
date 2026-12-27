@@ -30,6 +30,10 @@ export const PERMISSIONS = [
   'users.write',
   'roles.assign',
   'customers.read',
+  /** Business clients: see accounts, book rides on account */
+  'companies.read',
+  /** Business clients: create and edit accounts (discount, payment terms) */
+  'companies.write',
   'enquiries.read',
   'enquiries.write',
   'data.export',
@@ -95,6 +99,8 @@ export const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     'users.write',
     'roles.assign',
     'customers.read',
+    'companies.read',
+    'companies.write',
     'enquiries.read',
     'enquiries.write',
     'data.export',
@@ -113,6 +119,7 @@ export const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     'notifications.read',
     'reports.read.basic',
     'customers.read',
+    'companies.read',
     'enquiries.read',
     'enquiries.write',
   ],

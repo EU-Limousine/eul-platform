@@ -20,6 +20,7 @@ import { SparesModule } from './dispatch/spares';
 import { PlacesModule } from './places/places';
 import { OverviewModule } from './reports/overview';
 import { EnquiriesModule } from './enquiries/enquiries';
+import { CompaniesModule } from './companies/companies.module';
 import { PrivacyModule } from './privacy/privacy';
 import { HealthModule } from './health/health.controller';
 import { PrismaModule } from './prisma/prisma.service';
@@ -72,6 +73,7 @@ const isDev = process.env.NODE_ENV !== 'production';
     PlacesModule,
     OverviewModule,
     EnquiriesModule,
+    CompaniesModule,
     PrivacyModule,
   ],
   providers: [

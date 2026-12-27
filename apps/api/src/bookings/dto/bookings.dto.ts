@@ -49,6 +49,17 @@ export class BookingQueryDto extends PageQueryDto {
   @MaxLength(100)
   search?: string;
 
+  @ApiPropertyOptional({ format: 'uuid', description: "Only this business client's rides" })
+  @IsOptional()
+  @IsUUID()
+  companyId?: string;
+
+  @ApiPropertyOptional({ description: 'Only the vehicles of one order, e.g. ORD-ABC123' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  orderReference?: string;
+
   @ApiPropertyOptional({ enum: ['pickupAt', '-pickupAt', 'createdAt', '-createdAt'], default: 'pickupAt' })
   @IsOptional()
   @IsIn(['pickupAt', '-pickupAt', 'createdAt', '-createdAt'])
@@ -69,6 +80,9 @@ export class BookingListItemDto {
   @ApiProperty() priceMinor!: number;
   @ApiProperty({ enum: Currency, enumName: 'Currency' }) currency!: Currency;
   @ApiPropertyOptional({ nullable: true, type: String }) driverName!: string | null;
+  @ApiPropertyOptional({ nullable: true, type: String, description: 'Business client, if any' }) companyName!: string | null;
+  @ApiPropertyOptional({ nullable: true, type: String }) orderReference!: string | null;
+  @ApiProperty({ description: "On the company's invoice instead of paid by card" }) onAccount!: boolean;
   @ApiProperty({ format: 'date-time' }) createdAt!: string;
 }
 
@@ -125,8 +139,16 @@ export class StatusHistoryItemDto {
   @ApiProperty({ format: 'date-time' }) at!: string;
 }
 
+export class BookingCompanyDto {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty() name!: string;
+}
+
 export class BookingDetailDto extends BookingListItemDto {
   @ApiProperty({ type: BookingCustomerDto }) customer!: BookingCustomerDto;
+  @ApiPropertyOptional({ type: BookingCompanyDto, nullable: true }) company!: BookingCompanyDto | null;
+  @ApiPropertyOptional({ nullable: true, type: String }) costCentre!: string | null;
+  @ApiPropertyOptional({ nullable: true, type: String, description: 'Staff member who booked it in the dashboard' }) bookedByName!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) passengerName!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) passengerPhone!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) flightNumber!: string | null;

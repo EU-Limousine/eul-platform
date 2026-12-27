@@ -56,6 +56,7 @@ export const ModelName = {
   RefreshToken: 'RefreshToken',
   AuditLog: 'AuditLog',
   Customer: 'Customer',
+  Company: 'Company',
   VehicleCategory: 'VehicleCategory',
   Vehicle: 'Vehicle',
   Driver: 'Driver',
@@ -156,11 +157,33 @@ export const CustomerScalarFieldEnum = {
   role: 'role',
   preferredLanguage: 'preferredLanguage',
   anonymisedAt: 'anonymisedAt',
+  companyId: 'companyId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const CompanyScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  vatNumber: 'vatNumber',
+  billingEmail: 'billingEmail',
+  billingAddress: 'billingAddress',
+  contactName: 'contactName',
+  contactPhone: 'contactPhone',
+  billingMode: 'billingMode',
+  paymentTermsDays: 'paymentTermsDays',
+  discountBps: 'discountBps',
+  currency: 'currency',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
 
 
 export const VehicleCategoryScalarFieldEnum = {
@@ -360,6 +383,11 @@ export const BookingScalarFieldEnum = {
   priceMinor: 'priceMinor',
   currency: 'currency',
   priceBreakdown: 'priceBreakdown',
+  companyId: 'companyId',
+  orderReference: 'orderReference',
+  onAccount: 'onAccount',
+  costCentre: 'costCentre',
+  bookedById: 'bookedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -456,7 +484,8 @@ export const EnquiryScalarFieldEnum = {
   language: 'language',
   createdAt: 'createdAt',
   handledAt: 'handledAt',
-  handledById: 'handledById'
+  handledById: 'handledById',
+  companyId: 'companyId'
 } as const
 
 export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]

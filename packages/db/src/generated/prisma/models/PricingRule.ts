@@ -537,10 +537,6 @@ export type PricingRuleUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.PricingRuleScalarWhereInput | Prisma.PricingRuleScalarWhereInput[]
 }
 
-export type EnumCurrencyFieldUpdateOperationsInput = {
-  set?: $Enums.Currency
-}
-
 export type PricingRuleCreateWithoutCategoryInput = {
   id?: string
   currency: $Enums.Currency

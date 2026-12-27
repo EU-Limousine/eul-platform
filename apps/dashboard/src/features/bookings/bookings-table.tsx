@@ -40,6 +40,7 @@ export function BookingsTable({ items }: { items: BookingListItemDto[] }) {
                 {b.type === 'SAME_DAY' && (
                   <div className="text-xs text-text-muted">{t('bookings.sameDay')}</div>
                 )}
+                {b.orderReference && <div className="text-xs text-text-muted">{b.orderReference}</div>}
               </td>
               <td className="max-w-[320px] py-3 pr-4">
                 <div className="truncate" title={b.pickupAddress}>{b.pickupAddress}</div>
@@ -49,7 +50,10 @@ export function BookingsTable({ items }: { items: BookingListItemDto[] }) {
                 {b.categoryName}
                 <div className="text-xs text-text-muted">{t('bookings.passengers', { count: b.passengers })}</div>
               </td>
-              <td className="py-3 pr-4">{b.customerName}</td>
+              <td className="py-3 pr-4">
+                {b.customerName}
+                {b.companyName && <div className="text-xs text-text-muted">{b.companyName}</div>}
+              </td>
               <td className="py-3 pr-4">{b.driverName ?? <span className="text-text-muted">—</span>}</td>
               <td className="py-3 pr-4 text-right tabular-nums whitespace-nowrap">{formatMoney(b.priceMinor, b.currency)}</td>
               <td className="py-3">

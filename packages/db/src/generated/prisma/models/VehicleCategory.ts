@@ -564,14 +564,6 @@ export type VehicleCategoryScalarRelationFilter = {
   isNot?: Prisma.VehicleCategoryWhereInput
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type VehicleCategoryCreateNestedOneWithoutVehiclesInput = {
   create?: Prisma.XOR<Prisma.VehicleCategoryCreateWithoutVehiclesInput, Prisma.VehicleCategoryUncheckedCreateWithoutVehiclesInput>
   connectOrCreate?: Prisma.VehicleCategoryCreateOrConnectWithoutVehiclesInput

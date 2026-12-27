@@ -11,6 +11,7 @@ import type {
 const listInclude = {
   category: { select: { name: true } },
   customer: { select: { name: true } },
+  company: { select: { id: true, name: true } },
   assignment: { include: { driver: { include: { user: { select: { name: true } } } } } },
 } as const satisfies Prisma.BookingInclude;
 
@@ -31,6 +32,9 @@ function toListItem(b: ListRow): BookingListItemDto {
     priceMinor: b.priceMinor,
     currency: b.currency,
     driverName: b.assignment?.driver.user.name ?? null,
+    companyName: b.company?.name ?? null,
+    orderReference: b.orderReference,
+    onAccount: b.onAccount,
     createdAt: b.createdAt.toISOString(),
   };
 }
@@ -44,11 +48,15 @@ export class BookingsService {
     const where: Prisma.BookingWhereInput = {
       status: q.status?.length ? { in: q.status } : undefined,
       type: q.type,
+      companyId: q.companyId,
+      orderReference: q.orderReference?.toUpperCase(),
       pickupAt: q.from || q.to ? { gte: q.from ? new Date(q.from) : undefined, lt: q.to ? new Date(q.to) : undefined } : undefined,
       ...(q.search
         ? {
             OR: [
               { reference: { contains: q.search, mode: 'insensitive' } },
+              { orderReference: { contains: q.search, mode: 'insensitive' } },
+              { company: { name: { contains: q.search, mode: 'insensitive' } } },
               { contactName: { contains: q.search, mode: 'insensitive' } },
               { customer: { name: { contains: q.search, mode: 'insensitive' } } },
               { customer: { email: { contains: q.search, mode: 'insensitive' } } },
@@ -93,7 +101,7 @@ export class BookingsService {
     // Names for the people who changed things (history + assignment), one query.
     const actorIds = [
       ...new Set(
-        [...b.statusHistory.map((h) => h.actorId), b.assignment?.assignedById].filter((v): v is string => !!v),
+        [...b.statusHistory.map((h) => h.actorId), b.assignment?.assignedById, b.bookedById].filter((v): v is string => !!v),
       ),
     ];
     const actors = actorIds.length
@@ -109,6 +117,9 @@ export class BookingsService {
         email: b.customer.email,
         phone: b.contactPhone ?? b.customer.phone,
       },
+      company: b.company ? { id: b.company.id, name: b.company.name } : null,
+      costCentre: b.costCentre,
+      bookedByName: nameOf(b.bookedById),
       passengerName: b.passengerName,
       passengerPhone: b.passengerPhone,
       flightNumber: b.flightNumber,
