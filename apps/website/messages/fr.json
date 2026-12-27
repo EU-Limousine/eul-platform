@@ -1212,8 +1212,6 @@
       "loading": "Chargement de votre portail…",
       "title": "Bienvenue, {name}",
       "signOut": "Se déconnecter",
-      "soonTitle": "La réservation dans le portail arrive bientôt",
-      "soonText": "Bientôt, vous pourrez réserver ici des trajets sur le compte de votre entreprise et voir vos trajets et factures. D’ici là, notre équipe réserve pour vous :",
       "call": "Appeler le {phone}",
       "email": "Écrire à {email}",
       "account": "Votre compte",
@@ -1225,15 +1223,104 @@
         "CORPORATE_USER": "Réservataire"
       },
       "payment": "Paiement",
-      "billing": {
-        "INVOICE": "Facture mensuelle",
-        "CARD": "Carte à chaque réservation"
-      },
       "discount": "Remise convenue"
     },
     "errors": {
       "generic": "Une erreur s’est produite. Veuillez réessayer.",
       "rateLimited": "Trop de tentatives. Attendez une minute et réessayez."
+    },
+    "nav": {
+      "label": "Menu du portail",
+      "overview": "Aperçu",
+      "book": "Réserver",
+      "rides": "Vos trajets"
+    },
+    "overview": {
+      "book": "Réserver des trajets",
+      "next": "Prochains trajets",
+      "allRides": "Tous les trajets",
+      "onAccount": "Sur compte, facture mensuelle",
+      "helpTitle": "Besoin d’aide pour une réservation ?",
+      "helpText": "Pour une modification, une annulation ou une urgence, notre équipe est là jour et nuit."
+    },
+    "rides": {
+      "metaTitle": "Portail entreprise : vos trajets",
+      "title": "Vos trajets",
+      "introAdmin": "Tous les trajets réservés pour {company}.",
+      "introUser": "Les trajets que vous avez réservés.",
+      "upcoming": "À venir",
+      "past": "Passés",
+      "loading": "Chargement des trajets…",
+      "noneUpcoming": "Aucun trajet à venir. Réservez quand vous en avez besoin.",
+      "nonePast": "Aucun trajet passé pour l’instant.",
+      "from": "De",
+      "to": "À",
+      "passengers": "{count, plural, one {# passager} other {# passagers}}",
+      "chauffeur": "Chauffeur : {name}",
+      "bookedBy": "Réservé par {name}",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {page} sur {pages}",
+      "status": {
+        "booked": "Réservé",
+        "assigned": "Chauffeur attribué",
+        "onTheWay": "Chauffeur en route",
+        "arrived": "Chauffeur arrivé",
+        "onBoard": "En route",
+        "completed": "Terminé",
+        "cancelled": "Annulé"
+      }
+    },
+    "book": {
+      "metaTitle": "Portail entreprise : réserver",
+      "title": "Réserver des trajets",
+      "intro": "Réservez un ou plusieurs véhicules pour {company}. Tout figure sur votre facture mensuelle, au prix convenu.",
+      "vehicle": "Véhicule",
+      "vehicleN": "Véhicule {n}",
+      "remove": "Retirer",
+      "pickup": "Prise en charge",
+      "dropoff": "Destination",
+      "date": "Date",
+      "time": "Heure (Copenhague)",
+      "passengers": "Passagers",
+      "class": "Catégorie de véhicule",
+      "classHint": "Indiquez le trajet pour voir vos prix.",
+      "pricing": "Calcul de vos prix…",
+      "noClasses": "Aucune catégorie disponible pour ce trajet. Merci de nous appeler.",
+      "quoteOnly": "Prix sur demande : contactez-nous",
+      "tooSmall": "Jusqu’à {max} passagers : trop petit",
+      "upTo": "Jusqu’à {max} passagers",
+      "guestName": "Nom de l’invité",
+      "guestHint": "Si quelqu’un d’autre voyage. Laissez vide si c’est vous.",
+      "guestPhone": "Téléphone de l’invité",
+      "flight": "Numéro de vol",
+      "notes": "Message au chauffeur",
+      "addSameTrip": "Ajouter un véhicule pour ce trajet",
+      "addOther": "Ajouter un autre trajet",
+      "costCentre": "Centre de coût ou n° de commande",
+      "costCentreHint": "Facultatif. Figure sur la facture.",
+      "total": "{count, plural, one {Total pour # véhicule} other {Total pour # véhicules}}",
+      "onAccountNote": "Facturé sur votre facture mensuelle. Rien à payer maintenant.",
+      "submit": "{count, plural, one {Réserver sur compte} other {Réserver # véhicules sur compte}}",
+      "sending": "Réservation…",
+      "doneTitle": "Trajets réservés",
+      "doneText": "Commande {reference}. Une confirmation arrive par e-mail.",
+      "doneNext": "Nous attribuons un chauffeur à chaque trajet ; suivez-les dans Vos trajets.",
+      "totalOnAccount": "Total sur compte",
+      "seeRides": "Voir vos trajets",
+      "bookMore": "Réserver d’autres trajets",
+      "errors": {
+        "pickup": "Choisissez une adresse de prise en charge.",
+        "dropoff": "Choisissez une destination.",
+        "when": "Choisissez une date et une heure.",
+        "past": "Cette heure est passée. Choisissez plus tard.",
+        "passengers": "Indiquez 1 à 60 passagers.",
+        "class": "Choisissez une catégorie de véhicule.",
+        "flight": "Le numéro de vol semble incorrect (ex. SK1234).",
+        "prices": "Impossible de charger les prix. Réessayez dans un instant.",
+        "check": "Vérifiez les champs signalés.",
+        "rejected": "Un des trajets n’a pas pu être réservé. Vérifiez les détails ou appelez-nous."
+      }
     }
   }
 }

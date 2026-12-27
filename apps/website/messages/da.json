@@ -1212,8 +1212,6 @@
       "loading": "Indlæser din portal…",
       "title": "Velkommen, {name}",
       "signOut": "Log ud",
-      "soonTitle": "Booking i portalen kommer snart",
-      "soonText": "Snart kan I booke ture på virksomhedens konto her og se jeres ture og fakturaer. Indtil da booker vores team for jer:",
       "call": "Ring {phone}",
       "email": "Skriv til {email}",
       "account": "Din konto",
@@ -1225,15 +1223,104 @@
         "CORPORATE_USER": "Booker"
       },
       "payment": "Betaling",
-      "billing": {
-        "INVOICE": "Månedlig faktura",
-        "CARD": "Kort pr. booking"
-      },
       "discount": "Aftalt rabat"
     },
     "errors": {
       "generic": "Noget gik galt. Prøv igen.",
       "rateLimited": "For mange forsøg. Vent et minut, og prøv igen."
+    },
+    "nav": {
+      "label": "Portalmenu",
+      "overview": "Oversigt",
+      "book": "Book ture",
+      "rides": "Dine ture"
+    },
+    "overview": {
+      "book": "Book ture",
+      "next": "Næste ture",
+      "allRides": "Alle ture",
+      "onAccount": "På konto, månedlig faktura",
+      "helpTitle": "Brug for hjælp til en booking?",
+      "helpText": "Ved ændringer, afbestillinger eller noget hastende er vores team her døgnet rundt."
+    },
+    "rides": {
+      "metaTitle": "Erhvervsportal: dine ture",
+      "title": "Dine ture",
+      "introAdmin": "Alle ture booket for {company}.",
+      "introUser": "De ture, du har booket.",
+      "upcoming": "Kommende",
+      "past": "Tidligere",
+      "loading": "Henter ture…",
+      "noneUpcoming": "Ingen kommende ture. Book en, når du har brug for det.",
+      "nonePast": "Ingen tidligere ture endnu.",
+      "from": "Fra",
+      "to": "Til",
+      "passengers": "{count, plural, one {# passager} other {# passagerer}}",
+      "chauffeur": "Chauffør: {name}",
+      "bookedBy": "Booket af {name}",
+      "previous": "Forrige",
+      "next": "Næste",
+      "page": "Side {page} af {pages}",
+      "status": {
+        "booked": "Booket",
+        "assigned": "Chauffør tildelt",
+        "onTheWay": "Chaufføren er på vej",
+        "arrived": "Chaufføren er ankommet",
+        "onBoard": "Undervejs",
+        "completed": "Gennemført",
+        "cancelled": "Annulleret"
+      }
+    },
+    "book": {
+      "metaTitle": "Erhvervsportal: book ture",
+      "title": "Book ture",
+      "intro": "Book en eller flere biler for {company}. Alt kommer på jeres månedlige faktura til jeres aftalte pris.",
+      "vehicle": "Bil",
+      "vehicleN": "Bil {n}",
+      "remove": "Fjern",
+      "pickup": "Afhentning",
+      "dropoff": "Destination",
+      "date": "Dato",
+      "time": "Tid (København)",
+      "passengers": "Passagerer",
+      "class": "Bilklasse",
+      "classHint": "Angiv turen for at se jeres priser.",
+      "pricing": "Henter jeres priser…",
+      "noClasses": "Ingen bilklasser er ledige til denne tur. Ring venligst til os.",
+      "quoteOnly": "Pris efter aftale: kontakt os",
+      "tooSmall": "Op til {max} passagerer: for lille",
+      "upTo": "Op til {max} passagerer",
+      "guestName": "Gæstens navn",
+      "guestHint": "Hvis en anden rejser. Lad feltet stå tomt, hvis det er dig.",
+      "guestPhone": "Gæstens telefon",
+      "flight": "Flynummer",
+      "notes": "Besked til chaufføren",
+      "addSameTrip": "Tilføj en bil til samme tur",
+      "addOther": "Tilføj en anden tur",
+      "costCentre": "Omkostningssted eller PO-nummer",
+      "costCentreHint": "Valgfrit. Vises på fakturaen.",
+      "total": "{count, plural, one {I alt for # bil} other {I alt for # biler}}",
+      "onAccountNote": "Opkræves på jeres månedlige faktura. Intet at betale nu.",
+      "submit": "{count, plural, one {Book på konto} other {Book # biler på konto}}",
+      "sending": "Booker…",
+      "doneTitle": "Ture booket",
+      "doneText": "Ordre {reference}. En bekræftelse er på vej på e-mail.",
+      "doneNext": "Vi tildeler en chauffør til hver tur, og du kan følge dem under Dine ture.",
+      "totalOnAccount": "I alt på konto",
+      "seeRides": "Se dine ture",
+      "bookMore": "Book flere ture",
+      "errors": {
+        "pickup": "Vælg en afhentningsadresse.",
+        "dropoff": "Vælg en destination.",
+        "when": "Vælg dato og tid.",
+        "past": "Tidspunktet er passeret. Vælg et senere tidspunkt.",
+        "passengers": "Angiv 1 til 60 passagerer.",
+        "class": "Vælg en bilklasse.",
+        "flight": "Flynummeret ser forkert ud (f.eks. SK1234).",
+        "prices": "Priserne kunne ikke hentes. Prøv igen om lidt.",
+        "check": "Tjek de markerede felter.",
+        "rejected": "En af turene kunne ikke bookes. Tjek oplysningerne eller ring til os."
+      }
     }
   }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PortalHome } from '@/features/portal/portal-home';
+import { PortalShell } from '@/features/portal/portal-shell';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -9,12 +10,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: `${t('home.metaTitle')} | EU Limousine`, robots: { index: false, follow: false } };
 }
 
-export default async function PortalPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   return (
     <main className="min-h-[70vh] bg-site-surface">
-      <PortalHome />
+      <PortalShell>
+        <PortalHome />
+      </PortalShell>
     </main>
   );
 }

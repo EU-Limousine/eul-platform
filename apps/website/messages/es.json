@@ -1212,8 +1212,6 @@
       "loading": "Cargando su portal…",
       "title": "Bienvenido, {name}",
       "signOut": "Cerrar sesión",
-      "soonTitle": "Pronto podrá reservar en el portal",
-      "soonText": "Pronto podrá reservar aquí trayectos a cargo de su empresa y ver sus trayectos y facturas. Mientras tanto, nuestro equipo reserva por usted:",
       "call": "Llamar al {phone}",
       "email": "Escribir a {email}",
       "account": "Su cuenta",
@@ -1225,15 +1223,104 @@
         "CORPORATE_USER": "Reservas"
       },
       "payment": "Pago",
-      "billing": {
-        "INVOICE": "Factura mensual",
-        "CARD": "Tarjeta en cada reserva"
-      },
       "discount": "Descuento acordado"
     },
     "errors": {
       "generic": "Algo ha salido mal. Inténtelo de nuevo.",
       "rateLimited": "Demasiados intentos. Espere un minuto e inténtelo de nuevo."
+    },
+    "nav": {
+      "label": "Menú del portal",
+      "overview": "Resumen",
+      "book": "Reservar",
+      "rides": "Tus trayectos"
+    },
+    "overview": {
+      "book": "Reservar trayectos",
+      "next": "Próximos trayectos",
+      "allRides": "Todos los trayectos",
+      "onAccount": "A cuenta, factura mensual",
+      "helpTitle": "¿Necesitas ayuda con una reserva?",
+      "helpText": "Para cambios, cancelaciones o algo urgente, nuestro equipo está disponible día y noche."
+    },
+    "rides": {
+      "metaTitle": "Portal de empresas: tus trayectos",
+      "title": "Tus trayectos",
+      "introAdmin": "Todos los trayectos reservados para {company}.",
+      "introUser": "Los trayectos que has reservado.",
+      "upcoming": "Próximos",
+      "past": "Pasados",
+      "loading": "Cargando trayectos…",
+      "noneUpcoming": "No hay trayectos próximos. Reserva cuando lo necesites.",
+      "nonePast": "Aún no hay trayectos pasados.",
+      "from": "Desde",
+      "to": "Hasta",
+      "passengers": "{count, plural, one {# pasajero} other {# pasajeros}}",
+      "chauffeur": "Chófer: {name}",
+      "bookedBy": "Reservado por {name}",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "page": "Página {page} de {pages}",
+      "status": {
+        "booked": "Reservado",
+        "assigned": "Chófer asignado",
+        "onTheWay": "Chófer en camino",
+        "arrived": "El chófer ha llegado",
+        "onBoard": "En trayecto",
+        "completed": "Completado",
+        "cancelled": "Cancelado"
+      }
+    },
+    "book": {
+      "metaTitle": "Portal de empresas: reservar",
+      "title": "Reservar trayectos",
+      "intro": "Reserva uno o varios vehículos para {company}. Todo va a tu factura mensual, al precio acordado.",
+      "vehicle": "Vehículo",
+      "vehicleN": "Vehículo {n}",
+      "remove": "Quitar",
+      "pickup": "Recogida",
+      "dropoff": "Destino",
+      "date": "Fecha",
+      "time": "Hora (Copenhague)",
+      "passengers": "Pasajeros",
+      "class": "Clase de vehículo",
+      "classHint": "Indica el trayecto para ver tus precios.",
+      "pricing": "Calculando tus precios…",
+      "noClasses": "No hay clases disponibles para este trayecto. Llámanos, por favor.",
+      "quoteOnly": "Precio a consultar: contáctanos",
+      "tooSmall": "Hasta {max} pasajeros: demasiado pequeño",
+      "upTo": "Hasta {max} pasajeros",
+      "guestName": "Nombre del invitado",
+      "guestHint": "Si viaja otra persona. Déjalo vacío si eres tú.",
+      "guestPhone": "Teléfono del invitado",
+      "flight": "Número de vuelo",
+      "notes": "Nota para el chófer",
+      "addSameTrip": "Añadir un vehículo al mismo trayecto",
+      "addOther": "Añadir otro trayecto",
+      "costCentre": "Centro de coste o n.º de pedido",
+      "costCentreHint": "Opcional. Aparece en la factura.",
+      "total": "{count, plural, one {Total de # vehículo} other {Total de # vehículos}}",
+      "onAccountNote": "Se cobra en tu factura mensual. No hay que pagar ahora.",
+      "submit": "{count, plural, one {Reservar a cuenta} other {Reservar # vehículos a cuenta}}",
+      "sending": "Reservando…",
+      "doneTitle": "Trayectos reservados",
+      "doneText": "Pedido {reference}. Te enviamos una confirmación por correo.",
+      "doneNext": "Asignamos un chófer a cada trayecto; puedes seguirlos en Tus trayectos.",
+      "totalOnAccount": "Total a cuenta",
+      "seeRides": "Ver tus trayectos",
+      "bookMore": "Reservar más trayectos",
+      "errors": {
+        "pickup": "Elige una dirección de recogida.",
+        "dropoff": "Elige un destino.",
+        "when": "Elige fecha y hora.",
+        "past": "Esa hora ya pasó. Elige una más tarde.",
+        "passengers": "Indica de 1 a 60 pasajeros.",
+        "class": "Elige una clase de vehículo.",
+        "flight": "El número de vuelo parece incorrecto (p. ej. SK1234).",
+        "prices": "No se pudieron cargar los precios. Inténtalo de nuevo en un momento.",
+        "check": "Revisa los campos marcados.",
+        "rejected": "Uno de los trayectos no se pudo reservar. Revisa los datos o llámanos."
+      }
     }
   }
 }

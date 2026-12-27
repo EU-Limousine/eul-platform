@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { BookingStatus, type Company, type Prisma } from '@eul/db';
 import { AuditService } from '../audit/audit.service';
 import type { AuthUser } from '../auth/decorators';
@@ -9,7 +9,15 @@ import { calculatePrice } from '../pricing/price-calculator';
 import { PrismaService } from '../prisma/prisma.service';
 import { RouteService, type RouteResult } from '../quotes/route.service';
 import { applyDiscount, newOrderReference } from './company-pricing';
-import type { CompanyOrderCreatedDto, CompanyOrderRideDto, CreateCompanyOrderDto } from './dto/companies.dto';
+import type { PortalUser } from '../portal/portal-auth.guard';
+import type {
+  CompanyOrderCreatedDto,
+  CompanyOrderRideDto,
+  CreateCompanyOrderDto,
+  PortalClassPriceDto,
+  PortalOrderDto,
+  PortalPriceRequestDto,
+} from './dto/companies.dto';
 
 /** One problem with the form → 422 with the field, e.g. "rides.1.manualPriceMinor" (the dashboard shows it there). */
 function invalid(field: string, message: string): never {
@@ -26,6 +34,19 @@ function isUniqueViolation(error: unknown): boolean {
 
 // Staff may book at short notice (the website's minimum notice does not apply), but never in the past.
 const MIN_NOTICE_MS = 5 * 60_000;
+
+/** Who places the order: a staff member in the dashboard, or a company's own person in the portal. */
+interface OrderInput {
+  company: Company;
+  booker: { name: string; email: string; phone?: string; language: string; customerId?: string };
+  costCentre?: string;
+  sendEmail: boolean;
+  rides: CompanyOrderRideDto[];
+  /** Staff user id (dashboard) or null (portal; the label says who). */
+  actor: { userId: string | null; label?: string };
+  /** Portal bookings never take a typed price, and quote-only classes go through a quote request. */
+  fromPortal: boolean;
+}
 
 interface PricedRide {
   ride: CompanyOrderRideDto;
@@ -53,25 +74,97 @@ export class CompanyOrdersService {
     private readonly emails: EmailQueue,
   ) {}
 
+  /** Staff book for a business client (phone or email booking). */
   async create(actor: AuthUser, companyId: string, dto: CreateCompanyOrderDto, requestId: string): Promise<CompanyOrderCreatedDto> {
+    const company = await this.activeCompany(companyId);
+    return this.place(
+      {
+        company,
+        booker: { name: dto.bookerName, email: dto.bookerEmail.toLowerCase(), phone: dto.bookerPhone, language: dto.language ?? 'en' },
+        costCentre: dto.costCentre,
+        sendEmail: dto.sendEmail !== false,
+        rides: dto.rides,
+        actor: { userId: actor.id },
+        fromPortal: false,
+      },
+      requestId,
+    );
+  }
+
+  /** A company's own person books in the portal: on account, website price minus the company discount. */
+  async createFromPortal(user: PortalUser, dto: PortalOrderDto, requestId: string): Promise<CompanyOrderCreatedDto> {
+    const company = await this.activeCompany(user.companyId);
+    const customer = await this.prisma.db.customer.findFirst({ where: { id: user.id, companyId: company.id, portalDisabledAt: null, anonymisedAt: null } });
+    if (!customer) throw new ForbiddenException({ code: 'PORTAL_NO_ACCESS', message: 'Your portal access has ended.' });
+    return this.place(
+      {
+        company,
+        booker: { name: customer.name, email: customer.email, phone: customer.phone ?? undefined, language: customer.preferredLanguage, customerId: customer.id },
+        costCentre: dto.costCentre,
+        sendEmail: true,
+        rides: dto.rides,
+        actor: { userId: null, label: `portal:${customer.id}` },
+        fromPortal: true,
+      },
+      requestId,
+    );
+  }
+
+  /** Prices of every class for one trip, as the company pays them (portal: "see prices"). Nothing is saved. */
+  async prices(companyId: string, trip: PortalPriceRequestDto): Promise<PortalClassPriceDto[]> {
+    const company = await this.activeCompany(companyId);
+    const pickupAt = new Date(trip.pickupAt);
+    if (pickupAt.getTime() < Date.now() + MIN_NOTICE_MS) invalid('pickupAt', 'Pickup time must be in the future.');
+    if (trip.pickup.lat === trip.dropoff.lat && trip.pickup.lng === trip.dropoff.lng) invalid('dropoff', 'Pickup and drop-off are the same place.');
+    const route = await this.routes.route(trip.pickup, trip.dropoff);
+    const categories = await this.prisma.db.vehicleCategory.findMany({
+      where: { isActive: true },
+      include: { pricingRules: { where: { currency: company.currency, isActive: true }, take: 1 } },
+      orderBy: { sortOrder: 'asc' },
+    });
+    return categories.map((c) => {
+      const rule = c.pricingRules[0];
+      const fits = trip.passengers <= c.maxPassengers;
+      if (c.quoteOnly || !rule) {
+        return { categoryId: c.id, name: c.name, maxPassengers: c.maxPassengers, fits, quoteOnly: true, priceMinor: null, listPriceMinor: null, currency: company.currency };
+      }
+      const list = calculatePrice(rule, route.distanceMeters, route.durationSeconds).totalMinor;
+      return {
+        categoryId: c.id,
+        name: c.name,
+        maxPassengers: c.maxPassengers,
+        fits,
+        quoteOnly: false,
+        priceMinor: applyDiscount(list, company.discountBps).priceMinor,
+        listPriceMinor: list,
+        currency: company.currency,
+      };
+    });
+  }
+
+  private async activeCompany(companyId: string): Promise<Company> {
     const company = await this.prisma.db.company.findUnique({ where: { id: companyId } });
     if (!company) throw new NotFoundException({ code: 'COMPANY_NOT_FOUND', message: 'Business client not found.' });
     if (!company.isActive) {
       throw new UnprocessableEntityException({ code: 'COMPANY_INACTIVE', message: 'This business client is switched off. Switch it on to book.' });
     }
+    return company;
+  }
 
+  private async place(input: OrderInput, requestId: string): Promise<CompanyOrderCreatedDto> {
+    const { company } = input;
     const priced: PricedRide[] = [];
-    for (const [i, ride] of dto.rides.entries()) priced.push(await this.price(company, ride, i));
+    for (const [i, ride] of input.rides.entries()) priced.push(await this.price(company, ride, i, input.fromPortal));
 
-    const created = await this.save(actor, company, dto, priced, requestId);
+    const created = await this.save(input, priced, requestId);
 
-    if (dto.sendEmail !== false) {
+    if (input.sendEmail) {
       const mail = renderOrderReceived({
-        language: dto.language ?? 'en',
-        bookerName: dto.bookerName,
+        language: input.booker.language,
+        bookerName: input.booker.name,
         companyName: company.name,
         orderReference: created.orderReference,
-        costCentre: dto.costCentre ?? null,
+        costCentre: input.costCentre ?? null,
         currency: company.currency,
         rides: priced.map((p, i) => ({
           reference: created.bookings[i]!.reference,
@@ -85,7 +178,7 @@ export class CompanyOrdersService {
         })),
       });
       await this.emails.add(
-        { to: dto.bookerEmail.toLowerCase(), ...mail, template: 'order-received', bookingId: created.bookings[0]!.id },
+        { to: input.booker.email, ...mail, template: 'order-received', bookingId: created.bookings[0]!.id },
         `order-received-${created.orderReference}`,
       );
     }
@@ -94,7 +187,7 @@ export class CompanyOrdersService {
   }
 
   /** Checks one ride and works out its price. Nothing is written yet. */
-  private async price(company: Company, ride: CompanyOrderRideDto, i: number): Promise<PricedRide> {
+  private async price(company: Company, ride: CompanyOrderRideDto, i: number, fromPortal: boolean): Promise<PricedRide> {
     const field = (name: string) => `rides.${i}.${name}`;
     const pickupAt = new Date(ride.pickupAt);
     if (pickupAt.getTime() < Date.now() + MIN_NOTICE_MS) invalid(field('pickupAt'), 'Pickup time must be in the future.');
@@ -113,6 +206,9 @@ export class CompanyOrdersService {
 
     const route = await this.routes.route(ride.pickup, ride.dropoff);
     const base = { distanceMeters: route.distanceMeters, durationSeconds: route.durationSeconds, distanceSource: route.source };
+
+    if (fromPortal && category.quoteOnly) invalid(field('categoryId'), `${category.name} is priced on request: send a quote request instead.`);
+    if (fromPortal && ride.manualPriceMinor !== undefined) invalid(field('manualPriceMinor'), 'Prices are set by EU Limousine.');
 
     if (category.quoteOnly) {
       if (ride.manualPriceMinor === undefined) invalid(field('manualPriceMinor'), `Enter the price agreed for this ${category.name}.`);
@@ -145,24 +241,20 @@ export class CompanyOrdersService {
   }
 
   /** Booker, quotes, bookings, history and audit in ONE transaction: all vehicles or none. */
-  private async save(
-    actor: AuthUser,
-    company: Company,
-    dto: CreateCompanyOrderDto,
-    priced: PricedRide[],
-    requestId: string,
-  ): Promise<CompanyOrderCreatedDto> {
+  private async save(input: OrderInput, priced: PricedRide[], requestId: string): Promise<CompanyOrderCreatedDto> {
+    const { company, booker, actor } = input;
     const settings = await this.prisma.db.dispatchSettings.findUnique({ where: { id: 1 } });
     const thresholdHours = settings?.sameDayThresholdHours ?? 4;
-    const email = dto.bookerEmail.toLowerCase();
-    const language = dto.language ?? 'en';
+    const { email, language } = booker;
 
     for (let attempt = 0; attempt < 5; attempt++) {
       const orderReference = newOrderReference();
       if (await this.prisma.db.booking.findFirst({ where: { orderReference }, select: { id: true } })) continue;
       try {
         return await this.prisma.db.$transaction(async (tx) => {
-          const existing = await tx.customer.findUnique({ where: { email } });
+          const existing = booker.customerId
+            ? await tx.customer.findUnique({ where: { id: booker.customerId } })
+            : await tx.customer.findUnique({ where: { email } });
           if (existing?.companyId && existing.companyId !== company.id) {
             throw new ConflictException({
               code: 'BOOKER_OTHER_COMPANY',
@@ -175,7 +267,7 @@ export class CompanyOrdersService {
               ? existing
               : await tx.customer.update({ where: { id: existing.id }, data: { companyId: company.id } })
             : await tx.customer.create({
-                data: { email, name: dto.bookerName, phone: dto.bookerPhone, preferredLanguage: language, companyId: company.id },
+                data: { email, name: booker.name, phone: booker.phone, preferredLanguage: language, companyId: company.id },
               });
 
           const now = new Date();
@@ -222,8 +314,8 @@ export class CompanyOrdersService {
                 passengerPhone: ride.passengerPhone,
                 flightNumber: ride.flightNumber,
                 notes: ride.notes,
-                contactName: dto.bookerName,
-                contactPhone: dto.bookerPhone,
+                contactName: booker.name,
+                contactPhone: booker.phone,
                 language,
                 priceMinor: p.priceMinor,
                 currency: company.currency,
@@ -231,16 +323,17 @@ export class CompanyOrdersService {
                 companyId: company.id,
                 orderReference,
                 onAccount: true,
-                costCentre: dto.costCentre,
-                bookedById: actor.id,
+                costCentre: input.costCentre,
+                bookedById: actor.userId,
               },
             });
             await tx.bookingStatusHistory.create({
-              data: { bookingId: booking.id, fromStatus: null, toStatus: BookingStatus.NEW, actorId: actor.id, reason: `On account: ${company.name}` },
+              data: { bookingId: booking.id, fromStatus: null, toStatus: BookingStatus.NEW, actorId: actor.userId, reason: `On account: ${company.name}${input.fromPortal ? ' (booked in the portal)' : ''}` },
             });
             await this.audit.log(
               {
-                actorId: actor.id,
+                actorId: actor.userId,
+                actorLabel: actor.label,
                 action: 'booking.create',
                 entityType: 'booking',
                 entityId: booking.id,

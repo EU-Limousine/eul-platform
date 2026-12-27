@@ -1,6 +1,6 @@
 # Business accounts (hotels, companies, agencies)
 
-Management decision of 21 December 2026. Status: **slices 1, 2 and 4 built** (class changes; accounts, bookings on account, requests; portal sign-in). Slices 3 and 5 to do.
+Management decision of 21 December 2026. Status: **slices 1, 2, 4 and 5a built** (class changes; accounts, bookings on account, requests; portal sign-in; portal booking and rides). Slice 5b (quote requests, users) and slice 3 (invoices) to do.
 
 ## What it does
 
@@ -112,6 +112,32 @@ API: `/portal/auth/{login,refresh,logout,me,link,set-password,forgot-password}`,
 Migration `20261228090000_portal_login`. Tests: `portal-rules.spec.ts`, templates, CSRF,
 `e2e/tests/portal-login.spec.ts`.
 
+## Built in slice 5a (29 December 2026)
+
+Decisions of 28 December 2026: company admins see all company rides and prices, bookers see prices
+and only their own rides; **every portal booking is on account** (monthly invoice), also for "card"
+clients; quote-only classes become a quote request (slice 5b).
+
+- **Portal menu**: Overview · Book rides · Your rides · Sign out, with the company name.
+- **Book rides**: up to 10 vehicles in one order, each with its own route, date and time (Copenhagen),
+  passengers, class, guest, flight and note for the chauffeur. "Add a vehicle for the same trip" copies
+  the trip. Prices per class come from the API with the company discount (the website price shown
+  struck through); classes too small for the group or priced on request can't be chosen. Optional cost
+  centre / PO number. One click books everything on account (all or nothing), then shows the order
+  number, each ride's reference and the total. The booker gets the same email as for staff orders.
+- **Your rides**: upcoming and past, 20 per page: time, route, class, guest, flight, chauffeur once
+  assigned, price and a simple status (Booked, Chauffeur assigned, on the way, arrived, Completed,
+  Cancelled). Company admins also see who booked and the cost centre.
+- **Overview**: the next 5 rides, the account's terms (on account, discount) and how to reach us.
+- **Rules in the API** (never in the website): the signed-in person must still have access and belong
+  to the company; the company must be active; prices are calculated again on booking; quote-only
+  classes and typed prices are refused from the portal; rides are filtered by company, and by booker
+  for bookers. Audit and status history show "booked in the portal" and the portal user.
+
+API: `POST /portal/prices`, `POST /portal/orders`, `GET /portal/rides?when=upcoming|past`
+(portal token only). No database change. Tests: `ride-scope.spec.ts`,
+`e2e/tests/portal-booking.spec.ts`.
+
 ## Build order
 
 | Slice | Content | Depends on |
@@ -120,7 +146,9 @@ Migration `20261228090000_portal_login`. Tests: `portal-rules.spec.ts`, template
 | 2 ✅ | Company accounts + staff booking on account (several vehicles per order) + requests linked | 1 |
 | 3 | Monthly invoices: drafts, PDF, email, paid / overdue | 2, invoice details below |
 | 4 ✅ | Portal login: company users, invites, password reset | 2 |
-| 5 | Portal: book on account, rides, invoices, requests, users | 3, 4 |
+| 5a ✅ | Portal: book on account (several vehicles), rides | 2, 4 |
+| 5b | Portal: quote requests for Group Coach / Luxury Bus, users page for company admins | 5a |
+| 5c | Portal: invoices list and PDF | 3 |
 
 Each slice: database migration, API with permissions and tests, dashboard or website screens in all
 languages, end-to-end tests, then merge.
@@ -135,6 +163,7 @@ languages, end-to-end tests, then merge.
 4. **Cancelled rides** on an invoice: fee or not (D-07).
 5. ~~Can the discount apply to every class?~~ Built as: discount on online prices only; Group Coach and
    Luxury Bus are priced per ride by the team. Say if this should change.
-6. **Portal users**: may a normal company user see prices and invoices, or only the company admin?
+6. ~~**Portal users**: may a normal company user see prices and invoices?~~ Decided 28 December:
+   bookers see prices and their own rides; company admins see everything (invoices too, slice 5c).
 7. **Currency per client**: the demo prices are in EUR only. A client in DKK can only be booked once
    DKK prices exist (Pricing screen), or with typed prices.

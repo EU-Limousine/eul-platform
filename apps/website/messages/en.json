@@ -1449,8 +1449,6 @@
       "loading": "Loading your portal…",
       "title": "Welcome, {name}",
       "signOut": "Sign out",
-      "soonTitle": "Booking in the portal is coming soon",
-      "soonText": "Soon you can book rides on your company’s account here and see your rides and invoices. Until then, our team books for you:",
       "call": "Call {phone}",
       "email": "Email {email}",
       "account": "Your account",
@@ -1462,15 +1460,104 @@
         "CORPORATE_USER": "Booker"
       },
       "payment": "Payment",
-      "billing": {
-        "INVOICE": "Monthly invoice",
-        "CARD": "Card per booking"
-      },
       "discount": "Agreed discount"
     },
     "errors": {
       "generic": "Something went wrong. Please try again.",
       "rateLimited": "Too many attempts. Wait a minute and try again."
+    },
+    "nav": {
+      "label": "Portal menu",
+      "overview": "Overview",
+      "book": "Book rides",
+      "rides": "Your rides"
+    },
+    "overview": {
+      "book": "Book rides",
+      "next": "Next rides",
+      "allRides": "All rides",
+      "onAccount": "On account, monthly invoice",
+      "helpTitle": "Need help with a booking?",
+      "helpText": "For changes, cancellations or anything urgent, our team is here day and night."
+    },
+    "rides": {
+      "metaTitle": "Business portal: your rides",
+      "title": "Your rides",
+      "introAdmin": "All rides booked for {company}.",
+      "introUser": "The rides you booked.",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "loading": "Loading rides…",
+      "noneUpcoming": "No upcoming rides. Book one when you need it.",
+      "nonePast": "No past rides yet.",
+      "from": "From",
+      "to": "To",
+      "passengers": "{count, plural, one {# passenger} other {# passengers}}",
+      "chauffeur": "Chauffeur: {name}",
+      "bookedBy": "Booked by {name}",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages}",
+      "status": {
+        "booked": "Booked",
+        "assigned": "Chauffeur assigned",
+        "onTheWay": "Chauffeur on the way",
+        "arrived": "Chauffeur has arrived",
+        "onBoard": "On the way",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      }
+    },
+    "book": {
+      "metaTitle": "Business portal: book rides",
+      "title": "Book rides",
+      "intro": "Book one or more vehicles for {company}. Everything goes on your monthly invoice, with your agreed price.",
+      "vehicle": "Vehicle",
+      "vehicleN": "Vehicle {n}",
+      "remove": "Remove",
+      "pickup": "Pickup",
+      "dropoff": "Destination",
+      "date": "Date",
+      "time": "Time (Copenhagen)",
+      "passengers": "Passengers",
+      "class": "Vehicle class",
+      "classHint": "Enter the trip to see your prices.",
+      "pricing": "Getting your prices…",
+      "noClasses": "No vehicle classes are available for this trip. Please call us.",
+      "quoteOnly": "Priced on request: contact us",
+      "tooSmall": "Up to {max} passengers: too small",
+      "upTo": "Up to {max} passengers",
+      "guestName": "Guest name",
+      "guestHint": "If someone else travels. Leave empty if it is you.",
+      "guestPhone": "Guest phone",
+      "flight": "Flight number",
+      "notes": "Note for the chauffeur",
+      "addSameTrip": "Add a vehicle for the same trip",
+      "addOther": "Add another trip",
+      "costCentre": "Cost centre or PO number",
+      "costCentreHint": "Optional. Shown on the invoice.",
+      "total": "{count, plural, one {Total for # vehicle} other {Total for # vehicles}}",
+      "onAccountNote": "Charged on your monthly invoice. Nothing to pay now.",
+      "submit": "{count, plural, one {Book on account} other {Book # vehicles on account}}",
+      "sending": "Booking…",
+      "doneTitle": "Rides booked",
+      "doneText": "Order {reference}. A confirmation is on its way by email.",
+      "doneNext": "We assign a chauffeur to each ride and you can follow them under Your rides.",
+      "totalOnAccount": "Total on account",
+      "seeRides": "See your rides",
+      "bookMore": "Book more rides",
+      "errors": {
+        "pickup": "Choose a pickup address.",
+        "dropoff": "Choose a destination.",
+        "when": "Choose a date and time.",
+        "past": "This time has passed. Choose a later time.",
+        "passengers": "Enter 1 to 60 passengers.",
+        "class": "Choose a vehicle class.",
+        "flight": "Flight number looks wrong (e.g. SK1234).",
+        "prices": "Prices could not be loaded. Try again in a moment.",
+        "check": "Check the marked fields.",
+        "rejected": "One of the rides could not be booked. Check the details or call us."
+      }
     }
   }
 }

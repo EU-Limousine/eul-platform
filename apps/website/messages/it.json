@@ -1212,8 +1212,6 @@
       "loading": "Caricamento del portale…",
       "title": "Benvenuto, {name}",
       "signOut": "Esci",
-      "soonTitle": "La prenotazione nel portale arriverà presto",
-      "soonText": "Presto potrà prenotare qui le corse sul conto della Sua azienda e vedere corse e fatture. Nel frattempo prenota per Lei il nostro team:",
       "call": "Chiami il {phone}",
       "email": "Scriva a {email}",
       "account": "Il Suo account",
@@ -1225,15 +1223,104 @@
         "CORPORATE_USER": "Prenotazioni"
       },
       "payment": "Pagamento",
-      "billing": {
-        "INVOICE": "Fattura mensile",
-        "CARD": "Carta per ogni prenotazione"
-      },
       "discount": "Sconto concordato"
     },
     "errors": {
       "generic": "Qualcosa è andato storto. Riprovi.",
       "rateLimited": "Troppi tentativi. Attenda un minuto e riprovi."
+    },
+    "nav": {
+      "label": "Menu del portale",
+      "overview": "Panoramica",
+      "book": "Prenota",
+      "rides": "Le tue corse"
+    },
+    "overview": {
+      "book": "Prenota corse",
+      "next": "Prossime corse",
+      "allRides": "Tutte le corse",
+      "onAccount": "In conto, fattura mensile",
+      "helpTitle": "Serve aiuto con una prenotazione?",
+      "helpText": "Per modifiche, cancellazioni o urgenze il nostro team è disponibile giorno e notte."
+    },
+    "rides": {
+      "metaTitle": "Portale aziende: le tue corse",
+      "title": "Le tue corse",
+      "introAdmin": "Tutte le corse prenotate per {company}.",
+      "introUser": "Le corse che hai prenotato.",
+      "upcoming": "In programma",
+      "past": "Passate",
+      "loading": "Caricamento corse…",
+      "noneUpcoming": "Nessuna corsa in programma. Prenotane una quando serve.",
+      "nonePast": "Ancora nessuna corsa passata.",
+      "from": "Da",
+      "to": "A",
+      "passengers": "{count, plural, one {# passeggero} other {# passeggeri}}",
+      "chauffeur": "Autista: {name}",
+      "bookedBy": "Prenotato da {name}",
+      "previous": "Precedente",
+      "next": "Successiva",
+      "page": "Pagina {page} di {pages}",
+      "status": {
+        "booked": "Prenotata",
+        "assigned": "Autista assegnato",
+        "onTheWay": "Autista in arrivo",
+        "arrived": "Autista arrivato",
+        "onBoard": "In viaggio",
+        "completed": "Completata",
+        "cancelled": "Annullata"
+      }
+    },
+    "book": {
+      "metaTitle": "Portale aziende: prenota corse",
+      "title": "Prenota corse",
+      "intro": "Prenota uno o più veicoli per {company}. Tutto va sulla fattura mensile, al prezzo concordato.",
+      "vehicle": "Veicolo",
+      "vehicleN": "Veicolo {n}",
+      "remove": "Rimuovi",
+      "pickup": "Partenza",
+      "dropoff": "Destinazione",
+      "date": "Data",
+      "time": "Ora (Copenaghen)",
+      "passengers": "Passeggeri",
+      "class": "Classe di veicolo",
+      "classHint": "Inserisci il percorso per vedere i tuoi prezzi.",
+      "pricing": "Calcolo dei tuoi prezzi…",
+      "noClasses": "Nessuna classe disponibile per questa corsa. Chiamaci, per favore.",
+      "quoteOnly": "Prezzo su richiesta: contattaci",
+      "tooSmall": "Fino a {max} passeggeri: troppo piccolo",
+      "upTo": "Fino a {max} passeggeri",
+      "guestName": "Nome dell’ospite",
+      "guestHint": "Se viaggia un’altra persona. Lascia vuoto se sei tu.",
+      "guestPhone": "Telefono dell’ospite",
+      "flight": "Numero di volo",
+      "notes": "Nota per l’autista",
+      "addSameTrip": "Aggiungi un veicolo per lo stesso percorso",
+      "addOther": "Aggiungi un altro percorso",
+      "costCentre": "Centro di costo o n. ordine",
+      "costCentreHint": "Facoltativo. Appare in fattura.",
+      "total": "{count, plural, one {Totale per # veicolo} other {Totale per # veicoli}}",
+      "onAccountNote": "Addebitato sulla fattura mensile. Nulla da pagare ora.",
+      "submit": "{count, plural, one {Prenota in conto} other {Prenota # veicoli in conto}}",
+      "sending": "Prenotazione…",
+      "doneTitle": "Corse prenotate",
+      "doneText": "Ordine {reference}. Ti arriverà una conferma via e-mail.",
+      "doneNext": "Assegniamo un autista a ogni corsa; puoi seguirle in Le tue corse.",
+      "totalOnAccount": "Totale in conto",
+      "seeRides": "Vedi le tue corse",
+      "bookMore": "Prenota altre corse",
+      "errors": {
+        "pickup": "Scegli un indirizzo di partenza.",
+        "dropoff": "Scegli una destinazione.",
+        "when": "Scegli data e ora.",
+        "past": "Quest’ora è passata. Scegline una più tarda.",
+        "passengers": "Indica da 1 a 60 passeggeri.",
+        "class": "Scegli una classe di veicolo.",
+        "flight": "Il numero di volo sembra errato (es. SK1234).",
+        "prices": "Impossibile caricare i prezzi. Riprova tra poco.",
+        "check": "Controlla i campi segnalati.",
+        "rejected": "Una delle corse non è stata prenotata. Controlla i dati o chiamaci."
+      }
     }
   }
 }
