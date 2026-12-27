@@ -1,7 +1,18 @@
-import { Body, Controller, Get, Injectable, NotFoundException, Param, ParseUUIDPipe, Patch, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Injectable,
+  NotFoundException,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Query,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiProperty, ApiPropertyOptional, ApiTags } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
 import { EnquiryStatus, EnquiryType, type Prisma } from '@eul/db';
 import { AuditService } from '../audit/audit.service';
 import { CurrentUser, RequirePermission, type AuthUser } from '../auth/decorators';
@@ -29,6 +40,8 @@ export class EnquiryDto {
   @ApiProperty({ format: 'date-time' }) createdAt!: string;
   @ApiProperty({ type: String, format: 'date-time', nullable: true }) handledAt!: string | null;
   @ApiProperty({ type: String, nullable: true }) handledByName!: string | null;
+  @ApiProperty({ type: String, format: 'uuid', nullable: true, description: 'Business client it came from' }) companyId!: string | null;
+  @ApiProperty({ type: String, nullable: true }) companyName!: string | null;
 }
 
 export class EnquiryPageDto {
@@ -42,6 +55,7 @@ export class EnquiryPageDto {
 export class EnquiryQueryDto extends PageQueryDto {
   @ApiPropertyOptional({ enum: EnquiryStatus, enumName: 'EnquiryStatus' }) @IsOptional() @IsEnum(EnquiryStatus) status?: EnquiryStatus;
   @ApiPropertyOptional({ enum: EnquiryType, enumName: 'EnquiryType' }) @IsOptional() @IsEnum(EnquiryType) type?: EnquiryType;
+  @ApiPropertyOptional({ format: 'uuid', description: "Only this business client's requests" }) @IsOptional() @IsUUID() companyId?: string;
 
   @ApiPropertyOptional({ description: 'Search name, email, company, booking reference or message' })
   @IsOptional()
@@ -51,13 +65,20 @@ export class EnquiryQueryDto extends PageQueryDto {
   search?: string;
 }
 
+export class LinkEnquiryCompanyDto {
+  @ApiProperty({ type: String, format: 'uuid', nullable: true, description: 'null = not from a business client' })
+  @IsOptional()
+  @IsUUID()
+  companyId!: string | null;
+}
+
 export class UpdateEnquiryDto {
   @ApiProperty({ enum: EnquiryStatus, enumName: 'EnquiryStatus' }) @IsEnum(EnquiryStatus) status!: EnquiryStatus;
 }
 
 // ───────── Service ─────────
 
-const include = { handledBy: { select: { name: true } } } as const satisfies Prisma.EnquiryInclude;
+const include = { handledBy: { select: { name: true } }, linkedCompany: { select: { name: true } } } as const satisfies Prisma.EnquiryInclude;
 type EnquiryRow = Prisma.EnquiryGetPayload<{ include: typeof include }>;
 
 function toDto(e: EnquiryRow): EnquiryDto {
@@ -76,6 +97,8 @@ function toDto(e: EnquiryRow): EnquiryDto {
     createdAt: e.createdAt.toISOString(),
     handledAt: e.handledAt?.toISOString() ?? null,
     handledByName: e.handledBy?.name ?? null,
+    companyId: e.companyId,
+    companyName: e.linkedCompany?.name ?? null,
   };
 }
 
@@ -93,12 +116,14 @@ export class EnquiriesInboxService {
     const where: Prisma.EnquiryWhereInput = {
       status: query.status,
       type: query.type,
+      companyId: query.companyId,
       ...(s
         ? {
             OR: [
               { name: { contains: s, mode: 'insensitive' } },
               { email: { contains: s, mode: 'insensitive' } },
               { company: { contains: s, mode: 'insensitive' } },
+              { linkedCompany: { name: { contains: s, mode: 'insensitive' } } },
               { bookingReference: { contains: s, mode: 'insensitive' } },
               { message: { contains: s, mode: 'insensitive' } },
             ],
@@ -145,9 +170,45 @@ export class EnquiriesInboxService {
       return toDto(updated);
     });
   }
+
+  /** Link a request to a business client (or unlink with null), so it shows on the client's account. */
+  async linkCompany(actor: AuthUser, id: string, dto: LinkEnquiryCompanyDto, requestId: string): Promise<EnquiryDto> {
+    const companyId = dto.companyId ?? null;
+    if (companyId) {
+      const company = await this.prisma.db.company.findUnique({ where: { id: companyId }, select: { id: true } });
+      if (!company) {
+        throw new UnprocessableEntityException({
+          code: 'VALIDATION_FAILED',
+          message: 'Some fields are invalid.',
+          fieldErrors: { companyId: ['Business client not found.'] },
+        });
+      }
+    }
+    return this.prisma.db.$transaction(async (tx) => {
+      const current = await tx.enquiry.findUnique({ where: { id }, select: { companyId: true } });
+      if (!current) throw new NotFoundException(NOT_FOUND);
+      const updated = await tx.enquiry.update({ where: { id }, data: { companyId }, include });
+      if (current.companyId !== companyId) {
+        await this.audit.log(
+          {
+            actorId: actor.id,
+            action: 'enquiry.company.link',
+            entityType: 'enquiry',
+            entityId: id,
+            before: { companyId: current.companyId },
+            after: { companyId },
+            requestId,
+          },
+          tx,
+        );
+      }
+      return toDto(updated);
+    });
+  }
 }
 
 // ───────── Controller ─────────
+
 
 @ApiTags('enquiries')
 @ApiBearerAuth()
@@ -179,5 +240,17 @@ export class EnquiriesController {
     @RequestId() requestId: string,
   ): Promise<EnquiryDto> {
     return this.inbox.update(user, id, dto, requestId);
+  }
+
+  @Patch(':id/company')
+  @RequirePermission('enquiries.write', 'companies.read')
+  @ApiOkResponse({ type: EnquiryDto })
+  linkCompany(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: LinkEnquiryCompanyDto,
+    @RequestId() requestId: string,
+  ): Promise<EnquiryDto> {
+    return this.inbox.linkCompany(user, id, dto, requestId);
   }
 }

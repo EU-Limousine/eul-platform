@@ -77,6 +77,8 @@ export const Permission = {
   userswrite: 'users.write',
   rolesassign: 'roles.assign',
   customersread: 'customers.read',
+  companiesread: 'companies.read',
+  companieswrite: 'companies.write',
   enquiriesread: 'enquiries.read',
   enquirieswrite: 'enquiries.write',
   dataexport: 'data.export',
@@ -546,6 +548,15 @@ export interface BookingListItemDto {
   currency: Currency;
   /** @nullable */
   driverName?: string | null;
+  /**
+     * Business client, if any
+     * @nullable
+     */
+  companyName?: string | null;
+  /** @nullable */
+  orderReference?: string | null;
+  /** On the company's invoice instead of paid by card */
+  onAccount: boolean;
   createdAt: string;
 }
 
@@ -562,6 +573,11 @@ export interface BookingCustomerDto {
   email: string;
   /** @nullable */
   phone?: string | null;
+}
+
+export interface BookingCompanyDto {
+  id: string;
+  name: string;
 }
 
 export type PaymentStatus = typeof PaymentStatus[keyof typeof PaymentStatus];
@@ -645,8 +661,26 @@ export interface BookingDetailDto {
   currency: Currency;
   /** @nullable */
   driverName?: string | null;
+  /**
+     * Business client, if any
+     * @nullable
+     */
+  companyName?: string | null;
+  /** @nullable */
+  orderReference?: string | null;
+  /** On the company's invoice instead of paid by card */
+  onAccount: boolean;
   createdAt: string;
   customer: BookingCustomerDto;
+  /** @nullable */
+  company?: BookingCompanyDto | null;
+  /** @nullable */
+  costCentre?: string | null;
+  /**
+     * Staff member who booked it in the dashboard
+     * @nullable
+     */
+  bookedByName?: string | null;
   /** @nullable */
   passengerName?: string | null;
   /** @nullable */
@@ -892,6 +926,13 @@ export interface EnquiryDto {
   handledAt: string | null;
   /** @nullable */
   handledByName: string | null;
+  /**
+     * Business client it came from
+     * @nullable
+     */
+  companyId: string | null;
+  /** @nullable */
+  companyName: string | null;
 }
 
 export interface EnquiryPageDto {
@@ -905,6 +946,178 @@ export interface EnquiryPageDto {
 
 export interface UpdateEnquiryDto {
   status: EnquiryStatus;
+}
+
+export interface LinkEnquiryCompanyDto {
+  /**
+     * null = not from a business client
+     * @nullable
+     */
+  companyId: string | null;
+}
+
+export type BillingMode = typeof BillingMode[keyof typeof BillingMode];
+
+
+export const BillingMode = {
+  INVOICE: 'INVOICE',
+  CARD: 'CARD',
+} as const;
+
+export interface CompanyDto {
+  id: string;
+  name: string;
+  /**
+     * CVR or VAT number
+     * @nullable
+     */
+  vatNumber?: string | null;
+  billingEmail: string;
+  /** @nullable */
+  billingAddress?: string | null;
+  /** @nullable */
+  contactName?: string | null;
+  /** @nullable */
+  contactPhone?: string | null;
+  billingMode: BillingMode;
+  /** Days to pay an invoice */
+  paymentTermsDays: number;
+  /** Discount on online prices in basis points (1000 = 10 %) */
+  discountBps: number;
+  currency: Currency;
+  /**
+     * Internal note for the team
+     * @nullable
+     */
+  notes?: string | null;
+  isActive: boolean;
+  /** Rides booked on this account (all time) */
+  bookingCount: number;
+  /** Requests still NEW from this company */
+  openEnquiryCount: number;
+  createdAt: string;
+}
+
+export interface CompanyPageDto {
+  items: CompanyDto[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface CreateCompanyDto {
+  name: string;
+  /** @nullable */
+  vatNumber?: string | null;
+  billingEmail: string;
+  /** @nullable */
+  billingAddress?: string | null;
+  /** @nullable */
+  contactName?: string | null;
+  /** @nullable */
+  contactPhone?: string | null;
+  billingMode: BillingMode;
+  /**
+     * @minimum 0
+     * @maximum 120
+     */
+  paymentTermsDays: number;
+  /**
+     * 1000 = 10 %
+     * @minimum 0
+     * @maximum 10000
+     */
+  discountBps: number;
+  currency: Currency;
+  /** @nullable */
+  notes?: string | null;
+}
+
+export interface UpdateCompanyDto {
+  name?: string;
+  /** @nullable */
+  vatNumber?: string | null;
+  billingEmail?: string;
+  /** @nullable */
+  billingAddress?: string | null;
+  /** @nullable */
+  contactName?: string | null;
+  /** @nullable */
+  contactPhone?: string | null;
+  billingMode?: BillingMode;
+  paymentTermsDays?: number;
+  discountBps?: number;
+  currency?: Currency;
+  /** @nullable */
+  notes?: string | null;
+  isActive?: boolean;
+}
+
+export interface CompanyOrderRideDto {
+  /** Vehicle class */
+  categoryId: string;
+  pickup: PlaceDto;
+  dropoff: PlaceDto;
+  /** ISO 8601 with time zone (UTC preferred) */
+  pickupAt: string;
+  passengers: number;
+  /** Guest travelling (if not the booker) */
+  passengerName?: string;
+  passengerPhone?: string;
+  flightNumber?: string;
+  /** For the chauffeur */
+  notes?: string;
+  /**
+     * Price agreed by phone, in minor units. Required for quote-only classes (Group Coach, Luxury Bus); replaces the calculated price otherwise.
+     * @minimum 0
+     */
+  manualPriceMinor?: number;
+}
+
+/**
+ * Language for emails to the booker
+ */
+export type CreateCompanyOrderDtoLanguage = typeof CreateCompanyOrderDtoLanguage[keyof typeof CreateCompanyOrderDtoLanguage];
+
+
+export const CreateCompanyOrderDtoLanguage = {
+  en: 'en',
+  da: 'da',
+  de: 'de',
+  fr: 'fr',
+  es: 'es',
+  it: 'it',
+  rm: 'rm',
+} as const;
+
+export interface CreateCompanyOrderDto {
+  /** Person who booked (hotel concierge, assistant…) */
+  bookerName: string;
+  bookerEmail: string;
+  bookerPhone?: string;
+  /** Cost centre or purchase order number, shown on the invoice */
+  costCentre?: string;
+  /** Language for emails to the booker */
+  language?: CreateCompanyOrderDtoLanguage;
+  /** Email the order to the booker */
+  sendEmail?: boolean;
+  rides: CompanyOrderRideDto[];
+}
+
+export interface CompanyOrderBookingDto {
+  id: string;
+  reference: string;
+  categoryName: string;
+  pickupAt: string;
+  priceMinor: number;
+  currency: Currency;
+}
+
+export interface CompanyOrderCreatedDto {
+  orderReference: string;
+  bookings: CompanyOrderBookingDto[];
+  totalMinor: number;
+  currency: Currency;
 }
 
 export interface PrivacyEmailDto {
@@ -1133,6 +1346,10 @@ export type BookingsListParams = {
   to?: string;
   /** Reference, customer name or email */
   search?: string;
+  /** Only this business client's rides */
+  companyId?: string;
+  /** Only the vehicles of one order, e.g. ORD-ABC123 */
+  orderReference?: string;
   sort?: BookingsListSort;
 };
 
@@ -1200,8 +1417,24 @@ export type EnquiriesListParams = {
   pageSize?: number;
   status?: EnquiryStatus;
   type?: EnquiryType;
+  /** Only this business client's requests */
+  companyId?: string;
   /** Search name, email, company, booking reference or message */
   search?: string;
+};
+
+export type CompaniesListParams = {
+  /** @minimum 1 */
+  page?: number;
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  pageSize?: number;
+  /** Name, CVR/VAT number or billing email */
+  search?: string;
+  /** true = active only, false = inactive only */
+  isActive?: boolean;
 };
 
 type AwaitedInput<T> = PromiseLike<T> | T;
@@ -4891,6 +5124,532 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getEnquiriesUpdateMutationOptions(options), queryClient);
+    }
+
+export const getEnquiriesLinkCompanyUrl = (id: string,) => {
+
+
+
+
+  return `/enquiries/${id}/company`
+}
+
+export const enquiriesLinkCompany = async (id: string,
+    linkEnquiryCompanyDto: LinkEnquiryCompanyDto, options?: Parameters<typeof http>[1]): Promise<EnquiryDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<EnquiryDto>(getEnquiriesLinkCompanyUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(linkEnquiryCompanyDto)
+  }
+);}
+
+
+
+
+
+export const getEnquiriesLinkCompanyMutationKey = () => ['enquiriesLinkCompany'] as const;
+
+export const getEnquiriesLinkCompanyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof enquiriesLinkCompany>>, TError,EnquiriesLinkCompanyMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof enquiriesLinkCompany>>, TError,EnquiriesLinkCompanyMutationVariables, TContext> => {
+
+const mutationKey = getEnquiriesLinkCompanyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof enquiriesLinkCompany>>, EnquiriesLinkCompanyMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  enquiriesLinkCompany(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EnquiriesLinkCompanyMutationResult = NonNullable<Awaited<ReturnType<typeof enquiriesLinkCompany>>>
+    export type EnquiriesLinkCompanyMutationBody = LinkEnquiryCompanyDto
+    export type EnquiriesLinkCompanyMutationError = unknown
+    export type EnquiriesLinkCompanyMutationVariables = {id: string;data: LinkEnquiryCompanyDto}
+
+    export const useEnquiriesLinkCompany = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof enquiriesLinkCompany>>, TError,EnquiriesLinkCompanyMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof enquiriesLinkCompany>>,
+        TError,
+        EnquiriesLinkCompanyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getEnquiriesLinkCompanyMutationOptions(options), queryClient);
+    }
+
+export const getCompaniesListUrl = (params?: CompaniesListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/companies?${stringifiedParams}` : `/companies`
+}
+
+export const companiesList = async (params?: CompaniesListParams, options?: Parameters<typeof http>[1]): Promise<CompanyPageDto> => {
+
+  return http<CompanyPageDto>(getCompaniesListUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getCompaniesListQueryKey = (params?: CompaniesListParams,) => {
+    return [
+    `/companies`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getCompaniesListQueryOptions = <TData = Awaited<ReturnType<typeof companiesList>>, TError = unknown>(params?: CompaniesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getCompaniesListQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof companiesList>>> = ({ signal }) => companiesList(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof companiesList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type CompaniesListQueryResult = NonNullable<Awaited<ReturnType<typeof companiesList>>>
+export type CompaniesListQueryError = unknown
+
+
+export function useCompaniesList<TData = Awaited<ReturnType<typeof companiesList>>, TError = unknown>(
+ params: undefined |  CompaniesListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof companiesList>>,
+          TError,
+          Awaited<ReturnType<typeof companiesList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCompaniesList<TData = Awaited<ReturnType<typeof companiesList>>, TError = unknown>(
+ params?: CompaniesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof companiesList>>,
+          TError,
+          Awaited<ReturnType<typeof companiesList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCompaniesList<TData = Awaited<ReturnType<typeof companiesList>>, TError = unknown>(
+ params?: CompaniesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCompaniesList<TData = Awaited<ReturnType<typeof companiesList>>, TError = unknown>(
+ params?: CompaniesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getCompaniesListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCompaniesCreateUrl = () => {
+
+
+
+
+  return `/companies`
+}
+
+export const companiesCreate = async (createCompanyDto: CreateCompanyDto, options?: Parameters<typeof http>[1]): Promise<CompanyDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<CompanyDto>(getCompaniesCreateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createCompanyDto)
+  }
+);}
+
+
+
+
+
+export const getCompaniesCreateMutationKey = () => ['companiesCreate'] as const;
+
+export const getCompaniesCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof companiesCreate>>, TError,CompaniesCreateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof companiesCreate>>, TError,CompaniesCreateMutationVariables, TContext> => {
+
+const mutationKey = getCompaniesCreateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof companiesCreate>>, CompaniesCreateMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  companiesCreate(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CompaniesCreateMutationResult = NonNullable<Awaited<ReturnType<typeof companiesCreate>>>
+    export type CompaniesCreateMutationBody = CreateCompanyDto
+    export type CompaniesCreateMutationError = unknown
+    export type CompaniesCreateMutationVariables = {data: CreateCompanyDto}
+
+    export const useCompaniesCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof companiesCreate>>, TError,CompaniesCreateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof companiesCreate>>,
+        TError,
+        CompaniesCreateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCompaniesCreateMutationOptions(options), queryClient);
+    }
+
+export const getCompaniesGetUrl = (id: string,) => {
+
+
+
+
+  return `/companies/${id}`
+}
+
+export const companiesGet = async (id: string, options?: Parameters<typeof http>[1]): Promise<CompanyDto> => {
+
+  return http<CompanyDto>(getCompaniesGetUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getCompaniesGetQueryKey = (id: string,) => {
+    return [
+    `/companies/${id}`
+    ] as const;
+    }
+
+
+export const getCompaniesGetQueryOptions = <TData = Awaited<ReturnType<typeof companiesGet>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getCompaniesGetQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof companiesGet>>> = ({ signal }) => companiesGet(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof companiesGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type CompaniesGetQueryResult = NonNullable<Awaited<ReturnType<typeof companiesGet>>>
+export type CompaniesGetQueryError = unknown
+
+
+export function useCompaniesGet<TData = Awaited<ReturnType<typeof companiesGet>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof companiesGet>>,
+          TError,
+          Awaited<ReturnType<typeof companiesGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCompaniesGet<TData = Awaited<ReturnType<typeof companiesGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof companiesGet>>,
+          TError,
+          Awaited<ReturnType<typeof companiesGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCompaniesGet<TData = Awaited<ReturnType<typeof companiesGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCompaniesGet<TData = Awaited<ReturnType<typeof companiesGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof companiesGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getCompaniesGetQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCompaniesUpdateUrl = (id: string,) => {
+
+
+
+
+  return `/companies/${id}`
+}
+
+export const companiesUpdate = async (id: string,
+    updateCompanyDto: UpdateCompanyDto, options?: Parameters<typeof http>[1]): Promise<CompanyDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<CompanyDto>(getCompaniesUpdateUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateCompanyDto)
+  }
+);}
+
+
+
+
+
+export const getCompaniesUpdateMutationKey = () => ['companiesUpdate'] as const;
+
+export const getCompaniesUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof companiesUpdate>>, TError,CompaniesUpdateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof companiesUpdate>>, TError,CompaniesUpdateMutationVariables, TContext> => {
+
+const mutationKey = getCompaniesUpdateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof companiesUpdate>>, CompaniesUpdateMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  companiesUpdate(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CompaniesUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof companiesUpdate>>>
+    export type CompaniesUpdateMutationBody = UpdateCompanyDto
+    export type CompaniesUpdateMutationError = unknown
+    export type CompaniesUpdateMutationVariables = {id: string;data: UpdateCompanyDto}
+
+    export const useCompaniesUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof companiesUpdate>>, TError,CompaniesUpdateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof companiesUpdate>>,
+        TError,
+        CompaniesUpdateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCompaniesUpdateMutationOptions(options), queryClient);
+    }
+
+export const getCompaniesCreateOrderUrl = (id: string,) => {
+
+
+
+
+  return `/companies/${id}/orders`
+}
+
+export const companiesCreateOrder = async (id: string,
+    createCompanyOrderDto: CreateCompanyOrderDto, options?: Parameters<typeof http>[1]): Promise<CompanyOrderCreatedDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<CompanyOrderCreatedDto>(getCompaniesCreateOrderUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createCompanyOrderDto)
+  }
+);}
+
+
+
+
+
+export const getCompaniesCreateOrderMutationKey = () => ['companiesCreateOrder'] as const;
+
+export const getCompaniesCreateOrderMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof companiesCreateOrder>>, TError,CompaniesCreateOrderMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof companiesCreateOrder>>, TError,CompaniesCreateOrderMutationVariables, TContext> => {
+
+const mutationKey = getCompaniesCreateOrderMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof companiesCreateOrder>>, CompaniesCreateOrderMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  companiesCreateOrder(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CompaniesCreateOrderMutationResult = NonNullable<Awaited<ReturnType<typeof companiesCreateOrder>>>
+    export type CompaniesCreateOrderMutationBody = CreateCompanyOrderDto
+    export type CompaniesCreateOrderMutationError = unknown
+    export type CompaniesCreateOrderMutationVariables = {id: string;data: CreateCompanyOrderDto}
+
+    export const useCompaniesCreateOrder = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof companiesCreateOrder>>, TError,CompaniesCreateOrderMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof companiesCreateOrder>>,
+        TError,
+        CompaniesCreateOrderMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCompaniesCreateOrderMutationOptions(options), queryClient);
     }
 
 export const getPrivacyExportUrl = () => {

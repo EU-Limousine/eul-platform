@@ -70,11 +70,14 @@ export class EnquiriesService {
     // Bot filled the hidden field: answer like a success so it learns nothing.
     if (dto.website) return { received: true };
 
+    const email = dto.email.toLowerCase();
+    const companyId = await this.companyFor(email);
     const enquiry = await this.prisma.db.enquiry.create({
       data: {
+        companyId,
         type: dto.type,
         name: dto.name,
-        email: dto.email.toLowerCase(),
+        email,
         phone: dto.phone,
         company: dto.company,
         bookingReference: dto.bookingReference?.toUpperCase(),
@@ -92,6 +95,17 @@ export class EnquiriesService {
       this.logger.warn('ENQUIRY_EMAIL is not set: enquiry stored without a staff email');
     }
     return { received: true };
+  }
+
+  /**
+   * A request from someone who books for a business client (or from its billing email) is linked
+   * to that client, so the team sees it on the account. Exact email only: never guessed from the domain.
+   */
+  private async companyFor(email: string): Promise<string | null> {
+    const customer = await this.prisma.db.customer.findUnique({ where: { email }, select: { companyId: true } });
+    if (customer?.companyId) return customer.companyId;
+    const company = await this.prisma.db.company.findFirst({ where: { billingEmail: email, isActive: true }, select: { id: true } });
+    return company?.id ?? null;
   }
 }
 

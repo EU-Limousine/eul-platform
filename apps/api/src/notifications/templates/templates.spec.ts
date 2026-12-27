@@ -1,5 +1,6 @@
 import { renderBookingConfirmed } from './booking-confirmed';
 import { renderBookingReceived } from './booking-received';
+import { renderOrderReceived } from './order-received';
 
 const base = {
   language: 'en',
@@ -31,5 +32,27 @@ describe('email templates', () => {
     const mail = renderBookingConfirmed({ ...base, driver: { name: 'D', phone: 'P' }, vehicle: null });
     expect(mail.html).toContain('Test &lt;Person&gt;');
     expect(mail.html).not.toContain('<Person>');
+  });
+
+  it('order on account lists every ride, the total and the company, and never says "confirmed"', () => {
+    const ride = { pickupAddress: 'Hotel <A>', dropoffAddress: 'CPH', passengers: 2, passengerName: null };
+    const mail = renderOrderReceived({
+      language: 'en',
+      bookerName: 'Concierge',
+      companyName: 'Hotel Test',
+      orderReference: 'ORD-ABC234',
+      costCentre: 'PO-77',
+      currency: 'DKK',
+      rides: [
+        { ...ride, reference: 'EUL-AAA222', pickupAt: new Date('2027-01-15T07:00:00Z'), categoryName: 'Business / First Class', amountMinor: 90_000 },
+        { ...ride, reference: 'EUL-BBB333', pickupAt: new Date('2027-01-15T17:00:00Z'), categoryName: 'Group Coach', amountMinor: 250_000 },
+      ],
+    });
+    expect(mail.subject).toContain('ORD-ABC234');
+    expect(mail.subject).toContain('2 rides');
+    for (const s of ['EUL-AAA222', 'EUL-BBB333', 'PO-77', 'Hotel Test', '08:00', '18:00']) expect(mail.text).toContain(s);
+    expect(mail.text).toMatch(/Total: DKK\s?3,400\.00/);
+    expect(mail.text.toLowerCase()).not.toContain('confirmed');
+    expect(mail.html).toContain('Hotel &lt;A&gt;');
   });
 });

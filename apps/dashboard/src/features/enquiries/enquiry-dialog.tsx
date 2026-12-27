@@ -9,6 +9,7 @@ import { FormAlert, PrimaryButton, SecondaryButton } from '@/shared/ui/form';
 import { Modal } from '@/shared/ui/modal';
 import { errorMessage } from '@/shared/ui/states';
 import { useUpdateEnquiry } from './api';
+import { CompanyLink } from './company-link';
 import { EnquiryStatusBadge } from './enquiry-status-badge';
 import { mailtoAddress } from '@/shared/lib/format';
 
@@ -93,6 +94,9 @@ export function EnquiryDialog({ enquiry, onOpenChange, onSaved }: Props) {
             </Field>
           )}
           {enquiry.company && <Field label={t('enquiries.fields.company')}>{enquiry.company}</Field>}
+          <Field label={t('enquiries.fields.businessClient')}>
+            <CompanyLink enquiry={enquiry} onSaved={onSaved} />
+          </Field>
           {enquiry.bookingReference && (
             <Field label={t('enquiries.fields.reference')}>
               <Link to="/bookings" search={{ q: enquiry.bookingReference }} className="font-medium tabular-nums underline-offset-2 hover:underline">

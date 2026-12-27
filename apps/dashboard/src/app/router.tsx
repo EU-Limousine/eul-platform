@@ -3,6 +3,9 @@ import { LoginPage } from '@/features/auth/login-page';
 import { ensureSession } from '@/features/auth/session';
 import { BookingDetailPage } from '@/features/bookings/booking-detail-page';
 import { BookingsPage } from '@/features/bookings/bookings-page';
+import { CompaniesPage } from '@/features/companies/companies-page';
+import { CompanyDetailPage } from '@/features/companies/company-detail-page';
+import { CompanyOrderPage } from '@/features/companies/company-order-page';
 import { validateBookingsSearch } from '@/features/bookings/bookings-search';
 import { DriversPage } from '@/features/drivers/drivers-page';
 import { EnquiriesPage } from '@/features/enquiries/enquiries-page';
@@ -85,6 +88,33 @@ const enquiriesRoute = createRoute({
   },
 });
 
+const companiesRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: '/companies',
+  validateSearch: validateListSearch,
+  component: function CompaniesRoute() {
+    return <CompaniesPage search={companiesRoute.useSearch()} />;
+  },
+});
+
+const companyDetailRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: '/companies/$companyId',
+  component: function CompanyDetailRoute() {
+    const { companyId } = companyDetailRoute.useParams();
+    return <CompanyDetailPage key={companyId} companyId={companyId} />;
+  },
+});
+
+const companyOrderRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: '/companies/$companyId/book',
+  component: function CompanyOrderRoute() {
+    const { companyId } = companyOrderRoute.useParams();
+    return <CompanyOrderPage key={companyId} companyId={companyId} />;
+  },
+});
+
 const sparesRoute = createRoute({
   getParentRoute: () => appRoute,
   path: '/spares',
@@ -103,6 +133,9 @@ const routeTree = rootRoute.addChildren([
     bookingsRoute,
     bookingDetailRoute,
     enquiriesRoute,
+    companiesRoute,
+    companyDetailRoute,
+    companyOrderRoute,
     driversRoute,
     vehiclesRoute,
     sparesRoute,

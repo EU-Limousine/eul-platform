@@ -159,6 +159,14 @@ export const NotificationStatus = {
 export type NotificationStatus = (typeof NotificationStatus)[keyof typeof NotificationStatus]
 
 
+export const BillingMode = {
+  INVOICE: 'INVOICE',
+  CARD: 'CARD'
+} as const
+
+export type BillingMode = (typeof BillingMode)[keyof typeof BillingMode]
+
+
 export const EnquiryType = {
   GENERAL: 'GENERAL',
   BUSINESS: 'BUSINESS',

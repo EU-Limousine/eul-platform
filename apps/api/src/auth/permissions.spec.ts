@@ -22,6 +22,8 @@ describe('permissionsFor', () => {
       'data.export',
       'enquiries.read',
       'enquiries.write',
+      'companies.read',
+      'companies.write',
     ] as const) {
       expect(dev).not.toContain(p);
     }
@@ -49,6 +51,20 @@ describe('enquiries (website messages: personal data)', () => {
 
   it('keeps them away from DRIVER', () => {
     expect(ROLE_PERMISSIONS.DRIVER).not.toContain('enquiries.read');
+  });
+});
+
+describe('business clients (discounts and payment terms)', () => {
+  it('lets DISPATCHER see accounts and book on them, but not change their terms', () => {
+    const perms = permissionsFor([StaffRole.DISPATCHER]);
+    expect(perms).toContain('companies.read');
+    expect(perms).not.toContain('companies.write');
+  });
+
+  it('lets ADMIN and SUPER_ADMIN edit accounts', () => {
+    for (const role of [StaffRole.ADMIN, StaffRole.SUPER_ADMIN]) {
+      expect(ROLE_PERMISSIONS[role]).toEqual(expect.arrayContaining(['companies.read', 'companies.write']));
+    }
   });
 });
 

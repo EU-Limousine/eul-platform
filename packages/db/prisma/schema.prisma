@@ -203,12 +203,55 @@ model Customer {
   preferredLanguage String       @default("en") @map("preferred_language")
   /// Set when personal data was erased (GDPR request or retention). Name/email/phone are placeholders then.
   anonymisedAt      DateTime?    @map("anonymised_at") @db.Timestamptz
+  /// Set for people who book for a business client (hotel, company). Their bookings go on its account.
+  companyId         String?      @map("company_id") @db.Uuid
   createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz
   updatedAt         DateTime     @updatedAt @map("updated_at") @db.Timestamptz
 
+  company  Company?  @relation(fields: [companyId], references: [id])
   bookings Booking[]
 
+  @@index([companyId])
   @@map("customers")
+}
+
+// ───────────────────────── Business clients (docs/business-accounts.md) ─────────────────────────
+
+enum BillingMode {
+  /// Rides go on account; one invoice per month (slice 3)
+  INVOICE
+  /// The company pays each booking by card in the portal, like a private customer
+  CARD
+}
+
+/// A hotel, company or agency that books with us on agreed terms.
+model Company {
+  id               String      @id @default(uuid()) @db.Uuid
+  name             String
+  /// Danish CVR number (8 digits) or a foreign VAT number
+  vatNumber        String?     @map("vat_number")
+  billingEmail     String      @map("billing_email")
+  billingAddress   String?     @map("billing_address")
+  contactName      String?     @map("contact_name")
+  contactPhone     String?     @map("contact_phone")
+  billingMode      BillingMode @default(INVOICE) @map("billing_mode")
+  paymentTermsDays Int         @default(14) @map("payment_terms_days")
+  /// Discount on online prices in basis points: 1000 = 10 %. Never applied to quote-only classes.
+  discountBps      Int         @default(0) @map("discount_bps")
+  /// Prices and invoices for this company are in this currency.
+  currency         Currency    @default(DKK)
+  /// Internal note for the team (never shown to the company)
+  notes            String?
+  isActive         Boolean     @default(true) @map("is_active")
+  createdAt        DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+
+  customers Customer[]
+  bookings  Booking[]
+  enquiries Enquiry[]
+
+  @@index([name])
+  @@map("companies")
 }
 
 // ───────────────────────── Fleet and drivers ─────────────────────────
@@ -449,10 +492,21 @@ model Booking {
   priceMinor     Int           @map("price_minor")
   currency       Currency
   priceBreakdown Json          @map("price_breakdown")
+  /// Business client this ride is for (null = private customer)
+  companyId      String?       @map("company_id") @db.Uuid
+  /// Shared by the vehicles booked together ("1 Business + 2 Group Coach"); each vehicle is its own booking.
+  orderReference String?       @map("order_reference")
+  /// Paid later on the company's invoice instead of by card at booking
+  onAccount      Boolean       @default(false) @map("on_account")
+  /// Company's cost centre or purchase order number, printed on the invoice
+  costCentre     String?       @map("cost_centre")
+  /// Staff user who booked it in the dashboard (null = booked online)
+  bookedById     String?       @map("booked_by_id") @db.Uuid
   createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz
 
   customer      Customer                    @relation(fields: [customerId], references: [id])
+  company       Company?                    @relation(fields: [companyId], references: [id])
   quote         Quote                       @relation(fields: [quoteId], references: [id])
   category      VehicleCategory             @relation(fields: [categoryId], references: [id])
   statusHistory BookingStatusHistory[]
@@ -466,6 +520,8 @@ model Booking {
   @@index([pickupAt])
   @@index([customerId])
   @@index([anonymisedAt, pickupAt])
+  @@index([companyId, pickupAt])
+  @@index([orderReference])
   @@map("bookings")
 }
 
@@ -591,9 +647,14 @@ model Enquiry {
   createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz
   handledAt        DateTime?     @map("handled_at") @db.Timestamptz
   handledById      String?       @map("handled_by_id") @db.Uuid
+  /// Business client this request came from (matched by the sender's email, or linked by staff)
+  companyId        String?       @map("company_id") @db.Uuid
 
-  handledBy User? @relation("EnquiryHandledBy", fields: [handledById], references: [id], onDelete: SetNull)
+  handledBy     User?    @relation("EnquiryHandledBy", fields: [handledById], references: [id], onDelete: SetNull)
+  /// (`company` above is the name typed in the form)
+  linkedCompany Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
 
   @@index([status, createdAt])
+  @@index([companyId, createdAt])
   @@map("enquiries")
 }

@@ -1,6 +1,6 @@
 # Business accounts (hotels, companies, agencies)
 
-Management decision of 21 December 2026. Status: **plan agreed, building in slices**.
+Management decision of 21 December 2026. Status: **slices 1–2 built** (class changes; accounts, bookings on account, requests). Slices 3–5 to do.
 
 ## What it does
 
@@ -62,12 +62,37 @@ dashboard.
 - **Requests**: send a message, see earlier ones.
 - **Users** (company admin only): invite, remove.
 
+## Built in slice 2 (22 December 2026)
+
+- **Dashboard → Business clients**: list, add/edit (admins: `companies.write`), account page with terms,
+  contact, rides and requests. Dispatchers can see accounts and book on them (`companies.read` +
+  `bookings.write`) but not change discounts or payment terms. Every terms change is in the audit log.
+- **Book rides** on an account: one booker, up to 10 vehicles, each with its own route, time and
+  passengers. One transaction: all vehicles are booked, or none. Shared order number `ORD-XXXXXX`;
+  each vehicle gets its own `EUL-` reference and goes through dispatch like any booking.
+- **Prices** (calculated in the API only): website price minus the company discount, or the price
+  typed by the team (required for Group Coach and Luxury Bus, which have no online price; the discount
+  is not applied to a typed price). The calculated price, discount and source are kept in the booking's
+  price snapshot.
+- Bookings made by the team are **always on account** (no card payment), also for "card" clients:
+  they go on the monthly invoice in slice 3. "Card" only matters for the portal (slice 5).
+- The booker gets one email listing every ride (English for now, like the other emails).
+- **Requests**: a website message is linked to the client automatically when the sender's email books
+  for that client or is its billing email (exact email only, never guessed from the domain). Staff can
+  link or unlink a message in the Enquiries dialog.
+- Bookings list and detail show the client, order, cost centre, who booked, and "On account".
+  Search finds an order number or a client name.
+
+API: `GET/POST /companies`, `GET/PATCH /companies/:id`, `POST /companies/:id/orders`,
+`PATCH /enquiries/:id/company`, filters `companyId` / `orderReference` on `GET /bookings` and
+`companyId` on `GET /enquiries`. Database: migration `20261222090000_business_accounts`.
+
 ## Build order
 
 | Slice | Content | Depends on |
 |---|---|---|
-| 1 | Class changes: Business / First Class, Group Coach and Luxury Bus quote only, "Get a quote" on the home page | — |
-| 2 | Company accounts + staff booking on account (several vehicles per order) + requests linked | 1 |
+| 1 ✅ | Class changes: Business / First Class, Group Coach and Luxury Bus quote only, "Get a quote" on the home page | — |
+| 2 ✅ | Company accounts + staff booking on account (several vehicles per order) + requests linked | 1 |
 | 3 | Monthly invoices: drafts, PDF, email, paid / overdue | 2, invoice details below |
 | 4 | Portal login: company users, invites, password reset | 2 |
 | 5 | Portal: book on account, rides, invoices, requests, users | 3, 4 |
@@ -83,5 +108,8 @@ languages, end-to-end tests, then merge.
    not (legal draft, question 2). The accountant confirms per class.
 3. **Default payment terms** (e.g. 14 or 30 days) and the first invoice number.
 4. **Cancelled rides** on an invoice: fee or not (D-07).
-5. **Can the discount apply to every class**, or not to quote-only classes?
+5. ~~Can the discount apply to every class?~~ Built as: discount on online prices only; Group Coach and
+   Luxury Bus are priced per ride by the team. Say if this should change.
 6. **Portal users**: may a normal company user see prices and invoices, or only the company admin?
+7. **Currency per client**: the demo prices are in EUR only. A client in DKK can only be booked once
+   DKK prices exist (Pricing screen), or with typed prices.

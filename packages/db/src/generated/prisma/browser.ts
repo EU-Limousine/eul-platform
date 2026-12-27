@@ -43,6 +43,11 @@ export type AuditLog = Prisma.AuditLogModel
  */
 export type Customer = Prisma.CustomerModel
 /**
+ * Model Company
+ * A hotel, company or agency that books with us on agreed terms.
+ */
+export type Company = Prisma.CompanyModel
+/**
  * Model VehicleCategory
  * 
  */
