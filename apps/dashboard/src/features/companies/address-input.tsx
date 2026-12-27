@@ -124,6 +124,7 @@ export function AddressInput({
         className={inputClass}
         value={text}
         placeholder={t('companies.order.addressPlaceholder')}
+        maxLength={120}
         onChange={(e) => {
           setText(e.target.value);
           if (value) onChange(null); // typing again means the old place no longer applies

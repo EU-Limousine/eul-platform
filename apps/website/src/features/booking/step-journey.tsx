@@ -9,6 +9,7 @@ import { PassengerInput } from './passenger-input';
 import { PlaceInput } from './place-input';
 import { Alert, Field, PrimaryButton, fieldClass } from './ui';
 import { quoteRequest } from './use-price';
+import { openPicker } from '@/lib/open-picker';
 
 type Errors = Partial<Record<'pickup' | 'dropoff' | 'date' | 'time' | 'passengers', string>>;
 
@@ -108,10 +109,10 @@ export function StepJourney({
 
       <div className="grid grid-cols-2 gap-4">
         <Field id="date" label={t('date')} error={errors.date}>
-          <input id="date" type="date" min={copenhagenToday()} value={draft.date ?? ''} aria-invalid={!!errors.date} onChange={(e) => update({ date: e.target.value })} className={fieldClass} />
+          <input id="date" type="date" onClick={openPicker} min={copenhagenToday()} value={draft.date ?? ''} aria-invalid={!!errors.date} onChange={(e) => update({ date: e.target.value })} className={fieldClass} />
         </Field>
         <Field id="time" label={t('time')} error={errors.time} hint={t('timeHint')}>
-          <input id="time" type="time" step={300} value={draft.time ?? ''} aria-invalid={!!errors.time} onChange={(e) => update({ time: e.target.value })} className={fieldClass} />
+          <input id="time" type="time" onClick={openPicker} step={300} value={draft.time ?? ''} aria-invalid={!!errors.time} onChange={(e) => update({ time: e.target.value })} className={fieldClass} />
         </Field>
       </div>
 

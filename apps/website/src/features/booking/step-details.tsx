@@ -5,11 +5,23 @@ import { useTranslations } from 'next-intl';
 import type { BookingDraft, Details } from './draft';
 import { PriceSummary } from './price-summary';
 import { BackButton, Field, PrimaryButton, fieldClass } from './ui';
+import { CharCount } from '@/components/char-count';
 import { usePrice } from './use-price';
+import { MAX, cleanEmail, cleanFlight, cleanLine, cleanPhone, cleanText } from '@/lib/input-rules';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE = /^\+?[0-9 ()-]{6,20}$/;
 const FLIGHT = /^[A-Z0-9]{2,3}[0-9]{1,4}[A-Z]?$/;
+
+/** Per field: longest allowed input (same as the API) and what may be typed. */
+const RULES: Record<Exclude<keyof Details, 'notes'>, { max: number; clean: (v: string) => string; inputMode?: 'email' | 'tel' | 'text' }> = {
+  name: { max: MAX.name, clean: (v) => cleanLine(v, MAX.name) },
+  email: { max: MAX.email, clean: cleanEmail, inputMode: 'email' },
+  phone: { max: MAX.phone, clean: cleanPhone, inputMode: 'tel' },
+  passengerName: { max: MAX.name, clean: (v) => cleanLine(v, MAX.name) },
+  passengerPhone: { max: MAX.phone, clean: cleanPhone, inputMode: 'tel' },
+  flightNumber: { max: MAX.flight, clean: cleanFlight },
+};
 
 const EMPTY: Details = { name: '', email: '', phone: '', passengerName: '', passengerPhone: '', flightNumber: '', notes: '' };
 
@@ -53,15 +65,17 @@ export function StepDetails({
     next();
   }
 
-  const input = (key: keyof Details, type = 'text', autoComplete?: string) => (
+  const input = (key: Exclude<keyof Details, 'notes'>, type = 'text', autoComplete?: string) => (
     <input
       id={key}
       type={type}
       autoComplete={autoComplete}
+      inputMode={RULES[key].inputMode}
+      maxLength={RULES[key].max}
       value={d[key]}
       aria-invalid={!!errors[key]}
       aria-describedby={errors[key] ? `${key}-error` : undefined}
-      onChange={(e) => set({ [key]: e.target.value } as Partial<Details>)}
+      onChange={(e) => set({ [key]: RULES[key].clean(e.target.value) } as Partial<Details>)}
       className={fieldClass}
     />
   );
@@ -98,7 +112,15 @@ export function StepDetails({
 
       <Field id="flightNumber" label={t('flight')} error={errors.flightNumber} hint={t('flightHint')}>{input('flightNumber')}</Field>
       <Field id="notes" label={t('notes')} error={errors.notes}>
-        <textarea id="notes" rows={3} maxLength={1000} value={d.notes} onChange={(e) => set({ notes: e.target.value })} className={fieldClass} />
+        <textarea
+          id="notes"
+          rows={3}
+          maxLength={MAX.notes}
+          value={d.notes}
+          onChange={(e) => set({ notes: cleanText(e.target.value, MAX.notes) })}
+          className={fieldClass}
+        />
+        <CharCount value={d.notes} max={MAX.notes} />
       </Field>
 
       <div className="flex flex-col-reverse items-center gap-2 sm:flex-row sm:justify-between">

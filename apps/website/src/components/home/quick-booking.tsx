@@ -8,6 +8,7 @@ import { copenhagenToday } from '@/features/booking/format';
 import { PassengerInput } from '@/features/booking/passenger-input';
 import { PlaceInput } from '@/features/booking/place-input';
 import { useRouter } from '@/i18n/navigation';
+import { openPicker } from '@/lib/open-picker';
 
 type Mode = 'oneWay' | 'hourly' | 'asDirected';
 
@@ -83,14 +84,14 @@ export function QuickBooking({ variant, modes = ['oneWay'] }: { variant: 'bar' |
               <CalendarDays size={13} aria-hidden className="mr-1 inline text-site-gold" />
               {t('date')}
             </label>
-            <input id={`${variant}-date`} type="date" min={copenhagenToday()} value={date} onChange={(e) => setDate(e.target.value)} className={dark} />
+            <input id={`${variant}-date`} type="date" onClick={openPicker} min={copenhagenToday()} value={date} onChange={(e) => setDate(e.target.value)} className={dark} />
           </div>
           <div>
             <label htmlFor={`${variant}-time`} className={label}>
               <Clock size={13} aria-hidden className="mr-1 inline text-site-gold" />
               {t('time')}
             </label>
-            <input id={`${variant}-time`} type="time" step={300} value={time} onChange={(e) => setTime(e.target.value)} className={dark} />
+            <input id={`${variant}-time`} type="time" onClick={openPicker} step={300} value={time} onChange={(e) => setTime(e.target.value)} className={dark} />
           </div>
         </div>
 

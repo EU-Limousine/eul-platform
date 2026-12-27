@@ -50,3 +50,24 @@ F3 (legal pages untranslated) waits for the lawyer.
 | Privacy policy and terms only in English (F3) | 🟡 | Lawyer: final texts in Danish (and the other languages). |
 | DPAs, Art. 30 record, breach procedure | 🟡 | Management: checklist and draft record in `docs/gdpr.md`. |
 | PCI-DSS | ➖ | Not in scope until D-01; the provider's hosted checkout keeps card data off our servers. |
+
+## Forms and CSRF (27 December 2026)
+
+Website forms checked: booking (journey, details), contact / business / events form, guided chat, home quick booking.
+
+- **Field limits on the website** (`apps/website/src/lib/input-rules.ts`), the same as the API's DTOs:
+  name 120, email 200, phone 20, company 160, booking reference 14, flight 8, message 4000, notes 1000,
+  address search 120. Typing is cleaned as you go: phone keeps digits, spaces, ( ) - and one leading +;
+  email drops spaces; names drop control characters and `<` `>`; flight number and reference are upper case,
+  letters and digits only. Long texts show a "used / max" counter. The API validates everything again
+  (whitelist, unknown fields refused, 422 with field errors), so the website rules are for the visitor.
+- **CSRF** (`apps/api/src/common/csrf.ts`, all requests):
+  1. Requests with a body must be JSON, otherwise 415. A cross-site HTML form cannot send JSON without
+     a CORS preflight, and CORS only allows our own origins. Bodiless POSTs are allowed.
+  2. `/auth/*` (the staff refresh cookie): a browser request whose `Origin` is not one of `CORS_ORIGINS`
+     gets 403. Requests without `Origin` come from non-browser clients and carry no ambient cookies.
+  Already in place: refresh cookie `HttpOnly; Secure; SameSite=Lax; Path=/auth`, access token in memory
+  only, public forms use no cookies, Turnstile + rate limits + honeypot on public forms.
+  No CSRF token is added: with no cookie-based session on the public site and JSON-only requests, a token
+  would protect nothing more.
+- Tests: `apps/api/src/common/csrf.spec.ts`, `e2e/tests/forms-security.spec.ts`.

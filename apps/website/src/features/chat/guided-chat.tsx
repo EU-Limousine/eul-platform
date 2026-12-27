@@ -11,6 +11,7 @@ import { copenhagenToday } from '@/features/booking/format';
 import { PassengerInput } from '@/features/booking/passenger-input';
 import { useRouter } from '@/i18n/navigation';
 import { hasWhatsApp, whatsappUrl } from '@/lib/whatsapp';
+import { openPicker } from '@/lib/open-picker';
 
 type Step = 'menu' | 'trip' | 'when' | 'faq' | 'answer' | 'message';
 type Trip = 'fromAirport' | 'toAirport' | 'other';
@@ -171,11 +172,11 @@ export function GuidedChat({ onClose }: { onClose: () => void }) {
             <div className="grid grid-cols-2 gap-3">
               <label className="space-y-1 text-xs font-medium text-text">
                 {t('date')}
-                <input type="date" min={copenhagenToday()} value={date} onChange={(e) => setDate(e.target.value)} className="w-full rounded-control border border-border bg-surface px-2.5 py-2 text-sm" />
+                <input type="date" onClick={openPicker} min={copenhagenToday()} value={date} onChange={(e) => setDate(e.target.value)} className="w-full rounded-control border border-border bg-surface px-2.5 py-2 text-sm" />
               </label>
               <label className="space-y-1 text-xs font-medium text-text">
                 {t('time')}
-                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full rounded-control border border-border bg-surface px-2.5 py-2 text-sm" />
+                <input type="time" onClick={openPicker} value={time} onChange={(e) => setTime(e.target.value)} className="w-full rounded-control border border-border bg-surface px-2.5 py-2 text-sm" />
               </label>
             </div>
             <div className="space-y-1">

@@ -5,6 +5,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
+import { csrfProtection } from './common/csrf';
 import { validationPipe } from './common/validation';
 import type { Env } from './config/env';
 
@@ -18,6 +19,7 @@ async function bootstrap(): Promise<void> {
   app.disable('x-powered-by');
   app.use(cookieParser());
   app.enableCors({ origin: config.get('CORS_ORIGINS', { infer: true }), credentials: true });
+  app.use(csrfProtection(config.get('CORS_ORIGINS', { infer: true })));
   app.useGlobalPipes(validationPipe);
   app.enableShutdownHooks();
 
