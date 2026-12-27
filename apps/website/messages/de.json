@@ -1212,8 +1212,6 @@
       "loading": "Ihr Portal wird geladen…",
       "title": "Willkommen, {name}",
       "signOut": "Abmelden",
-      "soonTitle": "Buchen im Portal kommt bald",
-      "soonText": "Bald können Sie hier Fahrten auf das Konto Ihres Unternehmens buchen und Ihre Fahrten und Rechnungen sehen. Bis dahin bucht unser Team für Sie:",
       "call": "Anrufen: {phone}",
       "email": "E-Mail an {email}",
       "account": "Ihr Konto",
@@ -1225,15 +1223,104 @@
         "CORPORATE_USER": "Bucher"
       },
       "payment": "Zahlung",
-      "billing": {
-        "INVOICE": "Monatliche Rechnung",
-        "CARD": "Karte pro Buchung"
-      },
       "discount": "Vereinbarter Rabatt"
     },
     "errors": {
       "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
       "rateLimited": "Zu viele Versuche. Warten Sie eine Minute und versuchen Sie es erneut."
+    },
+    "nav": {
+      "label": "Portalmenü",
+      "overview": "Übersicht",
+      "book": "Fahrten buchen",
+      "rides": "Ihre Fahrten"
+    },
+    "overview": {
+      "book": "Fahrten buchen",
+      "next": "Nächste Fahrten",
+      "allRides": "Alle Fahrten",
+      "onAccount": "Auf Rechnung, monatlich",
+      "helpTitle": "Hilfe bei einer Buchung?",
+      "helpText": "Für Änderungen, Stornierungen oder Dringendes ist unser Team rund um die Uhr da."
+    },
+    "rides": {
+      "metaTitle": "Geschäftsportal: Ihre Fahrten",
+      "title": "Ihre Fahrten",
+      "introAdmin": "Alle für {company} gebuchten Fahrten.",
+      "introUser": "Die Fahrten, die Sie gebucht haben.",
+      "upcoming": "Anstehend",
+      "past": "Vergangen",
+      "loading": "Fahrten werden geladen…",
+      "noneUpcoming": "Keine anstehenden Fahrten. Buchen Sie, wenn Sie eine brauchen.",
+      "nonePast": "Noch keine vergangenen Fahrten.",
+      "from": "Von",
+      "to": "Nach",
+      "passengers": "{count, plural, one {# Fahrgast} other {# Fahrgäste}}",
+      "chauffeur": "Chauffeur: {name}",
+      "bookedBy": "Gebucht von {name}",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {page} von {pages}",
+      "status": {
+        "booked": "Gebucht",
+        "assigned": "Chauffeur zugewiesen",
+        "onTheWay": "Chauffeur ist unterwegs",
+        "arrived": "Chauffeur ist da",
+        "onBoard": "Unterwegs",
+        "completed": "Abgeschlossen",
+        "cancelled": "Storniert"
+      }
+    },
+    "book": {
+      "metaTitle": "Geschäftsportal: Fahrten buchen",
+      "title": "Fahrten buchen",
+      "intro": "Buchen Sie ein oder mehrere Fahrzeuge für {company}. Alles kommt zu Ihrem vereinbarten Preis auf die Monatsrechnung.",
+      "vehicle": "Fahrzeug",
+      "vehicleN": "Fahrzeug {n}",
+      "remove": "Entfernen",
+      "pickup": "Abholung",
+      "dropoff": "Ziel",
+      "date": "Datum",
+      "time": "Uhrzeit (Kopenhagen)",
+      "passengers": "Fahrgäste",
+      "class": "Fahrzeugklasse",
+      "classHint": "Geben Sie die Fahrt ein, um Ihre Preise zu sehen.",
+      "pricing": "Ihre Preise werden geladen…",
+      "noClasses": "Für diese Fahrt ist keine Fahrzeugklasse verfügbar. Bitte rufen Sie uns an.",
+      "quoteOnly": "Preis auf Anfrage: kontaktieren Sie uns",
+      "tooSmall": "Bis {max} Fahrgäste: zu klein",
+      "upTo": "Bis {max} Fahrgäste",
+      "guestName": "Name des Gastes",
+      "guestHint": "Falls jemand anderes reist. Leer lassen, wenn Sie es sind.",
+      "guestPhone": "Telefon des Gastes",
+      "flight": "Flugnummer",
+      "notes": "Nachricht an den Chauffeur",
+      "addSameTrip": "Fahrzeug für dieselbe Fahrt hinzufügen",
+      "addOther": "Weitere Fahrt hinzufügen",
+      "costCentre": "Kostenstelle oder Bestellnummer",
+      "costCentreHint": "Optional. Steht auf der Rechnung.",
+      "total": "{count, plural, one {Summe für # Fahrzeug} other {Summe für # Fahrzeuge}}",
+      "onAccountNote": "Wird über Ihre Monatsrechnung abgerechnet. Jetzt nichts zu zahlen.",
+      "submit": "{count, plural, one {Auf Rechnung buchen} other {# Fahrzeuge auf Rechnung buchen}}",
+      "sending": "Wird gebucht…",
+      "doneTitle": "Fahrten gebucht",
+      "doneText": "Auftrag {reference}. Eine Bestätigung ist per E-Mail unterwegs.",
+      "doneNext": "Wir weisen jeder Fahrt einen Chauffeur zu. Unter Ihre Fahrten sehen Sie den Stand.",
+      "totalOnAccount": "Summe auf Rechnung",
+      "seeRides": "Ihre Fahrten ansehen",
+      "bookMore": "Weitere Fahrten buchen",
+      "errors": {
+        "pickup": "Wählen Sie eine Abholadresse.",
+        "dropoff": "Wählen Sie ein Ziel.",
+        "when": "Wählen Sie Datum und Uhrzeit.",
+        "past": "Diese Zeit ist vorbei. Wählen Sie eine spätere Zeit.",
+        "passengers": "Geben Sie 1 bis 60 Fahrgäste ein.",
+        "class": "Wählen Sie eine Fahrzeugklasse.",
+        "flight": "Die Flugnummer scheint falsch (z. B. SK1234).",
+        "prices": "Preise konnten nicht geladen werden. Versuchen Sie es gleich noch einmal.",
+        "check": "Prüfen Sie die markierten Felder.",
+        "rejected": "Eine der Fahrten konnte nicht gebucht werden. Prüfen Sie die Angaben oder rufen Sie uns an."
+      }
     }
   }
 }

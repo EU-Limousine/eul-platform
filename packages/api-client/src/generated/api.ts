@@ -1259,6 +1259,91 @@ export interface UpdatePortalUserDto {
   active?: boolean;
 }
 
+export interface PortalPriceRequestDto {
+  pickup: PlaceDto;
+  dropoff: PlaceDto;
+  pickupAt: string;
+  passengers: number;
+}
+
+export interface PortalClassPriceDto {
+  categoryId: string;
+  name: string;
+  maxPassengers: number;
+  /** false = too many passengers for this class */
+  fits: boolean;
+  /** No online price: send a quote request */
+  quoteOnly: boolean;
+  /**
+     * What the company pays (discount applied)
+     * @nullable
+     */
+  priceMinor?: number | null;
+  /**
+     * Website price before the discount
+     * @nullable
+     */
+  listPriceMinor?: number | null;
+  currency: Currency;
+}
+
+export interface PortalOrderRideDto {
+  /** Vehicle class */
+  categoryId: string;
+  pickup: PlaceDto;
+  dropoff: PlaceDto;
+  /** ISO 8601 with time zone (UTC preferred) */
+  pickupAt: string;
+  passengers: number;
+  /** Guest travelling (if not the booker) */
+  passengerName?: string;
+  passengerPhone?: string;
+  flightNumber?: string;
+  /** For the chauffeur */
+  notes?: string;
+}
+
+export interface PortalOrderDto {
+  /** Cost centre or purchase order number, shown on the invoice */
+  costCentre?: string;
+  rides: PortalOrderRideDto[];
+}
+
+export interface PortalRideDto {
+  id: string;
+  reference: string;
+  /** @nullable */
+  orderReference?: string | null;
+  status: BookingStatus;
+  pickupAt: string;
+  pickupAddress: string;
+  dropoffAddress: string;
+  categoryName: string;
+  passengers: number;
+  /** @nullable */
+  passengerName?: string | null;
+  /** @nullable */
+  flightNumber?: string | null;
+  /** @nullable */
+  costCentre?: string | null;
+  priceMinor: number;
+  currency: Currency;
+  /** Who in the company booked it */
+  bookedByName: string;
+  /**
+     * Chauffeur, once assigned
+     * @nullable
+     */
+  chauffeurName?: string | null;
+}
+
+export interface PortalRidePageDto {
+  items: PortalRideDto[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 export interface PrivacyEmailDto {
   /** The customer's email address, exactly as they booked or wrote with */
   email: string;
@@ -1575,6 +1660,25 @@ export type CompaniesListParams = {
   /** true = active only, false = inactive only */
   isActive?: boolean;
 };
+
+export type PortalBookingsListParams = {
+  /** @minimum 1 */
+  page?: number;
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  pageSize?: number;
+  when?: PortalBookingsListWhen;
+};
+
+export type PortalBookingsListWhen = typeof PortalBookingsListWhen[keyof typeof PortalBookingsListWhen];
+
+
+export const PortalBookingsListWhen = {
+  upcoming: 'upcoming',
+  past: 'past',
+} as const;
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -6680,6 +6784,271 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getPortalUsersUpdateMutationOptions(options), queryClient);
     }
+
+export const getPortalBookingsPricesUrl = () => {
+
+
+
+
+  return `/portal/prices`
+}
+
+export const portalBookingsPrices = async (portalPriceRequestDto: PortalPriceRequestDto, options?: Parameters<typeof http>[1]): Promise<PortalClassPriceDto[]> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PortalClassPriceDto[]>(getPortalBookingsPricesUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(portalPriceRequestDto)
+  }
+);}
+
+
+
+
+
+export const getPortalBookingsPricesMutationKey = () => ['portalBookingsPrices'] as const;
+
+export const getPortalBookingsPricesMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalBookingsPrices>>, TError,PortalBookingsPricesMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalBookingsPrices>>, TError,PortalBookingsPricesMutationVariables, TContext> => {
+
+const mutationKey = getPortalBookingsPricesMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalBookingsPrices>>, PortalBookingsPricesMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  portalBookingsPrices(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalBookingsPricesMutationResult = NonNullable<Awaited<ReturnType<typeof portalBookingsPrices>>>
+    export type PortalBookingsPricesMutationBody = PortalPriceRequestDto
+    export type PortalBookingsPricesMutationError = unknown
+    export type PortalBookingsPricesMutationVariables = {data: PortalPriceRequestDto}
+
+    export const usePortalBookingsPrices = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalBookingsPrices>>, TError,PortalBookingsPricesMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalBookingsPrices>>,
+        TError,
+        PortalBookingsPricesMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalBookingsPricesMutationOptions(options), queryClient);
+    }
+
+export const getPortalBookingsOrderUrl = () => {
+
+
+
+
+  return `/portal/orders`
+}
+
+export const portalBookingsOrder = async (portalOrderDto: PortalOrderDto, options?: Parameters<typeof http>[1]): Promise<CompanyOrderCreatedDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<CompanyOrderCreatedDto>(getPortalBookingsOrderUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(portalOrderDto)
+  }
+);}
+
+
+
+
+
+export const getPortalBookingsOrderMutationKey = () => ['portalBookingsOrder'] as const;
+
+export const getPortalBookingsOrderMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalBookingsOrder>>, TError,PortalBookingsOrderMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof portalBookingsOrder>>, TError,PortalBookingsOrderMutationVariables, TContext> => {
+
+const mutationKey = getPortalBookingsOrderMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof portalBookingsOrder>>, PortalBookingsOrderMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  portalBookingsOrder(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PortalBookingsOrderMutationResult = NonNullable<Awaited<ReturnType<typeof portalBookingsOrder>>>
+    export type PortalBookingsOrderMutationBody = PortalOrderDto
+    export type PortalBookingsOrderMutationError = unknown
+    export type PortalBookingsOrderMutationVariables = {data: PortalOrderDto}
+
+    export const usePortalBookingsOrder = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof portalBookingsOrder>>, TError,PortalBookingsOrderMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof portalBookingsOrder>>,
+        TError,
+        PortalBookingsOrderMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPortalBookingsOrderMutationOptions(options), queryClient);
+    }
+
+export const getPortalBookingsListUrl = (params?: PortalBookingsListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/portal/rides?${stringifiedParams}` : `/portal/rides`
+}
+
+export const portalBookingsList = async (params?: PortalBookingsListParams, options?: Parameters<typeof http>[1]): Promise<PortalRidePageDto> => {
+
+  return http<PortalRidePageDto>(getPortalBookingsListUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPortalBookingsListQueryKey = (params?: PortalBookingsListParams,) => {
+    return [
+    `/portal/rides`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getPortalBookingsListQueryOptions = <TData = Awaited<ReturnType<typeof portalBookingsList>>, TError = unknown>(params?: PortalBookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalBookingsList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPortalBookingsListQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof portalBookingsList>>> = ({ signal }) => portalBookingsList(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof portalBookingsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PortalBookingsListQueryResult = NonNullable<Awaited<ReturnType<typeof portalBookingsList>>>
+export type PortalBookingsListQueryError = unknown
+
+
+export function usePortalBookingsList<TData = Awaited<ReturnType<typeof portalBookingsList>>, TError = unknown>(
+ params: undefined |  PortalBookingsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalBookingsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof portalBookingsList>>,
+          TError,
+          Awaited<ReturnType<typeof portalBookingsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalBookingsList<TData = Awaited<ReturnType<typeof portalBookingsList>>, TError = unknown>(
+ params?: PortalBookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalBookingsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof portalBookingsList>>,
+          TError,
+          Awaited<ReturnType<typeof portalBookingsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalBookingsList<TData = Awaited<ReturnType<typeof portalBookingsList>>, TError = unknown>(
+ params?: PortalBookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalBookingsList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePortalBookingsList<TData = Awaited<ReturnType<typeof portalBookingsList>>, TError = unknown>(
+ params?: PortalBookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof portalBookingsList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPortalBookingsListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export const getPrivacyExportUrl = () => {
 

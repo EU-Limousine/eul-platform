@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, OmitType } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -218,4 +218,45 @@ export class CompanyOrderCreatedDto {
   @ApiProperty({ type: [CompanyOrderBookingDto] }) bookings!: CompanyOrderBookingDto[];
   @ApiProperty() totalMinor!: number;
   @ApiProperty({ enum: Currency, enumName: 'Currency' }) currency!: Currency;
+}
+
+// ───────── Company portal (slice 5a): prices and booking by the company's own people ─────────
+
+/** One trip, to see what each class costs the company. */
+export class PortalPriceRequestDto {
+  @ApiProperty({ type: PlaceDto }) @ValidateNested() @Type(() => PlaceDto) pickup!: PlaceDto;
+  @ApiProperty({ type: PlaceDto }) @ValidateNested() @Type(() => PlaceDto) dropoff!: PlaceDto;
+  @ApiProperty({ example: '2027-01-15T07:00:00Z' }) @IsISO8601({ strict: true }) pickupAt!: string;
+  @ApiProperty({ example: 2 }) @Type(() => Number) @IsInt() @Min(1) @Max(60) passengers!: number;
+}
+
+export class PortalClassPriceDto {
+  @ApiProperty({ format: 'uuid' }) categoryId!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty() maxPassengers!: number;
+  @ApiProperty({ description: 'false = too many passengers for this class' }) fits!: boolean;
+  @ApiProperty({ description: 'No online price: send a quote request' }) quoteOnly!: boolean;
+  @ApiPropertyOptional({ nullable: true, type: Number, description: 'What the company pays (discount applied)' }) priceMinor!: number | null;
+  @ApiPropertyOptional({ nullable: true, type: Number, description: 'Website price before the discount' }) listPriceMinor!: number | null;
+  @ApiProperty({ enum: Currency, enumName: 'Currency' }) currency!: Currency;
+}
+
+/** A vehicle booked in the portal: like the dashboard's, but never with a typed price. */
+export class PortalOrderRideDto extends OmitType(CompanyOrderRideDto, ['manualPriceMinor'] as const) {}
+
+export class PortalOrderDto {
+  @ApiPropertyOptional({ description: 'Cost centre or purchase order number, shown on the invoice' })
+  @Transform(emptyToUndefined)
+  @IsOptional()
+  @IsString()
+  @MaxLength(60)
+  costCentre?: string;
+
+  @ApiProperty({ type: [PortalOrderRideDto] })
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(10)
+  @ValidateNested({ each: true })
+  @Type(() => PortalOrderRideDto)
+  rides!: PortalOrderRideDto[];
 }

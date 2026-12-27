@@ -1212,8 +1212,6 @@
       "loading": "Chargiar Voss portal…",
       "title": "Bainvegni, {name}",
       "signOut": "S'deconnectar",
-      "soonTitle": "Reservar en il portal vegn prest",
-      "soonText": "Prest pudais Vus reservar qua viadis sin il conto da Vossa interpresa e vesair Voss viadis e quints. Fin lura reservescha noss team per Vus:",
       "call": "Telefonar {phone}",
       "email": "Scriver a {email}",
       "account": "Voss conto",
@@ -1225,15 +1223,104 @@
         "CORPORATE_USER": "Reservader"
       },
       "payment": "Pajament",
-      "billing": {
-        "INVOICE": "Quint mensil",
-        "CARD": "Carta per mintga reservaziun"
-      },
       "discount": "Rabat cunvegnì"
     },
     "errors": {
       "generic": "Insatge è ì mal. Empruvai anc ina giada.",
       "rateLimited": "Memia bleras emprovas. Spetgai ina minuta ed empruvai anc ina giada."
+    },
+    "nav": {
+      "label": "Menu dal portal",
+      "overview": "Survista",
+      "book": "Reservar",
+      "rides": "Tes viadis"
+    },
+    "overview": {
+      "book": "Reservar viadis",
+      "next": "Proxims viadis",
+      "allRides": "Tut ils viadis",
+      "onAccount": "Sin quint, quint mensil",
+      "helpTitle": "Basegns d’agid cun ina reservaziun?",
+      "helpText": "Per midadas, annullaziuns u chaussas urgentas è noss team avant maun di e notg."
+    },
+    "rides": {
+      "metaTitle": "Portal per firmas: tes viadis",
+      "title": "Tes viadis",
+      "introAdmin": "Tut ils viadis reservads per {company}.",
+      "introUser": "Ils viadis che ti has reservà.",
+      "upcoming": "Proxims",
+      "past": "Passads",
+      "loading": "Chargiar viadis…",
+      "noneUpcoming": "Nagins viadis planisads. Reserva in cura che ti dovras.",
+      "nonePast": "Anc nagins viadis passads.",
+      "from": "Da",
+      "to": "A",
+      "passengers": "{count, plural, one {# passagier} other {# passagiers}}",
+      "chauffeur": "Schofför: {name}",
+      "bookedBy": "Reservà da {name}",
+      "previous": "Enavos",
+      "next": "Vinavant",
+      "page": "Pagina {page} da {pages}",
+      "status": {
+        "booked": "Reservà",
+        "assigned": "Schofför attribuì",
+        "onTheWay": "Schofför è sin via",
+        "arrived": "Schofför è arrivà",
+        "onBoard": "Sin via",
+        "completed": "Terminà",
+        "cancelled": "Annullà"
+      }
+    },
+    "book": {
+      "metaTitle": "Portal per firmas: reservar viadis",
+      "title": "Reservar viadis",
+      "intro": "Reserva in u plirs vehichels per {company}. Tut vegn sin voss quint mensil, al pretsch cunvegnì.",
+      "vehicle": "Vehichel",
+      "vehicleN": "Vehichel {n}",
+      "remove": "Allontanar",
+      "pickup": "Retratga",
+      "dropoff": "Destinaziun",
+      "date": "Data",
+      "time": "Ura (Copenhagen)",
+      "passengers": "Passagiers",
+      "class": "Classa da vehichel",
+      "classHint": "Endatescha il viadi per vesair voss pretschs.",
+      "pricing": "Chargiar voss pretschs…",
+      "noClasses": "Naginas classas disponiblas per quest viadi. Clamai nus per plaschair.",
+      "quoteOnly": "Pretsch sin dumonda: contactai nus",
+      "tooSmall": "Fin {max} passagiers: memia pitschen",
+      "upTo": "Fin {max} passagiers",
+      "guestName": "Num dal giast",
+      "guestHint": "Sch’in auter viagia. Lascha vid, sche ti es quai.",
+      "guestPhone": "Telefon dal giast",
+      "flight": "Numer da sgol",
+      "notes": "Messadi per il schofför",
+      "addSameTrip": "Agiuntar in vehichel per il medem viadi",
+      "addOther": "Agiuntar in auter viadi",
+      "costCentre": "Center da custs u numer da cumonda",
+      "costCentreHint": "Facultativ. Cumpara sin il quint.",
+      "total": "{count, plural, one {Total per # vehichel} other {Total per # vehichels}}",
+      "onAccountNote": "Vegn mess sin voss quint mensil. Nagut da pajar ussa.",
+      "submit": "{count, plural, one {Reservar sin quint} other {Reservar # vehichels sin quint}}",
+      "sending": "Reservar…",
+      "doneTitle": "Viadis reservads",
+      "doneText": "Cumonda {reference}. Ina confermaziun è sin via per e-mail.",
+      "doneNext": "Nus attribuin in schofför a mintga viadi; ti als pos suandar sut Tes viadis.",
+      "totalOnAccount": "Total sin quint",
+      "seeRides": "Vesair tes viadis",
+      "bookMore": "Reservar ulteriurs viadis",
+      "errors": {
+        "pickup": "Tscherna ina adressa da retratga.",
+        "dropoff": "Tscherna ina destinaziun.",
+        "when": "Tscherna data ed ura.",
+        "past": "Quest’ura è passada. Tscherna ina pli tard.",
+        "passengers": "Endatescha 1 fin 60 passagiers.",
+        "class": "Tscherna ina classa da vehichel.",
+        "flight": "Il numer da sgol para fallà (p.ex. SK1234).",
+        "prices": "Ils pretschs n’han betg pudì vegnir chargiads. Emprova pli tard.",
+        "check": "Controllescha ils champs marcads.",
+        "rejected": "In dals viadis n’ha betg pudì vegnir reservà. Controllescha las indicaziuns u clamai nus."
+      }
     }
   }
 }

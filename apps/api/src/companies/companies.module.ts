@@ -7,5 +7,6 @@ import { CompanyOrdersService } from './company-orders.service';
 @Module({
   controllers: [CompaniesController],
   providers: [CompaniesService, CompanyOrdersService, RouteService],
+  exports: [CompanyOrdersService],
 })
 export class CompaniesModule {}

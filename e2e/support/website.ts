@@ -12,7 +12,7 @@ export function copenhagenDate(days: number): string {
  * Waits for the address details (lat/lng) to come back: the field shows the name at once, but the
  * address only counts once the details call has answered. With real Google that takes a moment.
  */
-export async function chooseAddress(page: Page, fieldId: 'pickup' | 'dropoff', query: string): Promise<void> {
+export async function chooseAddress(page: Page, fieldId: string, query: string): Promise<void> {
   const input = page.locator(`#${fieldId}`);
   await input.fill(query);
   const option = page.getByRole('option', { name: new RegExp(query, 'i') }).first();
