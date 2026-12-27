@@ -9,7 +9,7 @@ import { PlaceInput } from '@/features/booking/place-input';
 import { Field, fieldClass } from '@/features/booking/ui';
 import { cleanFlight, cleanLine, cleanPhone, cleanText, MAX } from '@/lib/input-rules';
 import { openPicker } from '@/lib/open-picker';
-import { getPrices } from './portal-api';
+import { getPrices, requestQuote } from './portal-api';
 
 export interface RideDraft {
   key: string;
@@ -80,6 +80,8 @@ export function RideEditor({
   const [prices, setPrices] = useState<PortalClassPriceDto[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [priceError, setPriceError] = useState(false);
+  /** Quote requests sent from this vehicle: class id → 'sending' | 'sent' | 'failed'. */
+  const [quotes, setQuotes] = useState<Record<string, 'sending' | 'sent' | 'failed'>>({});
   const id = (name: string) => `ride-${index}-${name}`;
   const problems = showErrors ? rideProblems(ride) : {};
   const err = (k: keyof typeof problems) => (problems[k] ? t(`errors.${problems[k]}`) : undefined);
@@ -132,6 +134,25 @@ export function RideEditor({
     if (!chosen || !chosen.fits || price === null) onChange({ categoryId: '', priceMinor: null });
     else if (price !== ride.priceMinor) onChange({ priceMinor: price });
   }, [prices, ride.categoryId, ride.priceMinor, onChange]);
+
+  async function sendQuote(c: PortalClassPriceDto) {
+    if (!ride.pickup || !ride.dropoff || !pickupAt) return;
+    setQuotes((q) => ({ ...q, [c.categoryId]: 'sending' }));
+    try {
+      await requestQuote({
+        categoryId: c.categoryId,
+        pickup: ride.pickup,
+        dropoff: ride.dropoff,
+        pickupAt,
+        passengers,
+        passengerName: ride.passengerName.trim() || undefined,
+        notes: ride.notes.trim() || undefined,
+      });
+      setQuotes((q) => ({ ...q, [c.categoryId]: 'sent' }));
+    } catch {
+      setQuotes((q) => ({ ...q, [c.categoryId]: 'failed' }));
+    }
+  }
 
   return (
     <fieldset className="relative space-y-5 rounded-card border border-border bg-surface p-5 sm:p-6">
@@ -206,7 +227,7 @@ export function RideEditor({
                   <label
                     className={`flex h-full cursor-pointer items-start justify-between gap-3 rounded-control border px-4 py-3 ${
                       checked ? 'border-site-dark ring-1 ring-site-dark' : 'border-border'
-                    } ${bookable ? '' : 'cursor-not-allowed opacity-60'}`}
+                    } ${bookable ? '' : c.quoteOnly && c.fits ? 'cursor-default' : 'cursor-not-allowed opacity-60'}`}
                   >
                     <span className="flex items-start gap-3">
                       <input
@@ -221,10 +242,30 @@ export function RideEditor({
                       <span>
                         <span className="block font-medium text-text">{c.name}</span>
                         <span className="block text-xs text-text-muted">
-                          {c.quoteOnly ? t('quoteOnly') : !c.fits ? t('tooSmall', { max: c.maxPassengers }) : t('upTo', { max: c.maxPassengers })}
+                          {c.quoteOnly ? (quotes[c.categoryId] === 'sent' ? t('quoteSentHint') : t('quoteOnly')) : !c.fits ? t('tooSmall', { max: c.maxPassengers }) : t('upTo', { max: c.maxPassengers })}
                         </span>
                       </span>
                     </span>
+                    {c.quoteOnly && c.fits && (
+                      <span className="text-right">
+                        {quotes[c.categoryId] === 'sent' ? (
+                          <span role="status" className="block text-xs font-medium text-text">{t('quoteSent')}</span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={quotes[c.categoryId] === 'sending'}
+                            onClick={(e) => {
+                              e.preventDefault(); // inside the label: don't select the (disabled) radio
+                              void sendQuote(c);
+                            }}
+                            className="rounded-control border border-border px-3 py-1.5 text-xs font-medium text-text hover:border-site-dark disabled:opacity-50"
+                          >
+                            {quotes[c.categoryId] === 'sending' ? t('quoteSending') : t('requestQuote')}
+                          </button>
+                        )}
+                        {quotes[c.categoryId] === 'failed' && <span role="alert" className="mt-1 block text-xs text-danger">{t('errors.quote')}</span>}
+                      </span>
+                    )}
                     {bookable && price !== null && (
                       <span className="text-right tabular-nums">
                         <span className="block font-medium text-text">{formatPrice(price, c.currency, locale)}</span>

@@ -1,6 +1,6 @@
 # Business accounts (hotels, companies, agencies)
 
-Management decision of 21 December 2026. Status: **slices 1, 2, 4 and 5a built** (class changes; accounts, bookings on account, requests; portal sign-in; portal booking and rides). Slice 5b (quote requests, users) and slice 3 (invoices) to do.
+Management decision of 21 December 2026. Status: **slices 1, 2, 4, 5a and 5b built** (class changes; accounts, bookings on account, requests; portal sign-in; portal booking, rides, quote requests and users). Slice 3 (invoices) and 5c (invoices in the portal) to do.
 
 ## What it does
 
@@ -138,6 +138,26 @@ API: `POST /portal/prices`, `POST /portal/orders`, `GET /portal/rides?when=upcom
 (portal token only). No database change. Tests: `ride-scope.spec.ts`,
 `e2e/tests/portal-booking.spec.ts`.
 
+## Built in slice 5b (29 December 2026)
+
+- **Quote requests**: in Book rides, Group Coach and Luxury Bus show "Request a quote" (when the group
+  fits). It sends that vehicle's trip — class, route, Copenhagen date and time, passengers, guest and
+  note — to **Enquiries**, linked to the client's account (topic "Quote request from the business
+  portal"), and emails the team like a website enquiry. The team prices it and books it with
+  Business clients → the client → Book rides, then replies to the requester. Nothing is booked
+  automatically.
+- **Users** (menu item for company admins only): everyone who books for the company, with role, status
+  and number of rides. Invite a colleague (name, email, booker or company admin, email language),
+  send the invite again, change the role, remove access (signs them out at once; rides stay) or give
+  access again. Admins can't change themselves. The invite email names the colleague who sent it.
+- **Rules in the API**: the caller's current role is read from the database on every request (a role
+  change or removal works at once, not after the token expires); bookers get 403; everything is in the
+  audit log as `portal:<person>`. Same checks as staff invites (one business account per email).
+
+API: `GET/POST /portal/users`, `POST /portal/users/:id/resend`, `PATCH /portal/users/:id`,
+`POST /portal/quote-requests`. No database change. Tests: `quote-request-text.spec.ts`,
+`e2e/tests/portal-team.spec.ts`.
+
 ## Build order
 
 | Slice | Content | Depends on |
@@ -147,7 +167,7 @@ API: `POST /portal/prices`, `POST /portal/orders`, `GET /portal/rides?when=upcom
 | 3 | Monthly invoices: drafts, PDF, email, paid / overdue | 2, invoice details below |
 | 4 ✅ | Portal login: company users, invites, password reset | 2 |
 | 5a ✅ | Portal: book on account (several vehicles), rides | 2, 4 |
-| 5b | Portal: quote requests for Group Coach / Luxury Bus, users page for company admins | 5a |
+| 5b ✅ | Portal: quote requests for Group Coach / Luxury Bus, users page for company admins | 5a |
 | 5c | Portal: invoices list and PDF | 3 |
 
 Each slice: database migration, API with permissions and tests, dashboard or website screens in all

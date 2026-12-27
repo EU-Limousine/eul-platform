@@ -1470,7 +1470,8 @@
       "label": "Portal menu",
       "overview": "Overview",
       "book": "Book rides",
-      "rides": "Your rides"
+      "rides": "Your rides",
+      "users": "Users"
     },
     "overview": {
       "book": "Book rides",
@@ -1524,7 +1525,7 @@
       "classHint": "Enter the trip to see your prices.",
       "pricing": "Getting your prices…",
       "noClasses": "No vehicle classes are available for this trip. Please call us.",
-      "quoteOnly": "Priced on request: contact us",
+      "quoteOnly": "Priced on request",
       "tooSmall": "Up to {max} passengers: too small",
       "upTo": "Up to {max} passengers",
       "guestName": "Guest name",
@@ -1556,7 +1557,60 @@
         "flight": "Flight number looks wrong (e.g. SK1234).",
         "prices": "Prices could not be loaded. Try again in a moment.",
         "check": "Check the marked fields.",
-        "rejected": "One of the rides could not be booked. Check the details or call us."
+        "rejected": "One of the rides could not be booked. Check the details or call us.",
+        "quote": "The request could not be sent. Try again or call us."
+      },
+      "requestQuote": "Request a quote",
+      "quoteSending": "Sending…",
+      "quoteSent": "Quote request sent",
+      "quoteSentHint": "Our team replies by email"
+    },
+    "users": {
+      "metaTitle": "Business portal: users",
+      "title": "Users",
+      "intro": "Who at {company} can book in the portal. People you invite get an email to choose their password.",
+      "adminOnly": "Only company admins can manage users.",
+      "loading": "Loading users…",
+      "you": "you",
+      "rides": "{count, plural, =0 {no rides} one {# ride} other {# rides}}",
+      "status": {
+        "NOT_INVITED": "Not invited",
+        "INVITED": "Invited",
+        "ACTIVE": "Active",
+        "DISABLED": "No access"
+      },
+      "roleFor": "Role for {name}",
+      "roleChanged": "Role changed for {name}.",
+      "resend": "Send invite again",
+      "resent": "A new invite is on its way to {name}.",
+      "invite": "Invite",
+      "invited": "Invite sent to {name}.",
+      "remove": "Remove access",
+      "removed": "{name} no longer has access. Their rides stay on the account.",
+      "reinvite": "Give access again",
+      "inviteTitle": "Invite a colleague",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "roleHint": "Bookers see prices and their own rides. Company admins see all rides and manage users.",
+      "language": "Email language",
+      "send": "Send invite",
+      "sending": "Sending…",
+      "errors": {
+        "name": "Enter a name.",
+        "email": "Enter a valid email address.",
+        "alreadyActive": "This person already has access.",
+        "otherCompany": "This email belongs to another business account. Contact us.",
+        "self": "You can’t change your own access."
+      },
+      "languages": {
+        "en": "English",
+        "da": "Dansk",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "it": "Italiano",
+        "rm": "Rumantsch"
       }
     }
   }

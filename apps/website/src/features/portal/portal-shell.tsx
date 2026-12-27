@@ -16,9 +16,10 @@ export function usePortalMe(): PortalMeDto {
 }
 
 const NAV = [
-  { href: '/portal', key: 'overview' },
-  { href: '/portal/book', key: 'book' },
-  { href: '/portal/rides', key: 'rides' },
+  { href: '/portal', key: 'overview', adminOnly: false },
+  { href: '/portal/book', key: 'book', adminOnly: false },
+  { href: '/portal/rides', key: 'rides', adminOnly: false },
+  { href: '/portal/users', key: 'users', adminOnly: true },
 ] as const;
 
 /**
@@ -55,7 +56,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
           </div>
           <nav aria-label={t('nav.label')}>
             <ul className="flex flex-wrap items-center gap-1 text-sm">
-              {NAV.map((item) => {
+              {NAV.filter((item) => !item.adminOnly || me.role === 'CORPORATE_ADMIN').map((item) => {
                 const active = item.href === '/portal' ? pathname === '/portal' : pathname.startsWith(item.href);
                 return (
                   <li key={item.href}>

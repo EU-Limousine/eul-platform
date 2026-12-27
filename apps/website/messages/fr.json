@@ -1233,7 +1233,8 @@
       "label": "Menu du portail",
       "overview": "Aperçu",
       "book": "Réserver",
-      "rides": "Vos trajets"
+      "rides": "Vos trajets",
+      "users": "Utilisateurs"
     },
     "overview": {
       "book": "Réserver des trajets",
@@ -1287,7 +1288,7 @@
       "classHint": "Indiquez le trajet pour voir vos prix.",
       "pricing": "Calcul de vos prix…",
       "noClasses": "Aucune catégorie disponible pour ce trajet. Merci de nous appeler.",
-      "quoteOnly": "Prix sur demande : contactez-nous",
+      "quoteOnly": "Prix sur demande",
       "tooSmall": "Jusqu’à {max} passagers : trop petit",
       "upTo": "Jusqu’à {max} passagers",
       "guestName": "Nom de l’invité",
@@ -1319,7 +1320,60 @@
         "flight": "Le numéro de vol semble incorrect (ex. SK1234).",
         "prices": "Impossible de charger les prix. Réessayez dans un instant.",
         "check": "Vérifiez les champs signalés.",
-        "rejected": "Un des trajets n’a pas pu être réservé. Vérifiez les détails ou appelez-nous."
+        "rejected": "Un des trajets n’a pas pu être réservé. Vérifiez les détails ou appelez-nous.",
+        "quote": "La demande n’a pas pu être envoyée. Réessayez ou appelez-nous."
+      },
+      "requestQuote": "Demander un devis",
+      "quoteSending": "Envoi…",
+      "quoteSent": "Demande de devis envoyée",
+      "quoteSentHint": "Notre équipe répond par e-mail"
+    },
+    "users": {
+      "metaTitle": "Portail entreprise : utilisateurs",
+      "title": "Utilisateurs",
+      "intro": "Qui chez {company} peut réserver dans le portail. Les personnes invitées reçoivent un e-mail pour choisir leur mot de passe.",
+      "adminOnly": "Seuls les administrateurs de l’entreprise gèrent les utilisateurs.",
+      "loading": "Chargement des utilisateurs…",
+      "you": "vous",
+      "rides": "{count, plural, =0 {aucun trajet} one {# trajet} other {# trajets}}",
+      "status": {
+        "NOT_INVITED": "Non invité",
+        "INVITED": "Invité",
+        "ACTIVE": "Actif",
+        "DISABLED": "Sans accès"
+      },
+      "roleFor": "Rôle de {name}",
+      "roleChanged": "Rôle modifié pour {name}.",
+      "resend": "Renvoyer l’invitation",
+      "resent": "Une nouvelle invitation est envoyée à {name}.",
+      "invite": "Inviter",
+      "invited": "Invitation envoyée à {name}.",
+      "remove": "Retirer l’accès",
+      "removed": "{name} n’a plus accès. Ses trajets restent sur le compte.",
+      "reinvite": "Redonner l’accès",
+      "inviteTitle": "Inviter un collègue",
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "roleHint": "Les réservateurs voient les prix et leurs propres trajets. Les administrateurs voient tous les trajets et gèrent les utilisateurs.",
+      "language": "Langue de l’e-mail",
+      "send": "Envoyer l’invitation",
+      "sending": "Envoi…",
+      "errors": {
+        "name": "Indiquez un nom.",
+        "email": "Indiquez une adresse e-mail valide.",
+        "alreadyActive": "Cette personne a déjà accès.",
+        "otherCompany": "Cet e-mail appartient à un autre compte entreprise. Contactez-nous.",
+        "self": "Vous ne pouvez pas modifier votre propre accès."
+      },
+      "languages": {
+        "en": "English",
+        "da": "Dansk",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "it": "Italiano",
+        "rm": "Rumantsch"
       }
     }
   }

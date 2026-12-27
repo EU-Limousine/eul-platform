@@ -35,7 +35,7 @@ export function renderPortalInvite(d: { name: string; companyName: string; invit
     `Dear ${d.name},`,
     '',
     `${d.invitedBy} has given you access to the ${BRAND} business portal for ${d.companyName}.`,
-    'In the portal you will be able to book rides on your company’s account and see your rides and invoices.',
+    'In the portal you can book rides on your company’s account and see your rides.',
     '',
     'Choose your password here to activate your access. The link works once and expires in 7 days:',
     '{link}',

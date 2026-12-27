@@ -1233,7 +1233,8 @@
       "label": "Portalmenü",
       "overview": "Übersicht",
       "book": "Fahrten buchen",
-      "rides": "Ihre Fahrten"
+      "rides": "Ihre Fahrten",
+      "users": "Nutzer"
     },
     "overview": {
       "book": "Fahrten buchen",
@@ -1287,7 +1288,7 @@
       "classHint": "Geben Sie die Fahrt ein, um Ihre Preise zu sehen.",
       "pricing": "Ihre Preise werden geladen…",
       "noClasses": "Für diese Fahrt ist keine Fahrzeugklasse verfügbar. Bitte rufen Sie uns an.",
-      "quoteOnly": "Preis auf Anfrage: kontaktieren Sie uns",
+      "quoteOnly": "Preis auf Anfrage",
       "tooSmall": "Bis {max} Fahrgäste: zu klein",
       "upTo": "Bis {max} Fahrgäste",
       "guestName": "Name des Gastes",
@@ -1319,7 +1320,60 @@
         "flight": "Die Flugnummer scheint falsch (z. B. SK1234).",
         "prices": "Preise konnten nicht geladen werden. Versuchen Sie es gleich noch einmal.",
         "check": "Prüfen Sie die markierten Felder.",
-        "rejected": "Eine der Fahrten konnte nicht gebucht werden. Prüfen Sie die Angaben oder rufen Sie uns an."
+        "rejected": "Eine der Fahrten konnte nicht gebucht werden. Prüfen Sie die Angaben oder rufen Sie uns an.",
+        "quote": "Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder rufen Sie uns an."
+      },
+      "requestQuote": "Angebot anfragen",
+      "quoteSending": "Wird gesendet…",
+      "quoteSent": "Angebotsanfrage gesendet",
+      "quoteSentHint": "Unser Team antwortet per E-Mail"
+    },
+    "users": {
+      "metaTitle": "Geschäftsportal: Nutzer",
+      "title": "Nutzer",
+      "intro": "Wer bei {company} im Portal buchen kann. Eingeladene erhalten eine E-Mail, um ihr Passwort zu wählen.",
+      "adminOnly": "Nur Firmenadmins können Nutzer verwalten.",
+      "loading": "Nutzer werden geladen…",
+      "you": "Sie",
+      "rides": "{count, plural, =0 {keine Fahrten} one {# Fahrt} other {# Fahrten}}",
+      "status": {
+        "NOT_INVITED": "Nicht eingeladen",
+        "INVITED": "Eingeladen",
+        "ACTIVE": "Aktiv",
+        "DISABLED": "Kein Zugang"
+      },
+      "roleFor": "Rolle für {name}",
+      "roleChanged": "Rolle für {name} geändert.",
+      "resend": "Einladung erneut senden",
+      "resent": "Eine neue Einladung ist an {name} unterwegs.",
+      "invite": "Einladen",
+      "invited": "Einladung an {name} gesendet.",
+      "remove": "Zugang entfernen",
+      "removed": "{name} hat keinen Zugang mehr. Die Fahrten bleiben auf dem Konto.",
+      "reinvite": "Wieder Zugang geben",
+      "inviteTitle": "Kollegin oder Kollegen einladen",
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "roleHint": "Bucher sehen Preise und ihre eigenen Fahrten. Firmenadmins sehen alle Fahrten und verwalten Nutzer.",
+      "language": "Sprache der E-Mail",
+      "send": "Einladung senden",
+      "sending": "Wird gesendet…",
+      "errors": {
+        "name": "Geben Sie einen Namen ein.",
+        "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "alreadyActive": "Diese Person hat bereits Zugang.",
+        "otherCompany": "Diese E-Mail gehört zu einem anderen Geschäftskonto. Kontaktieren Sie uns.",
+        "self": "Sie können Ihren eigenen Zugang nicht ändern."
+      },
+      "languages": {
+        "en": "English",
+        "da": "Dansk",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "it": "Italiano",
+        "rm": "Rumantsch"
       }
     }
   }
