@@ -1,27 +1,26 @@
 import { ScrollDrawPath } from '@/components/motion/scroll-draw';
 
 /*
- * Copenhagen, Amager, CPH and the Øresund drawn from real coordinates
- * (lng 12.35–12.95, lat 55.78 down; 1° lng = 1000 px, 1° lat ≈ 1773 px).
+ * Copenhagen, Amager, CPH and the Øresund, projected from real coordinates
+ * (equirectangular at 55.65° N: lng 12.48–12.93, lat 55.745–55.555; 1° lat = 2363 px, so the 5 km bar is true).
+ * Coastlines are simplified by hand: this shows where we drive, it is not for navigation.
  * Self-drawn on purpose: no map tiles, no third-party script, no cookies, nothing to load.
- * Outlines are simplified — this shows where we drive, it is not for navigation.
+ * Shapes are generated from lat/lng points with Catmull-Rom curves.
  */
-const LAND =
-  'M0 -35 C44 -102 201 -46 242 -35 C283 -25 248 10 248 27 C248 43 242 52 240 62 C238 72 233 81 234 89 C235 97 242 104 246 110 C250 116 260 120 261 126 C262 131 252 137 250 142 C248 147 244 152 246 154 C248 157 257 154 262 156 C267 158 272 163 274 168 C276 173 270 180 271 186 C272 192 277 198 281 204 C285 210 292 214 295 222 C298 229 298 240 300 248 C302 256 299 264 306 268 C313 271 334 267 340 271 C346 276 344 287 341 294 C338 301 326 305 323 312 C320 319 327 328 326 337 C325 345 322 354 316 363 C310 372 302 385 291 390 C280 395 262 398 250 393 C238 389 227 378 220 365 C213 353 210 332 206 319 C202 306 199 294 195 285 C191 276 188 268 180 266 C172 264 160 268 150 273 C140 277 130 285 120 292 C110 300 102 312 90 319 C78 326 68 329 50 337 C32 344 -12 427 -20 365 C-28 303 -44 31 0 -35 Z';
-const SALTHOLM = 'M392 209 C400 200 421 197 431 202 C441 207 449 224 451 238 C453 250 449 271 442 280 C435 289 419 295 410 291 C401 287 389 269 386 255 C383 242 384 218 392 209 Z';
-const PEBERHOLM = 'M372 316 C374 315 387 322 392 326 C397 330 404 338 402 338 C400 339 388 335 383 331 C378 328 370 316 372 316 Z';
-const SWEDEN_N = 'M620 -35 C613 -58 591 -46 580 -35 C569 -25 561 12 556 27 C551 41 547 44 550 53 C553 62 563 72 575 80 C587 88 612 122 620 103 C628 84 627 -12 620 -35 Z';
-const SWEDEN_S = 'M620 287 C614 266 594 320 586 333 C578 346 578 353 574 363 C570 374 568 385 564 397 C560 409 554 424 550 434 C546 445 531 456 543 461 C555 465 607 490 620 461 C633 432 626 308 620 287 Z';
-/** Inner harbour between Zealand and Amager. */
-const HARBOUR = 'M246 154 C245 158 242 168 238 176 C234 183 230 191 225 198 C220 206 216 214 211 222 C206 229 203 239 198 246 C193 254 183 263 180 266';
-const TUNNEL = 'M340 280 L375 319';
-const BRIDGE = 'M395 330 C411 334 461 350 490 358 C519 366 554 376 567 379';
-/** City Hall Square → across Amager → the terminals. */
-const ROUTE = 'M218 184 C221 189 228 203 235 213 C242 222 252 232 262 243 C272 253 289 267 295 275 C301 282 300 285 301 287';
-const CITY = { x: 218, y: 184 };
-const CPH = { x: 301, y: 287 };
+const ZEALAND = 'M149.3 -35.4 C191.3 -25.6 147.1 9.5 145.3 23.6 C143.6 37.8 138.4 42.5 138.7 49.6 C138.9 56.7 141.8 65.4 146.7 66.2 C151.6 67.0 160.4 55.9 168.0 54.3 C175.6 52.8 186.7 52.8 192.0 56.7 C197.3 60.7 202.7 71.7 200.0 78.0 C197.3 84.3 182.4 88.6 176.0 94.5 C169.6 100.4 164.7 107.1 161.3 113.4 C158.0 119.7 158.4 126.0 156.0 132.3 C153.6 138.6 150.2 146.1 146.7 151.2 C143.1 156.4 138.0 158.3 134.7 163.0 C131.3 167.8 130.7 173.3 126.7 179.6 C122.7 185.9 116.9 193.4 110.7 200.9 C104.4 208.3 96.7 216.6 89.3 224.5 C82.0 232.4 74.4 239.8 66.7 248.1 C58.9 256.4 52.0 265.8 42.7 274.1 C33.3 282.4 21.8 290.7 10.7 297.7 C-0.4 304.8 -11.1 311.5 -24.0 316.6 C-36.9 321.8 -52.9 320.2 -66.7 328.5 C-80.4 336.7 -100.0 426.9 -106.7 366.3 C-113.3 305.6 -149.3 31.5 -106.7 -35.4 C-64.0 -102.4 107.3 -45.3 149.3 -35.4 Z';
+const AMAGER = 'M174.7 111.1 C178.7 110.7 188.4 114.2 193.3 118.2 C198.2 122.1 200.4 130.0 204.0 134.7 C207.6 139.4 211.8 141.4 214.7 146.5 C217.6 151.6 220.7 157.9 221.3 165.4 C222.0 172.9 217.8 183.1 218.7 191.4 C219.6 199.7 224.7 207.2 226.7 215.0 C228.7 222.9 229.3 231.2 230.7 238.7 C232.0 246.1 231.3 253.2 234.7 259.9 C238.0 266.6 246.2 272.5 250.7 278.8 C255.1 285.1 261.1 290.3 261.3 297.7 C261.6 305.2 252.7 315.9 252.0 323.7 C251.3 331.6 254.9 337.9 257.3 345.0 C259.8 352.1 267.8 358.0 266.7 366.3 C265.6 374.5 260.0 386.4 250.7 394.6 C241.3 402.9 225.8 410.0 210.7 415.9 C195.6 421.8 177.3 429.3 160.0 430.1 C142.7 430.9 120.0 427.3 106.7 420.6 C93.3 413.9 86.4 402.9 80.0 389.9 C73.6 376.9 68.9 358.4 68.0 342.6 C67.1 326.9 71.3 309.6 74.7 295.4 C78.0 281.2 83.3 268.6 88.0 257.6 C92.7 246.5 97.6 237.9 102.7 229.2 C107.8 220.5 113.3 212.7 118.7 205.6 C124.0 198.5 130.0 192.2 134.7 186.7 C139.3 181.2 142.9 178.0 146.7 172.5 C150.4 167.0 154.0 159.9 157.3 153.6 C160.7 147.3 164.7 140.2 166.7 134.7 C168.7 129.2 168.0 124.5 169.3 120.5 C170.7 116.6 170.7 111.5 174.7 111.1 Z';
+const SALTHOLM = 'M386.7 182.0 C395.8 180.8 405.3 187.9 412.0 198.5 C418.7 209.1 426.2 230.0 426.7 245.8 C427.1 261.5 421.1 281.6 414.7 293.0 C408.2 304.4 398.0 313.1 388.0 314.3 C378.0 315.5 362.0 311.1 354.7 300.1 C347.3 289.1 343.6 263.9 344.0 248.1 C344.4 232.4 350.2 216.6 357.3 205.6 C364.4 194.6 377.6 183.1 386.7 182.0 Z';
+const PEBERHOLM = 'M314.7 330.8 C320.9 330.6 340.4 334.6 352.0 337.9 C363.6 341.3 379.1 347.2 384.0 350.9 C388.9 354.7 387.3 360.8 381.3 360.4 C375.3 360.0 359.1 352.1 348.0 348.5 C336.9 345.0 320.2 342.0 314.7 339.1 C309.1 336.1 308.4 331.0 314.7 330.8 Z';
+const SWEDEN = 'M640.0 248.1 C627.8 263.1 614.7 318.2 606.7 337.9 C598.7 357.6 597.3 356.8 592.0 366.3 C586.7 375.7 579.6 385.6 574.7 394.6 C569.8 403.7 565.8 410.8 562.7 420.6 C559.6 430.5 556.4 443.1 556.0 453.7 C555.6 464.3 539.3 479.3 560.0 484.4 C580.7 489.5 660.0 523.8 680.0 484.4 C700.0 445.0 686.7 287.5 680.0 248.1 C673.3 208.7 652.2 233.2 640.0 248.1 Z';
+/** Drogden tunnel (Kastrup → Peberholm) and the Øresund Bridge (Peberholm → Sweden). */
+const TUNNEL = 'M256.0 313.1 L314.7 334.4';
+const BRIDGE = 'M382.7 356.8 C397.8 362.3 443.1 379.5 473.3 389.9 C503.6 400.3 548.9 414.5 564.0 419.4';
+/** City Hall Square → Langebro → across Amager → the terminals. */
+const ROUTE = 'M117.7 162.8 C120.1 165.2 126.8 171.7 132.0 177.2 C137.2 182.8 141.8 189.0 148.7 196.1 C155.6 203.2 164.6 211.1 173.3 219.8 C182.1 228.4 192.6 239.3 201.3 248.1 C210.1 257.0 221.9 268.8 226.0 272.9';
+const CITY = { x: 117.7, y: 162.8 };
+const CPH = { x: 226.0, y: 272.9 };
 /** 5 km at this scale. */
-const KM5 = 80;
+const KM5 = 106.3;
 
 export function CopenhagenMap({ city, airport, sweden }: { city: string; airport: string; sweden: string }) {
   return (
@@ -30,22 +29,30 @@ export function CopenhagenMap({ city, airport, sweden }: { city: string; airport
         <pattern id="map-dots" width="14" height="14" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.8" className="map-dot" />
         </pattern>
+        <radialGradient id="map-light" cx="35%" cy="45%" r="75%">
+          <stop offset="0" stopColor="#d9c18f" stopOpacity="0.07" />
+          <stop offset="1" stopColor="#d9c18f" stopOpacity="0" />
+        </radialGradient>
       </defs>
       <rect width="600" height="450" fill="url(#map-dots)" />
+      <rect width="600" height="450" fill="url(#map-light)" />
 
-      <path className="map-land" d={LAND} />
+      <path className="map-land map-land-far" d={SWEDEN} />
+      <path className="map-coast-glow" d={ZEALAND} />
+      <path className="map-coast-glow" d={AMAGER} />
+      <path className="map-land" d={ZEALAND} />
+      <path className="map-land" d={AMAGER} />
       <path className="map-land" d={SALTHOLM} />
       <path className="map-land" d={PEBERHOLM} />
-      <path className="map-land map-land-far" d={SWEDEN_N} />
-      <path className="map-land map-land-far" d={SWEDEN_S} />
-      <path className="map-water-line" d={HARBOUR} />
       <path className="map-tunnel" d={TUNNEL} />
       <path className="map-bridge" d={BRIDGE} />
 
-      <text className="map-water-label" x="470" y="200">Øresund</text>
-      <text className="map-place" x="262" y="365" textAnchor="middle">Amager</text>
-      <text className="map-place" x="418" y="252" textAnchor="middle">Saltholm</text>
-      <text className="map-place map-place-far" x="588" y="430" textAnchor="end">{sweden}</text>
+      <text className="map-water-label" x="340" y="106" textAnchor="middle">Øresund</text>
+      <text className="map-water-label map-water-label-small" x="14" y="395">Køge Bugt</text>
+      <text className="map-place" x="160" y="352" textAnchor="middle">Amager</text>
+      <text className="map-place" x="385" y="251" textAnchor="middle">Saltholm</text>
+      <text className="map-place map-place-small" x="349" y="376" textAnchor="middle">Peberholm</text>
+      <text className="map-place map-place-far" x="590" y="484" textAnchor="end">{sweden}</text>
 
       <path className="route-path-ghost" d={ROUTE} />
       <ScrollDrawPath d={ROUTE} className="route-path map-route" />
@@ -55,11 +62,11 @@ export function CopenhagenMap({ city, airport, sweden }: { city: string; airport
       <text className="route-label" x={CITY.x - 16} y={CITY.y - 12} textAnchor="end">
         <tspan className="route-label-em">{city}</tspan>
       </text>
-      <text className="route-label" x={CPH.x - 4} y={CPH.y + 28} textAnchor="middle">
+      <text className="route-label" x={CPH.x + 14} y={CPH.y + 4}>
         <tspan className="route-label-em">CPH</tspan> {airport}
       </text>
 
-      <g className="map-legend" transform="translate(24 418)">
+      <g className="map-legend" transform="translate(24 428)">
         <path d={`M0 0 V-5 M0 0 H${KM5} V-5`} />
         <text x={KM5 + 8} y="0">5 km</text>
       </g>

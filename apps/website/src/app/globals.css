@@ -130,15 +130,18 @@ html.is-loading .route-draw-on-load .route-drop, html.is-loading .route-draw-on-
 .map-coast { fill: var(--site-dark-2); stroke: var(--site-line-dark); }
 /* Copenhagen map (copenhagen-map.tsx): land a step lighter than the water, labels quiet. */
 .map-dot { fill: rgb(243 241 236 / 0.07); }
-.map-land { fill: var(--site-dark-3); stroke: rgb(243 241 236 / 0.16); stroke-width: 1; }
-.map-land-far { fill: var(--site-dark-2); }
+.map-land { fill: var(--site-dark-3); stroke: rgb(243 241 236 / 0.18); stroke-width: 1; stroke-linejoin: round; }
+.map-land-far { fill: var(--site-dark-2); stroke: rgb(243 241 236 / 0.1); }
+.map-coast-glow { fill: none; stroke: rgb(217 193 143 / 0.06); stroke-width: 7; stroke-linejoin: round; }
 .map-water-line { fill: none; stroke: var(--site-dark); stroke-width: 3; stroke-linecap: round; }
-.map-bridge { fill: none; stroke: rgb(243 241 236 / 0.45); stroke-width: 2; stroke-linecap: round; }
+.map-bridge { fill: none; stroke: rgb(243 241 236 / 0.5); stroke-width: 2; stroke-linecap: round; }
 .map-tunnel { fill: none; stroke: rgb(243 241 236 / 0.3); stroke-width: 1.5; stroke-dasharray: 2 4; }
 .map-route { stroke-width: 2.5; }
 .map-place { font: 500 11px var(--font-sans); fill: rgb(243 241 236 / 0.45); letter-spacing: 0.04em; }
-.map-place-far { fill: rgb(243 241 236 / 0.32); }
-.map-water-label { font: italic 600 15px var(--font-display); fill: rgb(243 241 236 / 0.28); letter-spacing: 0.12em; }
+.map-place-far { fill: rgb(243 241 236 / 0.35); }
+.map-place-small { font-size: 9px; fill: rgb(243 241 236 / 0.35); }
+.map-water-label { font: italic 600 15px var(--font-display); fill: rgb(243 241 236 / 0.3); letter-spacing: 0.12em; }
+.map-water-label-small { font-size: 12px; }
 .map-legend { font: 500 10px var(--font-sans); fill: var(--site-on-dark-muted); }
 .map-legend path { fill: none; stroke: var(--site-on-dark-muted); stroke-width: 1; }
 .map-legend .map-north { fill: var(--site-gold); stroke: none; }
@@ -214,3 +217,9 @@ details[open] > summary .faq-pm::after { transform: rotate(0deg); }
 .faq details[open]::details-content { block-size: auto; }
 .faq { interpolate-size: allow-keywords; }
 @media (prefers-reduced-motion: reduce) { .faq details::details-content { transition: none; } }
+
+/* Date and time fields open their picker on a click anywhere (lib/open-picker.ts): show it. */
+input[type="date"],
+input[type="time"] {
+  cursor: pointer;
+}

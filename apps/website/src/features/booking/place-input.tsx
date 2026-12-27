@@ -7,6 +7,7 @@ import type { PlaceSuggestionDto } from '@eul/api-client';
 import { placeDetails, searchPlaces } from './api';
 import type { Place } from './draft';
 import { fieldClass } from './ui';
+import { MAX } from '@/lib/input-rules';
 
 const newSession = () => crypto.randomUUID().replace(/-/g, '');
 
@@ -158,6 +159,7 @@ export function PlaceInput({
         aria-invalid={!!shownError}
         aria-describedby={shownError ? `${id}-error` : undefined}
         placeholder={t('addressPlaceholder')}
+        maxLength={MAX.place}
         value={text}
         onChange={(e) => {
           setText(e.target.value);

@@ -6,6 +6,7 @@ import { FormField, inputClass } from '@/shared/ui/form';
 import { AddressInput } from './address-input';
 import { formatDiscount } from './company-format';
 import type { OrderValues } from './order-form';
+import { openPicker } from '@/shared/lib/open-picker';
 
 interface Props {
   index: number;
@@ -74,10 +75,10 @@ export function OrderRideFields({ index: i, control, register, errors, classes, 
 
       <div className="grid gap-4 sm:grid-cols-3">
         <FormField label={t('companies.order.date')} htmlFor={id('pickupAt')} error={e?.pickupAt?.message}>
-          <input id={id('pickupAt')} type="date" className={inputClass} aria-invalid={!!e?.pickupAt} {...register(`rides.${i}.pickupAt`)} />
+          <input id={id('pickupAt')} type="date" onClick={openPicker} className={inputClass} aria-invalid={!!e?.pickupAt} {...register(`rides.${i}.pickupAt`)} />
         </FormField>
         <FormField label={t('companies.order.time')} htmlFor={id('time')} error={e?.time?.message} hint={t('companies.order.timeHint')}>
-          <input id={id('time')} type="time" className={inputClass} aria-invalid={!!e?.time} {...register(`rides.${i}.time`)} />
+          <input id={id('time')} type="time" onClick={openPicker} className={inputClass} aria-invalid={!!e?.time} {...register(`rides.${i}.time`)} />
         </FormField>
         <FormField label={t('companies.order.flight')} htmlFor={id('flightNumber')} error={e?.flightNumber?.message}>
           <input id={id('flightNumber')} className={inputClass} aria-invalid={!!e?.flightNumber} {...register(`rides.${i}.flightNumber`)} />

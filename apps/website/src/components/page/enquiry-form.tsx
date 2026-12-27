@@ -6,6 +6,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { CreateEnquiryDto } from '@eul/api-client';
 import { isLocale } from '@eul/i18n';
 import { Turnstile, turnstileEnabled } from './turnstile';
+import { CharCount } from '@/components/char-count';
+import { MAX, cleanEmail, cleanLine, cleanPhone, cleanReference, cleanText } from '@/lib/input-rules';
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080').replace(/\/$/, '');
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -14,6 +16,15 @@ const REFERENCE = /^EUL-[A-Z0-9]{4,10}$/i;
 
 type Field = 'name' | 'email' | 'phone' | 'company' | 'bookingReference' | 'message';
 type Values = Record<Field, string> & { volume: string; website: string };
+
+/** Per field: longest allowed input (same as the API) and what may be typed. */
+const RULES: Record<Exclude<Field, 'message'>, { max: number; clean: (v: string) => string; inputMode?: 'email' | 'tel' | 'text' }> = {
+  name: { max: MAX.name, clean: (v) => cleanLine(v, MAX.name) },
+  email: { max: MAX.email, clean: cleanEmail, inputMode: 'email' },
+  phone: { max: MAX.phone, clean: cleanPhone, inputMode: 'tel' },
+  company: { max: MAX.company, clean: (v) => cleanLine(v, MAX.company) },
+  bookingReference: { max: MAX.reference, clean: cleanReference },
+};
 const EMPTY: Values = { name: '', email: '', phone: '', company: '', bookingReference: '', message: '', volume: '', website: '' };
 
 const fieldClass =
@@ -123,7 +134,7 @@ export function EnquiryForm({
     );
   }
 
-  const input = (key: Field, label: string, opts: { type?: string; autoComplete?: string; optional?: boolean } = {}) => (
+  const input = (key: Exclude<Field, 'message'>, label: string, opts: { type?: string; autoComplete?: string; optional?: boolean } = {}) => (
     <div className="space-y-1.5">
       <label htmlFor={`${idPrefix}-${key}`} className="block text-sm font-medium text-text">
         {label}
@@ -133,8 +144,10 @@ export function EnquiryForm({
         id={`${idPrefix}-${key}`}
         type={opts.type ?? 'text'}
         autoComplete={opts.autoComplete}
+        inputMode={RULES[key].inputMode}
+        maxLength={RULES[key].max}
         value={v[key]}
-        onChange={(e) => set({ [key]: e.target.value } as Partial<Values>)}
+        onChange={(e) => set({ [key]: RULES[key].clean(e.target.value) } as Partial<Values>)}
         aria-invalid={!!errors[key]}
         aria-describedby={errors[key] ? `${idPrefix}-${key}-error` : undefined}
         className={fieldClass}
@@ -176,21 +189,22 @@ export function EnquiryForm({
         <textarea
           id={`${idPrefix}-message`}
           rows={5}
-          maxLength={4000}
+          maxLength={MAX.message}
           value={v.message}
           placeholder={t(`placeholders.${type}`)}
-          onChange={(e) => set({ message: e.target.value })}
+          onChange={(e) => set({ message: cleanText(e.target.value, MAX.message) })}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? `${idPrefix}-message-error` : undefined}
           className={fieldClass}
         />
+        <CharCount value={v.message} max={MAX.message} />
         {errors.message && <p id={`${idPrefix}-message-error`} role="alert" className="text-sm text-danger">{errors.message}</p>}
       </div>
 
       {/* Honeypot: hidden from people and screen readers; bots fill it. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden">
         <label htmlFor={`${idPrefix}-website`}>Website</label>
-        <input id={`${idPrefix}-website`} tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set({ website: e.target.value })} />
+        <input id={`${idPrefix}-website`} tabIndex={-1} autoComplete="off" maxLength={MAX.honeypot} value={v.website} onChange={(e) => set({ website: e.target.value })} />
       </div>
 
       <Turnstile onToken={setToken} resetKey={resetKey} language={locale} />

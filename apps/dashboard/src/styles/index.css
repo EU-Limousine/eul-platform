@@ -126,3 +126,9 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Date and time fields open their picker on a click anywhere (lib/open-picker.ts): show it. */
+input[type="date"],
+input[type="time"] {
+  cursor: pointer;
+}
