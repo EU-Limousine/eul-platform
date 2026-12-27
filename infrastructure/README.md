@@ -84,7 +84,7 @@ infrastructure/
   fixed when the billing account is created. Check Console → Billing → Account management. `tf.sh plan`
   also checks it and stops with a clear message if it is not DKK (then set `budget_currency` and the
   two `budget_amount` values to that currency).
-- Hostinger → Emails: the mailboxes `bookings@` (sends system emails) and `info@` (receives enquiries) exist.
+- Hostinger → Emails: the mailboxes `booking@` (sends system emails) and `info@` (receives enquiries) exist.
 - In **each** project: a Google Maps **server key** (APIs & Services → Credentials), restricted to
   *Places API (New)* and *Routes API* (one key per project, so Maps costs show per environment).
 - Staging uses Cloudflare's Turnstile **test keys** (leave empty), so automated tests are never
@@ -192,7 +192,7 @@ a deploy also wakes it); committed-use discounts only after a few months of real
 
 ## Email (Hostinger SMTP)
 
-The worker sends as `bookings@eulimousine.com` through `smtp.hostinger.com:465` (both environments;
+The worker sends as `booking@eulimousine.com` through `smtp.hostinger.com:465` (both environments;
 staging sends real emails, so test with your own addresses). Hostinger's SPF/DKIM (now in Cloudflare
 DNS) already cover it. Before launch add a **DMARC** TXT record `_dmarc` →
 `v=DMARC1; p=none; rua=mailto:info@eulimousine.com` (Cloudflare, DNS only).

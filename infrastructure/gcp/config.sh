@@ -56,8 +56,8 @@ export CONSENT_CATEGORIES=""                                 # empty until an an
 # System emails (D-20). Hostinger SMTP; the password is a secret (secrets.sh).
 export SMTP_HOST="smtp.hostinger.com"
 export SMTP_PORT="465"
-export SMTP_USER="bookings@${BASE_DOMAIN}"
-export MAIL_FROM="EU Limousine <bookings@${BASE_DOMAIN}>"
+export SMTP_USER="booking@${BASE_DOMAIN}"
+export MAIL_FROM="EU Limousine <booking@${BASE_DOMAIN}>"
 export ENQUIRY_EMAIL="info@${BASE_DOMAIN}"
 
 # Cost labels on Cloud Run services and jobs (Terraform labels everything else).
