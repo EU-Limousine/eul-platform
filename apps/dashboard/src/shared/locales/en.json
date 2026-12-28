@@ -1,0 +1,630 @@
+{
+  "brand": "EU Limousine",
+  "login": {
+    "title": "Welcome back",
+    "subtitle": "Sign in to the operations dashboard",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errorGeneric": "Could not sign in. Please try again.",
+    "emailPlaceholder": "name@eulimousine.com",
+    "passwordPlaceholder": "Your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "forgot": "Forgot your password? Ask an administrator to reset it.",
+    "secureNote": "Signed-in sessions are encrypted and every action is logged.",
+    "footer": "EU Limousine operations",
+    "hero": {
+      "kicker": "Welcome to",
+      "title": "Operations dashboard",
+      "tagline": "Safe. Reliable. Premium.",
+      "features": {
+        "secure": "Secure access",
+        "dispatch": "Live dispatch",
+        "fleet": "Fleet",
+        "audit": "Audit trail"
+      }
+    }
+  },
+  "nav": {
+    "overview": "Dashboard",
+    "bookings": "Bookings",
+    "dispatch": "Dispatch",
+    "drivers": "Drivers",
+    "vehicles": "Vehicles",
+    "pricing": "Pricing",
+    "users": "Users",
+    "audit": "Audit log",
+    "logout": "Log out",
+    "mainMenu": "Main menu",
+    "spares": "Spare drivers",
+    "openMenu": "Open menu",
+    "collapse": "Collapse or expand the menu",
+    "enquiries": "Enquiries",
+    "privacy": "Privacy requests",
+    "companies": "Business clients"
+  },
+  "common": {
+    "notBuilt": "This screen is not built yet.",
+    "loading": "Loading…",
+    "loadError": "Could not load this. Please try again.",
+    "saveError": "Could not save. Please try again.",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "close": "Close",
+    "refreshing": "Refreshing…",
+    "pagination": "Pages",
+    "pageOf": "Page {{page}} of {{pages}} · {{total}} total",
+    "previous": "Previous",
+    "next": "Next",
+    "save": "Save",
+    "saving": "Saving…",
+    "choose": "Choose…",
+    "edit": "Edit",
+    "active": "Active",
+    "inactive": "Inactive",
+    "confirmed": "Confirmed",
+    "unconfirmed": "Not confirmed"
+  },
+  "overview": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {{name}}. Here is an overview of operations.",
+    "last7Days": "Last 7 days",
+    "vsLastWeek": "{{value}} vs last week",
+    "viewAll": "View all",
+    "kpi": {
+      "bookings": "Bookings (7 days)",
+      "customers": "Customers",
+      "drivers": "Active drivers",
+      "vehicles": "Vehicles",
+      "revenue": "Revenue (7 days)",
+      "pickupsToday_one": "{{count}} pickup today",
+      "pickupsToday_other": "{{count}} pickups today",
+      "newThisWeek_one": "{{count}} new this week",
+      "newThisWeek_other": "{{count}} new this week",
+      "availableNow_one": "{{count}} available now",
+      "availableNow_other": "{{count}} available now"
+    },
+    "chart": {
+      "title": "Bookings overview",
+      "created": "Bookings",
+      "completed": "Completed trips"
+    },
+    "vehicleStatus": "Vehicle status",
+    "driverStatus": "Driver status",
+    "totalVehicles": "Vehicles",
+    "totalDrivers": "Drivers",
+    "status": {
+      "available": "Available",
+      "online": "Available",
+      "onTrip": "On trip",
+      "offDuty": "Off duty",
+      "inactive": "Inactive"
+    },
+    "recentBookings": "Recent bookings",
+    "noBookings": "No bookings yet.",
+    "liveMap": {
+      "title": "Live vehicle map",
+      "soon": "Arrives with the driver app",
+      "hint": "Chauffeurs' live positions (on duty only) appear here in phase 1E."
+    },
+    "activity": {
+      "title": "Recent activity",
+      "empty": "No activity yet."
+    }
+  },
+  "status": {
+    "NEW": "New",
+    "PENDING_DISPATCH": "Pending dispatch",
+    "DRIVERS_NOTIFIED": "Drivers notified",
+    "ASSIGNED": "Assigned",
+    "DRIVER_EN_ROUTE": "En route",
+    "ARRIVED": "Arrived",
+    "IN_JOURNEY": "In journey",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled",
+    "NEEDS_ATTENTION": "Needs attention"
+  },
+  "payment": {
+    "PENDING": "Pending",
+    "PAID": "Paid",
+    "FAILED": "Failed",
+    "CANCELLED": "Cancelled",
+    "REFUNDED": "Refunded",
+    "PARTIALLY_REFUNDED": "Partly refunded"
+  },
+  "bookings": {
+    "title": "Bookings",
+    "subtitle": "All bookings, soonest pickup first",
+    "autoRefresh": "Updates automatically",
+    "empty": "No bookings match these filters.",
+    "sameDay": "Same day",
+    "passengers_one": "{{count}} passenger",
+    "passengers_other": "{{count}} passengers",
+    "backToList": "All bookings",
+    "tabs": {
+      "all": "All",
+      "attention": "Needs attention",
+      "unassigned": "Unassigned",
+      "assigned": "Assigned",
+      "active": "On the road",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "filters": {
+      "status": "Filter by status",
+      "search": "Search bookings",
+      "searchPlaceholder": "Reference, order, customer, email or company",
+      "from": "Pickup from",
+      "to": "Pickup to"
+    },
+    "col": {
+      "pickup": "Pickup",
+      "reference": "Reference",
+      "route": "Route",
+      "class": "Class",
+      "customer": "Customer",
+      "driver": "Chauffeur",
+      "price": "Price",
+      "status": "Status"
+    }
+  },
+  "detail": {
+    "trip": "Trip",
+    "pickupTime": "Pickup",
+    "from": "From",
+    "to": "To",
+    "class": "Vehicle class",
+    "passengers": "Passengers",
+    "flight": "Flight",
+    "notes": "Notes",
+    "chauffeur": "Chauffeur",
+    "driver": "Name",
+    "phone": "Phone",
+    "vehicle": "Vehicle",
+    "assignedBy": "Assigned",
+    "dispatcher": "Dispatcher",
+    "acceptedByDriver": "Accepted by driver",
+    "noDriver": "No chauffeur assigned yet.",
+    "customer": "Customer",
+    "name": "Name",
+    "email": "Email",
+    "passenger": "Passenger",
+    "language": "Language",
+    "payment": "Payment",
+    "price": "Price",
+    "paymentStatus": "Status",
+    "provider": "Provider",
+    "history": "History",
+    "system": "System",
+    "company": "Business client",
+    "order": "Order",
+    "costCentre": "Cost centre / PO",
+    "bookedBy": "Booked by",
+    "onAccount": "On account (invoiced to the client)"
+  },
+  "assign": {
+    "button": "Assign chauffeur",
+    "title": "Assign chauffeur",
+    "description": "Booking {{reference}}. Spare chauffeurs for this date are listed first.",
+    "chooseDriver": "Choose a chauffeur",
+    "noDrivers": "No active chauffeurs. Add one under Drivers.",
+    "spare": "Spare",
+    "onDuty": "On duty",
+    "tripsToday_one": "{{count}} trip that day",
+    "tripsToday_other": "{{count}} trips that day",
+    "noVehicle": "No vehicle",
+    "tooSmall": "Vehicle has fewer seats than passengers",
+    "otherCategory": "Vehicle is in a different class than booked",
+    "confirm": "Assign",
+    "assigning": "Assigning…",
+    "conflict": "This ride is no longer available. It was assigned or changed by someone else."
+  },
+  "vehicles": {
+    "title": "Vehicles",
+    "categories": "Vehicle classes",
+    "fleet": "Fleet",
+    "add": "Add vehicle",
+    "edit": "Edit vehicle",
+    "search": "Search vehicles",
+    "searchPlaceholder": "Plate, make or model",
+    "empty": "No vehicles yet. Add your first vehicle.",
+    "cols": {
+      "example": "Example model",
+      "seats": "Seats",
+      "luggage": "Luggage",
+      "vehicles": "Vehicles",
+      "data": "Fleet data",
+      "vehicle": "Vehicle",
+      "photo": "Photo"
+    },
+    "fields": {
+      "category": "Class",
+      "make": "Make",
+      "model": "Model",
+      "plate": "Plate",
+      "color": "Colour",
+      "notes": "Notes",
+      "active": "Active (can be used for rides)"
+    },
+    "quoteOnly": "quote only"
+  },
+  "drivers": {
+    "title": "Drivers",
+    "add": "Add driver",
+    "edit": "Edit driver",
+    "addHint": "Creates the driver's login for the driver app and their profile.",
+    "search": "Search drivers",
+    "searchPlaceholder": "Name, email or phone",
+    "empty": "No drivers yet. Add your first driver.",
+    "onDuty": "On duty",
+    "offDuty": "Off duty",
+    "noVehicle": "No default vehicle",
+    "passwordHint": "At least 12 characters. Share it with the driver securely.",
+    "phoneHint": "Work phone. Customers receive it in the confirmation email.",
+    "types": {
+      "EMPLOYEE": "Employee",
+      "CONTRACTOR": "Contractor"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email (login)",
+      "password": "Password",
+      "workPhone": "Work phone",
+      "type": "Type",
+      "vehicle": "Default vehicle",
+      "active": "Active (receives rides)"
+    }
+  },
+  "pricing": {
+    "title": "Pricing",
+    "subtitle": "Price = base fare + per km + per minute, never below the minimum fare. One price per class and currency (DKK, EUR, USD). Changes affect new quotes only.",
+    "empty": "No pricing rules yet.",
+    "class": "Class",
+    "status": "Status",
+    "baseFare": "Base fare",
+    "perKm": "Per km",
+    "perMinute": "Per minute",
+    "minimumFare": "Minimum fare",
+    "editTitle": "Edit prices: {{category}}",
+    "editHint": "Bookings already made keep the price they were sold at.",
+    "activeHint": "Active (used for new quotes)",
+    "confirmedHint": "Prices confirmed by management",
+    "check": "Price check",
+    "distanceKm": "Distance (km)",
+    "minutes": "Duration (minutes)",
+    "distancePart": "Distance",
+    "timePart": "Time",
+    "total": "Total",
+    "minimumApplied": "minimum fare applied",
+    "add": "Add price",
+    "addTitle": "Add a price",
+    "addHint": "Set a price for a vehicle class in DKK, EUR or USD. Customers only see classes priced in the currency they choose. There is no automatic currency conversion.",
+    "currency": "Currency",
+    "alreadySet": "already set"
+  },
+  "spares": {
+    "title": "Spare drivers",
+    "subtitle": "Choose who is spare on each date. If no regular driver accepts a ride, it is offered to these drivers from the top of the list, a few at a time. Spare drivers get no regular offers that day.",
+    "date": "Date",
+    "listTitle_one": "{{count}} spare driver",
+    "listTitle_other": "{{count}} spare drivers",
+    "empty": "No spare drivers for this date.",
+    "copyPrevious": "Copy from previous day",
+    "addDriver": "Add",
+    "chooseDriver": "Choose a driver…",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove",
+    "unsaved": "Unsaved changes"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "toggle": "Toggle light / dark theme"
+  },
+  "search": {
+    "placeholder": "Search…",
+    "title": "Search",
+    "description": "Go to a screen or run an action",
+    "input": "Type a screen or action…",
+    "empty": "Nothing found.",
+    "screens": "Screens",
+    "actions": "Actions"
+  },
+  "alerts": {
+    "label": "Alerts",
+    "labelCount_one": "Alerts: {{count}} booking needs attention",
+    "labelCount_other": "Alerts: {{count}} bookings need attention",
+    "title": "Bookings to handle",
+    "needsAttention": "Needs attention",
+    "unassigned": "Waiting for a chauffeur"
+  },
+  "roles": {
+    "SUPER_ADMIN": "Super admin",
+    "ADMIN": "Administrator",
+    "DISPATCHER": "Dispatcher",
+    "DRIVER": "Driver",
+    "DEVELOPER": "Developer",
+    "CUSTOMER": "Customer",
+    "CORPORATE_USER": "Corporate user",
+    "CORPORATE_ADMIN": "Corporate admin"
+  },
+  "quick": {
+    "title": "Quick access",
+    "addDriver": "Add driver",
+    "addVehicle": "Add vehicle",
+    "needsAttention": "Needs attention",
+    "unassigned": "Unassigned bookings",
+    "spares": "Spare drivers",
+    "pricing": "Pricing"
+  },
+  "activity": {
+    "booking": {
+      "create": "New booking created",
+      "assign": "Chauffeur assigned"
+    },
+    "vehicle": {
+      "create": "Vehicle added",
+      "update": "Vehicle updated"
+    },
+    "driver": {
+      "create": "Driver added",
+      "update": "Driver updated"
+    },
+    "pricing": {
+      "rule": {
+        "create": "Price added",
+        "update": "Price changed"
+      }
+    },
+    "user": {
+      "create": "User added",
+      "deactivate": "User deactivated",
+      "roles": {
+        "change": "User roles changed"
+      }
+    },
+    "dispatch": {
+      "spares": {
+        "set": "Spare drivers updated"
+      }
+    }
+  },
+  "enquiries": {
+    "title": "Enquiries",
+    "intro": "Messages from the website's contact, business and event forms. Reply by email, then mark them handled.",
+    "newCount_one": "{{count}} new message",
+    "newCount_other": "{{count}} new messages",
+    "tabs": {
+      "new": "New",
+      "handled": "Handled",
+      "all": "All"
+    },
+    "filters": {
+      "status": "Status",
+      "type": "Type"
+    },
+    "allTypes": "All types",
+    "types": {
+      "GENERAL": "Contact message",
+      "BUSINESS": "Business enquiry",
+      "EVENT": "Event or group enquiry"
+    },
+    "status": {
+      "NEW": "New",
+      "HANDLED": "Handled"
+    },
+    "search": "Search enquiries",
+    "searchPlaceholder": "Name, email, company, reference…",
+    "empty": {
+      "new": "No new messages. You're all caught up.",
+      "handled": "No handled messages yet.",
+      "all": "No messages yet."
+    },
+    "emptyFiltered": "No messages match these filters.",
+    "open": "Open message from {{name}}",
+    "fields": {
+      "received": "Received",
+      "from": "From",
+      "type": "Type",
+      "message": "Message",
+      "status": "Status",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "company": "Company",
+      "reference": "Booking reference",
+      "topic": "Sent from",
+      "language": "Website language",
+      "businessClient": "Business client"
+    },
+    "topics": {
+      "contact": "Contact page",
+      "business": "Business page",
+      "airport-transfers": "Airport transfers page",
+      "hourly-chauffeur": "Chauffeur by the hour page",
+      "city-to-city": "City to city page",
+      "vip-chauffeur": "VIP chauffeur page",
+      "events-weddings": "Events and weddings page",
+      "tours": "Tours page",
+      "group-transport": "Group transport page",
+      "portal-quote": "Quote request from the business portal"
+    },
+    "reply": "Reply by email",
+    "replySubject": "Re: Your message to EU Limousine",
+    "replySubjectWithRef": "Re: Your message about booking {{reference}}",
+    "markHandled": "Mark handled",
+    "reopen": "Reopen",
+    "handledBy": "by {{name}}, {{when}}",
+    "someone": "a former user",
+    "noCompany": "Not linked",
+    "openCompany": "Open account"
+  },
+  "privacy": {
+    "title": "Privacy requests",
+    "intro": "When a customer asks for a copy of their data or asks us to delete it (GDPR), look them up by the email address they booked or wrote with. Both actions are recorded in the audit log.",
+    "lookup": "Find a customer's data",
+    "email": "Customer email",
+    "emailHint": "Exactly as they used it on the website.",
+    "export": {
+      "button": "Download their data",
+      "working": "Collecting data…",
+      "done": "Downloaded: {{bookings}} bookings, {{enquiries}} messages, {{checkouts}} unfinished payments. Send the file to the customer by a secure route.",
+      "nothing": "Nothing is stored for this email address.",
+      "failed": "The data could not be collected. Try again."
+    },
+    "erase": {
+      "button": "Erase their data…",
+      "title": "Erase this customer's data",
+      "description": "This cannot be undone.",
+      "removes": "Removes name, email, phone, addresses, passenger details, flight numbers, notes and website messages, also from the notification and audit logs.",
+      "keeps": "Keeps booking reference, date, vehicle class and amount: the bookkeeping law requires them.",
+      "openBookings": "Not possible while the customer has a booking that is not completed or cancelled.",
+      "reason": "Reason",
+      "reasonHint": "For example: \"Customer asked by email on 2 December 2026\". Stored in the audit log.",
+      "typeEmail": "Type {{email}} to confirm",
+      "confirmButton": "Erase permanently",
+      "erasing": "Erasing…",
+      "failed": "The data could not be erased. Nothing was changed.",
+      "done": "Erased: {{bookings}} bookings, {{checkouts}} payments, {{enquiries}} messages, {{notifications}} notification entries, {{auditEntries}} audit entries."
+    }
+  },
+  "companies": {
+    "title": "Business clients",
+    "intro": "Hotels, companies and agencies that book on agreed terms.",
+    "add": "Add business client",
+    "addHint": "Rides booked for this client are priced with its discount and, when it pays by invoice, go on its monthly invoice.",
+    "edit": "Edit business client",
+    "search": "Search business clients",
+    "searchPlaceholder": "Name, CVR or email",
+    "empty": "No business clients yet. Add the first one to book rides on account.",
+    "noMatch": "No business client matches this search.",
+    "backToList": "All business clients",
+    "bookRides": "Book rides",
+    "rides": "Rides",
+    "allRides": "Open in Bookings",
+    "noRides": "No rides booked on this account yet.",
+    "openRequests": "Open requests",
+    "requests": "Requests",
+    "noRequests": "No requests from this client yet. Website messages from its bookers appear here.",
+    "requestStatus": {
+      "NEW": "New",
+      "HANDLED": "Handled"
+    },
+    "onAccount": "On account",
+    "terms": "Agreed terms",
+    "contact": "Contact and billing",
+    "since": "Client since",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "billingEmailHint": "Invoices are sent here.",
+    "discountHint": "Taken off the website price. Not used for Group Coach and Luxury Bus: those are priced per ride.",
+    "notesHint": "For the team only. The client never sees it.",
+    "billingModes": {
+      "INVOICE": "Monthly invoice",
+      "CARD": "Card per booking"
+    },
+    "billingModeHints": {
+      "INVOICE": "Rides go on account; one invoice per month.",
+      "CARD": "The client pays each booking by card in its portal. Rides our team books for it still go on account."
+    },
+    "fields": {
+      "name": "Company name",
+      "vatNumber": "CVR / VAT number",
+      "billingEmail": "Billing email",
+      "billingAddress": "Billing address",
+      "contactName": "Contact person",
+      "contactPhone": "Contact phone",
+      "billingMode": "Payment",
+      "paymentTermsDays": "Payment terms (days)",
+      "discount": "Discount",
+      "discountPercent": "Discount (%)",
+      "currency": "Currency",
+      "notes": "Internal note",
+      "active": "Active"
+    },
+    "order": {
+      "title": "Book rides for {{name}}",
+      "intro": "Each vehicle becomes its own booking for dispatch; they share one order number. Prices in {{currency}}, website price minus {{discount}} unless you type the agreed price.",
+      "inactive": "This business client is switched off. Switch it on to book rides.",
+      "booker": "Booked by",
+      "bookerName": "Name",
+      "bookerEmail": "Email",
+      "bookerPhone": "Phone",
+      "costCentre": "Cost centre / PO",
+      "costCentreHint": "Printed on the invoice.",
+      "language": "Email language",
+      "sendEmail": "Email the order to the booker",
+      "vehicle": "Vehicle {{n}}",
+      "removeVehicle": "Remove vehicle {{n}}",
+      "class": "Vehicle class",
+      "passengers": "Passengers",
+      "seats_one": "{{count}} seat",
+      "seats_other": "{{count}} seats",
+      "from": "From",
+      "to": "To",
+      "date": "Date",
+      "time": "Pickup time",
+      "timeHint": "Copenhagen time",
+      "flight": "Flight number",
+      "passengerName": "Guest name",
+      "passengerPhone": "Guest phone",
+      "notes": "Note for the chauffeur",
+      "priceOptional": "Agreed price ({{currency}}, optional)",
+      "priceRequired": "Agreed price ({{currency}})",
+      "priceListHint": "Empty: website price minus {{discount}}.",
+      "priceQuoteHint": "No online price for this class: enter the price agreed with the client.",
+      "priceNeeded": "Enter the price agreed for this {{name}}.",
+      "addressPlaceholder": "Search an address",
+      "addressFailed": "Address search is not available right now. Please try again.",
+      "addVehicle": "Add another vehicle",
+      "submit_one": "Book {{count}} ride on account",
+      "submit_other": "Book {{count}} rides on account",
+      "doneTitle": "Order {{reference}} booked",
+      "doneText_one": "{{count}} ride is booked on the account of {{name}} and waits for a chauffeur in Bookings.",
+      "doneText_other": "{{count}} rides are booked on the account of {{name}} and wait for chauffeurs in Bookings.",
+      "total": "Total",
+      "another": "Book more rides",
+      "backTo": "Back to {{name}}"
+    },
+    "portal": {
+      "title": "Portal users",
+      "intro": "People who may sign in to the business portal on the website. Everyone who has booked for this client is listed.",
+      "empty": "No bookers yet. Invite the first person who will book for this client.",
+      "invite": "Invite",
+      "inviteTitle": "Invite to the business portal",
+      "inviteHint": "They get an email with a link to choose a password. The link works for 7 days.",
+      "send": "Send invite",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "language": "Email language",
+      "roleHint": "A company admin will also manage the company’s portal users (coming with the portal screens).",
+      "roles": {
+        "CORPORATE_ADMIN": "Company admin",
+        "CORPORATE_USER": "Booker"
+      },
+      "status": {
+        "ACTIVE": "Active",
+        "INVITED": "Invited",
+        "DISABLED": "No access",
+        "NOT_INVITED": "Not invited"
+      },
+      "lastLogin": "Last sign-in {{date}}",
+      "invitedOn": "Invited {{date}}",
+      "rides_one": "{{count}} ride",
+      "rides_other": "{{count}} rides",
+      "giveAccess": "Give portal access",
+      "resend": "Send invite again",
+      "resent": "A new invite is on its way.",
+      "make": {
+        "CORPORATE_ADMIN": "Make company admin",
+        "CORPORATE_USER": "Make booker"
+      },
+      "remove": "Remove access",
+      "removeConfirm": "Remove portal access for {{name}}? They are signed out at once. Their rides stay on the account."
+    }
+  }
+}

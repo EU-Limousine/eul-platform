@@ -1,0 +1,86 @@
+/*
+ * EU Limousine design tokens — the only place colours and fonts are defined.
+ * Palette and typography are still open under D-11: changing the brand = editing this file.
+ * Dashboard values: Design.md (sampled from the operations dashboard mock-up).
+ * Website values: website spec (near-black + gold). Gold is never text on a light background.
+ */
+:root {
+  /* Fonts — exactly two. Apps provide the font files (next/font, @fontsource, expo-font). */
+  --font-sans: var(--font-inter, 'Inter'), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair, 'Playfair Display'), Georgia, serif;
+
+  /* Dashboard chrome */
+  --navy-950: #051726;
+  --navy-900: #061726;
+  --navy-850: #081c2c;
+  --navy-800: #182835;
+  --navy-700: #1e2e3b;
+  --navy-600: #3a4a54;
+
+  /* Surfaces and text */
+  --canvas: #f3f7fa;
+  --surface: #ffffff;
+  --border: #e4eaf0;
+  --text: #0f1f2d;
+  --text-muted: #5f7080;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #9fb0bf;
+
+  /* Brand */
+  --brand-black: #0b0d0f;
+  --accent-gold: #c9ae7c; /* dashboard accent: fills, borders, focus rings only */
+  --brand-gold: #b89b63; /* website accent */
+
+  /* Status (always paired with icon + text) */
+  --info: #4c88cb;
+  --info-bg: #dcebfa;
+  --success: #19a077;
+  --success-bg: #e3f6ef;
+  --warning: #f2a93b;
+  --warning-bg: #fdf1dc;
+  --danger: #e5484d;
+  --danger-bg: #fde8e8;
+
+  /* Shape and layout */
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --sidebar-width: 228px;
+  --topbar-height: 60px;
+}
+
+/*
+ * Website themes (homepage options). <html class="theme-classic"> or "theme-noir".
+ * Option 1 "classic" = deep navy + champagne. Option 2 "noir" = near-black + gold.
+ * Rule: --site-gold is for fills, borders and icons, and text ON DARK only.
+ * Gold-coloured text on a light background uses --site-gold-text (passes 4.5:1).
+ */
+:root,
+.theme-classic {
+  --site-dark: #0a1520;
+  --site-dark-2: #0f1e2c;
+  --site-dark-3: #16283a;
+  --site-surface: #f3f5f7;
+  --site-card: #ffffff;
+  --site-warm: #ebe8e2;
+  --site-gold: #d9c18f;
+  --site-gold-strong: #c3a46a;
+  --site-gold-text: #7a5c25;
+  --site-on-dark: #ffffff;
+  --site-on-dark-muted: #b6c0ca;
+  --site-line-dark: rgb(255 255 255 / 0.12);
+}
+
+.theme-noir {
+  --site-dark: #0b0b0d;
+  --site-dark-2: #141416;
+  --site-dark-3: #1d1d20;
+  --site-surface: #f6f5f2;
+  --site-card: #ffffff;
+  --site-warm: #efece6;
+  --site-gold: #c9a24e;
+  --site-gold-strong: #d4aa55;
+  --site-gold-text: #7a5c25;
+  --site-on-dark: #ffffff;
+  --site-on-dark-muted: #b5b0a6;
+  --site-line-dark: rgb(255 255 255 / 0.1);
+}

@@ -1,0 +1,44 @@
+name: Deploy staging
+
+# Merge into develop → CI → deploy to staging → quick read-only smoke test. That's all.
+# The end-to-end tests do NOT run here: they run on your PC before you merge
+# (scripts/predeploy-check.ps1), and again on staging when you open the release PR into main
+# (see verify-staging.yml, which sets the "staging/verified" check that main requires).
+# Run by hand to put a hotfix/* branch on staging before its PR into main.
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: 'Also run the seed job (first staging deploy only: creates the first admin)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write   # Workload Identity Federation
+
+concurrency:
+  group: staging      # one staging release at a time; later ones wait (never cancelled mid-migration)
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    uses: ./.github/workflows/deploy-env.yml
+    with:
+      environment: staging
+      ref: ${{ github.sha }}
+      seed: ${{ inputs.seed == true }}
+
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test (read-only, never creates data)
+        run: bash infrastructure/gcp/smoke.sh staging

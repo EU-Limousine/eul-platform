@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+@import '@eul/ui/theme.css';
+
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* ───────── Photo placeholder (SitePhoto, while a photo file is missing) ───────── */
+.site-photo-fallback {
+  background:
+    radial-gradient(55% 40% at 30% 70%, rgb(217 193 143 / 0.22), transparent 65%),
+    linear-gradient(170deg, var(--site-dark-3), var(--site-dark));
+}
+
+/* ───────── Limo road (loader + page transition) ───────── */
+.eul-road-svg { width: min(600px, 86vw); overflow: visible; }
+.eul-road { fill: none; stroke: rgb(243 241 236 / 0.16); stroke-width: 10; stroke-linecap: round; }
+.eul-road-line { fill: none; stroke: var(--site-gold); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.eul-route-pick { fill: var(--site-dark); stroke: var(--site-gold); stroke-width: 1.5; }
+.eul-route-drop { fill: var(--site-gold); }
+@keyframes eul-draw { to { stroke-dashoffset: 0; } }
+@keyframes eul-fade-in { to { opacity: 1; } }
+
+/* Page loader: first page of a visit */
+html.is-loading::after { content: ''; position: fixed; inset: 0; z-index: 390; background: var(--site-dark); }
+.eul-loader {
+  position: fixed; inset: 0; z-index: 400; display: grid; place-content: center; justify-items: center; gap: 20px;
+  background: var(--site-dark); transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.eul-loader.is-leaving { transform: translateY(-100%); }
+.eul-loader .eul-road-line { animation: eul-draw 1.5s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+.eul-loader .eul-route-drop { opacity: 0; animation: eul-fade-in 0.3s 1.4s forwards; }
+.eul-loader-name { font: 600 1.1rem var(--font-display); color: var(--site-on-dark); letter-spacing: 0.04em; opacity: 0; animation: eul-fade-in 0.6s 0.3s forwards; }
+
+/* Page transition curtain */
+.eul-curtain {
+  position: fixed; inset: 0; z-index: 300; pointer-events: none; display: grid; place-items: center;
+  background: var(--site-dark); transform: translateY(100%);
+}
+html.is-leaving .eul-curtain { animation: eul-curtain-in 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+html.is-leaving .eul-curtain .eul-road-line { animation: eul-draw 0.7s 0.16s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+html.is-entering .eul-curtain { transform: none; animation: eul-curtain-out 0.65s 0.05s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+html.is-entering .eul-curtain .eul-road-line { stroke-dashoffset: 0; }
+html.is-entering .eul-curtain-car { opacity: 0; }
+@keyframes eul-curtain-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes eul-curtain-out { from { transform: none; } to { transform: translateY(-100%); } }
+
+/* Scrollbar: a limo on a road (desktop with a mouse) */
+.eul-scroll-road { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  html.has-scroll-car { scrollbar-width: none; }
+  html.has-scroll-car::-webkit-scrollbar { display: none; }
+  html.has-scroll-car .eul-scroll-road {
+    display: block; position: fixed; top: 0; right: 0; bottom: 0; width: 28px; z-index: 120; cursor: pointer;
+    background: linear-gradient(90deg, transparent, rgb(14 18 22 / 0.06));
+  }
+  html.has-scroll-car .eul-scroll-road[hidden] { display: none; }
+  .eul-scroll-road::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px; translate: -50% 0;
+    background: repeating-linear-gradient(180deg, rgb(195 164 106 / 0.6) 0 10px, transparent 10px 22px);
+  }
+  .eul-scroll-car {
+    position: absolute; left: 50%; top: 0; width: 22px; height: 66px; margin-left: -11px; cursor: grab; touch-action: none;
+    filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.35)) drop-shadow(0 0 1px rgb(214 194 148 / 0.9)); transition: filter 0.2s;
+  }
+  .eul-scroll-car svg { max-width: none; width: 66px; height: 22px; transform-origin: 0 0; transform: translate(22px, 0) rotate(90deg); overflow: visible; }
+  .eul-scroll-car:hover { filter: drop-shadow(0 0 6px rgb(214 194 148 / 0.7)); }
+  html.is-dragging-car, html.is-dragging-car * { cursor: grabbing !important; user-select: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eul-loader, .eul-curtain { display: none; }
+  html.is-loading::after { display: none; }
+}
+
+/* ═════════ Redesign (designs/website-layout-draft) ═════════ */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); }
+
+/* Buttons: gold fill sweeps in on hover, arrow nudges */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 22px; border-radius: var(--radius-control); border: 1px solid transparent;
+  font-size: 0.95rem; font-weight: 600; line-height: 1; white-space: nowrap; transition: color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out);
+}
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease-out); }
+.btn:hover::before { transform: scaleX(1); transform-origin: left; }
+.btn:active { transform: translateY(1px); }
+.btn .btn-ico { transition: transform 0.35s var(--ease-out); }
+.btn:hover .btn-ico { transform: translateX(3px); }
+.btn-gold { background: var(--site-gold); color: var(--site-dark); }
+.btn-gold::before { background: color-mix(in srgb, var(--site-gold) 70%, white); }
+.btn-dark { background: var(--site-dark); color: var(--site-on-dark); }
+.btn-dark::before { background: var(--site-dark-3); }
+.btn-ghost-light { border-color: var(--border); color: var(--text); }
+.btn-ghost-light::before { background: rgb(14 18 22 / 0.05); }
+.btn-ghost-dark { border-color: var(--site-line-dark); color: var(--site-on-dark); }
+.btn-ghost-dark::before { background: rgb(243 241 236 / 0.08); }
+.link-line {
+  display: inline-flex; align-items: center; gap: 8px; padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size 0.4s var(--ease-out);
+}
+.link-line:hover { background-size: 100% 1px; }
+
+/* Hero glow (soft headlight, behind the text) */
+.hero-glow::before {
+  content: ''; position: absolute; width: 900px; height: 900px; right: -320px; top: -260px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(217 193 143 / 0.13), transparent 70%);
+}
+
+/* Route motif */
+.route-path { fill: none; stroke: var(--site-gold); stroke-width: 1.5; stroke-linecap: round; }
+.route-path-ghost { fill: none; stroke: rgb(243 241 236 / 0.14); stroke-width: 1; stroke-dasharray: 3 6; }
+.route-pick { fill: var(--site-dark); stroke: var(--site-gold); stroke-width: 1.5; }
+.route-drop { fill: var(--site-gold); }
+.route-label { font: 500 13px var(--font-sans); fill: var(--site-on-dark-muted); }
+.route-label-em { fill: var(--site-on-dark); font-weight: 600; }
+.route-draw-on-load .route-path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: eul-draw 1.6s 0.6s var(--ease-in-out) forwards; }
+html.is-loading .route-draw-on-load .route-path { animation-delay: 2.3s; }
+.route-draw-on-load .route-drop, .route-draw-on-load .route-label-end { opacity: 0; animation: eul-fade-in 0.5s 2s forwards; }
+html.is-loading .route-draw-on-load .route-drop, html.is-loading .route-draw-on-load .route-label-end { animation-delay: 3.7s; }
+.map-coast { fill: var(--site-dark-2); stroke: var(--site-line-dark); }
+/* Copenhagen map (copenhagen-map.tsx): land a step lighter than the water, labels quiet. */
+.map-dot { fill: rgb(243 241 236 / 0.07); }
+.map-land { fill: var(--site-dark-3); stroke: rgb(243 241 236 / 0.18); stroke-width: 1; stroke-linejoin: round; }
+.map-land-far { fill: var(--site-dark-2); stroke: rgb(243 241 236 / 0.1); }
+.map-coast-glow { fill: none; stroke: rgb(217 193 143 / 0.06); stroke-width: 7; stroke-linejoin: round; }
+.map-water-line { fill: none; stroke: var(--site-dark); stroke-width: 3; stroke-linecap: round; }
+.map-bridge { fill: none; stroke: rgb(243 241 236 / 0.5); stroke-width: 2; stroke-linecap: round; }
+.map-tunnel { fill: none; stroke: rgb(243 241 236 / 0.3); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.map-route { stroke-width: 2.5; }
+.map-place { font: 500 11px var(--font-sans); fill: rgb(243 241 236 / 0.45); letter-spacing: 0.04em; }
+.map-place-far { fill: rgb(243 241 236 / 0.35); }
+.map-place-small { font-size: 9px; fill: rgb(243 241 236 / 0.35); }
+.map-water-label { font: italic 600 15px var(--font-display); fill: rgb(243 241 236 / 0.3); letter-spacing: 0.12em; }
+.map-water-label-small { font-size: 12px; }
+.map-legend { font: 500 10px var(--font-sans); fill: var(--site-on-dark-muted); }
+.map-legend path { fill: none; stroke: var(--site-on-dark-muted); stroke-width: 1; }
+.map-legend .map-north { fill: var(--site-gold); stroke: none; }
+.map-pulse { fill: none; stroke: var(--site-gold); transform-box: fill-box; transform-origin: center; animation: eul-pulse 2.6s var(--ease-out) infinite; }
+@keyframes eul-pulse { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(2.6); opacity: 0; } }
+
+/* Reveals: only hidden while JavaScript runs (html.js); <Reveal> sets data-in */
+html.js [data-reveal] .rv, html.js [data-reveal].rv { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: var(--d, 0ms); }
+html.js [data-reveal][data-in] .rv, html.js [data-reveal][data-in].rv { opacity: 1; transform: none; }
+html.js [data-reveal] .rv-clip { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--ease-in-out); }
+html.js [data-reveal][data-in] .rv-clip { clip-path: inset(0); }
+.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split-word > span { display: inline-block; }
+html.js [data-reveal] .split-word > span { transform: translateY(105%); transition: transform 0.9s var(--ease-out); transition-delay: calc(var(--i) * 45ms + var(--d, 0ms)); }
+html.js [data-reveal][data-in] .split-word > span { transform: none; }
+.photo-zoom { transition: transform 1.2s var(--ease-out); }
+a:hover .photo-zoom, .rv-clip:hover .photo-zoom { transform: scale(1.04); }
+
+/* Service list + cursor preview */
+.svc-title { transition: transform 0.5s var(--ease-out); }
+.svc-row a:hover .svc-title, .svc-row a:focus-visible .svc-title { transform: translateX(10px); }
+.svc-arrow { transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+.svc-arrow svg { transition: transform 0.4s var(--ease-out); }
+.svc-row a:hover .svc-arrow { background: var(--site-dark); border-color: var(--site-dark); color: var(--site-on-dark); }
+.svc-row a:hover .svc-arrow svg { transform: rotate(45deg); }
+.cursor-preview {
+  position: fixed; left: 0; top: 0; z-index: 50; width: 280px; aspect-ratio: 4 / 3; pointer-events: none; border-radius: 4px;
+  background: center / cover no-repeat, linear-gradient(170deg, var(--site-dark-3), var(--site-dark));
+  box-shadow: 0 24px 60px rgb(14 18 22 / 0.3); opacity: 0; scale: 0.9; transition: opacity 0.3s, scale 0.4s var(--ease-out);
+}
+.cursor-preview.is-on { opacity: 1; scale: 1; }
+@media (hover: none) { .cursor-preview { display: none; } }
+
+/* Steps on the route line */
+.steps { display: grid; gap: 32px; padding-top: 44px; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+.steps-line { position: absolute; inset: 0 0 auto; height: 22px; }
+.step-marker { position: absolute; top: -44px; left: 0; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--site-gold); background: var(--section-bg, var(--site-dark)); }
+.steps-light .step-marker { border-color: var(--site-gold-strong); }
+.steps-light .route-path-ghost { stroke: var(--border); }
+.section-tone-surface { --section-bg: var(--site-surface); }
+.section-tone-warm { --section-bg: var(--site-warm); }
+.section-tone-white { --section-bg: var(--site-card); }
+.section-tone-dark { --section-bg: var(--site-dark); }
+.step-marker.is-last { background: var(--site-gold); }
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr; padding-top: 0; padding-left: 44px; gap: 36px; }
+  .steps-line { display: none; }
+  .steps-wrap::before { content: ''; position: absolute; left: 10px; top: 14px; bottom: 14px; width: 1.5px; background: var(--site-gold); opacity: 0.6; }
+  .step-marker { top: 4px; left: -44px; }
+}
+
+/* Draggable rail */
+.rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(290px, 360px); gap: 24px; overflow-x: auto; cursor: grab;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+.rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] .rv, html.js [data-reveal] .rv-clip, html.js [data-reveal] .split-word > span { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .route-draw-on-load .route-path { stroke-dashoffset: 0; animation: none; }
+  .route-draw-on-load .route-drop, .route-draw-on-load .route-label-end { opacity: 1; animation: none; }
+  .map-pulse { animation: none; }
+}
+
+/* FAQ accordion: plus turns into minus; the answer opens smoothly where the browser supports it */
+.faq-pm::before, .faq-pm::after { content: ''; position: absolute; left: 3px; right: 3px; top: 9px; height: 1.5px; background: currentColor; transition: transform 0.4s var(--ease-out); }
+.faq-pm::after { transform: rotate(90deg); }
+details[open] > summary .faq-pm::after { transform: rotate(0deg); }
+.faq details::details-content { block-size: 0; overflow: hidden; transition: block-size 0.4s var(--ease-out), content-visibility 0.4s allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+.faq { interpolate-size: allow-keywords; }
+@media (prefers-reduced-motion: reduce) { .faq details::details-content { transition: none; } }
+
+/* Date and time fields open their picker on a click anywhere (lib/open-picker.ts): show it. */
+input[type="date"],
+input[type="time"] {
+  cursor: pointer;
+}

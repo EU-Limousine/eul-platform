@@ -1,0 +1,1617 @@
+{
+  "meta": {
+    "title": "EU Limousine — Premium chauffeur service in Copenhagen",
+    "description": "Premium chauffeur service in Copenhagen: airport transfers to and from CPH, business travel, chauffeur by the hour and events. See your price and book online.",
+    "loading": "Loading"
+  },
+  "header": {
+    "brand": "EU Limousine",
+    "language": "Language",
+    "book": "Book a ride",
+    "menu": "Menu",
+    "close": "Close menu",
+    "nav": {
+      "home": "Home",
+      "services": "Services",
+      "fleet": "Fleet",
+      "about": "About",
+      "contact": "Contact",
+      "business": "Business"
+    }
+  },
+  "home": {
+    "hero": {
+      "classic": {
+        "eyebrow": "Premium chauffeur service",
+        "title": "Luxury rides for life's most important moments",
+        "text": "From airport transfers to corporate travel, EU Limousine provides a premium, reliable and discreet chauffeur service in Copenhagen."
+      },
+      "noir": {
+        "eyebrow": "Premium chauffeur service",
+        "title1": "More than a ride.",
+        "title2": "A standard above.",
+        "text": "Premium transport in Copenhagen, defined by punctuality, discretion and exceptional service.",
+        "primary": "Book your ride",
+        "secondary": "Explore services"
+      }
+    },
+    "highlights": {
+      "airport": {
+        "title": "Airport transfers",
+        "text": "To and from CPH"
+      },
+      "chauffeurs": {
+        "title": "Professional chauffeurs",
+        "text": "Trained and discreet"
+      },
+      "fixedPrice": {
+        "title": "Clear pricing",
+        "text": "Known before you pay"
+      },
+      "punctual": {
+        "title": "On time",
+        "text": "Punctuality you can rely on"
+      },
+      "comfort": {
+        "title": "Premium comfort",
+        "text": "Comfort, class, care"
+      },
+      "online": {
+        "title": "Easy online booking",
+        "text": "In a few steps"
+      }
+    },
+    "quickBooking": {
+      "title": "Book your ride",
+      "pickup": "Pickup location",
+      "dropoff": "Drop-off location",
+      "date": "Date",
+      "time": "Time",
+      "passengers": "Passengers",
+      "submit": "See prices",
+      "continue": "Continue to book",
+      "note": "You see the price for your journey before you pay.",
+      "modes": {
+        "oneWay": "One way",
+        "hourly": "Hourly",
+        "asDirected": "As directed"
+      },
+      "errors": {
+        "addresses": "Choose a pickup and a drop-off address from the list.",
+        "when": "Choose a date and a time."
+      }
+    },
+    "services": {
+      "eyebrow": "Our services",
+      "title": "Premium transport solutions",
+      "titleNoir": "Premium transportation tailored to you",
+      "subtitle": "Tailored to your schedule, your destination and your standards.",
+      "bookCta": "Book now",
+      "items": {
+        "airport": {
+          "title": "Airport transfers",
+          "text": "On-time pickup and drop-off at Copenhagen Airport (CPH), with your flight number on the booking.",
+          "short": "Pickups and drop-offs at CPH and other airports."
+        },
+        "corporate": {
+          "title": "Corporate travel",
+          "text": "Professional and discreet transport for executives, meetings and business events.",
+          "short": "Reliable, professional transport for businesses."
+        },
+        "hourly": {
+          "title": "Hourly chauffeur",
+          "text": "A chauffeur at your disposal for meetings, city tours or shopping.",
+          "short": "Your time, your schedule, with a chauffeur."
+        },
+        "events": {
+          "title": "Weddings & events",
+          "text": "Arrive in style on the days that matter most.",
+          "short": "Arrive in style for life's important moments."
+        },
+        "cityToCity": {
+          "title": "City to city",
+          "text": "Comfortable long-distance travel between cities.",
+          "short": "Comfortable long-distance travel."
+        },
+        "vip": {
+          "title": "VIP & executive",
+          "text": "Discreet, personal service for VIP guests.",
+          "short": "Discreet, personal service for VIPs."
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "About EU Limousine",
+      "title": "A higher standard of travel",
+      "eyebrowNoir": "Welcome to EU Limousine",
+      "titleNoir": "Excellence in every journey",
+      "text": "EU Limousine is a premium chauffeur service in Copenhagen built on trust, professionalism and attention to detail. We combine comfortable vehicles with experienced chauffeurs to make every journey calm and seamless.",
+      "points": {
+        "discreet": {
+          "title": "Discreet & confidential",
+          "text": "Your privacy is our priority."
+        },
+        "chauffeurs": {
+          "title": "Professional chauffeurs",
+          "text": "Trained, punctual and courteous."
+        },
+        "fixedPrice": {
+          "title": "Clear pricing",
+          "text": "You see the full price before you pay."
+        },
+        "online": {
+          "title": "Easy booking",
+          "text": "Book online in a few steps."
+        }
+      }
+    },
+    "stats": {
+      "label": "EU Limousine in numbers",
+      "years": "Years of experience",
+      "clients": "Happy clients",
+      "rides": "Rides completed",
+      "cities": "Cities served",
+      "rating": "Client rating"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Simple. Seamless. Stress-free.",
+      "titleNoir": "Simple steps. Seamless experience.",
+      "subtitle": "Booking your ride with EU Limousine is quick and easy.",
+      "steps": {
+        "book": {
+          "title": "Book",
+          "text": "Choose your route, time and vehicle class."
+        },
+        "pay": {
+          "title": "Pay securely",
+          "text": "Pay online and get your booking by email."
+        },
+        "chauffeur": {
+          "title": "Meet your chauffeur",
+          "text": "We email your chauffeur's name, phone and vehicle."
+        },
+        "ride": {
+          "title": "Enjoy the ride",
+          "text": "Relax while we take care of the rest."
+        }
+      }
+    },
+    "fleet": {
+      "eyebrow": "Our fleet",
+      "title": "Luxury fleet for every journey",
+      "titleNoir": "Luxury vehicles for every occasion",
+      "subtitle": "Comfortable, well-kept vehicles for every kind of trip.",
+      "cta": "Book a vehicle",
+      "orSimilar": "{model} or similar",
+      "seats": "Up to {count} passengers",
+      "from": "From",
+      "seatsLabel": "Passengers",
+      "luggageLabel": "Luggage",
+      "note": "Vehicles shown are examples of each class."
+    },
+    "why": {
+      "eyebrow": "Why choose EU Limousine",
+      "title": "The difference is in the details",
+      "titleNoir": "Experience the difference",
+      "items": {
+        "fleet": {
+          "title": "Premium vehicles",
+          "text": "Comfortable, well-maintained cars."
+        },
+        "chauffeurs": {
+          "title": "Professional chauffeurs",
+          "text": "Experienced, courteous and discreet."
+        },
+        "discreet": {
+          "title": "Discreet & private",
+          "text": "Your privacy, our priority."
+        },
+        "punctual": {
+          "title": "Punctual & reliable",
+          "text": "We plan every trip to be on time."
+        },
+        "pricing": {
+          "title": "Transparent pricing",
+          "text": "A price calculated for your journey, shown before you pay."
+        },
+        "support": {
+          "title": "Personal support",
+          "text": "Real people who help with your booking."
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Client testimonials",
+      "title": "What our clients say",
+      "titleNoir": "Trusted by our clients",
+      "subtitle": "Reviews from people who travelled with us.",
+      "rating": "{rating} out of 5 stars"
+    },
+    "partners": {
+      "eyebrow": "Our partners",
+      "title": "Proud to work with"
+    },
+    "gallery": {
+      "eyebrow": "Gallery",
+      "title": "Journeys that make an impression"
+    },
+    "cta": {
+      "title": "Ready for a better ride?",
+      "text": "Experience the difference of premium transport. Book your ride today and travel with confidence.",
+      "primary": "Book a ride",
+      "secondary": "Get a price",
+      "primaryNoir": "Book your ride now",
+      "contact": "Contact us"
+    },
+    "redesign": {
+      "heroRoute": {
+        "label": "Route from Copenhagen Airport to your address in Denmark",
+        "from": "Copenhagen Airport",
+        "fromNote": "(CPH)",
+        "to": "Your address",
+        "toNote": "in Denmark"
+      },
+      "services": {
+        "title": "Transport arranged around your day",
+        "text": "Seven ways to travel with a private chauffeur. Most journeys can be priced and booked online in a few minutes.",
+        "featuredCta": "Book an airport transfer",
+        "featuredMore": "How airport pickups work",
+        "moreLabel": "More services"
+      },
+      "how": {
+        "title": "From booking to your door",
+        "text": "Booking takes a few minutes. You see the price before you pay, and we tell you when your chauffeur is confirmed."
+      },
+      "fleet": {
+        "title": "The fleet",
+        "text": "Vehicle classes for one to many passengers. Each class shows its own price when you book.",
+        "prev": "Previous vehicles",
+        "next": "Next vehicles",
+        "all": "See the whole fleet",
+        "book": "Book this class",
+        "quote": "Ask for a quote",
+        "railLabel": "Vehicle classes"
+      },
+      "business": {
+        "title": "For companies that move people often",
+        "text": "Book for employees and guests, and talk to the same team every time.",
+        "cta": "Business travel"
+      },
+      "area": {
+        "title": "Copenhagen and the airport",
+        "text": "We drive in Copenhagen and to and from Copenhagen Airport. City-to-city rides start or end here.",
+        "link": "Where we drive",
+        "mapLabel": "Map of Copenhagen, Amager and Copenhagen Airport (CPH) with the route between the city and the airport",
+        "city": "Copenhagen",
+        "airport": "Kastrup",
+        "sweden": "Sweden"
+      },
+      "faq": {
+        "title": "Questions before you book",
+        "text": "Short answers to what people ask most. The full list is on the FAQ page.",
+        "link": "All questions"
+      },
+      "cta": {
+        "title": "Tell us where you're going.",
+        "text": "See the price for your journey before you pay. For anything the booking form can't price, write to us."
+      }
+    }
+  },
+  "booking": {
+    "title": "Book a chauffeur",
+    "steps": {
+      "label": "Booking steps",
+      "stepOf": "Step {step} of {total}:",
+      "journey": "Journey",
+      "vehicle": "Vehicle",
+      "details": "Details",
+      "payment": "Payment",
+      "confirmation": "Confirmation"
+    },
+    "journey": {
+      "title": "Where and when?",
+      "pickup": "Pickup",
+      "dropoff": "Drop-off",
+      "addressPlaceholder": "Search address, hotel or airport",
+      "date": "Date",
+      "time": "Pickup time",
+      "timeHint": "Copenhagen time",
+      "passengers": "Passengers",
+      "submit": "See vehicles",
+      "loading": "Checking your route…",
+      "noResults": "No addresses found.",
+      "searchFailed": "Address search is not available right now. Please try again.",
+      "errors": {
+        "pickup": "Choose a pickup address from the list.",
+        "dropoff": "Choose a drop-off address from the list.",
+        "same": "Pickup and drop-off must be different.",
+        "date": "Choose a date.",
+        "time": "Choose a time.",
+        "passengers": "Enter 1 to 60 passengers.",
+        "noVehicles": "No vehicle class is available for this number of passengers in this currency. Try another currency or contact us.",
+        "generic": "We could not get prices. Please try again."
+      },
+      "currency": "Currency",
+      "fewer": "Fewer passengers",
+      "more": "More passengers",
+      "popular": {
+        "title": "Popular places",
+        "airport": "Copenhagen Airport (CPH)",
+        "station": "Copenhagen Central Station",
+        "nyhavn": "Nyhavn"
+      }
+    },
+    "vehicle": {
+      "title": "Choose your vehicle",
+      "trip": "{km} km · about {duration}",
+      "orSimilar": "{model} or similar",
+      "seats": "Up to {count} passengers",
+      "priceNote": "Your price is calculated from the route, the time, the vehicle and the passengers on the next step.",
+      "back": "Back",
+      "continue": "Continue",
+      "passengers": "{count, plural, one {# passenger} other {# passengers}}"
+    },
+    "details": {
+      "title": "Your details",
+      "name": "Full name",
+      "email": "Email",
+      "emailHint": "We send your booking details here.",
+      "phone": "Mobile phone",
+      "someoneElse": "I am booking for someone else",
+      "passengerName": "Passenger name",
+      "passengerPhone": "Passenger phone",
+      "flight": "Flight number (optional)",
+      "flightHint": "For airport pickups, e.g. SK1234.",
+      "notes": "Notes for the chauffeur (optional)",
+      "back": "Back",
+      "continue": "Continue to payment",
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a valid phone number, e.g. +45 12 34 56 78.",
+        "passengerName": "Enter the passenger's name.",
+        "flight": "Flight number looks wrong, e.g. SK1234."
+      }
+    },
+    "payment": {
+      "title": "Review and pay",
+      "pickupTime": "Pickup",
+      "from": "From",
+      "to": "To",
+      "vehicle": "Vehicle",
+      "passengers": "Passengers",
+      "name": "Name",
+      "contact": "Contact",
+      "flight": "Flight",
+      "total": "Total",
+      "howItWorks": "You pay the full price now. You will get an email straight away, and a second email with your chauffeur's name, phone and vehicle once a chauffeur is assigned.",
+      "accept": "I accept the <terms>booking terms</terms> and the <cancellation>cancellation policy</cancellation>.",
+      "pay": "Pay {amount}",
+      "redirecting": "Opening payment…",
+      "back": "Back",
+      "getNewPrice": "Get a new price",
+      "errors": {
+        "generic": "We could not start the payment. Please try again."
+      }
+    },
+    "confirmation": {
+      "checking": "Checking your payment…",
+      "checkingHint": "This takes a few seconds. Please keep this page open.",
+      "title": "Booking received",
+      "subtitle": "Your payment was successful.",
+      "reference": "Booking reference",
+      "pickupTime": "Pickup",
+      "from": "From",
+      "to": "To",
+      "vehicle": "Vehicle",
+      "paid": "Paid",
+      "nextSteps": "We have emailed your booking details. Once a chauffeur is assigned, you will receive a second email with your chauffeur's name, phone number and vehicle.",
+      "home": "Back to the home page",
+      "failedTitle": "Payment not completed",
+      "failedHint": "No money was taken. You can try again.",
+      "tryAgain": "Try again",
+      "pendingTitle": "We are still confirming your payment",
+      "pendingHint": "You will receive an email as soon as it is confirmed. You do not need to pay again.",
+      "notFound": "We could not find this booking.",
+      "startBooking": "Start a new booking",
+      "whatsappSend": "Send my booking on WhatsApp",
+      "whatsappHint": "Opens WhatsApp with your booking details, so you can message us directly.",
+      "whatsappMessage": "Hello EU Limousine, I have just booked {reference}: pickup {pickup}, from {from} to {to}."
+    },
+    "price": {
+      "title": "Your trip and price",
+      "route": "{km} km · about {duration}",
+      "estimated": "estimated distance",
+      "changeJourney": "Change journey",
+      "changeVehicle": "Change vehicle",
+      "calculating": "Calculating your price from the route…",
+      "unavailable": "This vehicle is no longer available for this trip. Please choose another vehicle.",
+      "error": "We could not calculate the price right now.",
+      "retry": "Try again",
+      "baseFare": "Base fare",
+      "distance": "Distance ({km} km)",
+      "time": "Time ({duration})",
+      "minimum": "Minimum fare applies",
+      "total": "Total price",
+      "fixedNote": "Price for the whole trip as booked.",
+      "passengers": "{count, plural, one {# passenger} other {# passengers}}"
+    }
+  },
+  "legal": {
+    "draftBanner": "DRAFT — not legally reviewed. Text in [square brackets] must be completed and the whole page checked by a lawyer before launch.",
+    "lastUpdated": "Last updated: [date]",
+    "nav": "Legal",
+    "titles": {
+      "terms": "Booking terms",
+      "cancellation": "Cancellation policy",
+      "privacy": "Privacy policy",
+      "cookies": "Cookie policy",
+      "company": "Company information"
+    },
+    "pages": {
+      "terms": {
+        "intro": "These terms apply when you book a ride with EU Limousine through our website.",
+        "sections": [
+          {
+            "h": "1. Who we are",
+            "p": [
+              "EU Limousine is operated by [Company legal name], CVR [CVR number], [Street, postcode, city], Denmark.",
+              "Contact: [email address] · [phone number]."
+            ]
+          },
+          {
+            "h": "2. Our service",
+            "p": [
+              "We provide pre-booked chauffeur transport with a professional driver, mainly in [service area, e.g. Copenhagen and Copenhagen Airport].",
+              "The vehicle class you book (for example Business Class) guarantees the class and number of seats, not a specific make or model."
+            ]
+          },
+          {
+            "h": "3. Booking and payment",
+            "p": [
+              "The price shown before payment is calculated for the trip as you booked it (route, time, vehicle class and passengers).",
+              "You pay the full price when you book, through [payment provider]. We do not store your card details.",
+              "After payment you receive an email that your booking has been received. When a chauffeur has been assigned, you receive a second email with the chauffeur's name, phone number and vehicle."
+            ]
+          },
+          {
+            "h": "4. What the price includes",
+            "p": [
+              "The price includes [VAT / tolls / bridge fees / parking — to be confirmed].",
+              "Extra stops, extra waiting time or route changes requested during the trip are [charged as follows / not possible — to be decided]."
+            ]
+          },
+          {
+            "h": "5. Changes to your booking",
+            "p": [
+              "To change the time, address or vehicle class, contact us at [email/phone] at least [X hours] before pickup. A change may change the price."
+            ]
+          },
+          {
+            "h": "6. Cancellation",
+            "p": [
+              "Our cancellation policy explains when you can cancel and what is refunded."
+            ]
+          },
+          {
+            "h": "7. Waiting time and no-show",
+            "p": [
+              "Your chauffeur waits [X minutes] free of charge at the pickup address, or [Y minutes] after landing for airport pickups.",
+              "If the passenger does not show up and cannot be reached within the waiting time, the booking counts as a no-show: [no-show policy]."
+            ]
+          },
+          {
+            "h": "8. Flight delays",
+            "p": [
+              "If you give us your flight number, we [follow the flight and adjust the pickup time to the actual landing time — to be confirmed]."
+            ]
+          },
+          {
+            "h": "9. Passengers and luggage",
+            "p": [
+              "Each vehicle class has a maximum number of passengers and luggage, shown when you book. The chauffeur may refuse more passengers or luggage than the vehicle can safely carry.",
+              "[Rules on child seats, pets, smoking, food and drink — to be decided.]"
+            ]
+          },
+          {
+            "h": "10. Our responsibility",
+            "p": [
+              "[Liability terms — to be written by a lawyer.]",
+              "We are not responsible for delays caused by circumstances outside our control, such as [accidents, severe weather, road closures]."
+            ]
+          },
+          {
+            "h": "11. Complaints",
+            "p": [
+              "Please send complaints to [email address]. We answer within [X working days].",
+              "[Consumer complaint body and process — to be confirmed by a lawyer.]"
+            ]
+          },
+          {
+            "h": "12. Law",
+            "p": [
+              "These terms are governed by Danish law. [Venue for disputes — to be confirmed.]"
+            ]
+          }
+        ]
+      },
+      "cancellation": {
+        "intro": "This policy explains how to cancel a booking and what is refunded. Refunds are always made by our staff; nothing is refunded automatically.",
+        "sections": [
+          {
+            "h": "How to cancel",
+            "p": [
+              "Contact us at [email/phone] with your booking reference (for example EUL-ABC234)."
+            ]
+          },
+          {
+            "h": "Refunds",
+            "p": [
+              "Cancelled more than [X hours] before pickup: [full refund].",
+              "Cancelled between [X] and [Y hours] before pickup: [refund amount or percentage].",
+              "Cancelled less than [Y hours] before pickup, or no-show: [refund rule]."
+            ]
+          },
+          {
+            "h": "How refunds are paid",
+            "p": [
+              "Refunds go back to the payment method you used, normally within [X days], depending on [payment provider] and your bank."
+            ]
+          },
+          {
+            "h": "If we cancel",
+            "p": [
+              "If we have to cancel your booking, you get a full refund. [Any further compensation — to be decided.]"
+            ]
+          }
+        ]
+      },
+      "privacy": {
+        "intro": "This policy explains which personal data we collect when you book with EU Limousine, why, and your rights under the EU General Data Protection Regulation (GDPR).",
+        "sections": [
+          {
+            "h": "Data controller",
+            "p": [
+              "[Company legal name], CVR [CVR number], [address]. Contact for privacy questions: [email address]."
+            ]
+          },
+          {
+            "h": "What we collect",
+            "p": [
+              "Booking details: pickup and drop-off addresses, date and time, number of passengers, flight number and notes if you give them.",
+              "Contact details: your name, email address and phone number, and the passenger's name and phone if you book for someone else.",
+              "Payment: the amount, status and a reference from our payment provider. We never receive or store your card details.",
+              "Technical data: your language choice and basic server logs needed to run and protect the website."
+            ]
+          },
+          {
+            "h": "Why we use it",
+            "p": [
+              "To carry out your booking, send you emails about it and let the chauffeur contact the passenger (contract, GDPR Art. 6(1)(b)).",
+              "To keep accounting records required by law (legal obligation, Art. 6(1)(c)).",
+              "To protect the website against abuse (legitimate interest, Art. 6(1)(f))."
+            ]
+          },
+          {
+            "h": "Who receives your data",
+            "p": [
+              "The chauffeur assigned to your ride: passenger name, phone number, addresses, time, flight number and notes.",
+              "Our payment provider: [name].",
+              "Our email provider: [name].",
+              "Our hosting provider: Google Cloud (servers in the EU, region europe-west1, Belgium).",
+              "[Any other processors — to be listed.] We do not sell your data."
+            ]
+          },
+          {
+            "h": "Transfers outside the EU",
+            "p": [
+              "[Whether any provider transfers data outside the EU/EEA, and the safeguards used — to be confirmed.]"
+            ]
+          },
+          {
+            "h": "How long we keep it",
+            "p": [
+              "Booking and accounting records: [5 years after the end of the financial year, as required by the Danish Bookkeeping Act — to be confirmed].",
+              "Other data: [retention period]."
+            ]
+          },
+          {
+            "h": "Your rights",
+            "p": [
+              "You can ask for access to your data, correction, deletion, restriction, data portability, and object to processing based on legitimate interest. Contact [email address].",
+              "You can complain to the Danish Data Protection Agency (Datatilsynet), www.datatilsynet.dk."
+            ]
+          },
+          {
+            "h": "Security",
+            "p": [
+              "Data is sent over encrypted connections (HTTPS). Access is limited to staff who need it, and changes are logged."
+            ]
+          }
+        ]
+      },
+      "cookies": {
+        "intro": "We keep cookies and similar storage to a minimum. We do not use advertising or tracking cookies.",
+        "sections": [
+          {
+            "h": "What we use",
+            "p": [
+              "NEXT_LOCALE (cookie): remembers your language choice. Kept for 1 year.",
+              "eul_consent (cookie): remembers your cookie choices, if we ask for them. Kept for 12 months, then we ask again.",
+              "Booking in progress (session storage in your browser): keeps the details of a booking you are making, so a reload or language change does not lose them. Deleted when you close the tab or complete the booking.",
+              "Security check [Cloudflare Turnstile]: protects the booking form against automated abuse. [Confirm what it stores.]",
+              "The payment page is run by [payment provider] under its own cookie policy."
+            ]
+          },
+          {
+            "h": "Analytics",
+            "p": [
+              "We do not use analytics at the moment. If we add analytics or other optional cookies, we will ask for your consent first and list them here. [Name each tool, what it stores and for how long.]"
+            ]
+          },
+          {
+            "h": "Managing cookies",
+            "p": [
+              "When we use optional cookies, you can change or withdraw your choice at any time with \"Cookie settings\" at the bottom of every page.",
+              "You can also delete cookies in your browser settings. The website still works, but your language choice is forgotten."
+            ]
+          }
+        ]
+      },
+      "company": {
+        "intro": "Information about the company behind EU Limousine.",
+        "sections": [
+          {
+            "h": "Company",
+            "p": [
+              "[Company legal name]",
+              "CVR: [CVR number]",
+              "[Street], [postcode] [city], Denmark"
+            ]
+          },
+          {
+            "h": "Contact",
+            "p": [
+              "Email: [email address]",
+              "Phone: [phone number]"
+            ]
+          },
+          {
+            "h": "Licences",
+            "p": [
+              "[Passenger transport licence / permit numbers, if applicable — to be confirmed]"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Premium chauffeur service for individuals and businesses. Comfort, reliability and discretion.",
+    "quickLinks": "Quick links",
+    "bookOnline": "Book online",
+    "services": "Our services",
+    "contactUs": "Contact us",
+    "directions": "Get directions",
+    "contactTodo": "[Contact details — add them in src/config/site.ts]",
+    "rights": "© {year} EU Limousine. All rights reserved.",
+    "businessLogin": "Business login"
+  },
+  "pages": {
+    "common": {
+      "home": "Home",
+      "breadcrumbs": "Breadcrumbs",
+      "learnMore": "Learn more",
+      "getPrice": "Get a price",
+      "sendEnquiry": "Send an enquiry",
+      "howItWorks": "How it works",
+      "suitableVehicles": "Suitable vehicles",
+      "vehicleNote": "The vehicle shown is an example of the class. You get this class or a similar vehicle.",
+      "pricingTitle": "Pricing",
+      "pricingOnline": "Your price is calculated from your journey details: the route, the date and time, the vehicle class and the number of passengers. You see it before you pay.",
+      "pricingEnquiry": "This service is priced on request, because it depends on your plan. Send the form and we will reply with an offer.",
+      "faqTitle": "Questions",
+      "related": "Other services",
+      "footerLinks": {
+        "areas": "Service areas",
+        "faq": "FAQ"
+      },
+      "cta": {
+        "title": "Ready when you are",
+        "text": "Enter your journey and see your price in a few steps.",
+        "book": "Book a ride",
+        "contact": "Contact us"
+      }
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Chauffeur services in Copenhagen",
+      "text": "Airport transfers, hourly hire, journeys between cities and transport for events and groups.",
+      "metaTitle": "Chauffeur services in Copenhagen | EU Limousine",
+      "metaDescription": "Airport transfers, chauffeur by the hour, city-to-city, VIP, events, tours and group transport in Copenhagen.",
+      "business": {
+        "title": "Business travel",
+        "text": "Transport for executives, guests and events, booked by your team."
+      },
+      "items": {
+        "airport": {
+          "title": "Airport transfers",
+          "short": "To and from Copenhagen Airport (CPH), with your flight number on the booking.",
+          "metaTitle": "Copenhagen airport transfer | EU Limousine",
+          "hero": "To and from Copenhagen Airport (CPH) in a private car with a chauffeur. See your price before you pay.",
+          "introTitle": "What you get",
+          "intro": "Book online in a few steps. Add your flight number so your chauffeur has it with the booking.",
+          "included": [
+            "A price calculated for your trip, shown before you pay",
+            "Your flight number on the booking",
+            "Email confirmation with your booking reference",
+            "Your chauffeur's name, phone and vehicle by email once assigned",
+            "Vehicle classes for 1 to 7 passengers with luggage",
+            "Booking for someone else, with the passenger's name and phone"
+          ],
+          "steps": [
+            {
+              "title": "Enter your journey",
+              "text": "Pickup, destination, date, time and number of passengers in the booking form."
+            },
+            {
+              "title": "Choose a vehicle and see your price",
+              "text": "Pick a vehicle class that fits your group. Your price is calculated from your journey details before you pay."
+            },
+            {
+              "title": "Pay and get your confirmation",
+              "text": "You receive an email with your booking reference straight away, and a second email with your chauffeur's name, phone and vehicle once a chauffeur is assigned."
+            }
+          ],
+          "faq": [
+            {
+              "q": "Can I book a transfer for someone else?",
+              "a": "Yes. Tick \"I am booking for someone else\" and add the passenger's name and phone. You receive the confirmation emails."
+            },
+            {
+              "q": "Why do you ask for my flight number?",
+              "a": "It is added to your booking so your chauffeur knows which flight you arrive on."
+            },
+            {
+              "q": "How is the price calculated?",
+              "a": "From your journey details: the route between pickup and destination, the date and time, the vehicle class and the number of passengers. You see the price before you pay."
+            }
+          ]
+        },
+        "hourly": {
+          "title": "Chauffeur by the hour",
+          "short": "A car and chauffeur at your disposal for meetings, shopping or a day in the city.",
+          "metaTitle": "Chauffeur by the hour in Copenhagen | EU Limousine",
+          "hero": "A car and chauffeur at your disposal, for as long as you need.",
+          "introTitle": "Your time, your plan",
+          "intro": "Ideal for a day of meetings, several stops or an evening out. Tell us your plan and we send you a price.",
+          "included": [
+            "One chauffeur and vehicle for the hours you book",
+            "Several stops on the same day",
+            "Vehicle classes for 1 to 7 passengers",
+            "A clear offer before you confirm"
+          ],
+          "steps": [
+            {
+              "title": "Tell us your plan",
+              "text": "Send the form with the date, times, places and number of guests."
+            },
+            {
+              "title": "We prepare an offer",
+              "text": "Our team checks vehicles and chauffeurs and replies by email."
+            },
+            {
+              "title": "Confirm and relax",
+              "text": "Once you accept, we plan the details with you so everything is taken care of on the day."
+            }
+          ],
+          "enquiryTitle": "Ask for a price",
+          "enquiryText": "Tell us the date, start time, how many hours and roughly where you want to go.",
+          "faq": [
+            {
+              "q": "Can I book hourly hire online?",
+              "a": "Not yet. Send the form and we reply with a price. Single journeys can be booked online straight away."
+            },
+            {
+              "q": "Can I change my plan during the day?",
+              "a": "Tell your chauffeur. Changes beyond the booked hours are agreed with our team."
+            },
+            {
+              "q": "Which vehicles can I choose?",
+              "a": "Sedans and vans from our fleet. See the vehicle classes below."
+            }
+          ]
+        },
+        "cityToCity": {
+          "title": "City to city",
+          "short": "Door-to-door journeys between cities, priced from your journey details.",
+          "metaTitle": "City-to-city chauffeur from Copenhagen | EU Limousine",
+          "hero": "Door-to-door journeys between cities in a private car with a chauffeur.",
+          "introTitle": "Travel in comfort, door to door",
+          "intro": "Enter any pickup and destination in the booking form. You see the vehicle classes and the price for your journey before you pay.",
+          "included": [
+            "A price calculated from your route, time and vehicle",
+            "Door-to-door, no transfers",
+            "Vehicle classes for 1 to 7 passengers",
+            "Email confirmation with your booking reference"
+          ],
+          "steps": [
+            {
+              "title": "Enter your journey",
+              "text": "Pickup, destination, date, time and number of passengers in the booking form."
+            },
+            {
+              "title": "Choose a vehicle and see your price",
+              "text": "Pick a vehicle class that fits your group. Your price is calculated from your journey details before you pay."
+            },
+            {
+              "title": "Pay and get your confirmation",
+              "text": "You receive an email with your booking reference straight away, and a second email with your chauffeur's name, phone and vehicle once a chauffeur is assigned."
+            }
+          ],
+          "faq": [
+            {
+              "q": "Which cities can I travel to?",
+              "a": "Enter your destination in the booking form. If we can offer the journey, you see the vehicles and the price for it."
+            },
+            {
+              "q": "Is the price per person?",
+              "a": "No. The price is for the whole vehicle and journey."
+            },
+            {
+              "q": "Can I add stops on the way?",
+              "a": "Add them in the notes for the chauffeur, or contact us before booking for a journey with several stops."
+            }
+          ]
+        },
+        "vip": {
+          "title": "VIP chauffeur",
+          "short": "Discreet, personal service for VIP guests and executives.",
+          "metaTitle": "VIP chauffeur service in Copenhagen | EU Limousine",
+          "hero": "Discreet, personal transport for VIP guests and executives.",
+          "introTitle": "Discreet and personal",
+          "intro": "Choose the Business / First Class and add any wishes in the notes for the chauffeur.",
+          "included": [
+            "Our most comfortable vehicle classes",
+            "Booking for a guest, with their name and phone",
+            "Notes for the chauffeur with your wishes",
+            "Your price before you pay"
+          ],
+          "steps": [
+            {
+              "title": "Enter your journey",
+              "text": "Pickup, destination, date, time and number of passengers in the booking form."
+            },
+            {
+              "title": "Choose a vehicle and see your price",
+              "text": "Pick a vehicle class that fits your group. Your price is calculated from your journey details before you pay."
+            },
+            {
+              "title": "Pay and get your confirmation",
+              "text": "You receive an email with your booking reference straight away, and a second email with your chauffeur's name, phone and vehicle once a chauffeur is assigned."
+            }
+          ],
+          "faq": [
+            {
+              "q": "Can my assistant book for me?",
+              "a": "Yes. They book for someone else and add your name and phone as the passenger."
+            },
+            {
+              "q": "How do I share special wishes?",
+              "a": "Write them in the notes for the chauffeur when you book, or contact us before the trip."
+            },
+            {
+              "q": "Is my booking information kept private?",
+              "a": "We use your details only for your booking. See our privacy policy."
+            }
+          ]
+        },
+        "events": {
+          "title": "Events and weddings",
+          "short": "Arrive in style on the days that matter most.",
+          "metaTitle": "Wedding and event chauffeur in Copenhagen | EU Limousine",
+          "hero": "Transport for weddings, galas and events, from one car to several vehicles.",
+          "introTitle": "Your day, planned with you",
+          "intro": "Book a single car online, or send us your plan for several vehicles, guests or a full day.",
+          "included": [
+            "One car booked online in a few steps",
+            "Several vehicles or a full day on request",
+            "Transport for the couple, family and guests",
+            "A clear offer before you confirm"
+          ],
+          "steps": [
+            {
+              "title": "Tell us your plan",
+              "text": "Send the form with the date, times, places and number of guests."
+            },
+            {
+              "title": "We prepare an offer",
+              "text": "Our team checks vehicles and chauffeurs and replies by email."
+            },
+            {
+              "title": "Confirm and relax",
+              "text": "Once you accept, we plan the details with you so everything is taken care of on the day."
+            }
+          ],
+          "enquiryTitle": "Plan your event",
+          "enquiryText": "Tell us the date, places, times and how many guests need transport.",
+          "faq": [
+            {
+              "q": "Can I book online?",
+              "a": "Yes, for a single journey. For several vehicles or a full day, send the form and we reply with an offer."
+            },
+            {
+              "q": "Can you decorate the car?",
+              "a": "Tell us what you would like in the form and we will tell you what is possible."
+            },
+            {
+              "q": "How early should I book?",
+              "a": "As early as you can, especially on popular dates. Send the form and we confirm availability."
+            }
+          ]
+        },
+        "tours": {
+          "title": "Tours and sightseeing",
+          "short": "See Copenhagen and the surroundings with your own chauffeur.",
+          "metaTitle": "Private sightseeing tours in Copenhagen | EU Limousine",
+          "hero": "See Copenhagen and the surroundings at your own pace, with your own chauffeur.",
+          "introTitle": "At your own pace",
+          "intro": "Tell us what you would like to see and how much time you have. We send you a plan and a price.",
+          "included": [
+            "A private vehicle and chauffeur",
+            "Your own route and stops",
+            "Vehicle classes for 1 to 7 passengers",
+            "A clear offer before you confirm"
+          ],
+          "steps": [
+            {
+              "title": "Tell us your plan",
+              "text": "Send the form with the date, times, places and number of guests."
+            },
+            {
+              "title": "We prepare an offer",
+              "text": "Our team checks vehicles and chauffeurs and replies by email."
+            },
+            {
+              "title": "Confirm and relax",
+              "text": "Once you accept, we plan the details with you so everything is taken care of on the day."
+            }
+          ],
+          "enquiryTitle": "Plan your tour",
+          "enquiryText": "Tell us the date, start time, number of guests and the places you would like to see.",
+          "faq": [
+            {
+              "q": "Is a guide included?",
+              "a": "Your chauffeur drives you. Tell us in the form if you would like a guide, and we tell you what is possible."
+            },
+            {
+              "q": "Can we stop and walk around?",
+              "a": "Yes. Plan your stops with us, and your chauffeur waits for you as agreed in the offer."
+            },
+            {
+              "q": "How do I get a price?",
+              "a": "Send the form. Tours depend on time and route, so we reply with an offer."
+            }
+          ]
+        },
+        "group": {
+          "title": "Group transport",
+          "short": "Vans, shuttles and coaches for teams, delegations and guests.",
+          "metaTitle": "Group transport in Copenhagen | EU Limousine",
+          "hero": "Vans, shuttles and coaches for teams, delegations and event guests.",
+          "introTitle": "One booking for the whole group",
+          "intro": "Book a van online, or send your plan for larger groups and several vehicles.",
+          "included": [
+            "Vans for up to 7 passengers, booked online",
+            "Shuttles and coaches for larger groups, on request",
+            "Several vehicles coordinated for one event",
+            "A clear offer before you confirm"
+          ],
+          "steps": [
+            {
+              "title": "Tell us your plan",
+              "text": "Send the form with the date, times, places and number of guests."
+            },
+            {
+              "title": "We prepare an offer",
+              "text": "Our team checks vehicles and chauffeurs and replies by email."
+            },
+            {
+              "title": "Confirm and relax",
+              "text": "Once you accept, we plan the details with you so everything is taken care of on the day."
+            }
+          ],
+          "enquiryTitle": "Ask for group transport",
+          "enquiryText": "Tell us the date, places, times and the number of passengers and bags.",
+          "faq": [
+            {
+              "q": "How many passengers can you carry?",
+              "a": "See the vehicle classes below. For groups larger than one vehicle, send the form and we plan several vehicles."
+            },
+            {
+              "q": "Can I book a coach online?",
+              "a": "Not yet. Coaches and large groups are priced on request."
+            },
+            {
+              "q": "Can you handle airport arrivals for a group?",
+              "a": "Yes. Send the flight details in the form and we plan the vehicles."
+            }
+          ]
+        }
+      }
+    },
+    "business": {
+      "eyebrow": "Business",
+      "title": "Business travel",
+      "text": "Reliable transport for executives, guests and events, booked by your team in a few steps.",
+      "metaTitle": "Corporate chauffeur service in Copenhagen | EU Limousine",
+      "cta": "Contact our business team",
+      "benefitsTitle": "What works for your team today",
+      "benefitsIntro": "Every booking gets a reference and email confirmations, so your team always knows what is booked.",
+      "benefits": [
+        "Book for employees and guests, with the passenger's name and phone",
+        "The price for each trip, shown before you pay",
+        "Email confirmation with the booking reference",
+        "Your chauffeur's name, phone and vehicle by email once assigned",
+        "Notes for the chauffeur, e.g. your internal reference",
+        "Business accounts with invoicing: ask our team"
+      ],
+      "useCasesTitle": "Typical trips",
+      "useCases": [
+        {
+          "title": "Airport pickups",
+          "text": "Collect guests and colleagues at Copenhagen Airport (CPH)."
+        },
+        {
+          "title": "Meetings and roadshows",
+          "text": "One car between several meetings, priced on request."
+        },
+        {
+          "title": "Events and delegations",
+          "text": "Vans, shuttles and coaches for groups, planned with you."
+        }
+      ],
+      "hotelsTitle": "Hotels and concierges",
+      "hotelsText": "Book transport for your guests the same way, or tell us about regular needs in the form below.",
+      "formTitle": "Tell us about your needs",
+      "formText": "Our team replies by email.",
+      "faq": [
+        {
+          "q": "Can we pay by invoice?",
+          "a": "Business accounts with invoicing are being prepared. Send the form and our team gets back to you."
+        },
+        {
+          "q": "Can several people in our company book?",
+          "a": "Yes. Anyone can book online; each booking is confirmed to the email used for it."
+        },
+        {
+          "q": "Can we add our own reference?",
+          "a": "Yes, write it in the notes for the chauffeur when you book."
+        }
+      ],
+      "bookCta": "Book a ride",
+      "heroPoints": [
+        "Price shown before you pay",
+        "Booking reference by email",
+        "Chauffeur details once assigned"
+      ],
+      "hotelsBook": "Book for a guest",
+      "hotelsPoints": [
+        {
+          "title": "Book for your guest",
+          "text": "Enter the guest's name and phone when you book. The confirmation goes to your email."
+        },
+        {
+          "title": "From your door or CPH",
+          "text": "We pick guests up at your hotel or at Copenhagen Airport."
+        },
+        {
+          "title": "Regular guest transport",
+          "text": "Tell us what you need in the form below and our team replies by email."
+        }
+      ]
+    },
+    "fleet": {
+      "eyebrow": "Fleet",
+      "title": "Our vehicle classes",
+      "text": "From business sedans to vans and coaches. Choose the class that fits your group.",
+      "metaTitle": "Our fleet | EU Limousine",
+      "empty": "Our vehicle classes are being updated. Please check again soon or contact us."
+    },
+    "areas": {
+      "eyebrow": "Service areas",
+      "title": "Where we drive",
+      "text": "We operate in Copenhagen and at Copenhagen Airport (CPH).",
+      "metaTitle": "Service areas: Copenhagen and CPH | EU Limousine",
+      "city": {
+        "title": "Copenhagen",
+        "text": "Pickups and drop-offs anywhere in the city: hotels, offices, homes and venues."
+      },
+      "airport": {
+        "title": "Copenhagen Airport (CPH)",
+        "text": "Transfers to and from the airport, with your flight number on the booking."
+      },
+      "beyond": {
+        "title": "Beyond Copenhagen",
+        "text": "Enter your destination in the booking form. If we can offer the journey, you see the vehicles and the price for it."
+      },
+      "more": "More Danish cities will follow. Contact us if you need transport elsewhere."
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "About EU Limousine",
+      "text": "A premium chauffeur service in Copenhagen.",
+      "metaTitle": "About us | EU Limousine",
+      "promiseTitle": "Everything is taken care of",
+      "promiseText": "That is the feeling we want every passenger to have. Book in a few steps, see your price before you pay, and know exactly who will pick you up.",
+      "whereText": "Today we drive in Copenhagen and at Copenhagen Airport (CPH), for private travellers and businesses.",
+      "howTitle": "How we work",
+      "how": [
+        {
+          "title": "One clear price",
+          "text": "Calculated from your route, vehicle and passengers, and shown before you pay."
+        },
+        {
+          "title": "Always informed",
+          "text": "An email with your booking reference straight away, and your chauffeur's details once assigned."
+        },
+        {
+          "title": "A vehicle that fits",
+          "text": "Sedans, vans, shuttles and coaches, from one traveller to a whole group."
+        }
+      ],
+      "factsTitle": "Company details",
+      "facts": {
+        "name": "Company",
+        "address": "Address",
+        "phone": "Phone",
+        "email": "Email"
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions",
+      "text": "Answers about booking, prices, airport pickups and more.",
+      "metaTitle": "FAQ | EU Limousine",
+      "jump": "Jump to a topic",
+      "groups": {
+        "booking": {
+          "title": "Booking",
+          "items": [
+            {
+              "q": "How do I book?",
+              "a": "Use Book a ride: enter your journey, choose a vehicle, add your details and pay. It takes a few minutes."
+            },
+            {
+              "q": "Can I book for someone else?",
+              "a": "Yes. Tick \"I am booking for someone else\" and add the passenger's name and phone."
+            },
+            {
+              "q": "How far in advance must I book?",
+              "a": "The booking form shows the earliest pickup time you can choose."
+            },
+            {
+              "q": "Which languages can I book in?",
+              "a": "English, Danish, German, French, Spanish, Italian and Romansh. Use the language menu at the top."
+            }
+          ]
+        },
+        "prices": {
+          "title": "Prices and payment",
+          "items": [
+            {
+              "q": "How is the price calculated?",
+              "a": "From your journey details: the route between pickup and destination, the date and time, the vehicle class and the number of passengers. You see the price before you pay."
+            },
+            {
+              "q": "Is the price per person?",
+              "a": "No. The price is for the whole vehicle and journey."
+            },
+            {
+              "q": "When do I pay?",
+              "a": "You pay online when you book. You receive an email with your booking reference straight away."
+            },
+            {
+              "q": "Which currencies can I pay in?",
+              "a": "Choose DKK, EUR or USD in the booking form, where available for your vehicle."
+            }
+          ]
+        },
+        "airport": {
+          "title": "Airport pickups",
+          "items": [
+            {
+              "q": "Should I add my flight number?",
+              "a": "Yes. It is added to your booking so your chauffeur knows which flight you arrive on."
+            },
+            {
+              "q": "How do I find my chauffeur?",
+              "a": "You receive your chauffeur's name and phone by email once a chauffeur is assigned."
+            }
+          ]
+        },
+        "changes": {
+          "title": "Changes and cancellations",
+          "items": [
+            {
+              "q": "How do I change my booking?",
+              "a": "Contact us with your booking reference and the change you need."
+            },
+            {
+              "q": "Can I cancel?",
+              "a": "Yes. The conditions are described in our cancellation policy. Contact us with your booking reference."
+            }
+          ]
+        },
+        "business": {
+          "title": "Business",
+          "items": [
+            {
+              "q": "Do you offer business accounts?",
+              "a": "Business accounts with invoicing are being prepared. Contact our business team through the Business page."
+            },
+            {
+              "q": "Can I add a company reference?",
+              "a": "Yes, write it in the notes for the chauffeur when you book."
+            }
+          ]
+        },
+        "vehicles": {
+          "title": "Vehicles",
+          "items": [
+            {
+              "q": "Which vehicle will I get?",
+              "a": "A vehicle of the class you booked. The model shown is an example; you may get a similar vehicle of the same class."
+            },
+            {
+              "q": "How many passengers and bags fit?",
+              "a": "Each vehicle class shows its passengers and luggage on the Fleet page and in the booking form."
+            }
+          ]
+        }
+      }
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Contact us",
+      "text": "Questions about a booking, a special request or anything else? We reply by email.",
+      "metaTitle": "Contact | EU Limousine",
+      "formTitle": "Send us a message",
+      "priceTitle": "Looking for a price?",
+      "priceText": "See your price in a few steps in the booking form.",
+      "faqTitle": "Quick answers",
+      "faqText": "Many questions about booking, prices and airport pickups are answered in our FAQ.",
+      "faqLink": "Read the FAQ"
+    },
+    "blog": {
+      "eyebrow": "Blog",
+      "title": "Travel notes",
+      "text": "Tips for airport transfers, business travel and getting around Copenhagen.",
+      "metaTitle": "Blog | EU Limousine",
+      "empty": "Our first articles are on their way."
+    },
+    "enquiry": {
+      "name": "Your name",
+      "email": "Email",
+      "phone": "Phone",
+      "company": "Company",
+      "reference": "Booking reference",
+      "message": "Message",
+      "optional": "optional",
+      "volume": "Expected trips per month",
+      "volumes": {
+        "choose": "Choose…",
+        "few": "1–5",
+        "some": "6–20",
+        "many": "More than 20"
+      },
+      "placeholders": {
+        "GENERAL": "How can we help?",
+        "BUSINESS": "Tell us about your company and the transport you need.",
+        "EVENT": "Date, places, times and number of guests."
+      },
+      "privacy": "We use your details only to answer your message. See our privacy policy.",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sentTitle": "Thank you, we have your message",
+      "sentText": "Our team will reply by email.",
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a valid phone number, e.g. +45 12 34 56 78.",
+        "company": "Enter your company name.",
+        "reference": "Booking references look like EUL-ABC123.",
+        "message": "Write a message of at least 10 characters.",
+        "check": "Please check this field.",
+        "botCheck": "Please complete the security check and try again.",
+        "tooMany": "Too many messages. Please wait a minute and try again.",
+        "generic": "Your message could not be sent. Please try again.",
+        "network": "No connection. Please check your internet and try again."
+      }
+    },
+    "errors": {
+      "notFoundTitle": "Page not found",
+      "notFoundText": "The page you are looking for does not exist or has moved.",
+      "errorTitle": "Something went wrong",
+      "errorText": "Please try again in a moment.",
+      "retry": "Try again",
+      "home": "Go to the home page",
+      "book": "Book a ride"
+    }
+  },
+  "consent": {
+    "title": "Your cookie choices",
+    "text": "We use cookies that the website needs to work. With your permission we would also like to use optional cookies. Nothing optional is used until you choose.",
+    "policyLink": "Read our cookie policy",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "choose": "Choose cookies",
+    "settingsTitle": "Cookie settings",
+    "settingsText": "Choose which optional cookies we may use. You can change your choice at any time with \"Cookie settings\" at the bottom of every page.",
+    "settingsLink": "Cookie settings",
+    "alwaysOn": "Always on",
+    "save": "Save my choices",
+    "categories": {
+      "necessary": {
+        "title": "Necessary",
+        "text": "Remember your language, keep a booking in progress and protect our forms against abuse. The website cannot work without them."
+      },
+      "statistics": {
+        "title": "Statistics",
+        "text": "Help us understand how visitors use the website, so we can improve it."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "text": "Used to measure our advertising and show relevant offers on other websites."
+      }
+    }
+  },
+  "chat": {
+    "open": "Chat with us",
+    "close": "Close chat",
+    "restart": "Start over",
+    "subtitle": "Quick help with booking and questions",
+    "greeting": "Hello! How can we help you today?",
+    "menu": {
+      "book": "Book a ride or get a price",
+      "faq": "Ask a question",
+      "message": "Send us a message",
+      "whatsapp": "Chat on WhatsApp",
+      "call": "Call us"
+    },
+    "where": "Where is the trip?",
+    "trip": {
+      "fromAirport": "From Copenhagen Airport (CPH)",
+      "toAirport": "To Copenhagen Airport (CPH)",
+      "other": "Another trip"
+    },
+    "when": "When should we pick you up, and how many passengers?",
+    "date": "Date",
+    "time": "Time",
+    "passengers": "Passengers",
+    "seePrices": "Continue to prices",
+    "opening": "Opening the booking form…",
+    "handoffOne": "The booking form opens with the airport filled in. Add your other address to see prices.",
+    "handoffBoth": "The booking form opens with these details. Add the pickup and drop-off addresses to see prices.",
+    "faqIntro": "Choose a topic:",
+    "faqPick": "Which question?",
+    "otherTopic": "Another topic",
+    "notAnswered": "My question isn't here",
+    "messageIntro": "Write to us here and our team replies by email.",
+    "whatsappLabel": "Chat with us on WhatsApp",
+    "whatsappText": "Hello EU Limousine, I have a question about a ride."
+  },
+  "portal": {
+    "eyebrow": "Business portal",
+    "login": {
+      "metaTitle": "Business portal: sign in",
+      "title": "Sign in",
+      "text": "For hotels, companies and agencies with an EU Limousine business account.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot your password?",
+      "missing": "Enter your email and password.",
+      "invalid": "Email or password is incorrect.",
+      "noAccount": "No business account yet?",
+      "contactLink": "Contact us"
+    },
+    "forgot": {
+      "metaTitle": "Business portal: reset password",
+      "title": "Reset your password",
+      "text": "Enter the email you use for the portal. If it has an account, we send you a link to choose a new password.",
+      "submit": "Send link",
+      "invalidEmail": "Enter a valid email address.",
+      "sent": "If {email} has a portal account, a link is on its way. It works for 1 hour.",
+      "back": "Back to sign in"
+    },
+    "setPassword": {
+      "metaTitle": "Business portal: choose a password",
+      "checking": "Checking your link…",
+      "titleInvite": "Welcome to the business portal",
+      "titleReset": "Choose a new password",
+      "textInvite": "{name}, choose a password for {company}.",
+      "textReset": "{name}, choose a new password.",
+      "password": "New password",
+      "confirm": "Repeat password",
+      "hint": "At least 12 characters. Do not use your email address.",
+      "tooShort": "Use at least 12 characters.",
+      "mismatch": "The passwords are not the same.",
+      "submit": "Save password and sign in",
+      "linkInvalidTitle": "This link no longer works",
+      "linkInvalid": "This link has expired or was already used. Ask for a new one.",
+      "requestNew": "Get a new link"
+    },
+    "home": {
+      "metaTitle": "Business portal",
+      "loading": "Loading your portal…",
+      "title": "Welcome, {name}",
+      "signOut": "Sign out",
+      "call": "Call {phone}",
+      "email": "Email {email}",
+      "account": "Your account",
+      "company": "Company",
+      "signedInAs": "Signed in as",
+      "role": "Role",
+      "roles": {
+        "CORPORATE_ADMIN": "Company admin",
+        "CORPORATE_USER": "Booker"
+      },
+      "payment": "Payment",
+      "discount": "Agreed discount"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "rateLimited": "Too many attempts. Wait a minute and try again."
+    },
+    "nav": {
+      "label": "Portal menu",
+      "overview": "Overview",
+      "book": "Book rides",
+      "rides": "Your rides",
+      "users": "Users"
+    },
+    "overview": {
+      "book": "Book rides",
+      "next": "Next rides",
+      "allRides": "All rides",
+      "onAccount": "On account, monthly invoice",
+      "helpTitle": "Need help with a booking?",
+      "helpText": "For changes, cancellations or anything urgent, our team is here day and night."
+    },
+    "rides": {
+      "metaTitle": "Business portal: your rides",
+      "title": "Your rides",
+      "introAdmin": "All rides booked for {company}.",
+      "introUser": "The rides you booked.",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "loading": "Loading rides…",
+      "noneUpcoming": "No upcoming rides. Book one when you need it.",
+      "nonePast": "No past rides yet.",
+      "from": "From",
+      "to": "To",
+      "passengers": "{count, plural, one {# passenger} other {# passengers}}",
+      "chauffeur": "Chauffeur: {name}",
+      "bookedBy": "Booked by {name}",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages}",
+      "status": {
+        "booked": "Booked",
+        "assigned": "Chauffeur assigned",
+        "onTheWay": "Chauffeur on the way",
+        "arrived": "Chauffeur has arrived",
+        "onBoard": "On the way",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      }
+    },
+    "book": {
+      "metaTitle": "Business portal: book rides",
+      "title": "Book rides",
+      "intro": "Book one or more vehicles for {company}. Everything goes on your monthly invoice, with your agreed price.",
+      "vehicle": "Vehicle",
+      "vehicleN": "Vehicle {n}",
+      "remove": "Remove",
+      "pickup": "Pickup",
+      "dropoff": "Destination",
+      "date": "Date",
+      "time": "Time (Copenhagen)",
+      "passengers": "Passengers",
+      "class": "Vehicle class",
+      "classHint": "Enter the trip to see your prices.",
+      "pricing": "Getting your prices…",
+      "noClasses": "No vehicle classes are available for this trip. Please call us.",
+      "quoteOnly": "Priced on request",
+      "tooSmall": "Up to {max} passengers: too small",
+      "upTo": "Up to {max} passengers",
+      "guestName": "Guest name",
+      "guestHint": "If someone else travels. Leave empty if it is you.",
+      "guestPhone": "Guest phone",
+      "flight": "Flight number",
+      "notes": "Note for the chauffeur",
+      "addSameTrip": "Add a vehicle for the same trip",
+      "addOther": "Add another trip",
+      "costCentre": "Cost centre or PO number",
+      "costCentreHint": "Optional. Shown on the invoice.",
+      "total": "{count, plural, one {Total for # vehicle} other {Total for # vehicles}}",
+      "onAccountNote": "Charged on your monthly invoice. Nothing to pay now.",
+      "submit": "{count, plural, one {Book on account} other {Book # vehicles on account}}",
+      "sending": "Booking…",
+      "doneTitle": "Rides booked",
+      "doneText": "Order {reference}. A confirmation is on its way by email.",
+      "doneNext": "We assign a chauffeur to each ride and you can follow them under Your rides.",
+      "totalOnAccount": "Total on account",
+      "seeRides": "See your rides",
+      "bookMore": "Book more rides",
+      "errors": {
+        "pickup": "Choose a pickup address.",
+        "dropoff": "Choose a destination.",
+        "when": "Choose a date and time.",
+        "past": "This time has passed. Choose a later time.",
+        "passengers": "Enter 1 to 60 passengers.",
+        "class": "Choose a vehicle class.",
+        "flight": "Flight number looks wrong (e.g. SK1234).",
+        "prices": "Prices could not be loaded. Try again in a moment.",
+        "check": "Check the marked fields.",
+        "rejected": "One of the rides could not be booked. Check the details or call us.",
+        "quote": "The request could not be sent. Try again or call us."
+      },
+      "requestQuote": "Request a quote",
+      "quoteSending": "Sending…",
+      "quoteSent": "Quote request sent",
+      "quoteSentHint": "Our team replies by email"
+    },
+    "users": {
+      "metaTitle": "Business portal: users",
+      "title": "Users",
+      "intro": "Who at {company} can book in the portal. People you invite get an email to choose their password.",
+      "adminOnly": "Only company admins can manage users.",
+      "loading": "Loading users…",
+      "you": "you",
+      "rides": "{count, plural, =0 {no rides} one {# ride} other {# rides}}",
+      "status": {
+        "NOT_INVITED": "Not invited",
+        "INVITED": "Invited",
+        "ACTIVE": "Active",
+        "DISABLED": "No access"
+      },
+      "roleFor": "Role for {name}",
+      "roleChanged": "Role changed for {name}.",
+      "resend": "Send invite again",
+      "resent": "A new invite is on its way to {name}.",
+      "invite": "Invite",
+      "invited": "Invite sent to {name}.",
+      "remove": "Remove access",
+      "removed": "{name} no longer has access. Their rides stay on the account.",
+      "reinvite": "Give access again",
+      "inviteTitle": "Invite a colleague",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "roleHint": "Bookers see prices and their own rides. Company admins see all rides and manage users.",
+      "language": "Email language",
+      "send": "Send invite",
+      "sending": "Sending…",
+      "errors": {
+        "name": "Enter a name.",
+        "email": "Enter a valid email address.",
+        "alreadyActive": "This person already has access.",
+        "otherCompany": "This email belongs to another business account. Contact us.",
+        "self": "You can’t change your own access."
+      },
+      "languages": {
+        "en": "English",
+        "da": "Dansk",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "it": "Italiano",
+        "rm": "Rumantsch"
+      }
+    }
+  }
+}

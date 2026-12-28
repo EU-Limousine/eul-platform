@@ -1,0 +1,109 @@
+name: Verify staging
+
+# Release gate. Runs on every PR into main (develop → main, or hotfix/* → main):
+#   1. waits until staging runs exactly the PR's code (deployed by "Deploy staging"),
+#   2. runs the full Playwright end-to-end suite against staging,
+#   3. sets the commit status "staging/verified" on the PR's head commit.
+# Branch protection on main requires staging/verified, and "Deploy production" checks it again.
+# CI (type check, unit tests, build, terraform) runs on the same PR from ci.yml.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  actions: read     # read "Deploy staging" runs
+  statuses: write   # staging/verified on the PR head commit
+
+concurrency:
+  group: verify-staging-${{ github.event.pull_request.number }}
+  cancel-in-progress: true   # a new push to the PR replaces the old check
+
+env:
+  SHA: ${{ github.event.pull_request.head.sha }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  mark-pending:
+    runs-on: ubuntu-latest
+    steps:
+      - name: staging/verified → pending
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/$SHA" \
+            -f state=pending -f context=staging/verified \
+            -f description="Waiting for staging, then running the end-to-end tests…" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  staging-runs-this-code:
+    needs: mark-pending
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Wait until staging runs ${{ github.event.pull_request.head.sha }}
+        run: |
+          RUNS="repos/${{ github.repository }}/actions/workflows/deploy-staging.yml/runs"
+          while true; do
+            BUSY=$(gh api "$RUNS?head_sha=$SHA" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            DEPLOYED=$(gh api "$RUNS?head_sha=$SHA&status=success" --jq '.total_count')
+            LATEST=$(gh api "$RUNS?status=completed&per_page=1" --jq '.workflow_runs[0] | "\(.head_sha) \(.conclusion)"')
+            if [ "$BUSY" != "0" ]; then
+              echo "Deploy staging is still running for this commit… waiting"; sleep 30; continue
+            fi
+            if [ "$LATEST" = "$SHA success" ]; then echo "✓ staging runs this commit"; exit 0; fi
+            if [ "$DEPLOYED" = "0" ]; then
+              echo "::error::Staging was never deployed with $SHA. develop: wait for 'Deploy staging' on this commit. hotfix/*: Actions → Deploy staging → Run workflow on the hotfix branch. Then re-run this check."
+            else
+              echo "::error::Staging has since been replaced by other code ($LATEST). Run 'Deploy staging' again on this branch, then re-run this check."
+            fi
+            exit 1
+          done
+
+  e2e:
+    needs: staging-runs-this-code
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      E2E_TARGET: staging
+      E2E_WEBSITE_URL: https://staging.eulimousine.com
+      E2E_DASHBOARD_URL: https://app-staging.eulimousine.com
+      E2E_API_URL: https://api-staging.eulimousine.com
+      SEED_ADMIN_EMAIL: ${{ vars.E2E_ADMIN_EMAIL }}
+      SEED_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+      NEXT_PUBLIC_CONSENT_CATEGORIES: ''   # same as the staging build
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Smoke (read-only) before the full run
+        run: bash infrastructure/gcp/smoke.sh staging
+      - name: End-to-end tests against staging
+        run: npx playwright test -c e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-staging-${{ github.event.pull_request.head.sha }}
+          path: e2e/playwright-report
+          retention-days: 14
+
+  mark-result:
+    needs: [staging-runs-this-code, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: staging/verified → success or failure
+        env:
+          OK: ${{ needs.staging-runs-this-code.result == 'success' && needs.e2e.result == 'success' }}
+        run: |
+          if [ "$OK" = "true" ]; then STATE=success; DESC="Staging runs this code and all end-to-end tests passed"
+          else STATE=failure; DESC="staging ${{ needs.staging-runs-this-code.result }} · e2e ${{ needs.e2e.result }}"; fi
+          gh api "repos/${{ github.repository }}/statuses/$SHA" \
+            -f state="$STATE" -f context=staging/verified -f description="$DESC" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          [ "$STATE" = success ]
