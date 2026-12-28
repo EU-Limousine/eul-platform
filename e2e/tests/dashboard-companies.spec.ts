@@ -10,10 +10,20 @@ function inDays(days: number): string {
   );
 }
 
-/** Types into an address field and picks the first suggestion containing `pick`. */
+/**
+ * Types into an address field and picks the first suggestion containing `pick`. Waits for the place
+ * details answer: only then is the address (with its coordinates) in the form. With Google on staging
+ * this takes longer than the development list, and clicking "Book" earlier finds the address still empty.
+ */
 async function chooseAddress(page: Page, field: Locator, text: string, pick: RegExp): Promise<void> {
   await field.fill(text);
-  await page.getByRole('option', { name: pick }).first().click();
+  const option = page.getByRole('option', { name: pick }).first();
+  await expect(option).toBeVisible();
+  const details = page.waitForResponse(
+    (res) => res.request().method() === 'GET' && /\/public\/places\/(?!autocomplete(?:\?|$))[^/?]+(?:\?|$)/.test(res.url()),
+  );
+  await option.click();
+  expect((await details).ok(), 'address details request failed').toBe(true);
   await expect(field).toHaveValue(pick);
 }
 
