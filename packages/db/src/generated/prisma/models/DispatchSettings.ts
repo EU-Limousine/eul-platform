@@ -36,6 +36,7 @@ export type DispatchSettingsAvgAggregateOutputType = {
   spareChunkSize: number | null
   locationIntervalSeconds: number | null
   locationDistanceMeters: number | null
+  busyWindowMinutes: number | null
 }
 
 export type DispatchSettingsSumAggregateOutputType = {
@@ -48,6 +49,7 @@ export type DispatchSettingsSumAggregateOutputType = {
   spareChunkSize: number | null
   locationIntervalSeconds: number | null
   locationDistanceMeters: number | null
+  busyWindowMinutes: number | null
 }
 
 export type DispatchSettingsMinAggregateOutputType = {
@@ -61,6 +63,8 @@ export type DispatchSettingsMinAggregateOutputType = {
   spareChunkSize: number | null
   locationIntervalSeconds: number | null
   locationDistanceMeters: number | null
+  autoDispatch: boolean | null
+  busyWindowMinutes: number | null
   updatedAt: Date | null
 }
 
@@ -75,6 +79,8 @@ export type DispatchSettingsMaxAggregateOutputType = {
   spareChunkSize: number | null
   locationIntervalSeconds: number | null
   locationDistanceMeters: number | null
+  autoDispatch: boolean | null
+  busyWindowMinutes: number | null
   updatedAt: Date | null
 }
 
@@ -89,6 +95,8 @@ export type DispatchSettingsCountAggregateOutputType = {
   spareChunkSize: number
   locationIntervalSeconds: number
   locationDistanceMeters: number
+  autoDispatch: number
+  busyWindowMinutes: number
   updatedAt: number
   _all: number
 }
@@ -104,6 +112,7 @@ export type DispatchSettingsAvgAggregateInputType = {
   spareChunkSize?: true
   locationIntervalSeconds?: true
   locationDistanceMeters?: true
+  busyWindowMinutes?: true
 }
 
 export type DispatchSettingsSumAggregateInputType = {
@@ -116,6 +125,7 @@ export type DispatchSettingsSumAggregateInputType = {
   spareChunkSize?: true
   locationIntervalSeconds?: true
   locationDistanceMeters?: true
+  busyWindowMinutes?: true
 }
 
 export type DispatchSettingsMinAggregateInputType = {
@@ -129,6 +139,8 @@ export type DispatchSettingsMinAggregateInputType = {
   spareChunkSize?: true
   locationIntervalSeconds?: true
   locationDistanceMeters?: true
+  autoDispatch?: true
+  busyWindowMinutes?: true
   updatedAt?: true
 }
 
@@ -143,6 +155,8 @@ export type DispatchSettingsMaxAggregateInputType = {
   spareChunkSize?: true
   locationIntervalSeconds?: true
   locationDistanceMeters?: true
+  autoDispatch?: true
+  busyWindowMinutes?: true
   updatedAt?: true
 }
 
@@ -157,6 +171,8 @@ export type DispatchSettingsCountAggregateInputType = {
   spareChunkSize?: true
   locationIntervalSeconds?: true
   locationDistanceMeters?: true
+  autoDispatch?: true
+  busyWindowMinutes?: true
   updatedAt?: true
   _all?: true
 }
@@ -258,6 +274,8 @@ export type DispatchSettingsGroupByOutputType = {
   spareChunkSize: number
   locationIntervalSeconds: number
   locationDistanceMeters: number
+  autoDispatch: boolean
+  busyWindowMinutes: number
   updatedAt: Date
   _count: DispatchSettingsCountAggregateOutputType | null
   _avg: DispatchSettingsAvgAggregateOutputType | null
@@ -295,6 +313,8 @@ export type DispatchSettingsWhereInput = {
   spareChunkSize?: Prisma.IntFilter<"DispatchSettings"> | number
   locationIntervalSeconds?: Prisma.IntFilter<"DispatchSettings"> | number
   locationDistanceMeters?: Prisma.IntFilter<"DispatchSettings"> | number
+  autoDispatch?: Prisma.BoolFilter<"DispatchSettings"> | boolean
+  busyWindowMinutes?: Prisma.IntFilter<"DispatchSettings"> | number
   updatedAt?: Prisma.DateTimeFilter<"DispatchSettings"> | Date | string
 }
 
@@ -309,6 +329,8 @@ export type DispatchSettingsOrderByWithRelationInput = {
   spareChunkSize?: Prisma.SortOrder
   locationIntervalSeconds?: Prisma.SortOrder
   locationDistanceMeters?: Prisma.SortOrder
+  autoDispatch?: Prisma.SortOrder
+  busyWindowMinutes?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -326,6 +348,8 @@ export type DispatchSettingsWhereUniqueInput = Prisma.AtLeast<{
   spareChunkSize?: Prisma.IntFilter<"DispatchSettings"> | number
   locationIntervalSeconds?: Prisma.IntFilter<"DispatchSettings"> | number
   locationDistanceMeters?: Prisma.IntFilter<"DispatchSettings"> | number
+  autoDispatch?: Prisma.BoolFilter<"DispatchSettings"> | boolean
+  busyWindowMinutes?: Prisma.IntFilter<"DispatchSettings"> | number
   updatedAt?: Prisma.DateTimeFilter<"DispatchSettings"> | Date | string
 }, "id">
 
@@ -340,6 +364,8 @@ export type DispatchSettingsOrderByWithAggregationInput = {
   spareChunkSize?: Prisma.SortOrder
   locationIntervalSeconds?: Prisma.SortOrder
   locationDistanceMeters?: Prisma.SortOrder
+  autoDispatch?: Prisma.SortOrder
+  busyWindowMinutes?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.DispatchSettingsCountOrderByAggregateInput
   _avg?: Prisma.DispatchSettingsAvgOrderByAggregateInput
@@ -362,6 +388,8 @@ export type DispatchSettingsScalarWhereWithAggregatesInput = {
   spareChunkSize?: Prisma.IntWithAggregatesFilter<"DispatchSettings"> | number
   locationIntervalSeconds?: Prisma.IntWithAggregatesFilter<"DispatchSettings"> | number
   locationDistanceMeters?: Prisma.IntWithAggregatesFilter<"DispatchSettings"> | number
+  autoDispatch?: Prisma.BoolWithAggregatesFilter<"DispatchSettings"> | boolean
+  busyWindowMinutes?: Prisma.IntWithAggregatesFilter<"DispatchSettings"> | number
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"DispatchSettings"> | Date | string
 }
 
@@ -376,6 +404,8 @@ export type DispatchSettingsCreateInput = {
   spareChunkSize?: number
   locationIntervalSeconds?: number
   locationDistanceMeters?: number
+  autoDispatch?: boolean
+  busyWindowMinutes?: number
   updatedAt?: Date | string
 }
 
@@ -390,6 +420,8 @@ export type DispatchSettingsUncheckedCreateInput = {
   spareChunkSize?: number
   locationIntervalSeconds?: number
   locationDistanceMeters?: number
+  autoDispatch?: boolean
+  busyWindowMinutes?: number
   updatedAt?: Date | string
 }
 
@@ -404,6 +436,8 @@ export type DispatchSettingsUpdateInput = {
   spareChunkSize?: Prisma.IntFieldUpdateOperationsInput | number
   locationIntervalSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   locationDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  autoDispatch?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  busyWindowMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -418,6 +452,8 @@ export type DispatchSettingsUncheckedUpdateInput = {
   spareChunkSize?: Prisma.IntFieldUpdateOperationsInput | number
   locationIntervalSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   locationDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  autoDispatch?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  busyWindowMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -432,6 +468,8 @@ export type DispatchSettingsCreateManyInput = {
   spareChunkSize?: number
   locationIntervalSeconds?: number
   locationDistanceMeters?: number
+  autoDispatch?: boolean
+  busyWindowMinutes?: number
   updatedAt?: Date | string
 }
 
@@ -446,6 +484,8 @@ export type DispatchSettingsUpdateManyMutationInput = {
   spareChunkSize?: Prisma.IntFieldUpdateOperationsInput | number
   locationIntervalSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   locationDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  autoDispatch?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  busyWindowMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -460,6 +500,8 @@ export type DispatchSettingsUncheckedUpdateManyInput = {
   spareChunkSize?: Prisma.IntFieldUpdateOperationsInput | number
   locationIntervalSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   locationDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  autoDispatch?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  busyWindowMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -474,6 +516,8 @@ export type DispatchSettingsCountOrderByAggregateInput = {
   spareChunkSize?: Prisma.SortOrder
   locationIntervalSeconds?: Prisma.SortOrder
   locationDistanceMeters?: Prisma.SortOrder
+  autoDispatch?: Prisma.SortOrder
+  busyWindowMinutes?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -487,6 +531,7 @@ export type DispatchSettingsAvgOrderByAggregateInput = {
   spareChunkSize?: Prisma.SortOrder
   locationIntervalSeconds?: Prisma.SortOrder
   locationDistanceMeters?: Prisma.SortOrder
+  busyWindowMinutes?: Prisma.SortOrder
 }
 
 export type DispatchSettingsMaxOrderByAggregateInput = {
@@ -500,6 +545,8 @@ export type DispatchSettingsMaxOrderByAggregateInput = {
   spareChunkSize?: Prisma.SortOrder
   locationIntervalSeconds?: Prisma.SortOrder
   locationDistanceMeters?: Prisma.SortOrder
+  autoDispatch?: Prisma.SortOrder
+  busyWindowMinutes?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -514,6 +561,8 @@ export type DispatchSettingsMinOrderByAggregateInput = {
   spareChunkSize?: Prisma.SortOrder
   locationIntervalSeconds?: Prisma.SortOrder
   locationDistanceMeters?: Prisma.SortOrder
+  autoDispatch?: Prisma.SortOrder
+  busyWindowMinutes?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -527,6 +576,7 @@ export type DispatchSettingsSumOrderByAggregateInput = {
   spareChunkSize?: Prisma.SortOrder
   locationIntervalSeconds?: Prisma.SortOrder
   locationDistanceMeters?: Prisma.SortOrder
+  busyWindowMinutes?: Prisma.SortOrder
 }
 
 export type EnumOfferStrategyFieldUpdateOperationsInput = {
@@ -546,6 +596,8 @@ export type DispatchSettingsSelect<ExtArgs extends runtime.Types.Extensions.Inte
   spareChunkSize?: boolean
   locationIntervalSeconds?: boolean
   locationDistanceMeters?: boolean
+  autoDispatch?: boolean
+  busyWindowMinutes?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["dispatchSettings"]>
 
@@ -560,6 +612,8 @@ export type DispatchSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   spareChunkSize?: boolean
   locationIntervalSeconds?: boolean
   locationDistanceMeters?: boolean
+  autoDispatch?: boolean
+  busyWindowMinutes?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["dispatchSettings"]>
 
@@ -574,6 +628,8 @@ export type DispatchSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   spareChunkSize?: boolean
   locationIntervalSeconds?: boolean
   locationDistanceMeters?: boolean
+  autoDispatch?: boolean
+  busyWindowMinutes?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["dispatchSettings"]>
 
@@ -588,10 +644,12 @@ export type DispatchSettingsSelectScalar = {
   spareChunkSize?: boolean
   locationIntervalSeconds?: boolean
   locationDistanceMeters?: boolean
+  autoDispatch?: boolean
+  busyWindowMinutes?: boolean
   updatedAt?: boolean
 }
 
-export type DispatchSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "regularStrategy" | "offerTimeoutSeconds" | "sameDayOfferTimeoutSeconds" | "leadTimeMinutes" | "sameDayThresholdHours" | "sameDayEscalationMinutes" | "spareChunkSize" | "locationIntervalSeconds" | "locationDistanceMeters" | "updatedAt", ExtArgs["result"]["dispatchSettings"]>
+export type DispatchSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "regularStrategy" | "offerTimeoutSeconds" | "sameDayOfferTimeoutSeconds" | "leadTimeMinutes" | "sameDayThresholdHours" | "sameDayEscalationMinutes" | "spareChunkSize" | "locationIntervalSeconds" | "locationDistanceMeters" | "autoDispatch" | "busyWindowMinutes" | "updatedAt", ExtArgs["result"]["dispatchSettings"]>
 
 export type $DispatchSettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "DispatchSettings"
@@ -607,6 +665,14 @@ export type $DispatchSettingsPayload<ExtArgs extends runtime.Types.Extensions.In
     spareChunkSize: number
     locationIntervalSeconds: number
     locationDistanceMeters: number
+    /**
+     * Off = no automatic offers; dispatchers assign by hand (docs/dispatch.md). Switched on in the dashboard.
+     */
+    autoDispatch: boolean
+    /**
+     * A driver with another ride starting this close (before or after) is not offered the ride
+     */
+    busyWindowMinutes: number
     updatedAt: Date
   }, ExtArgs["result"]["dispatchSettings"]>
   composites: {}
@@ -1041,6 +1107,8 @@ export interface DispatchSettingsFieldRefs {
   readonly spareChunkSize: Prisma.FieldRef<"DispatchSettings", 'Int'>
   readonly locationIntervalSeconds: Prisma.FieldRef<"DispatchSettings", 'Int'>
   readonly locationDistanceMeters: Prisma.FieldRef<"DispatchSettings", 'Int'>
+  readonly autoDispatch: Prisma.FieldRef<"DispatchSettings", 'Boolean'>
+  readonly busyWindowMinutes: Prisma.FieldRef<"DispatchSettings", 'Int'>
   readonly updatedAt: Prisma.FieldRef<"DispatchSettings", 'DateTime'>
 }
     

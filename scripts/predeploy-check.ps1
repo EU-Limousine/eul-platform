@@ -37,6 +37,7 @@ $urls = [ordered]@{
   'Worker'    = 'http://localhost:8082/health'
   'Website'   = 'http://localhost:3000/en'
   'Dashboard' = 'http://localhost:5173'
+  'Driver'    = 'http://localhost:5174'
 }
 function Up($url) { try { (Invoke-WebRequest $url -UseBasicParsing -TimeoutSec 5).StatusCode -lt 500 } catch { $false } }
 
@@ -88,6 +89,7 @@ if ($Docker) {
   docker build -f apps/website/Dockerfile --build-arg NEXT_PUBLIC_API_URL=http://localhost:8080 `
     --build-arg SITE_URL=http://localhost:3000 -t eul/web:check . ; if ($LASTEXITCODE -ne 0) { $ok = $false }
   docker build -f apps/dashboard/Dockerfile -t eul/dashboard:check . ; if ($LASTEXITCODE -ne 0) { $ok = $false }
+  docker build -f apps/driver/Dockerfile -t eul/driver:check . ; if ($LASTEXITCODE -ne 0) { $ok = $false }
   $results['5. Docker images'] = if ($ok) { 'OK' } else { 'FAILED' }
 } else { $results['5. Docker images'] = 'skipped (add -Docker)' }
 

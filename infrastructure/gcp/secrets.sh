@@ -45,6 +45,17 @@ log "Generated secrets"
 if has jwt-access-secret; then ok "jwt-access-secret has a value (kept)"; else put jwt-access-secret "$(rand 64)"; fi
 if has fake-payment-secret; then ok "fake-payment-secret has a value (kept)"; else put fake-payment-secret "$(rand 40)"; fi
 
+log "Web Push key pair (driver app notifications)"
+# One P-256 key pair per environment, made here with Node's crypto (Cloud Shell has Node).
+# The private key never leaves Google Cloud. Replacing the pair means every driver turns notifications on again.
+if has vapid-private-key && has vapid-public-key; then ok "vapid keys have values (kept)"; else
+  command -v node >/dev/null || { echo "Node.js is needed to make the push keys (Cloud Shell has it)."; exit 1; }
+  PAIR=$(node -e "const c=require('crypto');const k=c.generateKeyPairSync('ec',{namedCurve:'prime256v1'});const p=k.publicKey.export({format:'jwk'});const s=k.privateKey.export({format:'jwk'});process.stdout.write(Buffer.concat([Buffer.from([4]),Buffer.from(p.x,'base64url'),Buffer.from(p.y,'base64url')]).toString('base64url')+' '+s.d)")
+  put vapid-public-key "${PAIR%% *}"
+  put vapid-private-key "${PAIR##* }"
+  unset PAIR
+fi
+
 log "Values you enter (input is hidden)"
 if has smtp-pass; then ok "smtp-pass has a value (kept)"; else
   echo "  SMTP password for ${SMTP_USER} (Hostinger → Emails → that mailbox's password)."

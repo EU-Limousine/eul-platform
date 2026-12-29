@@ -13,7 +13,7 @@ so Android and iPhone work from day one (iPhone: iOS 16.4 or newer, added from S
 | 3 | Offers (accept / decline with countdown), my rides, trip steps | step 57 |
 | 4 | Automatic dispatch: eligible drivers, one offer each, first accept wins (locked), expiry jobs, NEEDS_ATTENTION (docs/dispatch.md) | step 57 |
 | 5 | Dashboard: offer status per booking, needs-attention alerts (docs/dispatch.md) | step 58 |
-| 6 | Cloud Run service `eul-driver`, `driver.` DNS record in Cloudflare, VAPID secrets, CORS | |
+| 6 | Cloud Run service `eul-driver`, `driver.` DNS record in Cloudflare, VAPID secrets, CORS | step 59 |
 | 7 | Tests on real Android and iPhone phones | |
 
 ## Login (phase 1)
@@ -59,3 +59,25 @@ The driver is always taken from the token, never from a parameter, so a driver c
 Local: `npx turbo run dev --filter=@eul/driver` → http://localhost:5174 (add it to `CORS_ORIGINS` in `.env`).
 
 On staging the mail allowlist only sends to `@eulimousine.com`, so test drivers there need such an address.
+
+## Hosting (phase 6)
+
+| | Staging | Production |
+|---|---|---|
+| Address | `https://driver-staging.eulimousine.com` | `https://driver.eulimousine.com` |
+| Cloud Run | `eul-driver` (nginx, like the dashboard; API URL written at start) | same |
+| Certificate | `eul-cert-driver`, separate from `eul-cert` so adding it never re-issues the main one | same |
+| Push keys | Secret Manager `vapid-public-key` (API + worker), `vapid-private-key` (worker only) | same, its own pair |
+
+Setting up an environment (once, in order):
+
+1. `EUL_ENV=<env> bash infrastructure/terraform/tf.sh apply`: driver route, certificate, the two push secrets, and
+   `secretmanager.viewer` for the deployer (it checks which secrets have a value; it never reads them).
+2. `EUL_ENV=<env> bash infrastructure/gcp/secrets.sh`: makes the push key pair (only the missing ones; nothing else changes).
+3. Cloudflare → DNS: the new A record from `tf.sh output dns_records` (`driver` or `driver-staging`), **DNS only**
+   (grey cloud). The certificate becomes ACTIVE 15–60 minutes later (`tf.sh output certificate_check`).
+4. Deploy (merge to `develop` for staging, `develop → main` for production). `deploy.sh` mounts the push keys
+   when they exist and adds the driver address to `CORS_ORIGINS`.
+
+Until the address works, the smoke test skips the driver checks with a "!" line instead of failing the release.
+Replacing the push key pair later means every driver turns notifications on again.
