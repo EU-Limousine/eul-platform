@@ -14,7 +14,7 @@ sql_backups = 14
 noindex = false
 # Pre-launch: keep false until a payment provider is live (D-01) and the company opens.
 # Then set true, apply, add the printed DNS records in Cloudflare, and re-run the production deploy.
-enable_load_balancer = false
+enable_load_balancer = true
 enable_monitoring    = true
 alert_email          = "info@eulimousine.com" # uptime alerts start with the load balancer; worker alert from day one
 
