@@ -106,6 +106,31 @@ export const DriverType = {
 export type DriverType = (typeof DriverType)[keyof typeof DriverType]
 
 
+export const SettlementPeriod = {
+  WEEKLY: 'WEEKLY',
+  BIWEEKLY: 'BIWEEKLY',
+  MONTHLY: 'MONTHLY'
+} as const
+
+export type SettlementPeriod = (typeof SettlementPeriod)[keyof typeof SettlementPeriod]
+
+
+export const PayeeType = {
+  DRIVER: 'DRIVER',
+  PARTNER: 'PARTNER'
+} as const
+
+export type PayeeType = (typeof PayeeType)[keyof typeof PayeeType]
+
+
+export const StatementStatus = {
+  DRAFT: 'DRAFT',
+  PAID: 'PAID'
+} as const
+
+export type StatementStatus = (typeof StatementStatus)[keyof typeof StatementStatus]
+
+
 export const CheckoutStatus = {
   PENDING: 'PENDING',
   PAID: 'PAID',

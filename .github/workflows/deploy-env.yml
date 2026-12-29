@@ -60,10 +60,13 @@ jobs:
 
           # The dashboard reads its API URL at container start (40-config.sh).
           docker build -f apps/dashboard/Dockerfile -t "$IMAGE_BASE/dashboard:$TAG" .
+          # Driver app (PWA): same idea, API URL at container start.
+          docker build -f apps/driver/Dockerfile -t "$IMAGE_BASE/driver:$TAG" .
 
           docker push "$IMAGE_BASE/backend:$TAG"
           docker push "$IMAGE_BASE/web:$TAG"
           docker push "$IMAGE_BASE/dashboard:$TAG"
+          docker push "$IMAGE_BASE/driver:$TAG"
 
       - name: Migrate and deploy
         env:

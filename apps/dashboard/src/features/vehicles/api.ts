@@ -1,6 +1,7 @@
 /** Vehicles feature ↔ API (Orval-generated hooks). Fix names here only if generation differs. */
 import { useQueryClient } from '@tanstack/react-query';
 import {
+  usePartnersList,
   useVehiclesCreateVehicle,
   useVehiclesListCategories,
   useVehiclesListVehicles,
@@ -12,6 +13,9 @@ export const useCategories = () => useVehiclesListCategories();
 
 export const useVehicles = (params: VehiclesListVehiclesParams) =>
   useVehiclesListVehicles(params, { query: { placeholderData: (previous) => previous } });
+
+/** Active partner companies for the "owned by" select (needs partners.read). */
+export const useActivePartners = (enabled: boolean) => usePartnersList({ isActive: true, pageSize: 100 }, { query: { enabled } });
 
 function useRefreshFleet() {
   const queryClient = useQueryClient();

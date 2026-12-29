@@ -81,6 +81,10 @@ export const Permission = {
   companieswrite: 'companies.write',
   enquiriesread: 'enquiries.read',
   enquirieswrite: 'enquiries.write',
+  partnersread: 'partners.read',
+  partnerswrite: 'partners.write',
+  payoutsread: 'payouts.read',
+  payoutswrite: 'payouts.write',
   dataexport: 'data.export',
   customerserase: 'customers.erase',
   systemread: 'system.read',
@@ -104,6 +108,16 @@ export interface TokenResponseDto {
   /** Seconds until the access token expires */
   expiresIn: number;
   user: MeDto;
+}
+
+export interface DriverCodeRequestDto {
+  email: string;
+}
+
+export interface DriverCodeVerifyDto {
+  email: string;
+  /** 6 digits from the email */
+  code: string;
 }
 
 export interface UserDto {
@@ -198,6 +212,13 @@ export interface VehicleDto {
   isConfirmed: boolean;
   /** @nullable */
   notes?: string | null;
+  /**
+     * Partner company that owns the car
+     * @nullable
+     */
+  partnerId?: string | null;
+  /** @nullable */
+  partnerName?: string | null;
   createdAt: string;
 }
 
@@ -218,6 +239,11 @@ export interface CreateVehicleDto {
   isActive?: boolean;
   isConfirmed?: boolean;
   notes?: string;
+  /**
+     * Partner company that owns the car; null = EU Limousine
+     * @nullable
+     */
+  partnerId?: string | null;
 }
 
 export interface UpdateVehicleDto {
@@ -230,6 +256,11 @@ export interface UpdateVehicleDto {
   isActive?: boolean;
   isConfirmed?: boolean;
   notes?: string;
+  /**
+     * Partner company that owns the car; null = EU Limousine
+     * @nullable
+     */
+  partnerId?: string | null;
 }
 
 export type Currency = typeof Currency[keyof typeof Currency];
@@ -278,6 +309,15 @@ export interface DriverVehicleDto {
   categoryName: string;
 }
 
+export type SettlementPeriod = typeof SettlementPeriod[keyof typeof SettlementPeriod];
+
+
+export const SettlementPeriod = {
+  WEEKLY: 'WEEKLY',
+  BIWEEKLY: 'BIWEEKLY',
+  MONTHLY: 'MONTHLY',
+} as const;
+
 export interface DriverDto {
   id: string;
   userId: string;
@@ -294,6 +334,21 @@ export interface DriverDto {
   isAvailable: boolean;
   /** @nullable */
   vehicle?: DriverVehicleDto | null;
+  /** @nullable */
+  partnerId?: string | null;
+  /** @nullable */
+  partnerName?: string | null;
+  /**
+     * EU Limousine commission in basis points (contract drivers without a partner)
+     * @nullable
+     */
+  commissionBps?: number | null;
+  settlementPeriod: SettlementPeriod;
+  /**
+     * Contract drivers: where payouts go
+     * @nullable
+     */
+  bankAccount?: string | null;
   createdAt: string;
 }
 
@@ -313,6 +368,22 @@ export interface CreateDriverDto {
   driverType?: DriverType;
   /** Default vehicle */
   vehicleId?: string;
+  /**
+     * Partner company the driver drives for; null = none
+     * @nullable
+     */
+  partnerId?: string | null;
+  /**
+     * EU Limousine commission, basis points 0–10000 (2000 = 20 %); null = not set
+     * @nullable
+     */
+  commissionBps?: number | null;
+  settlementPeriod?: SettlementPeriod;
+  /**
+     * Bank name, reg. and account number or IBAN
+     * @nullable
+     */
+  bankAccount?: string | null;
 }
 
 export interface UpdateDriverDto {
@@ -326,6 +397,22 @@ export interface UpdateDriverDto {
   vehicleId?: string | null;
   /** Deactivated drivers get no offers */
   isActive?: boolean;
+  /**
+     * Partner company the driver drives for; null = none
+     * @nullable
+     */
+  partnerId?: string | null;
+  /**
+     * EU Limousine commission, basis points 0–10000 (2000 = 20 %); null = not set
+     * @nullable
+     */
+  commissionBps?: number | null;
+  settlementPeriod?: SettlementPeriod;
+  /**
+     * Bank name, reg. and account number or IBAN
+     * @nullable
+     */
+  bankAccount?: string | null;
 }
 
 export interface PricingRuleDto {
@@ -729,6 +816,24 @@ export interface AssignDriverDto {
   vehicleId?: string;
 }
 
+/**
+ * Later steps fill in the ones in between
+ */
+export type TripStep = typeof TripStep[keyof typeof TripStep];
+
+
+export const TripStep = {
+  DRIVER_EN_ROUTE: 'DRIVER_EN_ROUTE',
+  ARRIVED: 'ARRIVED',
+  IN_JOURNEY: 'IN_JOURNEY',
+  COMPLETED: 'COMPLETED',
+} as const;
+
+export interface UpdateTripStatusDto {
+  /** Later steps fill in the ones in between */
+  status: TripStep;
+}
+
 export interface SpareDriverDto {
   driverId: string;
   name: string;
@@ -1118,6 +1223,461 @@ export interface CompanyOrderCreatedDto {
   bookings: CompanyOrderBookingDto[];
   totalMinor: number;
   currency: Currency;
+}
+
+export interface PartnerDto {
+  id: string;
+  name: string;
+  /** @nullable */
+  cvr?: string | null;
+  /** @nullable */
+  contactName?: string | null;
+  email: string;
+  /** @nullable */
+  phone?: string | null;
+  /** @nullable */
+  address?: string | null;
+  /**
+     * Where payouts go
+     * @nullable
+     */
+  bankAccount?: string | null;
+  /** EU Limousine commission in basis points (2000 = 20 %) */
+  commissionBps: number;
+  settlementPeriod: SettlementPeriod;
+  isActive: boolean;
+  /** @nullable */
+  notes?: string | null;
+  driverCount: number;
+  vehicleCount: number;
+  createdAt: string;
+}
+
+export interface PartnerPageDto {
+  items: PartnerDto[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface CreatePartnerDto {
+  name: string;
+  cvr?: string;
+  contactName?: string;
+  email: string;
+  phone?: string;
+  address?: string;
+  /** Bank name, reg. and account number or IBAN */
+  bankAccount?: string;
+  /** EU Limousine commission, basis points 0–10000 (2000 = 20 %) */
+  commissionBps: number;
+  settlementPeriod?: SettlementPeriod;
+  isActive?: boolean;
+  notes?: string;
+}
+
+export interface UpdatePartnerDto {
+  name?: string;
+  cvr?: string;
+  contactName?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  /** Bank name, reg. and account number or IBAN */
+  bankAccount?: string;
+  /** EU Limousine commission, basis points 0–10000 (2000 = 20 %) */
+  commissionBps?: number;
+  settlementPeriod?: SettlementPeriod;
+  isActive?: boolean;
+  notes?: string;
+}
+
+export type PayeeType = typeof PayeeType[keyof typeof PayeeType];
+
+
+export const PayeeType = {
+  DRIVER: 'DRIVER',
+  PARTNER: 'PARTNER',
+} as const;
+
+export interface PayeePreviewDto {
+  payeeType: PayeeType;
+  payeeId: string;
+  name: string;
+  settlementPeriod: SettlementPeriod;
+  /**
+     * null = no commission set yet: no statement can be made
+     * @nullable
+     */
+  commissionBps?: number | null;
+  currency: Currency;
+  rideCount: number;
+  grossMinor: number;
+  /** @nullable */
+  commissionMinor?: number | null;
+  /** @nullable */
+  payoutMinor?: number | null;
+}
+
+export interface PayeeRefDto {
+  payeeType: PayeeType;
+  payeeId: string;
+}
+
+export interface CreateStatementsDto {
+  /** First day (Copenhagen), inclusive */
+  from: string;
+  /** Last day (Copenhagen), inclusive */
+  to: string;
+  settlementPeriod?: SettlementPeriod;
+  /** Only these payees; empty = everyone in the preview */
+  payees?: PayeeRefDto[];
+}
+
+export type StatementStatus = typeof StatementStatus[keyof typeof StatementStatus];
+
+
+export const StatementStatus = {
+  DRAFT: 'DRAFT',
+  PAID: 'PAID',
+} as const;
+
+export interface StatementDto {
+  id: string;
+  reference: string;
+  payeeType: PayeeType;
+  payeeId: string;
+  payeeName: string;
+  periodStart: string;
+  periodEnd: string;
+  currency: Currency;
+  commissionBps: number;
+  rideCount: number;
+  grossMinor: number;
+  commissionMinor: number;
+  payoutMinor: number;
+  status: StatementStatus;
+  /** @nullable */
+  paidAt?: string | null;
+  /** @nullable */
+  paymentReference?: string | null;
+  createdAt: string;
+}
+
+export interface StatementPageDto {
+  items: StatementDto[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface StatementLineDto {
+  bookingId: string;
+  reference: string;
+  pickupAt: string;
+  completedAt: string;
+  pickupAddress: string;
+  dropoffAddress: string;
+  driverName: string;
+  rideAmountMinor: number;
+  commissionMinor: number;
+  payoutMinor: number;
+}
+
+export interface StatementDetailDto {
+  id: string;
+  reference: string;
+  payeeType: PayeeType;
+  payeeId: string;
+  payeeName: string;
+  periodStart: string;
+  periodEnd: string;
+  currency: Currency;
+  commissionBps: number;
+  rideCount: number;
+  grossMinor: number;
+  commissionMinor: number;
+  payoutMinor: number;
+  status: StatementStatus;
+  /** @nullable */
+  paidAt?: string | null;
+  /** @nullable */
+  paymentReference?: string | null;
+  createdAt: string;
+  /**
+     * Where to pay
+     * @nullable
+     */
+  bankAccount?: string | null;
+  lines: StatementLineDto[];
+}
+
+export interface MarkPaidDto {
+  /** Bank transfer reference */
+  paymentReference?: string;
+  /** Day paid (Copenhagen); default today */
+  paidOn?: string;
+}
+
+export interface EarningTotalDto {
+  currency: Currency;
+  rideCount: number;
+  grossMinor: number;
+  commissionMinor: number;
+  payoutMinor: number;
+  /** Of payoutMinor: on statements marked paid */
+  paidMinor: number;
+}
+
+export interface EarningRideDto {
+  bookingId: string;
+  reference: string;
+  pickupAt: string;
+  completedAt: string;
+  pickupAddress: string;
+  dropoffAddress: string;
+  driverName: string;
+  currency: Currency;
+  rideAmountMinor: number;
+  /**
+     * null = employee ride or no commission set
+     * @nullable
+     */
+  commissionMinor?: number | null;
+  /** @nullable */
+  payoutMinor?: number | null;
+  /** @nullable */
+  statementReference?: string | null;
+  statementStatus?: StatementStatus | null;
+}
+
+export interface EarningsDto {
+  totals: EarningTotalDto[];
+  rides: EarningRideDto[];
+}
+
+export interface DriverAppVehicleDto {
+  make: string;
+  model: string;
+  plate: string;
+  categoryName: string;
+}
+
+export interface DriverAppMeDto {
+  driverId: string;
+  name: string;
+  email: string;
+  driverType: DriverType;
+  /** On duty: receives ride offers */
+  onDuty: boolean;
+  /** @nullable */
+  vehicle?: DriverAppVehicleDto | null;
+  /** @nullable */
+  partnerName?: string | null;
+}
+
+export interface SetDutyDto {
+  /** true = on duty (receives offers), false = off duty */
+  onDuty: boolean;
+}
+
+export type OfferStatus = typeof OfferStatus[keyof typeof OfferStatus];
+
+
+export const OfferStatus = {
+  SENT: 'SENT',
+  VIEWED: 'VIEWED',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  EXPIRED: 'EXPIRED',
+  CLOSED: 'CLOSED',
+} as const;
+
+export type OfferRound = typeof OfferRound[keyof typeof OfferRound];
+
+
+export const OfferRound = {
+  REGULAR: 'REGULAR',
+  SPARE: 'SPARE',
+} as const;
+
+export interface OfferRideDto {
+  pickupAt: string;
+  pickupAddress: string;
+  dropoffAddress: string;
+  categoryName: string;
+  passengers: number;
+  type: BookingType;
+}
+
+export interface DriverOfferDto {
+  id: string;
+  status: OfferStatus;
+  round: OfferRound;
+  sentAt: string;
+  expiresAt: string;
+  /** False when the ride was taken, cancelled or the time ran out */
+  canAccept: boolean;
+  ride: OfferRideDto;
+}
+
+export interface DriverOffersDto {
+  /** Server clock, so countdowns do not trust the phone clock */
+  serverTime: string;
+  offers: DriverOfferDto[];
+}
+
+export interface DriverOfferOneDto {
+  serverTime: string;
+  offer: DriverOfferDto;
+}
+
+export interface AcceptedOfferDto {
+  bookingId: string;
+}
+
+export interface DeclineOfferDto {
+  /** @maxLength 200 */
+  reason?: string;
+}
+
+export interface DriverRideDto {
+  bookingId: string;
+  reference: string;
+  status: BookingStatus;
+  pickupAt: string;
+  pickupAddress: string;
+  pickupLat: number;
+  pickupLng: number;
+  dropoffAddress: string;
+  dropoffLat: number;
+  dropoffLng: number;
+  passengers: number;
+  /** @nullable */
+  passengerName?: string | null;
+  /** @nullable */
+  passengerPhone?: string | null;
+  /** @nullable */
+  flightNumber?: string | null;
+  /** @nullable */
+  notes?: string | null;
+  categoryName: string;
+  /** @nullable */
+  vehiclePlate?: string | null;
+  /** The step the driver can record next */
+  nextStep?: TripStep | null;
+}
+
+export interface PushPublicKeyDto {
+  /**
+     * VAPID public key; null = push is switched off
+     * @nullable
+     */
+  publicKey?: string | null;
+}
+
+export interface PushKeysDto {
+  p256dh: string;
+  auth: string;
+}
+
+export type PushSubscriptionDtoApp = typeof PushSubscriptionDtoApp[keyof typeof PushSubscriptionDtoApp];
+
+
+export const PushSubscriptionDtoApp = {
+  driver: 'driver',
+  dashboard: 'dashboard',
+} as const;
+
+export interface PushSubscriptionDto {
+  endpoint: string;
+  keys: PushKeysDto;
+  app: PushSubscriptionDtoApp;
+}
+
+export interface PushEndpointDto {
+  endpoint: string;
+}
+
+/**
+ * BROADCAST = all eligible drivers at once; SEQUENTIAL = one at a time
+ */
+export type OfferStrategy = typeof OfferStrategy[keyof typeof OfferStrategy];
+
+
+export const OfferStrategy = {
+  BROADCAST: 'BROADCAST',
+  SEQUENTIAL: 'SEQUENTIAL',
+} as const;
+
+export interface DispatchSettingsDto {
+  /** Off = no automatic offers; dispatchers assign by hand */
+  autoDispatch: boolean;
+  /** BROADCAST = all eligible drivers at once; SEQUENTIAL = one at a time */
+  regularStrategy: OfferStrategy;
+  /** Seconds a driver has to answer (rides booked ahead) */
+  offerTimeoutSeconds: number;
+  /** Seconds a driver has to answer (same-day rides) */
+  sameDayOfferTimeoutSeconds: number;
+  /** Minutes before pickup that dispatch starts */
+  leadTimeMinutes: number;
+  /** A ride booked this many hours or less before pickup is same-day */
+  sameDayThresholdHours: number;
+  /** Same-day ride not accepted after this many minutes: needs attention */
+  sameDayEscalationMinutes: number;
+  /** Spare drivers asked at a time */
+  spareChunkSize: number;
+  /** Minutes around another ride in which a driver is busy */
+  busyWindowMinutes: number;
+}
+
+export interface BookingOfferDto {
+  id: string;
+  driverId: string;
+  driverName: string;
+  round: OfferRound;
+  /** @nullable */
+  chunk?: number | null;
+  status: OfferStatus;
+  sentAt: string;
+  /** @nullable */
+  viewedAt?: string | null;
+  /** @nullable */
+  respondedAt?: string | null;
+  /** @nullable */
+  responseReason?: string | null;
+  expiresAt: string;
+}
+
+export interface BookingDispatchDto {
+  /** Newest first */
+  offers: BookingOfferDto[];
+  /** Drivers who can take the ride right now */
+  eligibleDrivers: number;
+  /** Drivers the next round would ask (0 = everyone suitable was asked) */
+  nextRoundDrivers: number;
+  /** Automatic dispatch is switched on */
+  autoDispatch: boolean;
+  /** When automatic dispatch starts for this ride */
+  opensAt: string;
+}
+
+/**
+ * open = first offers for a NEW ride; advance = next round
+ */
+export type StartDispatchDtoAction = typeof StartDispatchDtoAction[keyof typeof StartDispatchDtoAction];
+
+
+export const StartDispatchDtoAction = {
+  open: 'open',
+  advance: 'advance',
+} as const;
+
+export interface StartDispatchDto {
+  /** open = first offers for a NEW ride; advance = next round */
+  action: StartDispatchDtoAction;
+  /** Drivers that will be asked */
+  drivers: number;
 }
 
 export interface PortalLoginDto {
@@ -1540,6 +2100,8 @@ export type VehiclesListVehiclesParams = {
   categoryId?: string;
   /** Filter by active state */
   isActive?: boolean;
+  /** Only cars of this partner company */
+  partnerId?: string;
   /** Search plate, make or model */
   search?: string;
 };
@@ -1557,6 +2119,10 @@ export type DriversListParams = {
    */
   pageSize?: number;
   isActive?: boolean;
+  /** true = only drivers on duty now */
+  isAvailable?: boolean;
+  /** Only drivers of this partner company */
+  partnerId?: string;
   /** Search name, email or phone */
   search?: string;
 };
@@ -1675,6 +2241,67 @@ export type CompaniesListParams = {
   /** true = active only, false = inactive only */
   isActive?: boolean;
 };
+
+export type PartnersListParams = {
+  /** @minimum 1 */
+  page?: number;
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  pageSize?: number;
+  isActive?: boolean;
+  /** Search name, CVR, email or contact */
+  search?: string;
+};
+
+export type PayoutsPreviewParams = {
+  /** First day (Copenhagen), inclusive */
+  from: string;
+  /** Last day (Copenhagen), inclusive */
+  to: string;
+  /** Only payees settled this often */
+  settlementPeriod?: SettlementPeriod;
+};
+
+export type PayoutsListParams = {
+  /** @minimum 1 */
+  page?: number;
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  pageSize?: number;
+  status?: StatementStatus;
+  driverId?: string;
+  partnerId?: string;
+};
+
+export type PayoutsDriverEarningsParams = {
+  /** First day (Copenhagen), inclusive */
+  from: string;
+  /** Last day (Copenhagen), inclusive */
+  to: string;
+};
+
+export type PayoutsPartnerEarningsParams = {
+  /** First day (Copenhagen), inclusive */
+  from: string;
+  /** Last day (Copenhagen), inclusive */
+  to: string;
+};
+
+export type DriverRidesListParams = {
+  scope?: DriverRidesListScope;
+};
+
+export type DriverRidesListScope = typeof DriverRidesListScope[keyof typeof DriverRidesListScope];
+
+
+export const DriverRidesListScope = {
+  upcoming: 'upcoming',
+  past: 'past',
+} as const;
 
 export type PortalBookingsListParams = {
   /** @minimum 1 */
@@ -2124,6 +2751,170 @@ export function useAuthMe<TData = Awaited<ReturnType<typeof authMe>>, TError = u
 
 
 
+
+export const getDriverLoginSendCodeUrl = () => {
+
+
+
+
+  return `/auth/driver/code`
+}
+
+export const driverLoginSendCode = async (driverCodeRequestDto: DriverCodeRequestDto, options?: Parameters<typeof http>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<void>(getDriverLoginSendCodeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(driverCodeRequestDto)
+  }
+);}
+
+
+
+
+
+export const getDriverLoginSendCodeMutationKey = () => ['driverLoginSendCode'] as const;
+
+export const getDriverLoginSendCodeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverLoginSendCode>>, TError,DriverLoginSendCodeMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof driverLoginSendCode>>, TError,DriverLoginSendCodeMutationVariables, TContext> => {
+
+const mutationKey = getDriverLoginSendCodeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof driverLoginSendCode>>, DriverLoginSendCodeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  driverLoginSendCode(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DriverLoginSendCodeMutationResult = NonNullable<Awaited<ReturnType<typeof driverLoginSendCode>>>
+    export type DriverLoginSendCodeMutationBody = DriverCodeRequestDto
+    export type DriverLoginSendCodeMutationError = unknown
+    export type DriverLoginSendCodeMutationVariables = {data: DriverCodeRequestDto}
+
+    export const useDriverLoginSendCode = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverLoginSendCode>>, TError,DriverLoginSendCodeMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof driverLoginSendCode>>,
+        TError,
+        DriverLoginSendCodeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDriverLoginSendCodeMutationOptions(options), queryClient);
+    }
+
+export const getDriverLoginVerifyUrl = () => {
+
+
+
+
+  return `/auth/driver/verify`
+}
+
+export const driverLoginVerify = async (driverCodeVerifyDto: DriverCodeVerifyDto, options?: Parameters<typeof http>[1]): Promise<TokenResponseDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<TokenResponseDto>(getDriverLoginVerifyUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(driverCodeVerifyDto)
+  }
+);}
+
+
+
+
+
+export const getDriverLoginVerifyMutationKey = () => ['driverLoginVerify'] as const;
+
+export const getDriverLoginVerifyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverLoginVerify>>, TError,DriverLoginVerifyMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof driverLoginVerify>>, TError,DriverLoginVerifyMutationVariables, TContext> => {
+
+const mutationKey = getDriverLoginVerifyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof driverLoginVerify>>, DriverLoginVerifyMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  driverLoginVerify(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DriverLoginVerifyMutationResult = NonNullable<Awaited<ReturnType<typeof driverLoginVerify>>>
+    export type DriverLoginVerifyMutationBody = DriverCodeVerifyDto
+    export type DriverLoginVerifyMutationError = unknown
+    export type DriverLoginVerifyMutationVariables = {data: DriverCodeVerifyDto}
+
+    export const useDriverLoginVerify = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverLoginVerify>>, TError,DriverLoginVerifyMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof driverLoginVerify>>,
+        TError,
+        DriverLoginVerifyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDriverLoginVerifyMutationOptions(options), queryClient);
+    }
 
 export const getUsersListUrl = (params?: UsersListParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -4537,6 +5328,89 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getBookingsAssignMutationOptions(options), queryClient);
     }
 
+export const getBookingsTripStatusUrl = (id: string,) => {
+
+
+
+
+  return `/bookings/${id}/status`
+}
+
+export const bookingsTripStatus = async (id: string,
+    updateTripStatusDto: UpdateTripStatusDto, options?: Parameters<typeof http>[1]): Promise<BookingDetailDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<BookingDetailDto>(getBookingsTripStatusUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateTripStatusDto)
+  }
+);}
+
+
+
+
+
+export const getBookingsTripStatusMutationKey = () => ['bookingsTripStatus'] as const;
+
+export const getBookingsTripStatusMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bookingsTripStatus>>, TError,BookingsTripStatusMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof bookingsTripStatus>>, TError,BookingsTripStatusMutationVariables, TContext> => {
+
+const mutationKey = getBookingsTripStatusMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bookingsTripStatus>>, BookingsTripStatusMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  bookingsTripStatus(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type BookingsTripStatusMutationResult = NonNullable<Awaited<ReturnType<typeof bookingsTripStatus>>>
+    export type BookingsTripStatusMutationBody = UpdateTripStatusDto
+    export type BookingsTripStatusMutationError = unknown
+    export type BookingsTripStatusMutationVariables = {id: string;data: UpdateTripStatusDto}
+
+    export const useBookingsTripStatus = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bookingsTripStatus>>, TError,BookingsTripStatusMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof bookingsTripStatus>>,
+        TError,
+        BookingsTripStatusMutationVariables,
+        TContext
+      > => {
+      return useMutation(getBookingsTripStatusMutationOptions(options), queryClient);
+    }
+
 export const getSparesGetUrl = (params: SparesGetParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -5908,6 +6782,2476 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getCompaniesCreateOrderMutationOptions(options), queryClient);
+    }
+
+export const getPartnersListUrl = (params?: PartnersListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/partners?${stringifiedParams}` : `/partners`
+}
+
+export const partnersList = async (params?: PartnersListParams, options?: Parameters<typeof http>[1]): Promise<PartnerPageDto> => {
+
+  return http<PartnerPageDto>(getPartnersListUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPartnersListQueryKey = (params?: PartnersListParams,) => {
+    return [
+    `/partners`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getPartnersListQueryOptions = <TData = Awaited<ReturnType<typeof partnersList>>, TError = unknown>(params?: PartnersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPartnersListQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof partnersList>>> = ({ signal }) => partnersList(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof partnersList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PartnersListQueryResult = NonNullable<Awaited<ReturnType<typeof partnersList>>>
+export type PartnersListQueryError = unknown
+
+
+export function usePartnersList<TData = Awaited<ReturnType<typeof partnersList>>, TError = unknown>(
+ params: undefined |  PartnersListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof partnersList>>,
+          TError,
+          Awaited<ReturnType<typeof partnersList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePartnersList<TData = Awaited<ReturnType<typeof partnersList>>, TError = unknown>(
+ params?: PartnersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof partnersList>>,
+          TError,
+          Awaited<ReturnType<typeof partnersList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePartnersList<TData = Awaited<ReturnType<typeof partnersList>>, TError = unknown>(
+ params?: PartnersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePartnersList<TData = Awaited<ReturnType<typeof partnersList>>, TError = unknown>(
+ params?: PartnersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPartnersListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPartnersCreateUrl = () => {
+
+
+
+
+  return `/partners`
+}
+
+export const partnersCreate = async (createPartnerDto: CreatePartnerDto, options?: Parameters<typeof http>[1]): Promise<PartnerDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PartnerDto>(getPartnersCreateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createPartnerDto)
+  }
+);}
+
+
+
+
+
+export const getPartnersCreateMutationKey = () => ['partnersCreate'] as const;
+
+export const getPartnersCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof partnersCreate>>, TError,PartnersCreateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof partnersCreate>>, TError,PartnersCreateMutationVariables, TContext> => {
+
+const mutationKey = getPartnersCreateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof partnersCreate>>, PartnersCreateMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  partnersCreate(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PartnersCreateMutationResult = NonNullable<Awaited<ReturnType<typeof partnersCreate>>>
+    export type PartnersCreateMutationBody = CreatePartnerDto
+    export type PartnersCreateMutationError = unknown
+    export type PartnersCreateMutationVariables = {data: CreatePartnerDto}
+
+    export const usePartnersCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof partnersCreate>>, TError,PartnersCreateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof partnersCreate>>,
+        TError,
+        PartnersCreateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPartnersCreateMutationOptions(options), queryClient);
+    }
+
+export const getPartnersGetUrl = (id: string,) => {
+
+
+
+
+  return `/partners/${id}`
+}
+
+export const partnersGet = async (id: string, options?: Parameters<typeof http>[1]): Promise<PartnerDto> => {
+
+  return http<PartnerDto>(getPartnersGetUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPartnersGetQueryKey = (id: string,) => {
+    return [
+    `/partners/${id}`
+    ] as const;
+    }
+
+
+export const getPartnersGetQueryOptions = <TData = Awaited<ReturnType<typeof partnersGet>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPartnersGetQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof partnersGet>>> = ({ signal }) => partnersGet(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof partnersGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PartnersGetQueryResult = NonNullable<Awaited<ReturnType<typeof partnersGet>>>
+export type PartnersGetQueryError = unknown
+
+
+export function usePartnersGet<TData = Awaited<ReturnType<typeof partnersGet>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof partnersGet>>,
+          TError,
+          Awaited<ReturnType<typeof partnersGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePartnersGet<TData = Awaited<ReturnType<typeof partnersGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof partnersGet>>,
+          TError,
+          Awaited<ReturnType<typeof partnersGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePartnersGet<TData = Awaited<ReturnType<typeof partnersGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePartnersGet<TData = Awaited<ReturnType<typeof partnersGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof partnersGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPartnersGetQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPartnersUpdateUrl = (id: string,) => {
+
+
+
+
+  return `/partners/${id}`
+}
+
+export const partnersUpdate = async (id: string,
+    updatePartnerDto: UpdatePartnerDto, options?: Parameters<typeof http>[1]): Promise<PartnerDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<PartnerDto>(getPartnersUpdateUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updatePartnerDto)
+  }
+);}
+
+
+
+
+
+export const getPartnersUpdateMutationKey = () => ['partnersUpdate'] as const;
+
+export const getPartnersUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof partnersUpdate>>, TError,PartnersUpdateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof partnersUpdate>>, TError,PartnersUpdateMutationVariables, TContext> => {
+
+const mutationKey = getPartnersUpdateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof partnersUpdate>>, PartnersUpdateMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  partnersUpdate(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PartnersUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof partnersUpdate>>>
+    export type PartnersUpdateMutationBody = UpdatePartnerDto
+    export type PartnersUpdateMutationError = unknown
+    export type PartnersUpdateMutationVariables = {id: string;data: UpdatePartnerDto}
+
+    export const usePartnersUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof partnersUpdate>>, TError,PartnersUpdateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof partnersUpdate>>,
+        TError,
+        PartnersUpdateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPartnersUpdateMutationOptions(options), queryClient);
+    }
+
+export const getPayoutsPreviewUrl = (params: PayoutsPreviewParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/payouts/preview?${stringifiedParams}` : `/payouts/preview`
+}
+
+export const payoutsPreview = async (params: PayoutsPreviewParams, options?: Parameters<typeof http>[1]): Promise<PayeePreviewDto[]> => {
+
+  return http<PayeePreviewDto[]>(getPayoutsPreviewUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPayoutsPreviewQueryKey = (params?: PayoutsPreviewParams,) => {
+    return [
+    `/payouts/preview`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getPayoutsPreviewQueryOptions = <TData = Awaited<ReturnType<typeof payoutsPreview>>, TError = unknown>(params: PayoutsPreviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPreview>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPayoutsPreviewQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof payoutsPreview>>> = ({ signal }) => payoutsPreview(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof payoutsPreview>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PayoutsPreviewQueryResult = NonNullable<Awaited<ReturnType<typeof payoutsPreview>>>
+export type PayoutsPreviewQueryError = unknown
+
+
+export function usePayoutsPreview<TData = Awaited<ReturnType<typeof payoutsPreview>>, TError = unknown>(
+ params: PayoutsPreviewParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPreview>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsPreview>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsPreview>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsPreview<TData = Awaited<ReturnType<typeof payoutsPreview>>, TError = unknown>(
+ params: PayoutsPreviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPreview>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsPreview>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsPreview>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsPreview<TData = Awaited<ReturnType<typeof payoutsPreview>>, TError = unknown>(
+ params: PayoutsPreviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPreview>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsPreview<TData = Awaited<ReturnType<typeof payoutsPreview>>, TError = unknown>(
+ params: PayoutsPreviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPreview>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPayoutsPreviewQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPayoutsCreateUrl = () => {
+
+
+
+
+  return `/payouts/statements`
+}
+
+export const payoutsCreate = async (createStatementsDto: CreateStatementsDto, options?: Parameters<typeof http>[1]): Promise<StatementDto[]> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<StatementDto[]>(getPayoutsCreateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createStatementsDto)
+  }
+);}
+
+
+
+
+
+export const getPayoutsCreateMutationKey = () => ['payoutsCreate'] as const;
+
+export const getPayoutsCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof payoutsCreate>>, TError,PayoutsCreateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof payoutsCreate>>, TError,PayoutsCreateMutationVariables, TContext> => {
+
+const mutationKey = getPayoutsCreateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof payoutsCreate>>, PayoutsCreateMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  payoutsCreate(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PayoutsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof payoutsCreate>>>
+    export type PayoutsCreateMutationBody = CreateStatementsDto
+    export type PayoutsCreateMutationError = unknown
+    export type PayoutsCreateMutationVariables = {data: CreateStatementsDto}
+
+    export const usePayoutsCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof payoutsCreate>>, TError,PayoutsCreateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof payoutsCreate>>,
+        TError,
+        PayoutsCreateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPayoutsCreateMutationOptions(options), queryClient);
+    }
+
+export const getPayoutsListUrl = (params?: PayoutsListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/payouts/statements?${stringifiedParams}` : `/payouts/statements`
+}
+
+export const payoutsList = async (params?: PayoutsListParams, options?: Parameters<typeof http>[1]): Promise<StatementPageDto> => {
+
+  return http<StatementPageDto>(getPayoutsListUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPayoutsListQueryKey = (params?: PayoutsListParams,) => {
+    return [
+    `/payouts/statements`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getPayoutsListQueryOptions = <TData = Awaited<ReturnType<typeof payoutsList>>, TError = unknown>(params?: PayoutsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPayoutsListQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof payoutsList>>> = ({ signal }) => payoutsList(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof payoutsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PayoutsListQueryResult = NonNullable<Awaited<ReturnType<typeof payoutsList>>>
+export type PayoutsListQueryError = unknown
+
+
+export function usePayoutsList<TData = Awaited<ReturnType<typeof payoutsList>>, TError = unknown>(
+ params: undefined |  PayoutsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsList>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsList<TData = Awaited<ReturnType<typeof payoutsList>>, TError = unknown>(
+ params?: PayoutsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsList>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsList<TData = Awaited<ReturnType<typeof payoutsList>>, TError = unknown>(
+ params?: PayoutsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsList<TData = Awaited<ReturnType<typeof payoutsList>>, TError = unknown>(
+ params?: PayoutsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPayoutsListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPayoutsDetailUrl = (id: string,) => {
+
+
+
+
+  return `/payouts/statements/${id}`
+}
+
+export const payoutsDetail = async (id: string, options?: Parameters<typeof http>[1]): Promise<StatementDetailDto> => {
+
+  return http<StatementDetailDto>(getPayoutsDetailUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPayoutsDetailQueryKey = (id: string,) => {
+    return [
+    `/payouts/statements/${id}`
+    ] as const;
+    }
+
+
+export const getPayoutsDetailQueryOptions = <TData = Awaited<ReturnType<typeof payoutsDetail>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDetail>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPayoutsDetailQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof payoutsDetail>>> = ({ signal }) => payoutsDetail(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof payoutsDetail>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PayoutsDetailQueryResult = NonNullable<Awaited<ReturnType<typeof payoutsDetail>>>
+export type PayoutsDetailQueryError = unknown
+
+
+export function usePayoutsDetail<TData = Awaited<ReturnType<typeof payoutsDetail>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDetail>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsDetail>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsDetail>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsDetail<TData = Awaited<ReturnType<typeof payoutsDetail>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDetail>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsDetail>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsDetail>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsDetail<TData = Awaited<ReturnType<typeof payoutsDetail>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDetail>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsDetail<TData = Awaited<ReturnType<typeof payoutsDetail>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDetail>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPayoutsDetailQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPayoutsRemoveUrl = (id: string,) => {
+
+
+
+
+  return `/payouts/statements/${id}`
+}
+
+export const payoutsRemove = async (id: string, options?: Parameters<typeof http>[1]): Promise<void> => {
+
+  return http<void>(getPayoutsRemoveUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getPayoutsRemoveMutationKey = () => ['payoutsRemove'] as const;
+
+export const getPayoutsRemoveMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof payoutsRemove>>, TError,PayoutsRemoveMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof payoutsRemove>>, TError,PayoutsRemoveMutationVariables, TContext> => {
+
+const mutationKey = getPayoutsRemoveMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof payoutsRemove>>, PayoutsRemoveMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  payoutsRemove(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PayoutsRemoveMutationResult = NonNullable<Awaited<ReturnType<typeof payoutsRemove>>>
+
+    export type PayoutsRemoveMutationError = unknown
+    export type PayoutsRemoveMutationVariables = {id: string}
+
+    export const usePayoutsRemove = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof payoutsRemove>>, TError,PayoutsRemoveMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof payoutsRemove>>,
+        TError,
+        PayoutsRemoveMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPayoutsRemoveMutationOptions(options), queryClient);
+    }
+
+export const getPayoutsMarkPaidUrl = (id: string,) => {
+
+
+
+
+  return `/payouts/statements/${id}/paid`
+}
+
+export const payoutsMarkPaid = async (id: string,
+    markPaidDto: MarkPaidDto, options?: Parameters<typeof http>[1]): Promise<StatementDetailDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<StatementDetailDto>(getPayoutsMarkPaidUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(markPaidDto)
+  }
+);}
+
+
+
+
+
+export const getPayoutsMarkPaidMutationKey = () => ['payoutsMarkPaid'] as const;
+
+export const getPayoutsMarkPaidMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof payoutsMarkPaid>>, TError,PayoutsMarkPaidMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof payoutsMarkPaid>>, TError,PayoutsMarkPaidMutationVariables, TContext> => {
+
+const mutationKey = getPayoutsMarkPaidMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof payoutsMarkPaid>>, PayoutsMarkPaidMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  payoutsMarkPaid(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PayoutsMarkPaidMutationResult = NonNullable<Awaited<ReturnType<typeof payoutsMarkPaid>>>
+    export type PayoutsMarkPaidMutationBody = MarkPaidDto
+    export type PayoutsMarkPaidMutationError = unknown
+    export type PayoutsMarkPaidMutationVariables = {id: string;data: MarkPaidDto}
+
+    export const usePayoutsMarkPaid = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof payoutsMarkPaid>>, TError,PayoutsMarkPaidMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof payoutsMarkPaid>>,
+        TError,
+        PayoutsMarkPaidMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPayoutsMarkPaidMutationOptions(options), queryClient);
+    }
+
+export const getPayoutsDriverEarningsUrl = (id: string,
+    params: PayoutsDriverEarningsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/payouts/drivers/${id}/earnings?${stringifiedParams}` : `/payouts/drivers/${id}/earnings`
+}
+
+export const payoutsDriverEarnings = async (id: string,
+    params: PayoutsDriverEarningsParams, options?: Parameters<typeof http>[1]): Promise<EarningsDto> => {
+
+  return http<EarningsDto>(getPayoutsDriverEarningsUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPayoutsDriverEarningsQueryKey = (id: string,
+    params?: PayoutsDriverEarningsParams,) => {
+    return [
+    `/payouts/drivers/${id}/earnings`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getPayoutsDriverEarningsQueryOptions = <TData = Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError = unknown>(id: string,
+    params: PayoutsDriverEarningsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPayoutsDriverEarningsQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof payoutsDriverEarnings>>> = ({ signal }) => payoutsDriverEarnings(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PayoutsDriverEarningsQueryResult = NonNullable<Awaited<ReturnType<typeof payoutsDriverEarnings>>>
+export type PayoutsDriverEarningsQueryError = unknown
+
+
+export function usePayoutsDriverEarnings<TData = Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError = unknown>(
+ id: string,
+    params: PayoutsDriverEarningsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsDriverEarnings>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsDriverEarnings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsDriverEarnings<TData = Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError = unknown>(
+ id: string,
+    params: PayoutsDriverEarningsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsDriverEarnings>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsDriverEarnings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsDriverEarnings<TData = Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError = unknown>(
+ id: string,
+    params: PayoutsDriverEarningsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsDriverEarnings<TData = Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError = unknown>(
+ id: string,
+    params: PayoutsDriverEarningsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsDriverEarnings>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPayoutsDriverEarningsQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPayoutsPartnerEarningsUrl = (id: string,
+    params: PayoutsPartnerEarningsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/payouts/partners/${id}/earnings?${stringifiedParams}` : `/payouts/partners/${id}/earnings`
+}
+
+export const payoutsPartnerEarnings = async (id: string,
+    params: PayoutsPartnerEarningsParams, options?: Parameters<typeof http>[1]): Promise<EarningsDto> => {
+
+  return http<EarningsDto>(getPayoutsPartnerEarningsUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPayoutsPartnerEarningsQueryKey = (id: string,
+    params?: PayoutsPartnerEarningsParams,) => {
+    return [
+    `/payouts/partners/${id}/earnings`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getPayoutsPartnerEarningsQueryOptions = <TData = Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError = unknown>(id: string,
+    params: PayoutsPartnerEarningsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPayoutsPartnerEarningsQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof payoutsPartnerEarnings>>> = ({ signal }) => payoutsPartnerEarnings(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PayoutsPartnerEarningsQueryResult = NonNullable<Awaited<ReturnType<typeof payoutsPartnerEarnings>>>
+export type PayoutsPartnerEarningsQueryError = unknown
+
+
+export function usePayoutsPartnerEarnings<TData = Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError = unknown>(
+ id: string,
+    params: PayoutsPartnerEarningsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsPartnerEarnings>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsPartnerEarnings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsPartnerEarnings<TData = Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError = unknown>(
+ id: string,
+    params: PayoutsPartnerEarningsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof payoutsPartnerEarnings>>,
+          TError,
+          Awaited<ReturnType<typeof payoutsPartnerEarnings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsPartnerEarnings<TData = Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError = unknown>(
+ id: string,
+    params: PayoutsPartnerEarningsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePayoutsPartnerEarnings<TData = Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError = unknown>(
+ id: string,
+    params: PayoutsPartnerEarningsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof payoutsPartnerEarnings>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPayoutsPartnerEarningsQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDriverAppMeUrl = () => {
+
+
+
+
+  return `/driver/me`
+}
+
+export const driverAppMe = async ( options?: Parameters<typeof http>[1]): Promise<DriverAppMeDto> => {
+
+  return http<DriverAppMeDto>(getDriverAppMeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDriverAppMeQueryKey = () => {
+    return [
+    `/driver/me`
+    ] as const;
+    }
+
+
+export const getDriverAppMeQueryOptions = <TData = Awaited<ReturnType<typeof driverAppMe>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverAppMe>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDriverAppMeQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof driverAppMe>>> = ({ signal }) => driverAppMe({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof driverAppMe>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DriverAppMeQueryResult = NonNullable<Awaited<ReturnType<typeof driverAppMe>>>
+export type DriverAppMeQueryError = unknown
+
+
+export function useDriverAppMe<TData = Awaited<ReturnType<typeof driverAppMe>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverAppMe>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof driverAppMe>>,
+          TError,
+          Awaited<ReturnType<typeof driverAppMe>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverAppMe<TData = Awaited<ReturnType<typeof driverAppMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverAppMe>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof driverAppMe>>,
+          TError,
+          Awaited<ReturnType<typeof driverAppMe>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverAppMe<TData = Awaited<ReturnType<typeof driverAppMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverAppMe>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverAppMe<TData = Awaited<ReturnType<typeof driverAppMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverAppMe>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDriverAppMeQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDriverAppSetDutyUrl = () => {
+
+
+
+
+  return `/driver/duty`
+}
+
+export const driverAppSetDuty = async (setDutyDto: SetDutyDto, options?: Parameters<typeof http>[1]): Promise<DriverAppMeDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<DriverAppMeDto>(getDriverAppSetDutyUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(setDutyDto)
+  }
+);}
+
+
+
+
+
+export const getDriverAppSetDutyMutationKey = () => ['driverAppSetDuty'] as const;
+
+export const getDriverAppSetDutyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverAppSetDuty>>, TError,DriverAppSetDutyMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof driverAppSetDuty>>, TError,DriverAppSetDutyMutationVariables, TContext> => {
+
+const mutationKey = getDriverAppSetDutyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof driverAppSetDuty>>, DriverAppSetDutyMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  driverAppSetDuty(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DriverAppSetDutyMutationResult = NonNullable<Awaited<ReturnType<typeof driverAppSetDuty>>>
+    export type DriverAppSetDutyMutationBody = SetDutyDto
+    export type DriverAppSetDutyMutationError = unknown
+    export type DriverAppSetDutyMutationVariables = {data: SetDutyDto}
+
+    export const useDriverAppSetDuty = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverAppSetDuty>>, TError,DriverAppSetDutyMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof driverAppSetDuty>>,
+        TError,
+        DriverAppSetDutyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDriverAppSetDutyMutationOptions(options), queryClient);
+    }
+
+export const getDriverRidesOffersUrl = () => {
+
+
+
+
+  return `/driver/offers`
+}
+
+export const driverRidesOffers = async ( options?: Parameters<typeof http>[1]): Promise<DriverOffersDto> => {
+
+  return http<DriverOffersDto>(getDriverRidesOffersUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDriverRidesOffersQueryKey = () => {
+    return [
+    `/driver/offers`
+    ] as const;
+    }
+
+
+export const getDriverRidesOffersQueryOptions = <TData = Awaited<ReturnType<typeof driverRidesOffers>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffers>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDriverRidesOffersQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof driverRidesOffers>>> = ({ signal }) => driverRidesOffers({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DriverRidesOffersQueryResult = NonNullable<Awaited<ReturnType<typeof driverRidesOffers>>>
+export type DriverRidesOffersQueryError = unknown
+
+
+export function useDriverRidesOffers<TData = Awaited<ReturnType<typeof driverRidesOffers>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof driverRidesOffers>>,
+          TError,
+          Awaited<ReturnType<typeof driverRidesOffers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesOffers<TData = Awaited<ReturnType<typeof driverRidesOffers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof driverRidesOffers>>,
+          TError,
+          Awaited<ReturnType<typeof driverRidesOffers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesOffers<TData = Awaited<ReturnType<typeof driverRidesOffers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffers>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesOffers<TData = Awaited<ReturnType<typeof driverRidesOffers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffers>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDriverRidesOffersQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDriverRidesOfferUrl = (id: string,) => {
+
+
+
+
+  return `/driver/offers/${id}`
+}
+
+export const driverRidesOffer = async (id: string, options?: Parameters<typeof http>[1]): Promise<DriverOfferOneDto> => {
+
+  return http<DriverOfferOneDto>(getDriverRidesOfferUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDriverRidesOfferQueryKey = (id: string,) => {
+    return [
+    `/driver/offers/${id}`
+    ] as const;
+    }
+
+
+export const getDriverRidesOfferQueryOptions = <TData = Awaited<ReturnType<typeof driverRidesOffer>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffer>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDriverRidesOfferQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof driverRidesOffer>>> = ({ signal }) => driverRidesOffer(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffer>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DriverRidesOfferQueryResult = NonNullable<Awaited<ReturnType<typeof driverRidesOffer>>>
+export type DriverRidesOfferQueryError = unknown
+
+
+export function useDriverRidesOffer<TData = Awaited<ReturnType<typeof driverRidesOffer>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffer>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof driverRidesOffer>>,
+          TError,
+          Awaited<ReturnType<typeof driverRidesOffer>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesOffer<TData = Awaited<ReturnType<typeof driverRidesOffer>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffer>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof driverRidesOffer>>,
+          TError,
+          Awaited<ReturnType<typeof driverRidesOffer>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesOffer<TData = Awaited<ReturnType<typeof driverRidesOffer>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffer>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesOffer<TData = Awaited<ReturnType<typeof driverRidesOffer>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesOffer>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDriverRidesOfferQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDriverRidesAcceptUrl = (id: string,) => {
+
+
+
+
+  return `/driver/offers/${id}/accept`
+}
+
+export const driverRidesAccept = async (id: string, options?: Parameters<typeof http>[1]): Promise<AcceptedOfferDto> => {
+
+  return http<AcceptedOfferDto>(getDriverRidesAcceptUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getDriverRidesAcceptMutationKey = () => ['driverRidesAccept'] as const;
+
+export const getDriverRidesAcceptMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverRidesAccept>>, TError,DriverRidesAcceptMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof driverRidesAccept>>, TError,DriverRidesAcceptMutationVariables, TContext> => {
+
+const mutationKey = getDriverRidesAcceptMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof driverRidesAccept>>, DriverRidesAcceptMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  driverRidesAccept(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DriverRidesAcceptMutationResult = NonNullable<Awaited<ReturnType<typeof driverRidesAccept>>>
+
+    export type DriverRidesAcceptMutationError = unknown
+    export type DriverRidesAcceptMutationVariables = {id: string}
+
+    export const useDriverRidesAccept = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverRidesAccept>>, TError,DriverRidesAcceptMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof driverRidesAccept>>,
+        TError,
+        DriverRidesAcceptMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDriverRidesAcceptMutationOptions(options), queryClient);
+    }
+
+export const getDriverRidesDeclineUrl = (id: string,) => {
+
+
+
+
+  return `/driver/offers/${id}/decline`
+}
+
+export const driverRidesDecline = async (id: string,
+    declineOfferDto: DeclineOfferDto, options?: Parameters<typeof http>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<void>(getDriverRidesDeclineUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(declineOfferDto)
+  }
+);}
+
+
+
+
+
+export const getDriverRidesDeclineMutationKey = () => ['driverRidesDecline'] as const;
+
+export const getDriverRidesDeclineMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverRidesDecline>>, TError,DriverRidesDeclineMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof driverRidesDecline>>, TError,DriverRidesDeclineMutationVariables, TContext> => {
+
+const mutationKey = getDriverRidesDeclineMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof driverRidesDecline>>, DriverRidesDeclineMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  driverRidesDecline(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DriverRidesDeclineMutationResult = NonNullable<Awaited<ReturnType<typeof driverRidesDecline>>>
+    export type DriverRidesDeclineMutationBody = DeclineOfferDto
+    export type DriverRidesDeclineMutationError = unknown
+    export type DriverRidesDeclineMutationVariables = {id: string;data: DeclineOfferDto}
+
+    export const useDriverRidesDecline = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverRidesDecline>>, TError,DriverRidesDeclineMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof driverRidesDecline>>,
+        TError,
+        DriverRidesDeclineMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDriverRidesDeclineMutationOptions(options), queryClient);
+    }
+
+export const getDriverRidesListUrl = (params?: DriverRidesListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/driver/rides?${stringifiedParams}` : `/driver/rides`
+}
+
+export const driverRidesList = async (params?: DriverRidesListParams, options?: Parameters<typeof http>[1]): Promise<DriverRideDto[]> => {
+
+  return http<DriverRideDto[]>(getDriverRidesListUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDriverRidesListQueryKey = (params?: DriverRidesListParams,) => {
+    return [
+    `/driver/rides`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getDriverRidesListQueryOptions = <TData = Awaited<ReturnType<typeof driverRidesList>>, TError = unknown>(params?: DriverRidesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDriverRidesListQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof driverRidesList>>> = ({ signal }) => driverRidesList(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof driverRidesList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DriverRidesListQueryResult = NonNullable<Awaited<ReturnType<typeof driverRidesList>>>
+export type DriverRidesListQueryError = unknown
+
+
+export function useDriverRidesList<TData = Awaited<ReturnType<typeof driverRidesList>>, TError = unknown>(
+ params: undefined |  DriverRidesListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof driverRidesList>>,
+          TError,
+          Awaited<ReturnType<typeof driverRidesList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesList<TData = Awaited<ReturnType<typeof driverRidesList>>, TError = unknown>(
+ params?: DriverRidesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof driverRidesList>>,
+          TError,
+          Awaited<ReturnType<typeof driverRidesList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesList<TData = Awaited<ReturnType<typeof driverRidesList>>, TError = unknown>(
+ params?: DriverRidesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDriverRidesList<TData = Awaited<ReturnType<typeof driverRidesList>>, TError = unknown>(
+ params?: DriverRidesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof driverRidesList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDriverRidesListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDriverRidesStepUrl = (bookingId: string,) => {
+
+
+
+
+  return `/driver/rides/${bookingId}/status`
+}
+
+export const driverRidesStep = async (bookingId: string,
+    updateTripStatusDto: UpdateTripStatusDto, options?: Parameters<typeof http>[1]): Promise<DriverRideDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<DriverRideDto>(getDriverRidesStepUrl(bookingId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateTripStatusDto)
+  }
+);}
+
+
+
+
+
+export const getDriverRidesStepMutationKey = () => ['driverRidesStep'] as const;
+
+export const getDriverRidesStepMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverRidesStep>>, TError,DriverRidesStepMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof driverRidesStep>>, TError,DriverRidesStepMutationVariables, TContext> => {
+
+const mutationKey = getDriverRidesStepMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof driverRidesStep>>, DriverRidesStepMutationVariables> = (props) => {
+          const {bookingId,data} = props ?? {};
+
+          return  driverRidesStep(bookingId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DriverRidesStepMutationResult = NonNullable<Awaited<ReturnType<typeof driverRidesStep>>>
+    export type DriverRidesStepMutationBody = UpdateTripStatusDto
+    export type DriverRidesStepMutationError = unknown
+    export type DriverRidesStepMutationVariables = {bookingId: string;data: UpdateTripStatusDto}
+
+    export const useDriverRidesStep = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof driverRidesStep>>, TError,DriverRidesStepMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof driverRidesStep>>,
+        TError,
+        DriverRidesStepMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDriverRidesStepMutationOptions(options), queryClient);
+    }
+
+export const getPushPublicKeyUrl = () => {
+
+
+
+
+  return `/push/public-key`
+}
+
+export const pushPublicKey = async ( options?: Parameters<typeof http>[1]): Promise<PushPublicKeyDto> => {
+
+  return http<PushPublicKeyDto>(getPushPublicKeyUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getPushPublicKeyQueryKey = () => {
+    return [
+    `/push/public-key`
+    ] as const;
+    }
+
+
+export const getPushPublicKeyQueryOptions = <TData = Awaited<ReturnType<typeof pushPublicKey>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof pushPublicKey>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPushPublicKeyQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof pushPublicKey>>> = ({ signal }) => pushPublicKey({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof pushPublicKey>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PushPublicKeyQueryResult = NonNullable<Awaited<ReturnType<typeof pushPublicKey>>>
+export type PushPublicKeyQueryError = unknown
+
+
+export function usePushPublicKey<TData = Awaited<ReturnType<typeof pushPublicKey>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof pushPublicKey>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof pushPublicKey>>,
+          TError,
+          Awaited<ReturnType<typeof pushPublicKey>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePushPublicKey<TData = Awaited<ReturnType<typeof pushPublicKey>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof pushPublicKey>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof pushPublicKey>>,
+          TError,
+          Awaited<ReturnType<typeof pushPublicKey>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePushPublicKey<TData = Awaited<ReturnType<typeof pushPublicKey>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof pushPublicKey>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePushPublicKey<TData = Awaited<ReturnType<typeof pushPublicKey>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof pushPublicKey>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPushPublicKeyQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPushSubscribeUrl = () => {
+
+
+
+
+  return `/push/subscriptions`
+}
+
+export const pushSubscribe = async (pushSubscriptionDto: PushSubscriptionDto, options?: Parameters<typeof http>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<void>(getPushSubscribeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pushSubscriptionDto)
+  }
+);}
+
+
+
+
+
+export const getPushSubscribeMutationKey = () => ['pushSubscribe'] as const;
+
+export const getPushSubscribeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pushSubscribe>>, TError,PushSubscribeMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof pushSubscribe>>, TError,PushSubscribeMutationVariables, TContext> => {
+
+const mutationKey = getPushSubscribeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof pushSubscribe>>, PushSubscribeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  pushSubscribe(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PushSubscribeMutationResult = NonNullable<Awaited<ReturnType<typeof pushSubscribe>>>
+    export type PushSubscribeMutationBody = PushSubscriptionDto
+    export type PushSubscribeMutationError = unknown
+    export type PushSubscribeMutationVariables = {data: PushSubscriptionDto}
+
+    export const usePushSubscribe = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pushSubscribe>>, TError,PushSubscribeMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof pushSubscribe>>,
+        TError,
+        PushSubscribeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPushSubscribeMutationOptions(options), queryClient);
+    }
+
+export const getPushUnsubscribeUrl = () => {
+
+
+
+
+  return `/push/subscriptions`
+}
+
+export const pushUnsubscribe = async (pushEndpointDto: PushEndpointDto, options?: Parameters<typeof http>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<void>(getPushUnsubscribeUrl(),
+  {
+    ...options,
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pushEndpointDto)
+  }
+);}
+
+
+
+
+
+export const getPushUnsubscribeMutationKey = () => ['pushUnsubscribe'] as const;
+
+export const getPushUnsubscribeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pushUnsubscribe>>, TError,PushUnsubscribeMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof pushUnsubscribe>>, TError,PushUnsubscribeMutationVariables, TContext> => {
+
+const mutationKey = getPushUnsubscribeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof pushUnsubscribe>>, PushUnsubscribeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  pushUnsubscribe(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PushUnsubscribeMutationResult = NonNullable<Awaited<ReturnType<typeof pushUnsubscribe>>>
+    export type PushUnsubscribeMutationBody = PushEndpointDto
+    export type PushUnsubscribeMutationError = unknown
+    export type PushUnsubscribeMutationVariables = {data: PushEndpointDto}
+
+    export const usePushUnsubscribe = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pushUnsubscribe>>, TError,PushUnsubscribeMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof pushUnsubscribe>>,
+        TError,
+        PushUnsubscribeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPushUnsubscribeMutationOptions(options), queryClient);
+    }
+
+export const getPushTestUrl = () => {
+
+
+
+
+  return `/push/test`
+}
+
+export const pushTest = async ( options?: Parameters<typeof http>[1]): Promise<void> => {
+
+  return http<void>(getPushTestUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getPushTestMutationKey = () => ['pushTest'] as const;
+
+export const getPushTestMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pushTest>>, TError,void, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof pushTest>>, TError,void, TContext> => {
+
+const mutationKey = getPushTestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof pushTest>>, void> = () => {
+
+
+          return  pushTest(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PushTestMutationResult = NonNullable<Awaited<ReturnType<typeof pushTest>>>
+
+    export type PushTestMutationError = unknown
+
+
+    export const usePushTest = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pushTest>>, TError,void, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof pushTest>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getPushTestMutationOptions(options), queryClient);
+    }
+
+export const getDispatchSettingsGetUrl = () => {
+
+
+
+
+  return `/dispatch/settings`
+}
+
+export const dispatchSettingsGet = async ( options?: Parameters<typeof http>[1]): Promise<DispatchSettingsDto> => {
+
+  return http<DispatchSettingsDto>(getDispatchSettingsGetUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDispatchSettingsGetQueryKey = () => {
+    return [
+    `/dispatch/settings`
+    ] as const;
+    }
+
+
+export const getDispatchSettingsGetQueryOptions = <TData = Awaited<ReturnType<typeof dispatchSettingsGet>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dispatchSettingsGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDispatchSettingsGetQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof dispatchSettingsGet>>> = ({ signal }) => dispatchSettingsGet({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof dispatchSettingsGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DispatchSettingsGetQueryResult = NonNullable<Awaited<ReturnType<typeof dispatchSettingsGet>>>
+export type DispatchSettingsGetQueryError = unknown
+
+
+export function useDispatchSettingsGet<TData = Awaited<ReturnType<typeof dispatchSettingsGet>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof dispatchSettingsGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof dispatchSettingsGet>>,
+          TError,
+          Awaited<ReturnType<typeof dispatchSettingsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDispatchSettingsGet<TData = Awaited<ReturnType<typeof dispatchSettingsGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dispatchSettingsGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof dispatchSettingsGet>>,
+          TError,
+          Awaited<ReturnType<typeof dispatchSettingsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDispatchSettingsGet<TData = Awaited<ReturnType<typeof dispatchSettingsGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dispatchSettingsGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDispatchSettingsGet<TData = Awaited<ReturnType<typeof dispatchSettingsGet>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dispatchSettingsGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDispatchSettingsGetQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDispatchSettingsSetUrl = () => {
+
+
+
+
+  return `/dispatch/settings`
+}
+
+export const dispatchSettingsSet = async (dispatchSettingsDto: DispatchSettingsDto, options?: Parameters<typeof http>[1]): Promise<DispatchSettingsDto> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return http<DispatchSettingsDto>(getDispatchSettingsSetUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(dispatchSettingsDto)
+  }
+);}
+
+
+
+
+
+export const getDispatchSettingsSetMutationKey = () => ['dispatchSettingsSet'] as const;
+
+export const getDispatchSettingsSetMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof dispatchSettingsSet>>, TError,DispatchSettingsSetMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof dispatchSettingsSet>>, TError,DispatchSettingsSetMutationVariables, TContext> => {
+
+const mutationKey = getDispatchSettingsSetMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof dispatchSettingsSet>>, DispatchSettingsSetMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  dispatchSettingsSet(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DispatchSettingsSetMutationResult = NonNullable<Awaited<ReturnType<typeof dispatchSettingsSet>>>
+    export type DispatchSettingsSetMutationBody = DispatchSettingsDto
+    export type DispatchSettingsSetMutationError = unknown
+    export type DispatchSettingsSetMutationVariables = {data: DispatchSettingsDto}
+
+    export const useDispatchSettingsSet = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof dispatchSettingsSet>>, TError,DispatchSettingsSetMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof dispatchSettingsSet>>,
+        TError,
+        DispatchSettingsSetMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDispatchSettingsSetMutationOptions(options), queryClient);
+    }
+
+export const getBookingDispatchGetUrl = (id: string,) => {
+
+
+
+
+  return `/dispatch/bookings/${id}`
+}
+
+export const bookingDispatchGet = async (id: string, options?: Parameters<typeof http>[1]): Promise<BookingDispatchDto> => {
+
+  return http<BookingDispatchDto>(getBookingDispatchGetUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getBookingDispatchGetQueryKey = (id: string,) => {
+    return [
+    `/dispatch/bookings/${id}`
+    ] as const;
+    }
+
+
+export const getBookingDispatchGetQueryOptions = <TData = Awaited<ReturnType<typeof bookingDispatchGet>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bookingDispatchGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getBookingDispatchGetQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof bookingDispatchGet>>> = ({ signal }) => bookingDispatchGet(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof bookingDispatchGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BookingDispatchGetQueryResult = NonNullable<Awaited<ReturnType<typeof bookingDispatchGet>>>
+export type BookingDispatchGetQueryError = unknown
+
+
+export function useBookingDispatchGet<TData = Awaited<ReturnType<typeof bookingDispatchGet>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof bookingDispatchGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof bookingDispatchGet>>,
+          TError,
+          Awaited<ReturnType<typeof bookingDispatchGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useBookingDispatchGet<TData = Awaited<ReturnType<typeof bookingDispatchGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bookingDispatchGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof bookingDispatchGet>>,
+          TError,
+          Awaited<ReturnType<typeof bookingDispatchGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useBookingDispatchGet<TData = Awaited<ReturnType<typeof bookingDispatchGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bookingDispatchGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useBookingDispatchGet<TData = Awaited<ReturnType<typeof bookingDispatchGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bookingDispatchGet>>, TError, TData>>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getBookingDispatchGetQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getBookingDispatchStartUrl = (id: string,) => {
+
+
+
+
+  return `/dispatch/bookings/${id}/start`
+}
+
+export const bookingDispatchStart = async (id: string, options?: Parameters<typeof http>[1]): Promise<StartDispatchDto> => {
+
+  return http<StartDispatchDto>(getBookingDispatchStartUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getBookingDispatchStartMutationKey = () => ['bookingDispatchStart'] as const;
+
+export const getBookingDispatchStartMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bookingDispatchStart>>, TError,BookingDispatchStartMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof bookingDispatchStart>>, TError,BookingDispatchStartMutationVariables, TContext> => {
+
+const mutationKey = getBookingDispatchStartMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bookingDispatchStart>>, BookingDispatchStartMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  bookingDispatchStart(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type BookingDispatchStartMutationResult = NonNullable<Awaited<ReturnType<typeof bookingDispatchStart>>>
+
+    export type BookingDispatchStartMutationError = unknown
+    export type BookingDispatchStartMutationVariables = {id: string}
+
+    export const useBookingDispatchStart = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bookingDispatchStart>>, TError,BookingDispatchStartMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof bookingDispatchStart>>,
+        TError,
+        BookingDispatchStartMutationVariables,
+        TContext
+      > => {
+      return useMutation(getBookingDispatchStartMutationOptions(options), queryClient);
     }
 
 export const getPortalAuthLoginUrl = () => {

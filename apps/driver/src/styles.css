@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '@eul/ui/theme.css';
+
+@source './';
+
+/*
+ * The driver app is dark on purpose: drivers use it in the car, often at night.
+ * Gold is only a fill or border here (never small text on a light background).
+ */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--navy-900);
+  color: var(--text-on-dark);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

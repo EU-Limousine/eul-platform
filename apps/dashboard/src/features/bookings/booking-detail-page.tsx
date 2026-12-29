@@ -3,7 +3,8 @@ import { Link } from '@tanstack/react-router';
 import { ArrowLeft, UserPlus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { BookingDetailDto } from '@eul/api-client';
-import { Can } from '@/features/auth/can';
+import { Can, useCan } from '@/features/auth/can';
+import { BookingDispatchCard } from '@/features/dispatch/booking-dispatch-card';
 import { formatDateTime, formatMoney } from '@/shared/lib/format';
 import { Card, Field } from '@/shared/ui/card';
 import { ErrorState, SkeletonRows } from '@/shared/ui/states';
@@ -11,12 +12,14 @@ import { StatusBadge } from '@/shared/ui/status-badge';
 import { useBookingDetail } from './api';
 import { AssignDialog } from './assign-dialog';
 import { ASSIGNABLE } from './status-filters';
+import { TripProgressCard } from './trip-progress';
 import { mailtoAddress } from '@/shared/lib/format';
 
 export function BookingDetailPage({ bookingId }: { bookingId: string }) {
   const { t } = useTranslation();
   const { data, isPending, isError, error, refetch } = useBookingDetail(bookingId);
   const [assignOpen, setAssignOpen] = useState(false);
+  const canSeeOffers = useCan('drivers.read');
 
   return (
     <section className="space-y-5">
@@ -52,10 +55,12 @@ export function BookingDetailPage({ bookingId }: { bookingId: string }) {
           <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
             <div className="space-y-5">
               <TripCard booking={data} />
+              {canSeeOffers && <BookingDispatchCard booking={data} />}
               <HistoryCard booking={data} />
             </div>
             <div className="space-y-5">
               <ChauffeurCard booking={data} />
+              <TripProgressCard booking={data} />
               <CustomerCard booking={data} />
               <PaymentCard booking={data} />
             </div>

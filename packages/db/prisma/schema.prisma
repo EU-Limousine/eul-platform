@@ -81,6 +81,24 @@ enum DriverType {
   CONTRACTOR
 }
 
+/// How often a contract driver or partner company is settled (docs/partners-and-payouts.md)
+enum SettlementPeriod {
+  WEEKLY
+  BIWEEKLY
+  MONTHLY
+}
+
+/// Who a payout statement is for: a contract driver, or the partner company that supplies the driver
+enum PayeeType {
+  DRIVER
+  PARTNER
+}
+
+enum StatementStatus {
+  DRAFT
+  PAID
+}
+
 enum CheckoutStatus {
   PENDING
   PAID
@@ -136,6 +154,8 @@ model User {
   roles         UserRole[]     @relation("UserRoles")
   rolesGranted  UserRole[]     @relation("RoleGrantedBy")
   refreshTokens RefreshToken[]
+  driverLoginCodes DriverLoginCode[]
+  pushSubscriptions PushSubscription[]
   driver        Driver?
   enquiriesHandled Enquiry[]   @relation("EnquiryHandledBy")
 
@@ -341,14 +361,18 @@ model Vehicle {
   isActive    Boolean  @default(true) @map("is_active")
   isConfirmed Boolean  @default(false) @map("is_confirmed")
   notes       String?
+  /// Partner company that owns the car (null = EU Limousine's own)
+  partnerId   String?  @map("partner_id") @db.Uuid
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
 
   category    VehicleCategory     @relation(fields: [categoryId], references: [id])
+  partner     Partner?            @relation(fields: [partnerId], references: [id])
   drivers     Driver[]
   assignments BookingAssignment[]
 
   @@index([categoryId])
+  @@index([partnerId])
   @@map("vehicles")
 }
 
@@ -360,15 +384,25 @@ model Driver {
   vehicleId   String?    @map("vehicle_id") @db.Uuid // default vehicle
   isActive    Boolean    @default(true) @map("is_active")
   isAvailable Boolean    @default(false) @map("is_available") // on duty
+  /// Partner company the driver drives for (null = contracts with EU Limousine directly or employed)
+  partnerId   String?    @map("partner_id") @db.Uuid
+  /// Contract drivers without a partner: EU Limousine's commission in basis points (2000 = 20 %)
+  commissionBps    Int?             @map("commission_bps")
+  settlementPeriod SettlementPeriod @default(WEEKLY) @map("settlement_period")
+  /// Contract drivers: where payouts go (bank name, reg. and account number or IBAN)
+  bankAccount      String?          @map("bank_account")
   createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz
   updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz
 
   user        User                        @relation(fields: [userId], references: [id])
   vehicle     Vehicle?                    @relation(fields: [vehicleId], references: [id])
+  partner     Partner?                    @relation(fields: [partnerId], references: [id])
   spareDays   DriverSpareDay[]
   offers      BookingDriverNotification[]
   assignments BookingAssignment[]
+  statements  PayoutStatement[]
 
+  @@index([partnerId])
   @@map("drivers")
 }
 
@@ -553,6 +587,8 @@ model Booking {
   costCentre     String?       @map("cost_centre")
   /// Staff user who booked it in the dashboard (null = booked online)
   bookedById     String?       @map("booked_by_id") @db.Uuid
+  /// When the ride was marked COMPLETED: decides the payout period
+  completedAt    DateTime?     @map("completed_at") @db.Timestamptz
   createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz
 
@@ -566,8 +602,10 @@ model Booking {
   payment       Payment?
   checkout      CheckoutSession?
   notifications NotificationLog[]
+  payoutLine    PayoutLine?
 
   @@index([status])
+  @@index([completedAt])
   @@index([pickupAt])
   @@index([customerId])
   @@index([anonymisedAt, pickupAt])
@@ -610,6 +648,7 @@ model BookingDriverNotification {
 
   @@index([bookingId, status])
   @@index([driverId, status])
+  @@index([status, expiresAt])
   @@map("booking_driver_notifications")
 }
 
@@ -619,6 +658,8 @@ model BookingAssignment {
   bookingId    String           @unique @map("booking_id") @db.Uuid
   driverId     String           @map("driver_id") @db.Uuid
   vehicleId    String?          @map("vehicle_id") @db.Uuid
+  /// The driver's partner company when assigned (snapshot: a later move does not change who is paid)
+  partnerId    String?          @map("partner_id") @db.Uuid
   method       AssignmentMethod
   assignedById String?          @map("assigned_by") @db.Uuid
   createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz
@@ -626,8 +667,10 @@ model BookingAssignment {
   booking Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   driver  Driver   @relation(fields: [driverId], references: [id])
   vehicle Vehicle? @relation(fields: [vehicleId], references: [id])
+  partner Partner? @relation(fields: [partnerId], references: [id])
 
   @@index([driverId])
+  @@index([partnerId])
   @@map("booking_assignments")
 }
 
@@ -643,6 +686,10 @@ model DispatchSettings {
   spareChunkSize              Int           @default(3) @map("spare_chunk_size")
   locationIntervalSeconds     Int           @default(15) @map("location_interval_seconds")
   locationDistanceMeters      Int           @default(50) @map("location_distance_meters")
+  /// Off = no automatic offers; dispatchers assign by hand (docs/dispatch.md). Switched on in the dashboard.
+  autoDispatch                Boolean       @default(false) @map("auto_dispatch")
+  /// A driver with another ride starting this close (before or after) is not offered the ride
+  busyWindowMinutes           Int           @default(120) @map("busy_window_minutes")
   updatedAt                   DateTime      @updatedAt @map("updated_at") @db.Timestamptz
 
   @@map("dispatch_settings")
@@ -708,4 +755,118 @@ model Enquiry {
   @@index([status, createdAt])
   @@index([companyId, createdAt])
   @@map("enquiries")
+}
+
+/// A company that supplies drivers and cars to EU Limousine and is paid per completed ride
+/// (docs/partners-and-payouts.md).
+model Partner {
+  id               String           @id @default(uuid()) @db.Uuid
+  name             String
+  cvr              String?
+  contactName      String?          @map("contact_name")
+  email            String
+  phone            String?
+  address          String?
+  /// Where payouts go (bank name, reg. and account number or IBAN), as typed by staff
+  bankAccount      String?          @map("bank_account")
+  /// EU Limousine's commission in basis points (2000 = 20 %); the partner gets the rest
+  commissionBps    Int              @map("commission_bps")
+  settlementPeriod SettlementPeriod @default(WEEKLY) @map("settlement_period")
+  isActive         Boolean          @default(true) @map("is_active")
+  notes            String?
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  drivers     Driver[]
+  vehicles    Vehicle[]
+  assignments BookingAssignment[]
+  statements  PayoutStatement[]
+
+  @@map("partners")
+}
+
+/// What one contract driver or partner earned in a period. Amounts are frozen when created:
+/// a later commission change never rewrites a statement.
+model PayoutStatement {
+  id               String          @id @default(uuid()) @db.Uuid
+  reference        String          @unique
+  payeeType        PayeeType       @map("payee_type")
+  driverId         String?         @map("driver_id") @db.Uuid
+  partnerId        String?         @map("partner_id") @db.Uuid
+  /// Inclusive local dates (Europe/Copenhagen)
+  periodStart      DateTime        @map("period_start") @db.Date
+  periodEnd        DateTime        @map("period_end") @db.Date
+  currency         Currency
+  commissionBps    Int             @map("commission_bps")
+  rideCount        Int             @map("ride_count")
+  grossMinor       Int             @map("gross_minor")
+  commissionMinor  Int             @map("commission_minor")
+  payoutMinor      Int             @map("payout_minor")
+  status           StatementStatus @default(DRAFT)
+  paidAt           DateTime?       @map("paid_at") @db.Timestamptz
+  paymentReference String?         @map("payment_reference")
+  createdById      String          @map("created_by") @db.Uuid
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+
+  driver  Driver?      @relation(fields: [driverId], references: [id], onDelete: Restrict)
+  partner Partner?     @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  lines   PayoutLine[]
+
+  @@index([driverId])
+  @@index([partnerId])
+  @@index([status, createdAt])
+  @@map("payout_statements")
+}
+
+/// One completed ride on a statement. A ride is on at most one statement (unique booking).
+model PayoutLine {
+  id              String   @id @default(uuid()) @db.Uuid
+  statementId     String   @map("statement_id") @db.Uuid
+  bookingId       String   @unique @map("booking_id") @db.Uuid
+  rideAmountMinor Int      @map("ride_amount_minor")
+  commissionMinor Int      @map("commission_minor")
+  payoutMinor     Int      @map("payout_minor")
+  completedAt     DateTime @map("completed_at") @db.Timestamptz
+
+  statement PayoutStatement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  booking   Booking         @relation(fields: [bookingId], references: [id])
+
+  @@index([statementId])
+  @@map("payout_lines")
+}
+
+/// One-time 6-digit login code for the driver app (docs/driver-app.md). Only the hash is stored.
+model DriverLoginCode {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  codeHash  String    @map("code_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz
+  attempts  Int       @default(0)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("driver_login_codes")
+}
+
+/// One browser/phone that receives Web Push for a staff user (driver app now, dashboard later).
+/// The endpoint is unique: a phone that logs in as another user moves to that user.
+model PushSubscription {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  endpoint   String    @unique
+  p256dh     String
+  auth       String
+  app        String    // "driver" | "dashboard"
+  userAgent  String?   @map("user_agent")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  lastSentAt DateTime? @map("last_sent_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_subscriptions")
 }

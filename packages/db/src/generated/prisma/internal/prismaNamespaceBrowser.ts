@@ -75,7 +75,12 @@ export const ModelName = {
   BookingAssignment: 'BookingAssignment',
   DispatchSettings: 'DispatchSettings',
   NotificationLog: 'NotificationLog',
-  Enquiry: 'Enquiry'
+  Enquiry: 'Enquiry',
+  Partner: 'Partner',
+  PayoutStatement: 'PayoutStatement',
+  PayoutLine: 'PayoutLine',
+  DriverLoginCode: 'DriverLoginCode',
+  PushSubscription: 'PushSubscription'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -250,6 +255,7 @@ export const VehicleScalarFieldEnum = {
   isActive: 'isActive',
   isConfirmed: 'isConfirmed',
   notes: 'notes',
+  partnerId: 'partnerId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -265,6 +271,10 @@ export const DriverScalarFieldEnum = {
   vehicleId: 'vehicleId',
   isActive: 'isActive',
   isAvailable: 'isAvailable',
+  partnerId: 'partnerId',
+  commissionBps: 'commissionBps',
+  settlementPeriod: 'settlementPeriod',
+  bankAccount: 'bankAccount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -423,6 +433,7 @@ export const BookingScalarFieldEnum = {
   onAccount: 'onAccount',
   costCentre: 'costCentre',
   bookedById: 'bookedById',
+  completedAt: 'completedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -465,6 +476,7 @@ export const BookingAssignmentScalarFieldEnum = {
   bookingId: 'bookingId',
   driverId: 'driverId',
   vehicleId: 'vehicleId',
+  partnerId: 'partnerId',
   method: 'method',
   assignedById: 'assignedById',
   createdAt: 'createdAt'
@@ -484,6 +496,8 @@ export const DispatchSettingsScalarFieldEnum = {
   spareChunkSize: 'spareChunkSize',
   locationIntervalSeconds: 'locationIntervalSeconds',
   locationDistanceMeters: 'locationDistanceMeters',
+  autoDispatch: 'autoDispatch',
+  busyWindowMinutes: 'busyWindowMinutes',
   updatedAt: 'updatedAt'
 } as const
 
@@ -524,6 +538,92 @@ export const EnquiryScalarFieldEnum = {
 } as const
 
 export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]
+
+
+export const PartnerScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  cvr: 'cvr',
+  contactName: 'contactName',
+  email: 'email',
+  phone: 'phone',
+  address: 'address',
+  bankAccount: 'bankAccount',
+  commissionBps: 'commissionBps',
+  settlementPeriod: 'settlementPeriod',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
+
+
+export const PayoutStatementScalarFieldEnum = {
+  id: 'id',
+  reference: 'reference',
+  payeeType: 'payeeType',
+  driverId: 'driverId',
+  partnerId: 'partnerId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  currency: 'currency',
+  commissionBps: 'commissionBps',
+  rideCount: 'rideCount',
+  grossMinor: 'grossMinor',
+  commissionMinor: 'commissionMinor',
+  payoutMinor: 'payoutMinor',
+  status: 'status',
+  paidAt: 'paidAt',
+  paymentReference: 'paymentReference',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayoutStatementScalarFieldEnum = (typeof PayoutStatementScalarFieldEnum)[keyof typeof PayoutStatementScalarFieldEnum]
+
+
+export const PayoutLineScalarFieldEnum = {
+  id: 'id',
+  statementId: 'statementId',
+  bookingId: 'bookingId',
+  rideAmountMinor: 'rideAmountMinor',
+  commissionMinor: 'commissionMinor',
+  payoutMinor: 'payoutMinor',
+  completedAt: 'completedAt'
+} as const
+
+export type PayoutLineScalarFieldEnum = (typeof PayoutLineScalarFieldEnum)[keyof typeof PayoutLineScalarFieldEnum]
+
+
+export const DriverLoginCodeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  codeHash: 'codeHash',
+  expiresAt: 'expiresAt',
+  attempts: 'attempts',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type DriverLoginCodeScalarFieldEnum = (typeof DriverLoginCodeScalarFieldEnum)[keyof typeof DriverLoginCodeScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  app: 'app',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt',
+  lastSentAt: 'lastSentAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
 
 
 export const SortOrder = {

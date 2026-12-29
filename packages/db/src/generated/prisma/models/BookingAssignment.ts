@@ -29,6 +29,7 @@ export type BookingAssignmentMinAggregateOutputType = {
   bookingId: string | null
   driverId: string | null
   vehicleId: string | null
+  partnerId: string | null
   method: $Enums.AssignmentMethod | null
   assignedById: string | null
   createdAt: Date | null
@@ -39,6 +40,7 @@ export type BookingAssignmentMaxAggregateOutputType = {
   bookingId: string | null
   driverId: string | null
   vehicleId: string | null
+  partnerId: string | null
   method: $Enums.AssignmentMethod | null
   assignedById: string | null
   createdAt: Date | null
@@ -49,6 +51,7 @@ export type BookingAssignmentCountAggregateOutputType = {
   bookingId: number
   driverId: number
   vehicleId: number
+  partnerId: number
   method: number
   assignedById: number
   createdAt: number
@@ -61,6 +64,7 @@ export type BookingAssignmentMinAggregateInputType = {
   bookingId?: true
   driverId?: true
   vehicleId?: true
+  partnerId?: true
   method?: true
   assignedById?: true
   createdAt?: true
@@ -71,6 +75,7 @@ export type BookingAssignmentMaxAggregateInputType = {
   bookingId?: true
   driverId?: true
   vehicleId?: true
+  partnerId?: true
   method?: true
   assignedById?: true
   createdAt?: true
@@ -81,6 +86,7 @@ export type BookingAssignmentCountAggregateInputType = {
   bookingId?: true
   driverId?: true
   vehicleId?: true
+  partnerId?: true
   method?: true
   assignedById?: true
   createdAt?: true
@@ -164,6 +170,7 @@ export type BookingAssignmentGroupByOutputType = {
   bookingId: string
   driverId: string
   vehicleId: string | null
+  partnerId: string | null
   method: $Enums.AssignmentMethod
   assignedById: string | null
   createdAt: Date
@@ -195,12 +202,14 @@ export type BookingAssignmentWhereInput = {
   bookingId?: Prisma.UuidFilter<"BookingAssignment"> | string
   driverId?: Prisma.UuidFilter<"BookingAssignment"> | string
   vehicleId?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
+  partnerId?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
   method?: Prisma.EnumAssignmentMethodFilter<"BookingAssignment"> | $Enums.AssignmentMethod
   assignedById?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BookingAssignment"> | Date | string
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
   driver?: Prisma.XOR<Prisma.DriverScalarRelationFilter, Prisma.DriverWhereInput>
   vehicle?: Prisma.XOR<Prisma.VehicleNullableScalarRelationFilter, Prisma.VehicleWhereInput> | null
+  partner?: Prisma.XOR<Prisma.PartnerNullableScalarRelationFilter, Prisma.PartnerWhereInput> | null
 }
 
 export type BookingAssignmentOrderByWithRelationInput = {
@@ -208,12 +217,14 @@ export type BookingAssignmentOrderByWithRelationInput = {
   bookingId?: Prisma.SortOrder
   driverId?: Prisma.SortOrder
   vehicleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  partnerId?: Prisma.SortOrderInput | Prisma.SortOrder
   method?: Prisma.SortOrder
   assignedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   booking?: Prisma.BookingOrderByWithRelationInput
   driver?: Prisma.DriverOrderByWithRelationInput
   vehicle?: Prisma.VehicleOrderByWithRelationInput
+  partner?: Prisma.PartnerOrderByWithRelationInput
 }
 
 export type BookingAssignmentWhereUniqueInput = Prisma.AtLeast<{
@@ -224,12 +235,14 @@ export type BookingAssignmentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.BookingAssignmentWhereInput | Prisma.BookingAssignmentWhereInput[]
   driverId?: Prisma.UuidFilter<"BookingAssignment"> | string
   vehicleId?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
+  partnerId?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
   method?: Prisma.EnumAssignmentMethodFilter<"BookingAssignment"> | $Enums.AssignmentMethod
   assignedById?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BookingAssignment"> | Date | string
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
   driver?: Prisma.XOR<Prisma.DriverScalarRelationFilter, Prisma.DriverWhereInput>
   vehicle?: Prisma.XOR<Prisma.VehicleNullableScalarRelationFilter, Prisma.VehicleWhereInput> | null
+  partner?: Prisma.XOR<Prisma.PartnerNullableScalarRelationFilter, Prisma.PartnerWhereInput> | null
 }, "id" | "bookingId">
 
 export type BookingAssignmentOrderByWithAggregationInput = {
@@ -237,6 +250,7 @@ export type BookingAssignmentOrderByWithAggregationInput = {
   bookingId?: Prisma.SortOrder
   driverId?: Prisma.SortOrder
   vehicleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  partnerId?: Prisma.SortOrderInput | Prisma.SortOrder
   method?: Prisma.SortOrder
   assignedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -253,6 +267,7 @@ export type BookingAssignmentScalarWhereWithAggregatesInput = {
   bookingId?: Prisma.UuidWithAggregatesFilter<"BookingAssignment"> | string
   driverId?: Prisma.UuidWithAggregatesFilter<"BookingAssignment"> | string
   vehicleId?: Prisma.UuidNullableWithAggregatesFilter<"BookingAssignment"> | string | null
+  partnerId?: Prisma.UuidNullableWithAggregatesFilter<"BookingAssignment"> | string | null
   method?: Prisma.EnumAssignmentMethodWithAggregatesFilter<"BookingAssignment"> | $Enums.AssignmentMethod
   assignedById?: Prisma.UuidNullableWithAggregatesFilter<"BookingAssignment"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BookingAssignment"> | Date | string
@@ -266,6 +281,7 @@ export type BookingAssignmentCreateInput = {
   booking: Prisma.BookingCreateNestedOneWithoutAssignmentInput
   driver: Prisma.DriverCreateNestedOneWithoutAssignmentsInput
   vehicle?: Prisma.VehicleCreateNestedOneWithoutAssignmentsInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutAssignmentsInput
 }
 
 export type BookingAssignmentUncheckedCreateInput = {
@@ -273,6 +289,7 @@ export type BookingAssignmentUncheckedCreateInput = {
   bookingId: string
   driverId: string
   vehicleId?: string | null
+  partnerId?: string | null
   method: $Enums.AssignmentMethod
   assignedById?: string | null
   createdAt?: Date | string
@@ -286,6 +303,7 @@ export type BookingAssignmentUpdateInput = {
   booking?: Prisma.BookingUpdateOneRequiredWithoutAssignmentNestedInput
   driver?: Prisma.DriverUpdateOneRequiredWithoutAssignmentsNestedInput
   vehicle?: Prisma.VehicleUpdateOneWithoutAssignmentsNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutAssignmentsNestedInput
 }
 
 export type BookingAssignmentUncheckedUpdateInput = {
@@ -293,6 +311,7 @@ export type BookingAssignmentUncheckedUpdateInput = {
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   driverId?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -303,6 +322,7 @@ export type BookingAssignmentCreateManyInput = {
   bookingId: string
   driverId: string
   vehicleId?: string | null
+  partnerId?: string | null
   method: $Enums.AssignmentMethod
   assignedById?: string | null
   createdAt?: Date | string
@@ -320,6 +340,7 @@ export type BookingAssignmentUncheckedUpdateManyInput = {
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   driverId?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -345,6 +366,7 @@ export type BookingAssignmentCountOrderByAggregateInput = {
   bookingId?: Prisma.SortOrder
   driverId?: Prisma.SortOrder
   vehicleId?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -355,6 +377,7 @@ export type BookingAssignmentMaxOrderByAggregateInput = {
   bookingId?: Prisma.SortOrder
   driverId?: Prisma.SortOrder
   vehicleId?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -365,6 +388,7 @@ export type BookingAssignmentMinOrderByAggregateInput = {
   bookingId?: Prisma.SortOrder
   driverId?: Prisma.SortOrder
   vehicleId?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -490,6 +514,48 @@ export type EnumAssignmentMethodFieldUpdateOperationsInput = {
   set?: $Enums.AssignmentMethod
 }
 
+export type BookingAssignmentCreateNestedManyWithoutPartnerInput = {
+  create?: Prisma.XOR<Prisma.BookingAssignmentCreateWithoutPartnerInput, Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput> | Prisma.BookingAssignmentCreateWithoutPartnerInput[] | Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.BookingAssignmentCreateOrConnectWithoutPartnerInput | Prisma.BookingAssignmentCreateOrConnectWithoutPartnerInput[]
+  createMany?: Prisma.BookingAssignmentCreateManyPartnerInputEnvelope
+  connect?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+}
+
+export type BookingAssignmentUncheckedCreateNestedManyWithoutPartnerInput = {
+  create?: Prisma.XOR<Prisma.BookingAssignmentCreateWithoutPartnerInput, Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput> | Prisma.BookingAssignmentCreateWithoutPartnerInput[] | Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.BookingAssignmentCreateOrConnectWithoutPartnerInput | Prisma.BookingAssignmentCreateOrConnectWithoutPartnerInput[]
+  createMany?: Prisma.BookingAssignmentCreateManyPartnerInputEnvelope
+  connect?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+}
+
+export type BookingAssignmentUpdateManyWithoutPartnerNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingAssignmentCreateWithoutPartnerInput, Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput> | Prisma.BookingAssignmentCreateWithoutPartnerInput[] | Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.BookingAssignmentCreateOrConnectWithoutPartnerInput | Prisma.BookingAssignmentCreateOrConnectWithoutPartnerInput[]
+  upsert?: Prisma.BookingAssignmentUpsertWithWhereUniqueWithoutPartnerInput | Prisma.BookingAssignmentUpsertWithWhereUniqueWithoutPartnerInput[]
+  createMany?: Prisma.BookingAssignmentCreateManyPartnerInputEnvelope
+  set?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+  disconnect?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+  delete?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+  connect?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+  update?: Prisma.BookingAssignmentUpdateWithWhereUniqueWithoutPartnerInput | Prisma.BookingAssignmentUpdateWithWhereUniqueWithoutPartnerInput[]
+  updateMany?: Prisma.BookingAssignmentUpdateManyWithWhereWithoutPartnerInput | Prisma.BookingAssignmentUpdateManyWithWhereWithoutPartnerInput[]
+  deleteMany?: Prisma.BookingAssignmentScalarWhereInput | Prisma.BookingAssignmentScalarWhereInput[]
+}
+
+export type BookingAssignmentUncheckedUpdateManyWithoutPartnerNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingAssignmentCreateWithoutPartnerInput, Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput> | Prisma.BookingAssignmentCreateWithoutPartnerInput[] | Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.BookingAssignmentCreateOrConnectWithoutPartnerInput | Prisma.BookingAssignmentCreateOrConnectWithoutPartnerInput[]
+  upsert?: Prisma.BookingAssignmentUpsertWithWhereUniqueWithoutPartnerInput | Prisma.BookingAssignmentUpsertWithWhereUniqueWithoutPartnerInput[]
+  createMany?: Prisma.BookingAssignmentCreateManyPartnerInputEnvelope
+  set?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+  disconnect?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+  delete?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+  connect?: Prisma.BookingAssignmentWhereUniqueInput | Prisma.BookingAssignmentWhereUniqueInput[]
+  update?: Prisma.BookingAssignmentUpdateWithWhereUniqueWithoutPartnerInput | Prisma.BookingAssignmentUpdateWithWhereUniqueWithoutPartnerInput[]
+  updateMany?: Prisma.BookingAssignmentUpdateManyWithWhereWithoutPartnerInput | Prisma.BookingAssignmentUpdateManyWithWhereWithoutPartnerInput[]
+  deleteMany?: Prisma.BookingAssignmentScalarWhereInput | Prisma.BookingAssignmentScalarWhereInput[]
+}
+
 export type BookingAssignmentCreateWithoutVehicleInput = {
   id?: string
   method: $Enums.AssignmentMethod
@@ -497,12 +563,14 @@ export type BookingAssignmentCreateWithoutVehicleInput = {
   createdAt?: Date | string
   booking: Prisma.BookingCreateNestedOneWithoutAssignmentInput
   driver: Prisma.DriverCreateNestedOneWithoutAssignmentsInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutAssignmentsInput
 }
 
 export type BookingAssignmentUncheckedCreateWithoutVehicleInput = {
   id?: string
   bookingId: string
   driverId: string
+  partnerId?: string | null
   method: $Enums.AssignmentMethod
   assignedById?: string | null
   createdAt?: Date | string
@@ -542,6 +610,7 @@ export type BookingAssignmentScalarWhereInput = {
   bookingId?: Prisma.UuidFilter<"BookingAssignment"> | string
   driverId?: Prisma.UuidFilter<"BookingAssignment"> | string
   vehicleId?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
+  partnerId?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
   method?: Prisma.EnumAssignmentMethodFilter<"BookingAssignment"> | $Enums.AssignmentMethod
   assignedById?: Prisma.UuidNullableFilter<"BookingAssignment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BookingAssignment"> | Date | string
@@ -554,12 +623,14 @@ export type BookingAssignmentCreateWithoutDriverInput = {
   createdAt?: Date | string
   booking: Prisma.BookingCreateNestedOneWithoutAssignmentInput
   vehicle?: Prisma.VehicleCreateNestedOneWithoutAssignmentsInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutAssignmentsInput
 }
 
 export type BookingAssignmentUncheckedCreateWithoutDriverInput = {
   id?: string
   bookingId: string
   vehicleId?: string | null
+  partnerId?: string | null
   method: $Enums.AssignmentMethod
   assignedById?: string | null
   createdAt?: Date | string
@@ -598,12 +669,14 @@ export type BookingAssignmentCreateWithoutBookingInput = {
   createdAt?: Date | string
   driver: Prisma.DriverCreateNestedOneWithoutAssignmentsInput
   vehicle?: Prisma.VehicleCreateNestedOneWithoutAssignmentsInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutAssignmentsInput
 }
 
 export type BookingAssignmentUncheckedCreateWithoutBookingInput = {
   id?: string
   driverId: string
   vehicleId?: string | null
+  partnerId?: string | null
   method: $Enums.AssignmentMethod
   assignedById?: string | null
   createdAt?: Date | string
@@ -632,21 +705,70 @@ export type BookingAssignmentUpdateWithoutBookingInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   driver?: Prisma.DriverUpdateOneRequiredWithoutAssignmentsNestedInput
   vehicle?: Prisma.VehicleUpdateOneWithoutAssignmentsNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutAssignmentsNestedInput
 }
 
 export type BookingAssignmentUncheckedUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   driverId?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BookingAssignmentCreateWithoutPartnerInput = {
+  id?: string
+  method: $Enums.AssignmentMethod
+  assignedById?: string | null
+  createdAt?: Date | string
+  booking: Prisma.BookingCreateNestedOneWithoutAssignmentInput
+  driver: Prisma.DriverCreateNestedOneWithoutAssignmentsInput
+  vehicle?: Prisma.VehicleCreateNestedOneWithoutAssignmentsInput
+}
+
+export type BookingAssignmentUncheckedCreateWithoutPartnerInput = {
+  id?: string
+  bookingId: string
+  driverId: string
+  vehicleId?: string | null
+  method: $Enums.AssignmentMethod
+  assignedById?: string | null
+  createdAt?: Date | string
+}
+
+export type BookingAssignmentCreateOrConnectWithoutPartnerInput = {
+  where: Prisma.BookingAssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingAssignmentCreateWithoutPartnerInput, Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput>
+}
+
+export type BookingAssignmentCreateManyPartnerInputEnvelope = {
+  data: Prisma.BookingAssignmentCreateManyPartnerInput | Prisma.BookingAssignmentCreateManyPartnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type BookingAssignmentUpsertWithWhereUniqueWithoutPartnerInput = {
+  where: Prisma.BookingAssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.BookingAssignmentUpdateWithoutPartnerInput, Prisma.BookingAssignmentUncheckedUpdateWithoutPartnerInput>
+  create: Prisma.XOR<Prisma.BookingAssignmentCreateWithoutPartnerInput, Prisma.BookingAssignmentUncheckedCreateWithoutPartnerInput>
+}
+
+export type BookingAssignmentUpdateWithWhereUniqueWithoutPartnerInput = {
+  where: Prisma.BookingAssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.BookingAssignmentUpdateWithoutPartnerInput, Prisma.BookingAssignmentUncheckedUpdateWithoutPartnerInput>
+}
+
+export type BookingAssignmentUpdateManyWithWhereWithoutPartnerInput = {
+  where: Prisma.BookingAssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.BookingAssignmentUpdateManyMutationInput, Prisma.BookingAssignmentUncheckedUpdateManyWithoutPartnerInput>
 }
 
 export type BookingAssignmentCreateManyVehicleInput = {
   id?: string
   bookingId: string
   driverId: string
+  partnerId?: string | null
   method: $Enums.AssignmentMethod
   assignedById?: string | null
   createdAt?: Date | string
@@ -659,12 +781,14 @@ export type BookingAssignmentUpdateWithoutVehicleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking?: Prisma.BookingUpdateOneRequiredWithoutAssignmentNestedInput
   driver?: Prisma.DriverUpdateOneRequiredWithoutAssignmentsNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutAssignmentsNestedInput
 }
 
 export type BookingAssignmentUncheckedUpdateWithoutVehicleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   driverId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -674,6 +798,7 @@ export type BookingAssignmentUncheckedUpdateManyWithoutVehicleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   driverId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -683,6 +808,7 @@ export type BookingAssignmentCreateManyDriverInput = {
   id?: string
   bookingId: string
   vehicleId?: string | null
+  partnerId?: string | null
   method: $Enums.AssignmentMethod
   assignedById?: string | null
   createdAt?: Date | string
@@ -695,12 +821,14 @@ export type BookingAssignmentUpdateWithoutDriverInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking?: Prisma.BookingUpdateOneRequiredWithoutAssignmentNestedInput
   vehicle?: Prisma.VehicleUpdateOneWithoutAssignmentsNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutAssignmentsNestedInput
 }
 
 export type BookingAssignmentUncheckedUpdateWithoutDriverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -709,6 +837,47 @@ export type BookingAssignmentUncheckedUpdateWithoutDriverInput = {
 export type BookingAssignmentUncheckedUpdateManyWithoutDriverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BookingAssignmentCreateManyPartnerInput = {
+  id?: string
+  bookingId: string
+  driverId: string
+  vehicleId?: string | null
+  method: $Enums.AssignmentMethod
+  assignedById?: string | null
+  createdAt?: Date | string
+}
+
+export type BookingAssignmentUpdateWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking?: Prisma.BookingUpdateOneRequiredWithoutAssignmentNestedInput
+  driver?: Prisma.DriverUpdateOneRequiredWithoutAssignmentsNestedInput
+  vehicle?: Prisma.VehicleUpdateOneWithoutAssignmentsNestedInput
+}
+
+export type BookingAssignmentUncheckedUpdateWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  driverId?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BookingAssignmentUncheckedUpdateManyWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  driverId?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumAssignmentMethodFieldUpdateOperationsInput | $Enums.AssignmentMethod
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -722,12 +891,14 @@ export type BookingAssignmentSelect<ExtArgs extends runtime.Types.Extensions.Int
   bookingId?: boolean
   driverId?: boolean
   vehicleId?: boolean
+  partnerId?: boolean
   method?: boolean
   assignedById?: boolean
   createdAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   driver?: boolean | Prisma.DriverDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.BookingAssignment$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.BookingAssignment$partnerArgs<ExtArgs>
 }, ExtArgs["result"]["bookingAssignment"]>
 
 export type BookingAssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -735,12 +906,14 @@ export type BookingAssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.T
   bookingId?: boolean
   driverId?: boolean
   vehicleId?: boolean
+  partnerId?: boolean
   method?: boolean
   assignedById?: boolean
   createdAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   driver?: boolean | Prisma.DriverDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.BookingAssignment$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.BookingAssignment$partnerArgs<ExtArgs>
 }, ExtArgs["result"]["bookingAssignment"]>
 
 export type BookingAssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -748,12 +921,14 @@ export type BookingAssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   bookingId?: boolean
   driverId?: boolean
   vehicleId?: boolean
+  partnerId?: boolean
   method?: boolean
   assignedById?: boolean
   createdAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   driver?: boolean | Prisma.DriverDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.BookingAssignment$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.BookingAssignment$partnerArgs<ExtArgs>
 }, ExtArgs["result"]["bookingAssignment"]>
 
 export type BookingAssignmentSelectScalar = {
@@ -761,26 +936,30 @@ export type BookingAssignmentSelectScalar = {
   bookingId?: boolean
   driverId?: boolean
   vehicleId?: boolean
+  partnerId?: boolean
   method?: boolean
   assignedById?: boolean
   createdAt?: boolean
 }
 
-export type BookingAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "driverId" | "vehicleId" | "method" | "assignedById" | "createdAt", ExtArgs["result"]["bookingAssignment"]>
+export type BookingAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "driverId" | "vehicleId" | "partnerId" | "method" | "assignedById" | "createdAt", ExtArgs["result"]["bookingAssignment"]>
 export type BookingAssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   driver?: boolean | Prisma.DriverDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.BookingAssignment$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.BookingAssignment$partnerArgs<ExtArgs>
 }
 export type BookingAssignmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   driver?: boolean | Prisma.DriverDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.BookingAssignment$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.BookingAssignment$partnerArgs<ExtArgs>
 }
 export type BookingAssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   driver?: boolean | Prisma.DriverDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.BookingAssignment$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.BookingAssignment$partnerArgs<ExtArgs>
 }
 
 export type $BookingAssignmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -789,12 +968,17 @@ export type $BookingAssignmentPayload<ExtArgs extends runtime.Types.Extensions.I
     booking: Prisma.$BookingPayload<ExtArgs>
     driver: Prisma.$DriverPayload<ExtArgs>
     vehicle: Prisma.$VehiclePayload<ExtArgs> | null
+    partner: Prisma.$PartnerPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     bookingId: string
     driverId: string
     vehicleId: string | null
+    /**
+     * The driver's partner company when assigned (snapshot: a later move does not change who is paid)
+     */
+    partnerId: string | null
     method: $Enums.AssignmentMethod
     assignedById: string | null
     createdAt: Date
@@ -1195,6 +1379,7 @@ export interface Prisma__BookingAssignmentClient<T, Null = never, ExtArgs extend
   booking<T extends Prisma.BookingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookingDefaultArgs<ExtArgs>>): Prisma.Prisma__BookingClient<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   driver<T extends Prisma.DriverDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DriverDefaultArgs<ExtArgs>>): Prisma.Prisma__DriverClient<runtime.Types.Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   vehicle<T extends Prisma.BookingAssignment$vehicleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookingAssignment$vehicleArgs<ExtArgs>>): Prisma.Prisma__VehicleClient<runtime.Types.Result.GetResult<Prisma.$VehiclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  partner<T extends Prisma.BookingAssignment$partnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookingAssignment$partnerArgs<ExtArgs>>): Prisma.Prisma__PartnerClient<runtime.Types.Result.GetResult<Prisma.$PartnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1228,6 +1413,7 @@ export interface BookingAssignmentFieldRefs {
   readonly bookingId: Prisma.FieldRef<"BookingAssignment", 'String'>
   readonly driverId: Prisma.FieldRef<"BookingAssignment", 'String'>
   readonly vehicleId: Prisma.FieldRef<"BookingAssignment", 'String'>
+  readonly partnerId: Prisma.FieldRef<"BookingAssignment", 'String'>
   readonly method: Prisma.FieldRef<"BookingAssignment", 'AssignmentMethod'>
   readonly assignedById: Prisma.FieldRef<"BookingAssignment", 'String'>
   readonly createdAt: Prisma.FieldRef<"BookingAssignment", 'DateTime'>
@@ -1648,6 +1834,25 @@ export type BookingAssignment$vehicleArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.VehicleInclude<ExtArgs> | null
   where?: Prisma.VehicleWhereInput
+}
+
+/**
+ * BookingAssignment.partner
+ */
+export type BookingAssignment$partnerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Partner
+   */
+  select?: Prisma.PartnerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Partner
+   */
+  omit?: Prisma.PartnerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerInclude<ExtArgs> | null
+  where?: Prisma.PartnerWhereInput
 }
 
 /**

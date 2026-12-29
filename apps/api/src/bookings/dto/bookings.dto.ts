@@ -19,6 +19,7 @@ import {
   PaymentStatus,
 } from '@eul/db';
 import { PageQueryDto } from '../../common/page-query.dto';
+import { TRIP_STEPS, type TripStep } from '../booking-rules';
 
 const splitList = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.split(',').map((v) => v.trim()).filter(Boolean) : value;
@@ -162,6 +163,14 @@ export class BookingDetailDto extends BookingListItemDto {
   @ApiPropertyOptional({ type: BookingPaymentDto, nullable: true }) payment!: BookingPaymentDto | null;
   @ApiPropertyOptional({ type: BookingAssignmentDto, nullable: true }) assignment!: BookingAssignmentDto | null;
   @ApiProperty({ type: [StatusHistoryItemDto] }) history!: StatusHistoryItemDto[];
+}
+
+// ───────── Trip progress ─────────
+
+export class UpdateTripStatusDto {
+  @ApiProperty({ enum: TRIP_STEPS, enumName: 'TripStep', description: 'Later steps fill in the ones in between' })
+  @IsIn(TRIP_STEPS)
+  status!: TripStep;
 }
 
 // ───────── Assignment ─────────

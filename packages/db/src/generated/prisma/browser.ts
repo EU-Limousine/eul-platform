@@ -142,3 +142,31 @@ export type NotificationLog = Prisma.NotificationLogModel
  * A message from the website's contact, business or event forms. Staff are emailed; nothing is auto-answered.
  */
 export type Enquiry = Prisma.EnquiryModel
+/**
+ * Model Partner
+ * A company that supplies drivers and cars to EU Limousine and is paid per completed ride
+ * (docs/partners-and-payouts.md).
+ */
+export type Partner = Prisma.PartnerModel
+/**
+ * Model PayoutStatement
+ * What one contract driver or partner earned in a period. Amounts are frozen when created:
+ * a later commission change never rewrites a statement.
+ */
+export type PayoutStatement = Prisma.PayoutStatementModel
+/**
+ * Model PayoutLine
+ * One completed ride on a statement. A ride is on at most one statement (unique booking).
+ */
+export type PayoutLine = Prisma.PayoutLineModel
+/**
+ * Model DriverLoginCode
+ * One-time 6-digit login code for the driver app (docs/driver-app.md). Only the hash is stored.
+ */
+export type DriverLoginCode = Prisma.DriverLoginCodeModel
+/**
+ * Model PushSubscription
+ * One browser/phone that receives Web Push for a staff user (driver app now, dashboard later).
+ * The endpoint is unique: a phone that logs in as another user moves to that user.
+ */
+export type PushSubscription = Prisma.PushSubscriptionModel

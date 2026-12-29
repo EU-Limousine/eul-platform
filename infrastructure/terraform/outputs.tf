@@ -10,7 +10,7 @@ output "github_environment_variables" {
 output "dns_records" {
   description = "Cloudflare → DNS: A records, each DNS only (grey cloud). Empty while enable_load_balancer = false."
   value = local.lb ? [
-    for host in local.cert_domains : {
+    for host in concat(local.cert_domains, [var.driver_host]) : {
       type  = "A"
       name  = host == var.base_domain ? "@" : trimsuffix(host, ".${var.base_domain}")
       value = google_compute_global_address.lb[0].address
@@ -21,7 +21,7 @@ output "dns_records" {
 
 output "certificate_check" {
   description = "Run this to see when the HTTPS certificate is ACTIVE."
-  value       = local.lb ? "gcloud compute ssl-certificates describe eul-cert --global --project=${var.project_id} --format='value(managed.status,managed.domainStatus)'" : "load balancer disabled"
+  value       = local.lb ? "for c in eul-cert eul-cert-driver; do gcloud compute ssl-certificates describe $c --global --project=${var.project_id} --format='value(name,managed.status,managed.domainStatus)'; done" : "load balancer disabled"
 }
 
 output "image_base" {

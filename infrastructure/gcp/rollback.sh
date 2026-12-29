@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Send all traffic back to the PREVIOUS release (code only) for API, worker, website and dashboard.
+# Send all traffic back to the PREVIOUS release (code only) for API, worker, website, dashboard and driver app.
 #   EUL_ENV=production bash infrastructure/gcp/rollback.sh
 # Used automatically when the production smoke test fails, and by the "Rollback" workflow.
 # Database migrations are NOT undone: migrations must be backwards-compatible
@@ -9,7 +9,7 @@ set -euo pipefail
 source "$(dirname "$0")/config.sh"
 
 log "Rolling back ${EUL_ENV} to the previous release"
-for S in eul-api eul-worker eul-web eul-dashboard; do
+for S in eul-api eul-worker eul-web eul-dashboard eul-driver; do
   CURRENT=$(gcloud run services describe "$S" --region="$REGION" --format='value(status.traffic[0].revisionName)')
   # Newest first; take the first READY revision older than the one serving now.
   PREVIOUS=$(gcloud run revisions list --service="$S" --region="$REGION" \

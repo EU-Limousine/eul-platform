@@ -7,10 +7,15 @@ import { CompaniesPage } from '@/features/companies/companies-page';
 import { CompanyDetailPage } from '@/features/companies/company-detail-page';
 import { CompanyOrderPage } from '@/features/companies/company-order-page';
 import { validateBookingsSearch } from '@/features/bookings/bookings-search';
+import { DispatchPage } from '@/features/dispatch/dispatch-page';
 import { DriversPage } from '@/features/drivers/drivers-page';
 import { EnquiriesPage } from '@/features/enquiries/enquiries-page';
 import { validateEnquiriesSearch } from '@/features/enquiries/enquiries-search';
 import { OverviewPage } from '@/features/overview/overview-page';
+import { DriverEarningsPage } from '@/features/payouts/driver-earnings-page';
+import { PartnerDetailPage } from '@/features/payouts/partner-detail-page';
+import { PartnersPage } from '@/features/payouts/partners-page';
+import { PayoutsPage } from '@/features/payouts/payouts-page';
 import { PricingPage } from '@/features/pricing/pricing-page';
 import { PrivacyPage } from '@/features/privacy/privacy-page';
 import { SparesPage } from '@/features/spares/spares-page';
@@ -67,6 +72,33 @@ const driversRoute = createRoute({
   validateSearch: validateListSearch,
   component: function DriversRoute() {
     return <DriversPage search={driversRoute.useSearch()} />;
+  },
+});
+
+const driverDetailRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: '/drivers/$driverId',
+  component: function DriverDetailRoute() {
+    const { driverId } = driverDetailRoute.useParams();
+    return <DriverEarningsPage key={driverId} driverId={driverId} />;
+  },
+});
+
+const partnersRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: '/partners',
+  validateSearch: validateListSearch,
+  component: function PartnersRoute() {
+    return <PartnersPage search={partnersRoute.useSearch()} />;
+  },
+});
+
+const partnerDetailRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: '/partners/$partnerId',
+  component: function PartnerDetailRoute() {
+    const { partnerId } = partnerDetailRoute.useParams();
+    return <PartnerDetailPage key={partnerId} partnerId={partnerId} />;
   },
 });
 
@@ -137,11 +169,15 @@ const routeTree = rootRoute.addChildren([
     companyDetailRoute,
     companyOrderRoute,
     driversRoute,
+    driverDetailRoute,
     vehiclesRoute,
+    partnersRoute,
+    partnerDetailRoute,
+    createRoute({ getParentRoute: () => appRoute, path: '/payouts', component: PayoutsPage }),
     sparesRoute,
     createRoute({ getParentRoute: () => appRoute, path: '/pricing', component: PricingPage }),
     createRoute({ getParentRoute: () => appRoute, path: '/privacy', component: PrivacyPage }),
-    page('/dispatch', 'nav.dispatch'),
+    createRoute({ getParentRoute: () => appRoute, path: '/dispatch', component: DispatchPage }),
     page('/users', 'nav.users'),
     page('/audit', 'nav.audit'),
   ]),
