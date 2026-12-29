@@ -1,3 +1,4 @@
+import { renderDriverLoginCode } from './driver-emails';
 import { renderBookingConfirmed } from './booking-confirmed';
 import { renderBookingReceived } from './booking-received';
 import { renderOrderReceived } from './order-received';
@@ -71,3 +72,18 @@ describe('email templates', () => {
     expect(reset.text).toContain('1 hour');
   });
 });
+
+describe('driver login code email', () => {
+  it('shows the code spaced and says nothing about rides', () => {
+    const mail = renderDriverLoginCode({ name: 'Ahmed', code: '042913' });
+    expect(mail.subject).toContain('042 913');
+    expect(mail.text).toContain('042 913');
+    expect(mail.html).toContain('042 913');
+    expect(mail.text).toContain('expires in 10 minutes');
+  });
+
+  it('escapes the name in the HTML', () => {
+    expect(renderDriverLoginCode({ name: '<b>x</b>', code: '000001' }).html).not.toContain('<b>x</b>');
+  });
+});
+

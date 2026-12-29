@@ -1,0 +1,45 @@
+# Driver app (PWA)
+
+Decided 29 Dec 2026: the driver app is a **web app (PWA)** at `driver.eulimousine.com`, not the Expo app in CLAUDE.md.
+Drivers open a link, log in with a one-time email code and add the app to their home screen. No app store is needed,
+so Android and iPhone work from day one (iPhone: iOS 16.4 or newer, added from Safari, for push).
+
+## Phases
+
+| Phase | What | Status |
+|---|---|---|
+| 1 | Login by email code, stay signed in, on/off duty, add-to-home-screen help | step 55 |
+| 2 | Web Push (VAPID) from the worker, generic texts only | next |
+| 3 | Offers (accept / decline with countdown), my rides, trip steps | |
+| 4 | Automatic dispatch: eligible drivers, one offer each, first accept wins (locked), expiry jobs, NEEDS_ATTENTION | |
+| 5 | Dashboard: offer status per booking, needs-attention alerts | |
+| 6 | Cloud Run service `eul-driver`, `driver.` DNS record in Cloudflare, VAPID secrets, CORS | |
+| 7 | Tests on real Android and iPhone phones | |
+
+## Login (phase 1)
+
+1. `POST /auth/driver/code { email }` → always `204`. Only an active user with the DRIVER role and an active driver
+   profile gets an email. One code per minute per driver; a new code replaces the old ones.
+2. The code: 6 digits, valid 10 minutes, 5 tries, works once. Only a SHA-256 hash (mixed with the user id) is stored
+   in `driver_login_codes`.
+3. `POST /auth/driver/verify { email, code }` → the same access token + `eul_rt` refresh cookie as a password login.
+   A driver who opens the app at least once every 14 days (`REFRESH_TTL_DAYS`) stays signed in.
+4. Rate limits: 5 code requests and 10 tries per minute per IP. `/auth/*` refuses foreign origins (CSRF).
+
+Drivers still have a password in the database (the dashboard form asks for one); the driver app never uses it.
+
+## Driver endpoints
+
+The driver is always taken from the token, never from a parameter, so a driver can only see their own data.
+
+- `GET /driver/me`: name, email, driver type, on duty, vehicle, partner company.
+- `POST /driver/duty { onDuty }`: on duty = `drivers.is_available`. Only on-duty drivers will get offers (phase 4).
+  Written to the audit log (`driver.duty.on` / `driver.duty.off`).
+
+## The app
+
+`apps/driver`: Vite + React, same tokens and fonts as the dashboard, dark theme for night driving, English first.
+`public/sw.js` makes it installable and shows an offline page; it never caches API answers or passenger data.
+Local: `npx turbo run dev --filter=@eul/driver` → http://localhost:5174 (add it to `CORS_ORIGINS` in `.env`).
+
+On staging the mail allowlist only sends to `@eulimousine.com`, so test drivers there need such an address.

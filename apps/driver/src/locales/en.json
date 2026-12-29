@@ -1,0 +1,52 @@
+{
+  "common": {
+    "retry": "Try again"
+  },
+  "login": {
+    "title": "Driver login",
+    "intro": "Enter the email address the office has for you. We'll email you a login code.",
+    "email": "Email",
+    "sendCode": "Email me a code",
+    "sending": "Sending…",
+    "sendFailed": "The code could not be sent. Check your connection and try again.",
+    "codeTitle": "Enter your code",
+    "codeIntro": "If {{email}} is a driver account, a 6-digit code is on its way. It works for 10 minutes.",
+    "code": "Login code",
+    "codeHint": "Can't find it? Check your spam folder.",
+    "signIn": "Log in",
+    "signingIn": "Logging in…",
+    "verifyFailed": "Login failed. Check your connection and try again.",
+    "resend": "Send a new code",
+    "changeEmail": "Change email"
+  },
+  "home": {
+    "hello": "Signed in as",
+    "logout": "Log out",
+    "loadFailed": "Your driver profile could not be loaded.",
+    "onDuty": "On duty",
+    "offDuty": "Off duty",
+    "onDutyHelp": "You can receive ride offers.",
+    "offDutyHelp": "You won't receive ride offers. Go on duty when you're ready to drive.",
+    "goOnDuty": "Go on duty",
+    "goOffDuty": "Go off duty",
+    "saving": "Saving…",
+    "dutyFailed": "Your duty status could not be changed. Try again.",
+    "vehicle": "Your vehicle",
+    "noVehicle": "No vehicle assigned yet. The office sets this for you.",
+    "partner": "Driving for {{name}}"
+  },
+  "install": {
+    "title": "Add the app to your home screen",
+    "why": "Then it opens like a normal app and can show new ride offers.",
+    "button": "Add to home screen",
+    "androidMenu1": "Tap the browser menu",
+    "androidMenu2": "Choose \"Add to home screen\" or \"Install app\".",
+    "menuIcon": "menu",
+    "iphone1": "Tap the Share button",
+    "shareIcon": "Share",
+    "iphone2": "Choose \"Add to Home Screen\"",
+    "iphone3": "Tap \"Add\", then open the app from your home screen.",
+    "iphoneUseSafari": "On iPhone, open this page in Safari to add it to your home screen. Other browsers can't install it.",
+    "desktop": "Open this page on your phone to install the driver app."
+  }
+}

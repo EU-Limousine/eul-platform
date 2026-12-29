@@ -98,7 +98,8 @@ export class AuthService {
     });
   }
 
-  private async issue(
+  /** Signs a new access token and a rotating refresh token (also used by the driver code login). */
+  async issue(
     user: { id: string; email: string; name: string; roles: StaffRole[] },
     familyId: string,
     userAgent?: string,
