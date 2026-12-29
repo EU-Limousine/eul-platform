@@ -1,13 +1,8 @@
 import { expect, test, type APIRequestContext, type Browser, type Page } from '@playwright/test';
-import { ADMIN, IS_LOCAL, URLS, uniqueId } from '../support/env';
+import { staffToken } from '../support/auth';
+import { IS_LOCAL, URLS, uniqueId } from '../support/env';
 import { emailText } from '../support/mailpit';
 import { chooseAddress, copenhagenDate } from '../support/website';
-
-async function staffToken(request: APIRequestContext): Promise<string> {
-  const res = await request.post(`${URLS.api}/auth/login`, { data: { email: ADMIN.email, password: ADMIN.password, app: 'dashboard' } });
-  expect(res.status()).toBe(200);
-  return ((await res.json()) as { accessToken: string }).accessToken;
-}
 
 async function acceptInvite(browser: Browser, request: APIRequestContext, email: string, name: string): Promise<{ page: Page; text: string }> {
   const text = await emailText(request, email, 'business portal');

@@ -1,14 +1,8 @@
-import { expect, test, type APIRequestContext } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { loginToDashboard } from '../support/dashboard';
-import { ADMIN, IS_LOCAL, URLS, uniqueId } from '../support/env';
+import { staffToken } from '../support/auth';
+import { IS_LOCAL, URLS, uniqueId } from '../support/env';
 import { emailText } from '../support/mailpit';
-
-/** Staff access token through the API (no browser), for setting up a business client. */
-async function staffToken(request: APIRequestContext): Promise<string> {
-  const res = await request.post(`${URLS.api}/auth/login`, { data: { email: ADMIN.email, password: ADMIN.password, app: 'dashboard' } });
-  expect(res.status()).toBe(200);
-  return ((await res.json()) as { accessToken: string }).accessToken;
-}
 
 function linkFrom(text: string, kind: 'invite' | 'reset'): string {
   const link = new RegExp(`https?://\\S+/portal/set-password#${kind}=[A-Za-z0-9_-]+`).exec(text)?.[0];
