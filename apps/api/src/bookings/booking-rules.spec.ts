@@ -4,6 +4,7 @@ import {
   assertTransition,
   bookingTypeFor,
   canTransition,
+  tripPath,
   InvalidTransitionError,
   newBookingReference,
 } from './booking-rules';
@@ -62,5 +63,33 @@ describe('bookingTypeFor', () => {
 describe('newBookingReference', () => {
   it('has the EUL- prefix and 6 unambiguous characters', () => {
     for (let i = 0; i < 200; i++) expect(newBookingReference()).toMatch(/^EUL-[A-HJKMNP-Z2-9]{6}$/);
+  });
+});
+
+describe('tripPath (dispatcher records the trip until the driver app does)', () => {
+  it('walks every step from assigned to completed', () => {
+    expect(tripPath(BookingStatus.ASSIGNED, 'COMPLETED')).toEqual(['DRIVER_EN_ROUTE', 'ARRIVED', 'IN_JOURNEY', 'COMPLETED']);
+  });
+
+  it('moves one step at a time too', () => {
+    expect(tripPath(BookingStatus.DRIVER_EN_ROUTE, 'ARRIVED')).toEqual(['ARRIVED']);
+  });
+
+  it('never goes back or repeats a step', () => {
+    expect(tripPath(BookingStatus.ARRIVED, 'DRIVER_EN_ROUTE')).toEqual([]);
+    expect(tripPath(BookingStatus.COMPLETED, 'COMPLETED')).toEqual([]);
+  });
+
+  it('needs an assigned ride', () => {
+    expect(tripPath(BookingStatus.NEW, 'COMPLETED')).toEqual([]);
+    expect(tripPath(BookingStatus.CANCELLED, 'COMPLETED')).toEqual([]);
+  });
+
+  it('every step it returns is allowed by the state machine', () => {
+    let from: BookingStatus = BookingStatus.ASSIGNED;
+    for (const to of tripPath(BookingStatus.ASSIGNED, 'COMPLETED')) {
+      expect(canTransition(from, to)).toBe(true);
+      from = to;
+    }
   });
 });

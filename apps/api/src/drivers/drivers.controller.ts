@@ -14,15 +14,15 @@ export class DriversController {
   @Get()
   @RequirePermission('drivers.read')
   @ApiOkResponse({ type: DriverPageDto })
-  list(@Query() query: DriverQueryDto): Promise<DriverPageDto> {
-    return this.drivers.list(query);
+  list(@CurrentUser() user: AuthUser, @Query() query: DriverQueryDto): Promise<DriverPageDto> {
+    return this.drivers.list(user, query);
   }
 
   @Get(':id')
   @RequirePermission('drivers.read')
   @ApiOkResponse({ type: DriverDto })
-  get(@Param('id', ParseUUIDPipe) id: string): Promise<DriverDto> {
-    return this.drivers.get(id);
+  get(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string): Promise<DriverDto> {
+    return this.drivers.get(user, id);
   }
 
   /** Creates a login account, so it needs users.write as well as drivers.write. */
@@ -42,6 +42,6 @@ export class DriversController {
     @Body() dto: UpdateDriverDto,
     @RequestId() requestId: string,
   ): Promise<DriverDto> {
-    return this.drivers.update(user.id, id, dto, requestId);
+    return this.drivers.update(user, id, dto, requestId);
   }
 }

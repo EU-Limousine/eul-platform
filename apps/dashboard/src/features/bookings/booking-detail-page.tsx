@@ -11,6 +11,7 @@ import { StatusBadge } from '@/shared/ui/status-badge';
 import { useBookingDetail } from './api';
 import { AssignDialog } from './assign-dialog';
 import { ASSIGNABLE } from './status-filters';
+import { TripProgressCard } from './trip-progress';
 import { mailtoAddress } from '@/shared/lib/format';
 
 export function BookingDetailPage({ bookingId }: { bookingId: string }) {
@@ -56,6 +57,7 @@ export function BookingDetailPage({ bookingId }: { bookingId: string }) {
             </div>
             <div className="space-y-5">
               <ChauffeurCard booking={data} />
+              <TripProgressCard booking={data} />
               <CustomerCard booking={data} />
               <PaymentCard booking={data} />
             </div>

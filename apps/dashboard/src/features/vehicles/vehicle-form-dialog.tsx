@@ -4,10 +4,11 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import type { VehicleCategoryDto, VehicleDto } from '@eul/api-client';
+import { useCan } from '@/features/auth/can';
 import { applyApiErrors } from '@/shared/lib/form-errors';
 import { FormAlert, FormField, inputClass, PrimaryButton, SecondaryButton } from '@/shared/ui/form';
 import { Modal } from '@/shared/ui/modal';
-import { useCreateVehicle, useUpdateVehicle } from './api';
+import { useActivePartners, useCreateVehicle, useUpdateVehicle } from './api';
 
 // Same rules as the API (the API checks again).
 const schema = z.object({
@@ -18,6 +19,8 @@ const schema = z.object({
   color: z.string().trim().max(40),
   notes: z.string().trim().max(500),
   isActive: z.boolean(),
+  /** Partner company that owns the car ('' = EU Limousine's own) */
+  partnerId: z.string(),
 });
 type Values = z.infer<typeof schema>;
 
@@ -32,6 +35,8 @@ export function VehicleFormDialog({ open, onOpenChange, categories, vehicle }: P
   const { t } = useTranslation();
   const create = useCreateVehicle();
   const update = useUpdateVehicle();
+  const canSeePartners = useCan('partners.read');
+  const partners = useActivePartners(canSeePartners);
   const [formError, setFormError] = useState<string | null>(null);
 
   const { register, handleSubmit, reset, setError, formState: { errors } } = useForm<Values>({ resolver: zodResolver(schema) });
@@ -47,6 +52,7 @@ export function VehicleFormDialog({ open, onOpenChange, categories, vehicle }: P
       color: vehicle?.color ?? '',
       notes: vehicle?.notes ?? '',
       isActive: vehicle?.isActive ?? true,
+      partnerId: vehicle?.partnerId ?? '',
     });
   }, [open, vehicle, reset]);
 
@@ -54,7 +60,14 @@ export function VehicleFormDialog({ open, onOpenChange, categories, vehicle }: P
 
   const onSubmit = handleSubmit((values) => {
     setFormError(null);
-    const data = { ...values, color: values.color || undefined, notes: values.notes || undefined };
+    const { partnerId, ...rest } = values;
+    const data = {
+      ...rest,
+      color: values.color || undefined,
+      notes: values.notes || undefined,
+      // Only people who can see partners send the owner (others leave it unchanged).
+      ...(canSeePartners ? { partnerId: partnerId || (vehicle ? null : undefined) } : {}),
+    };
     const options = {
       onSuccess: () => onOpenChange(false),
       onError: (error: unknown) => setFormError(applyApiErrors(error, setError, t('common.saveError'))),
@@ -103,6 +116,16 @@ export function VehicleFormDialog({ open, onOpenChange, categories, vehicle }: P
             <input id="color" className={inputClass} {...register('color')} />
           </FormField>
         </div>
+        {canSeePartners && (
+          <FormField label={t('vehicles.fields.owner')} htmlFor="partnerId" hint={t('vehicles.ownerHint')}>
+            <select id="partnerId" className={inputClass} {...register('partnerId')}>
+              <option value="">{t('vehicles.ownCar')}</option>
+              {partners.data?.items.map((p) => (
+                <option key={p.id} value={p.id}>{p.name}</option>
+              ))}
+            </select>
+          </FormField>
+        )}
         <FormField label={t('vehicles.fields.notes')} htmlFor="notes" error={errors.notes?.message}>
           <textarea id="notes" rows={2} className={inputClass} {...register('notes')} />
         </FormField>

@@ -10,7 +10,9 @@ import {
   BookingPageDto,
   BookingQueryDto,
   DriverCandidateDto,
+  UpdateTripStatusDto,
 } from './dto/bookings.dto';
+import { TripStatusService } from './trip-status';
 
 @ApiTags('bookings')
 @ApiBearerAuth()
@@ -19,6 +21,7 @@ export class BookingsController {
   constructor(
     private readonly bookings: BookingsService,
     private readonly assignment: AssignmentService,
+    private readonly trip: TripStatusService,
   ) {}
 
   @Get()
@@ -54,6 +57,21 @@ export class BookingsController {
     @RequestId() requestId: string,
   ): Promise<BookingDetailDto> {
     await this.assignment.assignManually(user, id, dto, requestId);
+    return this.bookings.detail(id);
+  }
+
+  /** Records the trip's progress; 409 TRIP_STATUS_NOT_ALLOWED when the ride has no driver or is already further. */
+  @Post(':id/status')
+  @HttpCode(200)
+  @RequirePermission('bookings.write')
+  @ApiOkResponse({ type: BookingDetailDto })
+  async tripStatus(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateTripStatusDto,
+    @RequestId() requestId: string,
+  ): Promise<BookingDetailDto> {
+    await this.trip.update(user, id, dto.status, requestId);
     return this.bookings.detail(id);
   }
 }

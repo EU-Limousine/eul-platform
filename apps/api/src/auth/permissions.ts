@@ -36,6 +36,14 @@ export const PERMISSIONS = [
   'companies.write',
   'enquiries.read',
   'enquiries.write',
+  /** Partner companies that supply drivers and cars: see them */
+  'partners.read',
+  /** Partner companies: create and edit, incl. their commission % */
+  'partners.write',
+  /** Driver and partner earnings and payout statements: see them */
+  'payouts.read',
+  /** Create statements, mark them paid, change drivers' commission % and settlement period */
+  'payouts.write',
   'data.export',
   /** GDPR erasure (Art. 17): anonymise one customer. Irreversible; audited. */
   'customers.erase',
@@ -103,6 +111,10 @@ export const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     'companies.write',
     'enquiries.read',
     'enquiries.write',
+    'partners.read',
+    'partners.write',
+    'payouts.read',
+    'payouts.write',
     'data.export',
     'customers.erase',
   ],

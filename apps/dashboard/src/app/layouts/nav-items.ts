@@ -3,6 +3,7 @@ import {
   CalendarCheck,
   CalendarClock,
   Car,
+  Handshake,
   Inbox,
   LayoutDashboard,
   type LucideIcon,
@@ -12,9 +13,24 @@ import {
   Tag,
   UserCog,
   Users,
+  Wallet,
 } from 'lucide-react';
 
-type AppPath = '/' | '/bookings' | '/enquiries' | '/companies' | '/dispatch' | '/spares' | '/drivers' | '/vehicles' | '/pricing' | '/users' | '/audit' | '/privacy';
+type AppPath =
+  | '/'
+  | '/bookings'
+  | '/enquiries'
+  | '/companies'
+  | '/dispatch'
+  | '/spares'
+  | '/drivers'
+  | '/vehicles'
+  | '/partners'
+  | '/payouts'
+  | '/pricing'
+  | '/users'
+  | '/audit'
+  | '/privacy';
 
 export interface NavItem {
   to: AppPath;
@@ -32,6 +48,8 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/spares', labelKey: 'nav.spares', icon: CalendarCheck, permission: 'drivers.read' },
   { to: '/drivers', labelKey: 'nav.drivers', icon: Users, permission: 'drivers.read' },
   { to: '/vehicles', labelKey: 'nav.vehicles', icon: Car, permission: 'vehicles.read' },
+  { to: '/partners', labelKey: 'nav.partners', icon: Handshake, permission: 'partners.read' },
+  { to: '/payouts', labelKey: 'nav.payouts', icon: Wallet, permission: 'payouts.read' },
   { to: '/pricing', labelKey: 'nav.pricing', icon: Tag, permission: 'pricing.read' },
   { to: '/users', labelKey: 'nav.users', icon: UserCog, permission: 'users.read' },
   { to: '/audit', labelKey: 'nav.audit', icon: ScrollText, permission: 'audit.read' },

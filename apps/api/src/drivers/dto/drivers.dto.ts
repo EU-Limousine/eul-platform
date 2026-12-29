@@ -4,15 +4,18 @@ import {
   IsBoolean,
   IsEmail,
   IsEnum,
+  IsInt,
   IsOptional,
   IsString,
   IsUUID,
   Matches,
+  Max,
   MaxLength,
+  Min,
   MinLength,
   ValidateIf,
 } from 'class-validator';
-import { DriverType } from '@eul/db';
+import { DriverType, SettlementPeriod } from '@eul/db';
 import { PageQueryDto } from '../../common/page-query.dto';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
@@ -40,6 +43,12 @@ export class DriverDto {
   @ApiProperty({ description: 'Login account active' }) userIsActive!: boolean;
   @ApiProperty({ description: 'On duty' }) isAvailable!: boolean;
   @ApiPropertyOptional({ type: DriverVehicleDto, nullable: true }) vehicle!: DriverVehicleDto | null;
+  @ApiPropertyOptional({ format: 'uuid', nullable: true, type: String }) partnerId!: string | null;
+  @ApiPropertyOptional({ nullable: true, type: String }) partnerName!: string | null;
+  @ApiPropertyOptional({ nullable: true, type: Number, description: 'EU Limousine commission in basis points (contract drivers without a partner)' })
+  commissionBps!: number | null;
+  @ApiProperty({ enum: SettlementPeriod, enumName: 'SettlementPeriod' }) settlementPeriod!: SettlementPeriod;
+  @ApiPropertyOptional({ nullable: true, type: String, description: 'Contract drivers: where payouts go' }) bankAccount!: string | null;
   @ApiProperty({ format: 'date-time' }) createdAt!: string;
 }
 
@@ -52,6 +61,11 @@ export class DriverPageDto {
 
 export class DriverQueryDto extends PageQueryDto {
   @ApiPropertyOptional() @IsOptional() @Transform(toBool) @IsBoolean() isActive?: boolean;
+
+  @ApiPropertyOptional({ format: 'uuid', description: 'Only drivers of this partner company' })
+  @IsOptional()
+  @IsUUID()
+  partnerId?: string;
 
   @ApiPropertyOptional({ description: 'Search name, email or phone' })
   @IsOptional()
@@ -77,6 +91,33 @@ export class CreateDriverDto {
   @IsOptional()
   @IsUUID()
   vehicleId?: string;
+
+  @ApiPropertyOptional({ format: 'uuid', nullable: true, type: String, description: 'Partner company the driver drives for; null = none' })
+  @IsOptional()
+  @ValidateIf((_o, value) => value !== null)
+  @IsUUID()
+  partnerId?: string | null;
+
+  @ApiPropertyOptional({ nullable: true, type: Number, description: 'EU Limousine commission, basis points 0–10000 (2000 = 20 %); null = not set' })
+  @IsOptional()
+  @ValidateIf((_o, value) => value !== null)
+  @IsInt()
+  @Min(0)
+  @Max(10_000)
+  commissionBps?: number | null;
+
+  @ApiPropertyOptional({ enum: SettlementPeriod, enumName: 'SettlementPeriod' })
+  @IsOptional()
+  @IsEnum(SettlementPeriod)
+  settlementPeriod?: SettlementPeriod;
+
+  @ApiPropertyOptional({ nullable: true, type: String, description: 'Bank name, reg. and account number or IBAN' })
+  @IsOptional()
+  @ValidateIf((_o, value) => value !== null)
+  @Transform(trim)
+  @IsString()
+  @MaxLength(120)
+  bankAccount?: string | null;
 }
 
 export class UpdateDriverDto {
@@ -94,4 +135,31 @@ export class UpdateDriverDto {
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
+
+  @ApiPropertyOptional({ format: 'uuid', nullable: true, type: String, description: 'Partner company the driver drives for; null = none' })
+  @IsOptional()
+  @ValidateIf((_o, value) => value !== null)
+  @IsUUID()
+  partnerId?: string | null;
+
+  @ApiPropertyOptional({ nullable: true, type: Number, description: 'EU Limousine commission, basis points 0–10000 (2000 = 20 %); null = not set' })
+  @IsOptional()
+  @ValidateIf((_o, value) => value !== null)
+  @IsInt()
+  @Min(0)
+  @Max(10_000)
+  commissionBps?: number | null;
+
+  @ApiPropertyOptional({ enum: SettlementPeriod, enumName: 'SettlementPeriod' })
+  @IsOptional()
+  @IsEnum(SettlementPeriod)
+  settlementPeriod?: SettlementPeriod;
+
+  @ApiPropertyOptional({ nullable: true, type: String, description: 'Bank name, reg. and account number or IBAN' })
+  @IsOptional()
+  @ValidateIf((_o, value) => value !== null)
+  @Transform(trim)
+  @IsString()
+  @MaxLength(120)
+  bankAccount?: string | null;
 }
