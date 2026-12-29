@@ -155,6 +155,7 @@ model User {
   rolesGranted  UserRole[]     @relation("RoleGrantedBy")
   refreshTokens RefreshToken[]
   driverLoginCodes DriverLoginCode[]
+  pushSubscriptions PushSubscription[]
   driver        Driver?
   enquiriesHandled Enquiry[]   @relation("EnquiryHandledBy")
 
@@ -844,4 +845,23 @@ model DriverLoginCode {
 
   @@index([userId, createdAt])
   @@map("driver_login_codes")
+}
+
+/// One browser/phone that receives Web Push for a staff user (driver app now, dashboard later).
+/// The endpoint is unique: a phone that logs in as another user moves to that user.
+model PushSubscription {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  endpoint   String    @unique
+  p256dh     String
+  auth       String
+  app        String    // "driver" | "dashboard"
+  userAgent  String?   @map("user_agent")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  lastSentAt DateTime? @map("last_sent_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_subscriptions")
 }

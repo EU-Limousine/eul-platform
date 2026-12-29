@@ -48,5 +48,21 @@
     "iphone3": "Tap \"Add\", then open the app from your home screen.",
     "iphoneUseSafari": "On iPhone, open this page in Safari to add it to your home screen. Other browsers can't install it.",
     "desktop": "Open this page on your phone to install the driver app."
+  },
+  "push": {
+    "onTitle": "Ride notifications are on",
+    "offTitle": "Turn on ride notifications",
+    "on": "You will get a notification for every new ride offer, even when the app is closed.",
+    "off": "Without notifications you will only see new rides while the app is open.",
+    "blocked": "Notifications are blocked for this app. Allow them in your phone's settings (Settings → Notifications), then open the app again.",
+    "unsupported": "This browser can't show notifications. Use Chrome on Android or Safari on iPhone.",
+    "install-first": "On iPhone, notifications only work once the app is on your home screen. Add it first (see below), then open it from the home screen.",
+    "off-by-server": "Notifications aren't switched on for the driver app yet. The office will tell you when they are.",
+    "turnOn": "Turn on notifications",
+    "turningOn": "Turning on…",
+    "failed": "Notifications could not be turned on. Try again.",
+    "test": "Send a test notification",
+    "testSent": "Test sent. It should arrive within a few seconds.",
+    "testFailed": "The test could not be sent. Try again in a minute."
   }
 }

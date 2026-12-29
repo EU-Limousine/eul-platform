@@ -56,6 +56,17 @@ test.describe('Driver app login', () => {
     expect(((await on.json()) as { onDuty: boolean }).onDuty).toBe(true);
     await request.post(`${URLS.api}/driver/duty`, { headers: driver, data: { onDuty: false } });
 
+    // Push: this phone is saved for the driver; endpoints that aren't a real push service are refused.
+    expect((await request.get(`${URLS.api}/push/public-key`)).status()).toBe(200);
+    const endpoint = `https://fcm.googleapis.com/fcm/send/e2e-${id}`;
+    const keys = { p256dh: 'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U', auth: 'tBHItJI5svbpez7KI4CCXg' };
+    const evil = await request.post(`${URLS.api}/push/subscriptions`, { headers: driver, data: { endpoint: 'https://evil.example/push', keys, app: 'driver' } });
+    expect(evil.status()).toBe(400);
+    expect((await request.post(`${URLS.api}/push/subscriptions`, { headers: driver, data: { endpoint, keys, app: 'driver' } })).status()).toBe(204);
+    expect((await request.post(`${URLS.api}/push/subscriptions`, { headers: admin, data: { endpoint, keys, app: 'driver' } })).status()).toBe(400); // not a driver
+    expect((await request.post(`${URLS.api}/push/test`, { headers: driver })).status()).toBe(204);
+    expect((await request.delete(`${URLS.api}/push/subscriptions`, { headers: driver, data: { endpoint } })).status()).toBe(204);
+
     // Staff tokens can't use the driver endpoints, and drivers can't use the dashboard's.
     expect((await request.get(`${URLS.api}/driver/me`, { headers: admin })).status()).toBe(403);
     expect((await request.get(`${URLS.api}/drivers`, { headers: driver })).status()).toBe(403);

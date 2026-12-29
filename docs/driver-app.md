@@ -9,7 +9,7 @@ so Android and iPhone work from day one (iPhone: iOS 16.4 or newer, added from S
 | Phase | What | Status |
 |---|---|---|
 | 1 | Login by email code, stay signed in, on/off duty, add-to-home-screen help | step 55 |
-| 2 | Web Push (VAPID) from the worker, generic texts only | next |
+| 2 | Web Push (VAPID) from the worker, generic texts only | step 56 |
 | 3 | Offers (accept / decline with countdown), my rides, trip steps | |
 | 4 | Automatic dispatch: eligible drivers, one offer each, first accept wins (locked), expiry jobs, NEEDS_ATTENTION | |
 | 5 | Dashboard: offer status per booking, needs-attention alerts | |
@@ -35,6 +35,22 @@ The driver is always taken from the token, never from a parameter, so a driver c
 - `GET /driver/me`: name, email, driver type, on duty, vehicle, partner company.
 - `POST /driver/duty { onDuty }`: on duty = `drivers.is_available`. Only on-duty drivers will get offers (phase 4).
   Written to the audit log (`driver.duty.on` / `driver.duty.off`).
+
+## Push notifications (phase 2)
+
+- Keys: one VAPID key pair (`npx web-push generate-vapid-keys`). `VAPID_PUBLIC_KEY` on API and worker,
+  `VAPID_PRIVATE_KEY` only on the worker (Secret Manager in the cloud), `VAPID_SUBJECT` = `mailto:` address.
+  No keys = push switched off: the app says so, the worker logs `SUPPRESSED`.
+- `GET /push/public-key` (public), `POST /push/subscriptions`, `DELETE /push/subscriptions` (own device only),
+  `POST /push/test` (3 per minute). Only drivers may save `app: "driver"` subscriptions.
+- Only the real push services are accepted as endpoints (Google FCM, Apple, Mozilla, Windows), so the worker
+  can never be made to call other URLs.
+- Texts are generic (`push-rules.ts`): "New ride available", never names, phones or addresses. An offer push
+  lives only as long as the offer (`TTL`), and the same tag replaces an older notification.
+- The worker sends to every device of the user, removes devices the push service has dropped (404/410), and writes
+  one `notification_logs` row per push (`WEB_PUSH`, recipient `user:<id>`).
+- Push only signals: the open app reloads its data when a push arrives. Logout removes this phone's subscription.
+- iPhone: push only works once the app is on the home screen (iOS 16.4+). The app explains this.
 
 ## The app
 

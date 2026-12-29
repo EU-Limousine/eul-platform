@@ -7,7 +7,8 @@ import { EmailProcessor } from './email/email.processor';
 import { EmailSender } from './email/email-sender';
 import { PrismaService } from './prisma.service';
 import { RetentionProcessor } from './privacy/retention.processor';
-import { QUEUE_EMAIL, QUEUE_MAINTENANCE } from './queues';
+import { PushProcessor } from './push/push.processor';
+import { QUEUE_EMAIL, QUEUE_MAINTENANCE, QUEUE_PUSH } from './queues';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -54,9 +55,9 @@ class HealthController {
     BullModule.forRootAsync({
       useFactory: () => ({ connection: redisConnection(process.env.REDIS_URL ?? 'redis://localhost:6379') }),
     }),
-    BullModule.registerQueue({ name: QUEUE_EMAIL }, { name: QUEUE_MAINTENANCE }),
+    BullModule.registerQueue({ name: QUEUE_EMAIL }, { name: QUEUE_MAINTENANCE }, { name: QUEUE_PUSH }),
   ],
   controllers: [HealthController],
-  providers: [PrismaService, EmailSender, EmailProcessor, RetentionProcessor],
+  providers: [PrismaService, EmailSender, EmailProcessor, RetentionProcessor, PushProcessor],
 })
 export class AppModule {}

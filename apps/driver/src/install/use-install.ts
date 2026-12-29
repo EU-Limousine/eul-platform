@@ -20,7 +20,7 @@ window.addEventListener('appinstalled', () => {
   listeners.forEach((l) => l());
 });
 
-function isStandalone(): boolean {
+export function isStandalone(): boolean {
   const nav = navigator as Navigator & { standalone?: boolean };
   return window.matchMedia('(display-mode: standalone)').matches || nav.standalone === true;
 }

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { getDriverAppMeQueryKey, useDriverAppMe, useDriverAppSetDuty } from '@eul/api-client';
 import { logout } from '@/auth/session';
 import { InstallCard } from '@/install/install-card';
+import { PushCard } from '@/push/push-card';
 import { errorMessage } from '@/shared/errors';
 import { Button, Card } from '@/shared/ui';
 
@@ -100,6 +101,8 @@ export function HomeScreen() {
         )}
         {driver.partnerName && <p className="mt-2 text-sm text-on-dark-muted">{t('home.partner', { name: driver.partnerName })}</p>}
       </Card>
+
+      <PushCard />
 
       <InstallCard />
     </main>

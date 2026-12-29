@@ -26,6 +26,16 @@ export function App() {
     void restoreSession().finally(() => setRestored(true));
   }, []);
 
+  // A push arrived (or was tapped): reload all data. Push only signals; the API has the facts.
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const onMessage = (e: MessageEvent<{ type?: string }>) => {
+      if (e.data?.type === 'push' || e.data?.type === 'open') void queryClient.invalidateQueries();
+    };
+    navigator.serviceWorker.addEventListener('message', onMessage);
+    return () => navigator.serviceWorker.removeEventListener('message', onMessage);
+  }, []);
+
   if (!restored) {
     return <div className="flex min-h-screen items-center justify-center" aria-busy="true" />;
   }

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { apiUrl, configureHttp, http } from '@eul/api-client';
+import { forgetThisDevice } from '@/push/use-push';
 import { runtimeConfig } from '@/shared/runtime';
 
 export interface SessionUser {
@@ -66,6 +67,7 @@ export async function verifyCode(email: string, code: string): Promise<void> {
 }
 
 export async function logout(): Promise<void> {
+  await forgetThisDevice(); // while still signed in, so the API accepts it
   try {
     await http<void>('/auth/logout', { method: 'POST' });
   } finally {

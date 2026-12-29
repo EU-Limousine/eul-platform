@@ -8,8 +8,8 @@ import '@/styles.css';
 import '@/shared/i18n';
 import { App } from './app';
 
-// The service worker makes the app installable (and receives push from phase 2). Not in dev: it would cache old builds.
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+// The service worker makes the app installable and receives push. It caches no app code, so it is safe in dev too.
+if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js'));
 }
 
