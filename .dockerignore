@@ -12,6 +12,5 @@
 !**/.env.example
 designs
 docs
-apps/driver
 services
 *.log
