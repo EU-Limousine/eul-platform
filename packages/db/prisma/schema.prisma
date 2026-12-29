@@ -99,6 +99,24 @@ enum StatementStatus {
   PAID
 }
 
+/// How often a contract driver or partner company is settled (docs/partners-and-payouts.md)
+enum SettlementPeriod {
+  WEEKLY
+  BIWEEKLY
+  MONTHLY
+}
+
+/// Who a payout statement is for: a contract driver, or the partner company that supplies the driver
+enum PayeeType {
+  DRIVER
+  PARTNER
+}
+
+enum StatementStatus {
+  DRAFT
+  PAID
+}
+
 enum CheckoutStatus {
   PENDING
   PAID
@@ -363,10 +381,13 @@ model Vehicle {
   notes       String?
   /// Partner company that owns the car (null = EU Limousine's own)
   partnerId   String?  @map("partner_id") @db.Uuid
+  /// Partner company that owns the car (null = EU Limousine's own)
+  partnerId   String?  @map("partner_id") @db.Uuid
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
 
   category    VehicleCategory     @relation(fields: [categoryId], references: [id])
+  partner     Partner?            @relation(fields: [partnerId], references: [id])
   partner     Partner?            @relation(fields: [partnerId], references: [id])
   drivers     Driver[]
   assignments BookingAssignment[]
@@ -658,6 +679,8 @@ model BookingAssignment {
   bookingId    String           @unique @map("booking_id") @db.Uuid
   driverId     String           @map("driver_id") @db.Uuid
   vehicleId    String?          @map("vehicle_id") @db.Uuid
+  /// The driver's partner company when assigned (snapshot: a later move does not change who is paid)
+  partnerId    String?          @map("partner_id") @db.Uuid
   /// The driver's partner company when assigned (snapshot: a later move does not change who is paid)
   partnerId    String?          @map("partner_id") @db.Uuid
   method       AssignmentMethod

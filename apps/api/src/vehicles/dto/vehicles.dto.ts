@@ -11,6 +11,7 @@ import {
   MaxLength,
   Min,
   MinLength,
+  ValidateIf,
 } from 'class-validator';
 import { PageQueryDto } from '../../common/page-query.dto';
 
@@ -71,6 +72,8 @@ export class VehicleDto {
   @ApiProperty() isActive!: boolean;
   @ApiProperty() isConfirmed!: boolean;
   @ApiPropertyOptional({ nullable: true, type: String }) notes!: string | null;
+  @ApiPropertyOptional({ format: 'uuid', nullable: true, type: String, description: 'Partner company that owns the car' }) partnerId!: string | null;
+  @ApiPropertyOptional({ nullable: true, type: String }) partnerName!: string | null;
   @ApiProperty({ format: 'date-time' }) createdAt!: string;
 }
 
@@ -89,6 +92,8 @@ export class VehicleQueryDto extends PageQueryDto {
   @Transform(({ value }) => (value === 'true' ? true : value === 'false' ? false : value))
   @IsBoolean()
   isActive?: boolean;
+
+  @ApiPropertyOptional({ format: 'uuid', description: 'Only cars of this partner company' }) @IsOptional() @IsUUID() partnerId?: string;
 
   @ApiPropertyOptional({ description: 'Search plate, make or model' })
   @IsOptional()
@@ -114,6 +119,12 @@ export class CreateVehicleDto {
   @ApiPropertyOptional() @IsOptional() @IsBoolean() isActive?: boolean;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() isConfirmed?: boolean;
   @ApiPropertyOptional() @IsOptional() @Transform(trim) @IsString() @MaxLength(500) notes?: string;
+
+  @ApiPropertyOptional({ format: 'uuid', nullable: true, type: String, description: 'Partner company that owns the car; null = EU Limousine' })
+  @IsOptional()
+  @ValidateIf((_o, value) => value !== null)
+  @IsUUID()
+  partnerId?: string | null;
 }
 
 export class UpdateVehicleDto extends PartialType(CreateVehicleDto) {}

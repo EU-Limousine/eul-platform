@@ -78,4 +78,14 @@ describe('canUseApp', () => {
     expect(canUseApp([StaffRole.DRIVER], 'dashboard')).toBe(false);
     expect(canUseApp([StaffRole.DRIVER, StaffRole.DISPATCHER], 'dashboard')).toBe(true);
   });
+
+  it('keeps partner money and payouts with ADMIN and SUPER_ADMIN, not DISPATCHER or DEVELOPER', () => {
+    for (const role of [StaffRole.ADMIN, StaffRole.SUPER_ADMIN]) {
+      expect(ROLE_PERMISSIONS[role]).toEqual(expect.arrayContaining(['partners.read', 'partners.write', 'payouts.read', 'payouts.write']));
+    }
+    for (const role of [StaffRole.DISPATCHER, StaffRole.DEVELOPER]) {
+      expect(ROLE_PERMISSIONS[role]).not.toContain('payouts.write');
+      expect(ROLE_PERMISSIONS[role]).not.toContain('partners.write');
+    }
+  });
 });

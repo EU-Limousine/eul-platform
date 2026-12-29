@@ -9,6 +9,7 @@ import {
   useBookingsCandidates,
   useBookingsDetail,
   useBookingsList,
+  useBookingsTripStatus,
   type BookingsListParams,
 } from '@eul/api-client';
 
@@ -33,6 +34,19 @@ export function useDriverCandidates(bookingId: string, enabled: boolean) {
 export function useAssignDriver(bookingId: string) {
   const queryClient = useQueryClient();
   return useBookingsAssign({
+    mutation: {
+      onSettled: async () => {
+        await queryClient.invalidateQueries({ queryKey: getBookingsDetailQueryKey(bookingId) });
+        await queryClient.invalidateQueries({ queryKey: ['/bookings'] });
+      },
+    },
+  });
+}
+
+/** Dispatcher records the trip's progress (no optimistic update; the API checks every step). */
+export function useTripStatus(bookingId: string) {
+  const queryClient = useQueryClient();
+  return useBookingsTripStatus({
     mutation: {
       onSettled: async () => {
         await queryClient.invalidateQueries({ queryKey: getBookingsDetailQueryKey(bookingId) });
