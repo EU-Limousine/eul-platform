@@ -1,4 +1,4 @@
-import { isPushEndpoint, pushMessage } from './push-rules';
+import { isPushEndpoint, pushMessage } from '@eul/db';
 
 describe('isPushEndpoint', () => {
   it('accepts the browsers’ push services', () => {

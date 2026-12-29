@@ -1,6 +1,7 @@
 {
   "common": {
-    "retry": "Try again"
+    "retry": "Try again",
+    "home": "Home"
   },
   "login": {
     "title": "Driver login",
@@ -64,5 +65,55 @@
     "test": "Send a test notification",
     "testSent": "Test sent. It should arrive within a few seconds.",
     "testFailed": "The test could not be sent. Try again in a minute."
+  },
+  "offers": {
+    "title": "Ride offers",
+    "oneTitle": "Ride offer",
+    "none": "No offers right now. New rides show up here and as a notification.",
+    "loadFailed": "Offers could not be loaded.",
+    "timeLeft": "{{time}} left to answer",
+    "sameDay": "Today, at short notice",
+    "from": "Pickup",
+    "to": "Drop-off",
+    "passengers_one": "{{count}} passenger",
+    "passengers_other": "{{count}} passengers",
+    "accept": "Accept",
+    "accepting": "Accepting…",
+    "decline": "Decline",
+    "declining": "Declining…",
+    "gone": "This ride is no longer available.",
+    "acceptFailed": "The ride could not be accepted. Try again.",
+    "declineFailed": "Your answer could not be sent. Try again."
+  },
+  "rides": {
+    "title": "Your rides",
+    "history": "Past rides",
+    "historyTitle": "Past rides",
+    "none": "No rides yet. Rides you accept show up here.",
+    "noHistory": "No completed rides in the last 30 days.",
+    "loadFailed": "Your rides could not be loaded.",
+    "notFound": "This ride is not in your list. It may have been reassigned.",
+    "flight": "Flight {{flight}}",
+    "passenger": "Passenger",
+    "call": "Call {{phone}}",
+    "navigatePickup": "Directions to pickup",
+    "navigateDropoff": "Directions to drop-off",
+    "stepFailed": "The step could not be saved. Try again.",
+    "confirmComplete": "Complete this ride? Only do this when the passenger has been dropped off.",
+    "confirmYes": "Yes, ride completed",
+    "confirmNo": "Not yet",
+    "step": {
+      "enRoute": "I'm on my way",
+      "arrived": "I've arrived at pickup",
+      "onBoard": "Passenger on board",
+      "complete": "Complete ride"
+    },
+    "status": {
+      "assigned": "Accepted",
+      "enRoute": "On the way",
+      "arrived": "At pickup",
+      "onBoard": "Passenger on board",
+      "completed": "Completed"
+    }
   }
 }

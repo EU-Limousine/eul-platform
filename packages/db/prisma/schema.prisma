@@ -648,6 +648,7 @@ model BookingDriverNotification {
 
   @@index([bookingId, status])
   @@index([driverId, status])
+  @@index([status, expiresAt])
   @@map("booking_driver_notifications")
 }
 
@@ -685,6 +686,10 @@ model DispatchSettings {
   spareChunkSize              Int           @default(3) @map("spare_chunk_size")
   locationIntervalSeconds     Int           @default(15) @map("location_interval_seconds")
   locationDistanceMeters      Int           @default(50) @map("location_distance_meters")
+  /// Off = no automatic offers; dispatchers assign by hand (docs/dispatch.md). Switched on in the dashboard.
+  autoDispatch                Boolean       @default(false) @map("auto_dispatch")
+  /// A driver with another ride starting this close (before or after) is not offered the ride
+  busyWindowMinutes           Int           @default(120) @map("busy_window_minutes")
   updatedAt                   DateTime      @updatedAt @map("updated_at") @db.Timestamptz
 
   @@map("dispatch_settings")

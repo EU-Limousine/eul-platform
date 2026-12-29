@@ -27,3 +27,15 @@ export interface PushJob {
   tag: string;
   ttlSeconds: number;
 }
+
+/**
+ * Automatic dispatch (docs/dispatch.md). The API adds "open" (new ride) and "advance" (a driver declined);
+ * the worker adds "expire" (job id = offer id), "escalate" and its own minute "sweep".
+ */
+export const QUEUE_DISPATCH = 'dispatch';
+export type DispatchJob =
+  | { kind: 'open'; bookingId: string }
+  | { kind: 'advance'; bookingId: string }
+  | { kind: 'expire'; offerId: string }
+  | { kind: 'escalate'; bookingId: string }
+  | { kind: 'sweep' };

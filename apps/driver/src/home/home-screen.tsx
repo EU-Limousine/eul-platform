@@ -5,11 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { getDriverAppMeQueryKey, useDriverAppMe, useDriverAppSetDuty } from '@eul/api-client';
 import { logout } from '@/auth/session';
 import { InstallCard } from '@/install/install-card';
+import { OffersSection } from '@/offers/offers-section';
+import { RidesSection } from '@/rides/rides-section';
 import { PushCard } from '@/push/push-card';
 import { errorMessage } from '@/shared/errors';
 import { Button, Card } from '@/shared/ui';
 
-/** Home: who is signed in, on/off duty, and the install help. Ride offers arrive here in phase 3. */
+/** Home: on/off duty, ride offers, the driver's rides, vehicle, notifications and install help. */
 export function HomeScreen() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -85,6 +87,10 @@ export function HomeScreen() {
           </p>
         )}
       </Card>
+
+      <OffersSection onDuty={driver.onDuty} />
+
+      <RidesSection />
 
       <Card>
         <h2 className="flex items-center gap-2 font-semibold">

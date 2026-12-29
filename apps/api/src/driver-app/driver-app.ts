@@ -3,6 +3,8 @@ import { ApiBearerAuth, ApiOkResponse, ApiProperty, ApiPropertyOptional, ApiTags
 import { IsBoolean } from 'class-validator';
 import { DriverType } from '@eul/db';
 import { AuditService } from '../audit/audit.service';
+import { BookingsModule } from '../bookings/bookings.module';
+import { DriverRidesController, DriverRidesService } from './driver-rides';
 import { CurrentUser, RequirePermission, type AuthUser } from '../auth/decorators';
 import { RequestId } from '../common/request-id.decorator';
 import { PrismaService } from '../prisma/prisma.service';
@@ -102,5 +104,9 @@ export class DriverAppController {
   }
 }
 
-@Module({ controllers: [DriverAppController], providers: [DriverAppService] })
+@Module({
+  imports: [BookingsModule],
+  controllers: [DriverAppController, DriverRidesController],
+  providers: [DriverAppService, DriverRidesService],
+})
 export class DriverAppModule {}

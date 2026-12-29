@@ -11,7 +11,7 @@ import type { Request } from 'express';
 import { CurrentUser, Public, type AuthUser } from '../auth/decorators';
 import type { Env } from '../config/env';
 import { PrismaService } from '../prisma/prisma.service';
-import { isPushEndpoint, pushMessage, type PushKind, type PushMessage } from './push-rules';
+import { isPushEndpoint, pushMessage, type PushKind, type PushMessage } from '@eul/db';
 
 /** Same name and payload as apps/worker/src/queues.ts — keep in sync. */
 export const QUEUE_PUSH = 'push';

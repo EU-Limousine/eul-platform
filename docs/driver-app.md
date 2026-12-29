@@ -10,8 +10,8 @@ so Android and iPhone work from day one (iPhone: iOS 16.4 or newer, added from S
 |---|---|---|
 | 1 | Login by email code, stay signed in, on/off duty, add-to-home-screen help | step 55 |
 | 2 | Web Push (VAPID) from the worker, generic texts only | step 56 |
-| 3 | Offers (accept / decline with countdown), my rides, trip steps | |
-| 4 | Automatic dispatch: eligible drivers, one offer each, first accept wins (locked), expiry jobs, NEEDS_ATTENTION | |
+| 3 | Offers (accept / decline with countdown), my rides, trip steps | step 57 |
+| 4 | Automatic dispatch: eligible drivers, one offer each, first accept wins (locked), expiry jobs, NEEDS_ATTENTION (docs/dispatch.md) | step 57 |
 | 5 | Dashboard: offer status per booking, needs-attention alerts | |
 | 6 | Cloud Run service `eul-driver`, `driver.` DNS record in Cloudflare, VAPID secrets, CORS | |
 | 7 | Tests on real Android and iPhone phones | |
