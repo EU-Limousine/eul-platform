@@ -1,14 +1,9 @@
-import { expect, test, type APIRequestContext } from '@playwright/test';
-import { ADMIN, URLS, uniqueId } from '../support/env';
+import { expect, test } from '@playwright/test';
+import { staffToken } from '../support/auth';
+import { URLS, uniqueId } from '../support/env';
 import { loginToDashboard, sidebar } from '../support/dashboard';
 
 type Json = Record<string, unknown>;
-
-async function staffToken(request: APIRequestContext): Promise<string> {
-  const res = await request.post(`${URLS.api}/auth/login`, { data: { email: ADMIN.email, password: ADMIN.password, app: 'dashboard' } });
-  expect(res.status()).toBe(200);
-  return ((await res.json()) as { accessToken: string }).accessToken;
-}
 
 /**
  * Partner companies, driver earnings and payouts (docs/partners-and-payouts.md):

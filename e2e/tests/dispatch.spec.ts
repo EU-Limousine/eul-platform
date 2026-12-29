@@ -1,14 +1,9 @@
-import { expect, test, type APIRequestContext } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { apiLogin, staffToken } from '../support/auth';
 import { loginToDashboard, sidebar } from '../support/dashboard';
-import { ADMIN, IS_LOCAL, URLS, uniqueId } from '../support/env';
+import { IS_LOCAL, URLS, uniqueId } from '../support/env';
 
 type Json = Record<string, unknown>;
-
-async function token(request: APIRequestContext, email: string, password: string, app: 'dashboard' | 'driver'): Promise<string> {
-  const res = await request.post(`${URLS.api}/auth/login`, { data: { email, password, app } });
-  expect(res.status(), await res.text()).toBe(200);
-  return ((await res.json()) as { accessToken: string }).accessToken;
-}
 
 /**
  * Automatic dispatch (docs/dispatch.md), API + worker end to end:
@@ -22,7 +17,7 @@ test.describe('Automatic dispatch', () => {
   test('first driver to accept gets the ride; the other offer closes', async ({ page, request }) => {
     test.setTimeout(120_000);
     const id = uniqueId().toUpperCase();
-    const admin = { Authorization: `Bearer ${await token(request, ADMIN.email, ADMIN.password, 'dashboard')}` };
+    const admin = { Authorization: `Bearer ${await staffToken(request)}` };
     const api = async (method: 'get' | 'post' | 'put', path: string, headers: Record<string, string>, data?: Json) => {
       const res = await request[method](`${URLS.api}${path}`, { headers, ...(data ? { data } : {}) });
       expect(res.ok(), `${method.toUpperCase()} ${path} → ${res.status()} ${await res.text()}`).toBe(true);
@@ -41,7 +36,7 @@ test.describe('Automatic dispatch', () => {
         const car = await api('post', '/vehicles', admin, { categoryId: business.id, make: 'Mercedes-Benz', model: 'E-Class', plate: `DS${n}${id.slice(-5)}` });
         const email = `dispatch-${n}-${id.toLowerCase()}@example.com`;
         const d = await api('post', '/drivers', admin, { email, name: `Dispatch Driver ${n} ${id}`, password: 'Dispatch-Driver-2027!', workPhone: '+45 44 55 66 77', driverType: 'EMPLOYEE', vehicleId: car.id });
-        const auth = { Authorization: `Bearer ${await token(request, email, 'Dispatch-Driver-2027!', 'driver')}` };
+        const auth = { Authorization: `Bearer ${await apiLogin(request, email, 'Dispatch-Driver-2027!', 'driver')}` };
         await api('post', '/driver/duty', auth, { onDuty: true });
         drivers.push({ id: d.id as string, token: auth });
       }
