@@ -19,6 +19,7 @@ import {
 import { AuditService } from '../audit/audit.service';
 import { bookingTypeFor, newBookingReference } from '../bookings/booking-rules';
 import type { Env } from '../config/env';
+import { DispatchQueue } from '../dispatch/dispatch';
 import { EmailQueue } from '../notifications/email-queue';
 import { renderBookingReceived } from '../notifications/templates/booking-received';
 import {
@@ -54,6 +55,7 @@ export class CheckoutsService {
     private readonly emails: EmailQueue,
     private readonly config: ConfigService<Env, true>,
     @Inject(PAYMENT_PROVIDER) private readonly provider: PaymentProvider,
+    private readonly dispatch: DispatchQueue,
   ) {}
 
   // ───────── Step 4 of the website: start payment ─────────
@@ -288,7 +290,7 @@ export class CheckoutsService {
     for (let attempt = 0; attempt < 5; attempt++) {
       const reference = newBookingReference();
       try {
-        return await this.prisma.db.$transaction(async (tx) => {
+        const created = await this.prisma.db.$transaction(async (tx) => {
           const customer = await tx.customer.upsert({
             where: { email: checkout.customerEmail },
             // Never overwrite: anyone who knows an email could otherwise change that customer's
@@ -359,6 +361,9 @@ export class CheckoutsService {
           );
           return { id: booking.id, reference };
         });
+        // After commit: automatic dispatch starts when the ride's window opens (docs/dispatch.md).
+        await this.dispatch.open(created.id, quote.pickupAt, settings?.leadTimeMinutes ?? 1440).catch(() => undefined);
+        return created;
       } catch (error) {
         // Only a reference clash is retried; anything else bubbles up (webhook will be resent).
         const meta = JSON.stringify((error as { meta?: unknown }).meta ?? {});

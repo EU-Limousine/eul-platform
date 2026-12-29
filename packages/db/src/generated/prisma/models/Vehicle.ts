@@ -34,6 +34,7 @@ export type VehicleMinAggregateOutputType = {
   isActive: boolean | null
   isConfirmed: boolean | null
   notes: string | null
+  partnerId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +49,7 @@ export type VehicleMaxAggregateOutputType = {
   isActive: boolean | null
   isConfirmed: boolean | null
   notes: string | null
+  partnerId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +64,7 @@ export type VehicleCountAggregateOutputType = {
   isActive: number
   isConfirmed: number
   notes: number
+  partnerId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,6 +81,7 @@ export type VehicleMinAggregateInputType = {
   isActive?: true
   isConfirmed?: true
   notes?: true
+  partnerId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +96,7 @@ export type VehicleMaxAggregateInputType = {
   isActive?: true
   isConfirmed?: true
   notes?: true
+  partnerId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +111,7 @@ export type VehicleCountAggregateInputType = {
   isActive?: true
   isConfirmed?: true
   notes?: true
+  partnerId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -193,6 +199,7 @@ export type VehicleGroupByOutputType = {
   isActive: boolean
   isConfirmed: boolean
   notes: string | null
+  partnerId: string | null
   createdAt: Date
   updatedAt: Date
   _count: VehicleCountAggregateOutputType | null
@@ -228,9 +235,11 @@ export type VehicleWhereInput = {
   isActive?: Prisma.BoolFilter<"Vehicle"> | boolean
   isConfirmed?: Prisma.BoolFilter<"Vehicle"> | boolean
   notes?: Prisma.StringNullableFilter<"Vehicle"> | string | null
+  partnerId?: Prisma.UuidNullableFilter<"Vehicle"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   category?: Prisma.XOR<Prisma.VehicleCategoryScalarRelationFilter, Prisma.VehicleCategoryWhereInput>
+  partner?: Prisma.XOR<Prisma.PartnerNullableScalarRelationFilter, Prisma.PartnerWhereInput> | null
   drivers?: Prisma.DriverListRelationFilter
   assignments?: Prisma.BookingAssignmentListRelationFilter
 }
@@ -245,9 +254,11 @@ export type VehicleOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  partnerId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   category?: Prisma.VehicleCategoryOrderByWithRelationInput
+  partner?: Prisma.PartnerOrderByWithRelationInput
   drivers?: Prisma.DriverOrderByRelationAggregateInput
   assignments?: Prisma.BookingAssignmentOrderByRelationAggregateInput
 }
@@ -265,9 +276,11 @@ export type VehicleWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Vehicle"> | boolean
   isConfirmed?: Prisma.BoolFilter<"Vehicle"> | boolean
   notes?: Prisma.StringNullableFilter<"Vehicle"> | string | null
+  partnerId?: Prisma.UuidNullableFilter<"Vehicle"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   category?: Prisma.XOR<Prisma.VehicleCategoryScalarRelationFilter, Prisma.VehicleCategoryWhereInput>
+  partner?: Prisma.XOR<Prisma.PartnerNullableScalarRelationFilter, Prisma.PartnerWhereInput> | null
   drivers?: Prisma.DriverListRelationFilter
   assignments?: Prisma.BookingAssignmentListRelationFilter
 }, "id" | "plate">
@@ -282,6 +295,7 @@ export type VehicleOrderByWithAggregationInput = {
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  partnerId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.VehicleCountOrderByAggregateInput
@@ -302,6 +316,7 @@ export type VehicleScalarWhereWithAggregatesInput = {
   isActive?: Prisma.BoolWithAggregatesFilter<"Vehicle"> | boolean
   isConfirmed?: Prisma.BoolWithAggregatesFilter<"Vehicle"> | boolean
   notes?: Prisma.StringNullableWithAggregatesFilter<"Vehicle"> | string | null
+  partnerId?: Prisma.UuidNullableWithAggregatesFilter<"Vehicle"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Vehicle"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Vehicle"> | Date | string
 }
@@ -318,6 +333,7 @@ export type VehicleCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.VehicleCategoryCreateNestedOneWithoutVehiclesInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutVehiclesInput
   drivers?: Prisma.DriverCreateNestedManyWithoutVehicleInput
   assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutVehicleInput
 }
@@ -332,6 +348,7 @@ export type VehicleUncheckedCreateInput = {
   isActive?: boolean
   isConfirmed?: boolean
   notes?: string | null
+  partnerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   drivers?: Prisma.DriverUncheckedCreateNestedManyWithoutVehicleInput
@@ -350,6 +367,7 @@ export type VehicleUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.VehicleCategoryUpdateOneRequiredWithoutVehiclesNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutVehiclesNestedInput
   drivers?: Prisma.DriverUpdateManyWithoutVehicleNestedInput
   assignments?: Prisma.BookingAssignmentUpdateManyWithoutVehicleNestedInput
 }
@@ -364,6 +382,7 @@ export type VehicleUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   drivers?: Prisma.DriverUncheckedUpdateManyWithoutVehicleNestedInput
@@ -380,6 +399,7 @@ export type VehicleCreateManyInput = {
   isActive?: boolean
   isConfirmed?: boolean
   notes?: string | null
+  partnerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -407,6 +427,7 @@ export type VehicleUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -431,6 +452,7 @@ export type VehicleCountOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -445,6 +467,7 @@ export type VehicleMaxOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -459,6 +482,7 @@ export type VehicleMinOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   isConfirmed?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -542,6 +566,48 @@ export type VehicleUpdateOneWithoutAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VehicleUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.VehicleUpdateWithoutAssignmentsInput>, Prisma.VehicleUncheckedUpdateWithoutAssignmentsInput>
 }
 
+export type VehicleCreateNestedManyWithoutPartnerInput = {
+  create?: Prisma.XOR<Prisma.VehicleCreateWithoutPartnerInput, Prisma.VehicleUncheckedCreateWithoutPartnerInput> | Prisma.VehicleCreateWithoutPartnerInput[] | Prisma.VehicleUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutPartnerInput | Prisma.VehicleCreateOrConnectWithoutPartnerInput[]
+  createMany?: Prisma.VehicleCreateManyPartnerInputEnvelope
+  connect?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+}
+
+export type VehicleUncheckedCreateNestedManyWithoutPartnerInput = {
+  create?: Prisma.XOR<Prisma.VehicleCreateWithoutPartnerInput, Prisma.VehicleUncheckedCreateWithoutPartnerInput> | Prisma.VehicleCreateWithoutPartnerInput[] | Prisma.VehicleUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutPartnerInput | Prisma.VehicleCreateOrConnectWithoutPartnerInput[]
+  createMany?: Prisma.VehicleCreateManyPartnerInputEnvelope
+  connect?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+}
+
+export type VehicleUpdateManyWithoutPartnerNestedInput = {
+  create?: Prisma.XOR<Prisma.VehicleCreateWithoutPartnerInput, Prisma.VehicleUncheckedCreateWithoutPartnerInput> | Prisma.VehicleCreateWithoutPartnerInput[] | Prisma.VehicleUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutPartnerInput | Prisma.VehicleCreateOrConnectWithoutPartnerInput[]
+  upsert?: Prisma.VehicleUpsertWithWhereUniqueWithoutPartnerInput | Prisma.VehicleUpsertWithWhereUniqueWithoutPartnerInput[]
+  createMany?: Prisma.VehicleCreateManyPartnerInputEnvelope
+  set?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+  disconnect?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+  delete?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+  connect?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+  update?: Prisma.VehicleUpdateWithWhereUniqueWithoutPartnerInput | Prisma.VehicleUpdateWithWhereUniqueWithoutPartnerInput[]
+  updateMany?: Prisma.VehicleUpdateManyWithWhereWithoutPartnerInput | Prisma.VehicleUpdateManyWithWhereWithoutPartnerInput[]
+  deleteMany?: Prisma.VehicleScalarWhereInput | Prisma.VehicleScalarWhereInput[]
+}
+
+export type VehicleUncheckedUpdateManyWithoutPartnerNestedInput = {
+  create?: Prisma.XOR<Prisma.VehicleCreateWithoutPartnerInput, Prisma.VehicleUncheckedCreateWithoutPartnerInput> | Prisma.VehicleCreateWithoutPartnerInput[] | Prisma.VehicleUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutPartnerInput | Prisma.VehicleCreateOrConnectWithoutPartnerInput[]
+  upsert?: Prisma.VehicleUpsertWithWhereUniqueWithoutPartnerInput | Prisma.VehicleUpsertWithWhereUniqueWithoutPartnerInput[]
+  createMany?: Prisma.VehicleCreateManyPartnerInputEnvelope
+  set?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+  disconnect?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+  delete?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+  connect?: Prisma.VehicleWhereUniqueInput | Prisma.VehicleWhereUniqueInput[]
+  update?: Prisma.VehicleUpdateWithWhereUniqueWithoutPartnerInput | Prisma.VehicleUpdateWithWhereUniqueWithoutPartnerInput[]
+  updateMany?: Prisma.VehicleUpdateManyWithWhereWithoutPartnerInput | Prisma.VehicleUpdateManyWithWhereWithoutPartnerInput[]
+  deleteMany?: Prisma.VehicleScalarWhereInput | Prisma.VehicleScalarWhereInput[]
+}
+
 export type VehicleCreateWithoutCategoryInput = {
   id?: string
   make: string
@@ -553,6 +619,7 @@ export type VehicleCreateWithoutCategoryInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  partner?: Prisma.PartnerCreateNestedOneWithoutVehiclesInput
   drivers?: Prisma.DriverCreateNestedManyWithoutVehicleInput
   assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutVehicleInput
 }
@@ -566,6 +633,7 @@ export type VehicleUncheckedCreateWithoutCategoryInput = {
   isActive?: boolean
   isConfirmed?: boolean
   notes?: string | null
+  partnerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   drivers?: Prisma.DriverUncheckedCreateNestedManyWithoutVehicleInput
@@ -611,6 +679,7 @@ export type VehicleScalarWhereInput = {
   isActive?: Prisma.BoolFilter<"Vehicle"> | boolean
   isConfirmed?: Prisma.BoolFilter<"Vehicle"> | boolean
   notes?: Prisma.StringNullableFilter<"Vehicle"> | string | null
+  partnerId?: Prisma.UuidNullableFilter<"Vehicle"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
 }
@@ -627,6 +696,7 @@ export type VehicleCreateWithoutDriversInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.VehicleCategoryCreateNestedOneWithoutVehiclesInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutVehiclesInput
   assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutVehicleInput
 }
 
@@ -640,6 +710,7 @@ export type VehicleUncheckedCreateWithoutDriversInput = {
   isActive?: boolean
   isConfirmed?: boolean
   notes?: string | null
+  partnerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutVehicleInput
@@ -673,6 +744,7 @@ export type VehicleUpdateWithoutDriversInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.VehicleCategoryUpdateOneRequiredWithoutVehiclesNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutVehiclesNestedInput
   assignments?: Prisma.BookingAssignmentUpdateManyWithoutVehicleNestedInput
 }
 
@@ -686,6 +758,7 @@ export type VehicleUncheckedUpdateWithoutDriversInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutVehicleNestedInput
@@ -703,6 +776,7 @@ export type VehicleCreateWithoutAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.VehicleCategoryCreateNestedOneWithoutVehiclesInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutVehiclesInput
   drivers?: Prisma.DriverCreateNestedManyWithoutVehicleInput
 }
 
@@ -716,6 +790,7 @@ export type VehicleUncheckedCreateWithoutAssignmentsInput = {
   isActive?: boolean
   isConfirmed?: boolean
   notes?: string | null
+  partnerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   drivers?: Prisma.DriverUncheckedCreateNestedManyWithoutVehicleInput
@@ -749,6 +824,7 @@ export type VehicleUpdateWithoutAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.VehicleCategoryUpdateOneRequiredWithoutVehiclesNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutVehiclesNestedInput
   drivers?: Prisma.DriverUpdateManyWithoutVehicleNestedInput
 }
 
@@ -762,9 +838,68 @@ export type VehicleUncheckedUpdateWithoutAssignmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   drivers?: Prisma.DriverUncheckedUpdateManyWithoutVehicleNestedInput
+}
+
+export type VehicleCreateWithoutPartnerInput = {
+  id?: string
+  make: string
+  model: string
+  plate: string
+  color?: string | null
+  isActive?: boolean
+  isConfirmed?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.VehicleCategoryCreateNestedOneWithoutVehiclesInput
+  drivers?: Prisma.DriverCreateNestedManyWithoutVehicleInput
+  assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutVehicleInput
+}
+
+export type VehicleUncheckedCreateWithoutPartnerInput = {
+  id?: string
+  categoryId: string
+  make: string
+  model: string
+  plate: string
+  color?: string | null
+  isActive?: boolean
+  isConfirmed?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  drivers?: Prisma.DriverUncheckedCreateNestedManyWithoutVehicleInput
+  assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutVehicleInput
+}
+
+export type VehicleCreateOrConnectWithoutPartnerInput = {
+  where: Prisma.VehicleWhereUniqueInput
+  create: Prisma.XOR<Prisma.VehicleCreateWithoutPartnerInput, Prisma.VehicleUncheckedCreateWithoutPartnerInput>
+}
+
+export type VehicleCreateManyPartnerInputEnvelope = {
+  data: Prisma.VehicleCreateManyPartnerInput | Prisma.VehicleCreateManyPartnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type VehicleUpsertWithWhereUniqueWithoutPartnerInput = {
+  where: Prisma.VehicleWhereUniqueInput
+  update: Prisma.XOR<Prisma.VehicleUpdateWithoutPartnerInput, Prisma.VehicleUncheckedUpdateWithoutPartnerInput>
+  create: Prisma.XOR<Prisma.VehicleCreateWithoutPartnerInput, Prisma.VehicleUncheckedCreateWithoutPartnerInput>
+}
+
+export type VehicleUpdateWithWhereUniqueWithoutPartnerInput = {
+  where: Prisma.VehicleWhereUniqueInput
+  data: Prisma.XOR<Prisma.VehicleUpdateWithoutPartnerInput, Prisma.VehicleUncheckedUpdateWithoutPartnerInput>
+}
+
+export type VehicleUpdateManyWithWhereWithoutPartnerInput = {
+  where: Prisma.VehicleScalarWhereInput
+  data: Prisma.XOR<Prisma.VehicleUpdateManyMutationInput, Prisma.VehicleUncheckedUpdateManyWithoutPartnerInput>
 }
 
 export type VehicleCreateManyCategoryInput = {
@@ -776,6 +911,7 @@ export type VehicleCreateManyCategoryInput = {
   isActive?: boolean
   isConfirmed?: boolean
   notes?: string | null
+  partnerId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -791,6 +927,7 @@ export type VehicleUpdateWithoutCategoryInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  partner?: Prisma.PartnerUpdateOneWithoutVehiclesNestedInput
   drivers?: Prisma.DriverUpdateManyWithoutVehicleNestedInput
   assignments?: Prisma.BookingAssignmentUpdateManyWithoutVehicleNestedInput
 }
@@ -804,6 +941,7 @@ export type VehicleUncheckedUpdateWithoutCategoryInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   drivers?: Prisma.DriverUncheckedUpdateManyWithoutVehicleNestedInput
@@ -812,6 +950,67 @@ export type VehicleUncheckedUpdateWithoutCategoryInput = {
 
 export type VehicleUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  make?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  plate?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type VehicleCreateManyPartnerInput = {
+  id?: string
+  categoryId: string
+  make: string
+  model: string
+  plate: string
+  color?: string | null
+  isActive?: boolean
+  isConfirmed?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type VehicleUpdateWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  make?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  plate?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.VehicleCategoryUpdateOneRequiredWithoutVehiclesNestedInput
+  drivers?: Prisma.DriverUpdateManyWithoutVehicleNestedInput
+  assignments?: Prisma.BookingAssignmentUpdateManyWithoutVehicleNestedInput
+}
+
+export type VehicleUncheckedUpdateWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  make?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  plate?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  drivers?: Prisma.DriverUncheckedUpdateManyWithoutVehicleNestedInput
+  assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutVehicleNestedInput
+}
+
+export type VehicleUncheckedUpdateManyWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   make?: Prisma.StringFieldUpdateOperationsInput | string
   model?: Prisma.StringFieldUpdateOperationsInput | string
   plate?: Prisma.StringFieldUpdateOperationsInput | string
@@ -873,9 +1072,11 @@ export type VehicleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   isActive?: boolean
   isConfirmed?: boolean
   notes?: boolean
+  partnerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.VehicleCategoryDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Vehicle$partnerArgs<ExtArgs>
   drivers?: boolean | Prisma.Vehicle$driversArgs<ExtArgs>
   assignments?: boolean | Prisma.Vehicle$assignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.VehicleCountOutputTypeDefaultArgs<ExtArgs>
@@ -891,9 +1092,11 @@ export type VehicleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   isActive?: boolean
   isConfirmed?: boolean
   notes?: boolean
+  partnerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.VehicleCategoryDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Vehicle$partnerArgs<ExtArgs>
 }, ExtArgs["result"]["vehicle"]>
 
 export type VehicleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -906,9 +1109,11 @@ export type VehicleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   isActive?: boolean
   isConfirmed?: boolean
   notes?: boolean
+  partnerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.VehicleCategoryDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Vehicle$partnerArgs<ExtArgs>
 }, ExtArgs["result"]["vehicle"]>
 
 export type VehicleSelectScalar = {
@@ -921,28 +1126,33 @@ export type VehicleSelectScalar = {
   isActive?: boolean
   isConfirmed?: boolean
   notes?: boolean
+  partnerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type VehicleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "make" | "model" | "plate" | "color" | "isActive" | "isConfirmed" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["vehicle"]>
+export type VehicleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "make" | "model" | "plate" | "color" | "isActive" | "isConfirmed" | "notes" | "partnerId" | "createdAt" | "updatedAt", ExtArgs["result"]["vehicle"]>
 export type VehicleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.VehicleCategoryDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Vehicle$partnerArgs<ExtArgs>
   drivers?: boolean | Prisma.Vehicle$driversArgs<ExtArgs>
   assignments?: boolean | Prisma.Vehicle$assignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.VehicleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type VehicleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.VehicleCategoryDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Vehicle$partnerArgs<ExtArgs>
 }
 export type VehicleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.VehicleCategoryDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Vehicle$partnerArgs<ExtArgs>
 }
 
 export type $VehiclePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Vehicle"
   objects: {
     category: Prisma.$VehicleCategoryPayload<ExtArgs>
+    partner: Prisma.$PartnerPayload<ExtArgs> | null
     drivers: Prisma.$DriverPayload<ExtArgs>[]
     assignments: Prisma.$BookingAssignmentPayload<ExtArgs>[]
   }
@@ -956,6 +1166,10 @@ export type $VehiclePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     isActive: boolean
     isConfirmed: boolean
     notes: string | null
+    /**
+     * Partner company that owns the car (null = EU Limousine's own)
+     */
+    partnerId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["vehicle"]>
@@ -1353,6 +1567,7 @@ readonly fields: VehicleFieldRefs;
 export interface Prisma__VehicleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.VehicleCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.VehicleCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__VehicleCategoryClient<runtime.Types.Result.GetResult<Prisma.$VehicleCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  partner<T extends Prisma.Vehicle$partnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vehicle$partnerArgs<ExtArgs>>): Prisma.Prisma__PartnerClient<runtime.Types.Result.GetResult<Prisma.$PartnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   drivers<T extends Prisma.Vehicle$driversArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vehicle$driversArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignments<T extends Prisma.Vehicle$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vehicle$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1393,6 +1608,7 @@ export interface VehicleFieldRefs {
   readonly isActive: Prisma.FieldRef<"Vehicle", 'Boolean'>
   readonly isConfirmed: Prisma.FieldRef<"Vehicle", 'Boolean'>
   readonly notes: Prisma.FieldRef<"Vehicle", 'String'>
+  readonly partnerId: Prisma.FieldRef<"Vehicle", 'String'>
   readonly createdAt: Prisma.FieldRef<"Vehicle", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Vehicle", 'DateTime'>
 }
@@ -1793,6 +2009,25 @@ export type VehicleDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Vehicles to delete.
    */
   limit?: number
+}
+
+/**
+ * Vehicle.partner
+ */
+export type Vehicle$partnerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Partner
+   */
+  select?: Prisma.PartnerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Partner
+   */
+  omit?: Prisma.PartnerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerInclude<ExtArgs> | null
+  where?: Prisma.PartnerWhereInput
 }
 
 /**

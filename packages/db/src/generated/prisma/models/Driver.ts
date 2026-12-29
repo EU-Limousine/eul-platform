@@ -20,8 +20,18 @@ export type DriverModel = runtime.Types.Result.DefaultSelection<Prisma.$DriverPa
 
 export type AggregateDriver = {
   _count: DriverCountAggregateOutputType | null
+  _avg: DriverAvgAggregateOutputType | null
+  _sum: DriverSumAggregateOutputType | null
   _min: DriverMinAggregateOutputType | null
   _max: DriverMaxAggregateOutputType | null
+}
+
+export type DriverAvgAggregateOutputType = {
+  commissionBps: number | null
+}
+
+export type DriverSumAggregateOutputType = {
+  commissionBps: number | null
 }
 
 export type DriverMinAggregateOutputType = {
@@ -32,6 +42,10 @@ export type DriverMinAggregateOutputType = {
   vehicleId: string | null
   isActive: boolean | null
   isAvailable: boolean | null
+  partnerId: string | null
+  commissionBps: number | null
+  settlementPeriod: $Enums.SettlementPeriod | null
+  bankAccount: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +58,10 @@ export type DriverMaxAggregateOutputType = {
   vehicleId: string | null
   isActive: boolean | null
   isAvailable: boolean | null
+  partnerId: string | null
+  commissionBps: number | null
+  settlementPeriod: $Enums.SettlementPeriod | null
+  bankAccount: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,11 +74,23 @@ export type DriverCountAggregateOutputType = {
   vehicleId: number
   isActive: number
   isAvailable: number
+  partnerId: number
+  commissionBps: number
+  settlementPeriod: number
+  bankAccount: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type DriverAvgAggregateInputType = {
+  commissionBps?: true
+}
+
+export type DriverSumAggregateInputType = {
+  commissionBps?: true
+}
 
 export type DriverMinAggregateInputType = {
   id?: true
@@ -70,6 +100,10 @@ export type DriverMinAggregateInputType = {
   vehicleId?: true
   isActive?: true
   isAvailable?: true
+  partnerId?: true
+  commissionBps?: true
+  settlementPeriod?: true
+  bankAccount?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +116,10 @@ export type DriverMaxAggregateInputType = {
   vehicleId?: true
   isActive?: true
   isAvailable?: true
+  partnerId?: true
+  commissionBps?: true
+  settlementPeriod?: true
+  bankAccount?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -94,6 +132,10 @@ export type DriverCountAggregateInputType = {
   vehicleId?: true
   isActive?: true
   isAvailable?: true
+  partnerId?: true
+  commissionBps?: true
+  settlementPeriod?: true
+  bankAccount?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -137,6 +179,18 @@ export type DriverAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: DriverAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: DriverSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: DriverMinAggregateInputType
@@ -167,6 +221,8 @@ export type DriverGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: DriverCountAggregateInputType | true
+  _avg?: DriverAvgAggregateInputType
+  _sum?: DriverSumAggregateInputType
   _min?: DriverMinAggregateInputType
   _max?: DriverMaxAggregateInputType
 }
@@ -179,9 +235,15 @@ export type DriverGroupByOutputType = {
   vehicleId: string | null
   isActive: boolean
   isAvailable: boolean
+  partnerId: string | null
+  commissionBps: number | null
+  settlementPeriod: $Enums.SettlementPeriod
+  bankAccount: string | null
   createdAt: Date
   updatedAt: Date
   _count: DriverCountAggregateOutputType | null
+  _avg: DriverAvgAggregateOutputType | null
+  _sum: DriverSumAggregateOutputType | null
   _min: DriverMinAggregateOutputType | null
   _max: DriverMaxAggregateOutputType | null
 }
@@ -212,13 +274,19 @@ export type DriverWhereInput = {
   vehicleId?: Prisma.UuidNullableFilter<"Driver"> | string | null
   isActive?: Prisma.BoolFilter<"Driver"> | boolean
   isAvailable?: Prisma.BoolFilter<"Driver"> | boolean
+  partnerId?: Prisma.UuidNullableFilter<"Driver"> | string | null
+  commissionBps?: Prisma.IntNullableFilter<"Driver"> | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFilter<"Driver"> | $Enums.SettlementPeriod
+  bankAccount?: Prisma.StringNullableFilter<"Driver"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Driver"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Driver"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   vehicle?: Prisma.XOR<Prisma.VehicleNullableScalarRelationFilter, Prisma.VehicleWhereInput> | null
+  partner?: Prisma.XOR<Prisma.PartnerNullableScalarRelationFilter, Prisma.PartnerWhereInput> | null
   spareDays?: Prisma.DriverSpareDayListRelationFilter
   offers?: Prisma.BookingDriverNotificationListRelationFilter
   assignments?: Prisma.BookingAssignmentListRelationFilter
+  statements?: Prisma.PayoutStatementListRelationFilter
 }
 
 export type DriverOrderByWithRelationInput = {
@@ -229,13 +297,19 @@ export type DriverOrderByWithRelationInput = {
   vehicleId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  commissionBps?: Prisma.SortOrderInput | Prisma.SortOrder
+  settlementPeriod?: Prisma.SortOrder
+  bankAccount?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   vehicle?: Prisma.VehicleOrderByWithRelationInput
+  partner?: Prisma.PartnerOrderByWithRelationInput
   spareDays?: Prisma.DriverSpareDayOrderByRelationAggregateInput
   offers?: Prisma.BookingDriverNotificationOrderByRelationAggregateInput
   assignments?: Prisma.BookingAssignmentOrderByRelationAggregateInput
+  statements?: Prisma.PayoutStatementOrderByRelationAggregateInput
 }
 
 export type DriverWhereUniqueInput = Prisma.AtLeast<{
@@ -249,13 +323,19 @@ export type DriverWhereUniqueInput = Prisma.AtLeast<{
   vehicleId?: Prisma.UuidNullableFilter<"Driver"> | string | null
   isActive?: Prisma.BoolFilter<"Driver"> | boolean
   isAvailable?: Prisma.BoolFilter<"Driver"> | boolean
+  partnerId?: Prisma.UuidNullableFilter<"Driver"> | string | null
+  commissionBps?: Prisma.IntNullableFilter<"Driver"> | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFilter<"Driver"> | $Enums.SettlementPeriod
+  bankAccount?: Prisma.StringNullableFilter<"Driver"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Driver"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Driver"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   vehicle?: Prisma.XOR<Prisma.VehicleNullableScalarRelationFilter, Prisma.VehicleWhereInput> | null
+  partner?: Prisma.XOR<Prisma.PartnerNullableScalarRelationFilter, Prisma.PartnerWhereInput> | null
   spareDays?: Prisma.DriverSpareDayListRelationFilter
   offers?: Prisma.BookingDriverNotificationListRelationFilter
   assignments?: Prisma.BookingAssignmentListRelationFilter
+  statements?: Prisma.PayoutStatementListRelationFilter
 }, "id" | "userId">
 
 export type DriverOrderByWithAggregationInput = {
@@ -266,11 +346,17 @@ export type DriverOrderByWithAggregationInput = {
   vehicleId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  commissionBps?: Prisma.SortOrderInput | Prisma.SortOrder
+  settlementPeriod?: Prisma.SortOrder
+  bankAccount?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.DriverCountOrderByAggregateInput
+  _avg?: Prisma.DriverAvgOrderByAggregateInput
   _max?: Prisma.DriverMaxOrderByAggregateInput
   _min?: Prisma.DriverMinOrderByAggregateInput
+  _sum?: Prisma.DriverSumOrderByAggregateInput
 }
 
 export type DriverScalarWhereWithAggregatesInput = {
@@ -284,6 +370,10 @@ export type DriverScalarWhereWithAggregatesInput = {
   vehicleId?: Prisma.UuidNullableWithAggregatesFilter<"Driver"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Driver"> | boolean
   isAvailable?: Prisma.BoolWithAggregatesFilter<"Driver"> | boolean
+  partnerId?: Prisma.UuidNullableWithAggregatesFilter<"Driver"> | string | null
+  commissionBps?: Prisma.IntNullableWithAggregatesFilter<"Driver"> | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodWithAggregatesFilter<"Driver"> | $Enums.SettlementPeriod
+  bankAccount?: Prisma.StringNullableWithAggregatesFilter<"Driver"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Driver"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Driver"> | Date | string
 }
@@ -294,13 +384,18 @@ export type DriverCreateInput = {
   workPhone: string
   isActive?: boolean
   isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutDriverInput
   vehicle?: Prisma.VehicleCreateNestedOneWithoutDriversInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutDriversInput
   spareDays?: Prisma.DriverSpareDayCreateNestedManyWithoutDriverInput
   offers?: Prisma.BookingDriverNotificationCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateInput = {
@@ -311,11 +406,16 @@ export type DriverUncheckedCreateInput = {
   vehicleId?: string | null
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedCreateNestedManyWithoutDriverInput
   offers?: Prisma.BookingDriverNotificationUncheckedCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUpdateInput = {
@@ -324,13 +424,18 @@ export type DriverUpdateInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
   vehicle?: Prisma.VehicleUpdateOneWithoutDriversNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutDriversNestedInput
   spareDays?: Prisma.DriverSpareDayUpdateManyWithoutDriverNestedInput
   offers?: Prisma.BookingDriverNotificationUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateInput = {
@@ -341,11 +446,16 @@ export type DriverUncheckedUpdateInput = {
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedUpdateManyWithoutDriverNestedInput
   offers?: Prisma.BookingDriverNotificationUncheckedUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverCreateManyInput = {
@@ -356,6 +466,10 @@ export type DriverCreateManyInput = {
   vehicleId?: string | null
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -366,6 +480,9 @@ export type DriverUpdateManyMutationInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -378,6 +495,10 @@ export type DriverUncheckedUpdateManyInput = {
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -405,8 +526,16 @@ export type DriverCountOrderByAggregateInput = {
   vehicleId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
+  commissionBps?: Prisma.SortOrder
+  settlementPeriod?: Prisma.SortOrder
+  bankAccount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type DriverAvgOrderByAggregateInput = {
+  commissionBps?: Prisma.SortOrder
 }
 
 export type DriverMaxOrderByAggregateInput = {
@@ -417,6 +546,10 @@ export type DriverMaxOrderByAggregateInput = {
   vehicleId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
+  commissionBps?: Prisma.SortOrder
+  settlementPeriod?: Prisma.SortOrder
+  bankAccount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -429,8 +562,16 @@ export type DriverMinOrderByAggregateInput = {
   vehicleId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrder
+  commissionBps?: Prisma.SortOrder
+  settlementPeriod?: Prisma.SortOrder
+  bankAccount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type DriverSumOrderByAggregateInput = {
+  commissionBps?: Prisma.SortOrder
 }
 
 export type DriverScalarRelationFilter = {
@@ -516,6 +657,18 @@ export type EnumDriverTypeFieldUpdateOperationsInput = {
   set?: $Enums.DriverType
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type EnumSettlementPeriodFieldUpdateOperationsInput = {
+  set?: $Enums.SettlementPeriod
+}
+
 export type DriverCreateNestedOneWithoutSpareDaysInput = {
   create?: Prisma.XOR<Prisma.DriverCreateWithoutSpareDaysInput, Prisma.DriverUncheckedCreateWithoutSpareDaysInput>
   connectOrCreate?: Prisma.DriverCreateOrConnectWithoutSpareDaysInput
@@ -558,18 +711,81 @@ export type DriverUpdateOneRequiredWithoutAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DriverUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.DriverUpdateWithoutAssignmentsInput>, Prisma.DriverUncheckedUpdateWithoutAssignmentsInput>
 }
 
+export type DriverCreateNestedManyWithoutPartnerInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutPartnerInput, Prisma.DriverUncheckedCreateWithoutPartnerInput> | Prisma.DriverCreateWithoutPartnerInput[] | Prisma.DriverUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutPartnerInput | Prisma.DriverCreateOrConnectWithoutPartnerInput[]
+  createMany?: Prisma.DriverCreateManyPartnerInputEnvelope
+  connect?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+}
+
+export type DriverUncheckedCreateNestedManyWithoutPartnerInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutPartnerInput, Prisma.DriverUncheckedCreateWithoutPartnerInput> | Prisma.DriverCreateWithoutPartnerInput[] | Prisma.DriverUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutPartnerInput | Prisma.DriverCreateOrConnectWithoutPartnerInput[]
+  createMany?: Prisma.DriverCreateManyPartnerInputEnvelope
+  connect?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+}
+
+export type DriverUpdateManyWithoutPartnerNestedInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutPartnerInput, Prisma.DriverUncheckedCreateWithoutPartnerInput> | Prisma.DriverCreateWithoutPartnerInput[] | Prisma.DriverUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutPartnerInput | Prisma.DriverCreateOrConnectWithoutPartnerInput[]
+  upsert?: Prisma.DriverUpsertWithWhereUniqueWithoutPartnerInput | Prisma.DriverUpsertWithWhereUniqueWithoutPartnerInput[]
+  createMany?: Prisma.DriverCreateManyPartnerInputEnvelope
+  set?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+  disconnect?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+  delete?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+  connect?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+  update?: Prisma.DriverUpdateWithWhereUniqueWithoutPartnerInput | Prisma.DriverUpdateWithWhereUniqueWithoutPartnerInput[]
+  updateMany?: Prisma.DriverUpdateManyWithWhereWithoutPartnerInput | Prisma.DriverUpdateManyWithWhereWithoutPartnerInput[]
+  deleteMany?: Prisma.DriverScalarWhereInput | Prisma.DriverScalarWhereInput[]
+}
+
+export type DriverUncheckedUpdateManyWithoutPartnerNestedInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutPartnerInput, Prisma.DriverUncheckedCreateWithoutPartnerInput> | Prisma.DriverCreateWithoutPartnerInput[] | Prisma.DriverUncheckedCreateWithoutPartnerInput[]
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutPartnerInput | Prisma.DriverCreateOrConnectWithoutPartnerInput[]
+  upsert?: Prisma.DriverUpsertWithWhereUniqueWithoutPartnerInput | Prisma.DriverUpsertWithWhereUniqueWithoutPartnerInput[]
+  createMany?: Prisma.DriverCreateManyPartnerInputEnvelope
+  set?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+  disconnect?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+  delete?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+  connect?: Prisma.DriverWhereUniqueInput | Prisma.DriverWhereUniqueInput[]
+  update?: Prisma.DriverUpdateWithWhereUniqueWithoutPartnerInput | Prisma.DriverUpdateWithWhereUniqueWithoutPartnerInput[]
+  updateMany?: Prisma.DriverUpdateManyWithWhereWithoutPartnerInput | Prisma.DriverUpdateManyWithWhereWithoutPartnerInput[]
+  deleteMany?: Prisma.DriverScalarWhereInput | Prisma.DriverScalarWhereInput[]
+}
+
+export type DriverCreateNestedOneWithoutStatementsInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutStatementsInput, Prisma.DriverUncheckedCreateWithoutStatementsInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutStatementsInput
+  connect?: Prisma.DriverWhereUniqueInput
+}
+
+export type DriverUpdateOneWithoutStatementsNestedInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutStatementsInput, Prisma.DriverUncheckedCreateWithoutStatementsInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutStatementsInput
+  upsert?: Prisma.DriverUpsertWithoutStatementsInput
+  disconnect?: Prisma.DriverWhereInput | boolean
+  delete?: Prisma.DriverWhereInput | boolean
+  connect?: Prisma.DriverWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DriverUpdateToOneWithWhereWithoutStatementsInput, Prisma.DriverUpdateWithoutStatementsInput>, Prisma.DriverUncheckedUpdateWithoutStatementsInput>
+}
+
 export type DriverCreateWithoutUserInput = {
   id?: string
   driverType?: $Enums.DriverType
   workPhone: string
   isActive?: boolean
   isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicle?: Prisma.VehicleCreateNestedOneWithoutDriversInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutDriversInput
   spareDays?: Prisma.DriverSpareDayCreateNestedManyWithoutDriverInput
   offers?: Prisma.BookingDriverNotificationCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateWithoutUserInput = {
@@ -579,11 +795,16 @@ export type DriverUncheckedCreateWithoutUserInput = {
   vehicleId?: string | null
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedCreateNestedManyWithoutDriverInput
   offers?: Prisma.BookingDriverNotificationUncheckedCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverCreateOrConnectWithoutUserInput = {
@@ -608,12 +829,17 @@ export type DriverUpdateWithoutUserInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicle?: Prisma.VehicleUpdateOneWithoutDriversNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutDriversNestedInput
   spareDays?: Prisma.DriverSpareDayUpdateManyWithoutDriverNestedInput
   offers?: Prisma.BookingDriverNotificationUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateWithoutUserInput = {
@@ -623,11 +849,16 @@ export type DriverUncheckedUpdateWithoutUserInput = {
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedUpdateManyWithoutDriverNestedInput
   offers?: Prisma.BookingDriverNotificationUncheckedUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverCreateWithoutVehicleInput = {
@@ -636,12 +867,17 @@ export type DriverCreateWithoutVehicleInput = {
   workPhone: string
   isActive?: boolean
   isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutDriverInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutDriversInput
   spareDays?: Prisma.DriverSpareDayCreateNestedManyWithoutDriverInput
   offers?: Prisma.BookingDriverNotificationCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateWithoutVehicleInput = {
@@ -651,11 +887,16 @@ export type DriverUncheckedCreateWithoutVehicleInput = {
   workPhone: string
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedCreateNestedManyWithoutDriverInput
   offers?: Prisma.BookingDriverNotificationUncheckedCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverCreateOrConnectWithoutVehicleInput = {
@@ -695,6 +936,10 @@ export type DriverScalarWhereInput = {
   vehicleId?: Prisma.UuidNullableFilter<"Driver"> | string | null
   isActive?: Prisma.BoolFilter<"Driver"> | boolean
   isAvailable?: Prisma.BoolFilter<"Driver"> | boolean
+  partnerId?: Prisma.UuidNullableFilter<"Driver"> | string | null
+  commissionBps?: Prisma.IntNullableFilter<"Driver"> | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFilter<"Driver"> | $Enums.SettlementPeriod
+  bankAccount?: Prisma.StringNullableFilter<"Driver"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Driver"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Driver"> | Date | string
 }
@@ -705,12 +950,17 @@ export type DriverCreateWithoutSpareDaysInput = {
   workPhone: string
   isActive?: boolean
   isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutDriverInput
   vehicle?: Prisma.VehicleCreateNestedOneWithoutDriversInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutDriversInput
   offers?: Prisma.BookingDriverNotificationCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateWithoutSpareDaysInput = {
@@ -721,10 +971,15 @@ export type DriverUncheckedCreateWithoutSpareDaysInput = {
   vehicleId?: string | null
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   offers?: Prisma.BookingDriverNotificationUncheckedCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverCreateOrConnectWithoutSpareDaysInput = {
@@ -749,12 +1004,17 @@ export type DriverUpdateWithoutSpareDaysInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
   vehicle?: Prisma.VehicleUpdateOneWithoutDriversNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutDriversNestedInput
   offers?: Prisma.BookingDriverNotificationUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateWithoutSpareDaysInput = {
@@ -765,10 +1025,15 @@ export type DriverUncheckedUpdateWithoutSpareDaysInput = {
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offers?: Prisma.BookingDriverNotificationUncheckedUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverCreateWithoutOffersInput = {
@@ -777,12 +1042,17 @@ export type DriverCreateWithoutOffersInput = {
   workPhone: string
   isActive?: boolean
   isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutDriverInput
   vehicle?: Prisma.VehicleCreateNestedOneWithoutDriversInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutDriversInput
   spareDays?: Prisma.DriverSpareDayCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateWithoutOffersInput = {
@@ -793,10 +1063,15 @@ export type DriverUncheckedCreateWithoutOffersInput = {
   vehicleId?: string | null
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedCreateNestedManyWithoutDriverInput
   assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverCreateOrConnectWithoutOffersInput = {
@@ -821,12 +1096,17 @@ export type DriverUpdateWithoutOffersInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
   vehicle?: Prisma.VehicleUpdateOneWithoutDriversNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutDriversNestedInput
   spareDays?: Prisma.DriverSpareDayUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateWithoutOffersInput = {
@@ -837,10 +1117,15 @@ export type DriverUncheckedUpdateWithoutOffersInput = {
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverCreateWithoutAssignmentsInput = {
@@ -849,12 +1134,17 @@ export type DriverCreateWithoutAssignmentsInput = {
   workPhone: string
   isActive?: boolean
   isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutDriverInput
   vehicle?: Prisma.VehicleCreateNestedOneWithoutDriversInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutDriversInput
   spareDays?: Prisma.DriverSpareDayCreateNestedManyWithoutDriverInput
   offers?: Prisma.BookingDriverNotificationCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateWithoutAssignmentsInput = {
@@ -865,10 +1155,15 @@ export type DriverUncheckedCreateWithoutAssignmentsInput = {
   vehicleId?: string | null
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedCreateNestedManyWithoutDriverInput
   offers?: Prisma.BookingDriverNotificationUncheckedCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverCreateOrConnectWithoutAssignmentsInput = {
@@ -893,12 +1188,17 @@ export type DriverUpdateWithoutAssignmentsInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
   vehicle?: Prisma.VehicleUpdateOneWithoutDriversNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutDriversNestedInput
   spareDays?: Prisma.DriverSpareDayUpdateManyWithoutDriverNestedInput
   offers?: Prisma.BookingDriverNotificationUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateWithoutAssignmentsInput = {
@@ -909,10 +1209,171 @@ export type DriverUncheckedUpdateWithoutAssignmentsInput = {
   vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedUpdateManyWithoutDriverNestedInput
   offers?: Prisma.BookingDriverNotificationUncheckedUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUncheckedUpdateManyWithoutDriverNestedInput
+}
+
+export type DriverCreateWithoutPartnerInput = {
+  id?: string
+  driverType?: $Enums.DriverType
+  workPhone: string
+  isActive?: boolean
+  isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutDriverInput
+  vehicle?: Prisma.VehicleCreateNestedOneWithoutDriversInput
+  spareDays?: Prisma.DriverSpareDayCreateNestedManyWithoutDriverInput
+  offers?: Prisma.BookingDriverNotificationCreateNestedManyWithoutDriverInput
+  assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementCreateNestedManyWithoutDriverInput
+}
+
+export type DriverUncheckedCreateWithoutPartnerInput = {
+  id?: string
+  userId: string
+  driverType?: $Enums.DriverType
+  workPhone: string
+  vehicleId?: string | null
+  isActive?: boolean
+  isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  spareDays?: Prisma.DriverSpareDayUncheckedCreateNestedManyWithoutDriverInput
+  offers?: Prisma.BookingDriverNotificationUncheckedCreateNestedManyWithoutDriverInput
+  assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutDriverInput
+  statements?: Prisma.PayoutStatementUncheckedCreateNestedManyWithoutDriverInput
+}
+
+export type DriverCreateOrConnectWithoutPartnerInput = {
+  where: Prisma.DriverWhereUniqueInput
+  create: Prisma.XOR<Prisma.DriverCreateWithoutPartnerInput, Prisma.DriverUncheckedCreateWithoutPartnerInput>
+}
+
+export type DriverCreateManyPartnerInputEnvelope = {
+  data: Prisma.DriverCreateManyPartnerInput | Prisma.DriverCreateManyPartnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type DriverUpsertWithWhereUniqueWithoutPartnerInput = {
+  where: Prisma.DriverWhereUniqueInput
+  update: Prisma.XOR<Prisma.DriverUpdateWithoutPartnerInput, Prisma.DriverUncheckedUpdateWithoutPartnerInput>
+  create: Prisma.XOR<Prisma.DriverCreateWithoutPartnerInput, Prisma.DriverUncheckedCreateWithoutPartnerInput>
+}
+
+export type DriverUpdateWithWhereUniqueWithoutPartnerInput = {
+  where: Prisma.DriverWhereUniqueInput
+  data: Prisma.XOR<Prisma.DriverUpdateWithoutPartnerInput, Prisma.DriverUncheckedUpdateWithoutPartnerInput>
+}
+
+export type DriverUpdateManyWithWhereWithoutPartnerInput = {
+  where: Prisma.DriverScalarWhereInput
+  data: Prisma.XOR<Prisma.DriverUpdateManyMutationInput, Prisma.DriverUncheckedUpdateManyWithoutPartnerInput>
+}
+
+export type DriverCreateWithoutStatementsInput = {
+  id?: string
+  driverType?: $Enums.DriverType
+  workPhone: string
+  isActive?: boolean
+  isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutDriverInput
+  vehicle?: Prisma.VehicleCreateNestedOneWithoutDriversInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutDriversInput
+  spareDays?: Prisma.DriverSpareDayCreateNestedManyWithoutDriverInput
+  offers?: Prisma.BookingDriverNotificationCreateNestedManyWithoutDriverInput
+  assignments?: Prisma.BookingAssignmentCreateNestedManyWithoutDriverInput
+}
+
+export type DriverUncheckedCreateWithoutStatementsInput = {
+  id?: string
+  userId: string
+  driverType?: $Enums.DriverType
+  workPhone: string
+  vehicleId?: string | null
+  isActive?: boolean
+  isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  spareDays?: Prisma.DriverSpareDayUncheckedCreateNestedManyWithoutDriverInput
+  offers?: Prisma.BookingDriverNotificationUncheckedCreateNestedManyWithoutDriverInput
+  assignments?: Prisma.BookingAssignmentUncheckedCreateNestedManyWithoutDriverInput
+}
+
+export type DriverCreateOrConnectWithoutStatementsInput = {
+  where: Prisma.DriverWhereUniqueInput
+  create: Prisma.XOR<Prisma.DriverCreateWithoutStatementsInput, Prisma.DriverUncheckedCreateWithoutStatementsInput>
+}
+
+export type DriverUpsertWithoutStatementsInput = {
+  update: Prisma.XOR<Prisma.DriverUpdateWithoutStatementsInput, Prisma.DriverUncheckedUpdateWithoutStatementsInput>
+  create: Prisma.XOR<Prisma.DriverCreateWithoutStatementsInput, Prisma.DriverUncheckedCreateWithoutStatementsInput>
+  where?: Prisma.DriverWhereInput
+}
+
+export type DriverUpdateToOneWithWhereWithoutStatementsInput = {
+  where?: Prisma.DriverWhereInput
+  data: Prisma.XOR<Prisma.DriverUpdateWithoutStatementsInput, Prisma.DriverUncheckedUpdateWithoutStatementsInput>
+}
+
+export type DriverUpdateWithoutStatementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  driverType?: Prisma.EnumDriverTypeFieldUpdateOperationsInput | $Enums.DriverType
+  workPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
+  vehicle?: Prisma.VehicleUpdateOneWithoutDriversNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutDriversNestedInput
+  spareDays?: Prisma.DriverSpareDayUpdateManyWithoutDriverNestedInput
+  offers?: Prisma.BookingDriverNotificationUpdateManyWithoutDriverNestedInput
+  assignments?: Prisma.BookingAssignmentUpdateManyWithoutDriverNestedInput
+}
+
+export type DriverUncheckedUpdateWithoutStatementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  driverType?: Prisma.EnumDriverTypeFieldUpdateOperationsInput | $Enums.DriverType
+  workPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  spareDays?: Prisma.DriverSpareDayUncheckedUpdateManyWithoutDriverNestedInput
+  offers?: Prisma.BookingDriverNotificationUncheckedUpdateManyWithoutDriverNestedInput
+  assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverCreateManyVehicleInput = {
@@ -922,6 +1383,10 @@ export type DriverCreateManyVehicleInput = {
   workPhone: string
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: string | null
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -932,12 +1397,17 @@ export type DriverUpdateWithoutVehicleInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutDriversNestedInput
   spareDays?: Prisma.DriverSpareDayUpdateManyWithoutDriverNestedInput
   offers?: Prisma.BookingDriverNotificationUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateWithoutVehicleInput = {
@@ -947,11 +1417,16 @@ export type DriverUncheckedUpdateWithoutVehicleInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spareDays?: Prisma.DriverSpareDayUncheckedUpdateManyWithoutDriverNestedInput
   offers?: Prisma.BookingDriverNotificationUncheckedUpdateManyWithoutDriverNestedInput
   assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateManyWithoutVehicleInput = {
@@ -961,6 +1436,78 @@ export type DriverUncheckedUpdateManyWithoutVehicleInput = {
   workPhone?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DriverCreateManyPartnerInput = {
+  id?: string
+  userId: string
+  driverType?: $Enums.DriverType
+  workPhone: string
+  vehicleId?: string | null
+  isActive?: boolean
+  isAvailable?: boolean
+  commissionBps?: number | null
+  settlementPeriod?: $Enums.SettlementPeriod
+  bankAccount?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DriverUpdateWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  driverType?: Prisma.EnumDriverTypeFieldUpdateOperationsInput | $Enums.DriverType
+  workPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
+  vehicle?: Prisma.VehicleUpdateOneWithoutDriversNestedInput
+  spareDays?: Prisma.DriverSpareDayUpdateManyWithoutDriverNestedInput
+  offers?: Prisma.BookingDriverNotificationUpdateManyWithoutDriverNestedInput
+  assignments?: Prisma.BookingAssignmentUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUpdateManyWithoutDriverNestedInput
+}
+
+export type DriverUncheckedUpdateWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  driverType?: Prisma.EnumDriverTypeFieldUpdateOperationsInput | $Enums.DriverType
+  workPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  spareDays?: Prisma.DriverSpareDayUncheckedUpdateManyWithoutDriverNestedInput
+  offers?: Prisma.BookingDriverNotificationUncheckedUpdateManyWithoutDriverNestedInput
+  assignments?: Prisma.BookingAssignmentUncheckedUpdateManyWithoutDriverNestedInput
+  statements?: Prisma.PayoutStatementUncheckedUpdateManyWithoutDriverNestedInput
+}
+
+export type DriverUncheckedUpdateManyWithoutPartnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  driverType?: Prisma.EnumDriverTypeFieldUpdateOperationsInput | $Enums.DriverType
+  workPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  commissionBps?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  settlementPeriod?: Prisma.EnumSettlementPeriodFieldUpdateOperationsInput | $Enums.SettlementPeriod
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -974,12 +1521,14 @@ export type DriverCountOutputType = {
   spareDays: number
   offers: number
   assignments: number
+  statements: number
 }
 
 export type DriverCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   spareDays?: boolean | DriverCountOutputTypeCountSpareDaysArgs
   offers?: boolean | DriverCountOutputTypeCountOffersArgs
   assignments?: boolean | DriverCountOutputTypeCountAssignmentsArgs
+  statements?: boolean | DriverCountOutputTypeCountStatementsArgs
 }
 
 /**
@@ -1013,6 +1562,13 @@ export type DriverCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.BookingAssignmentWhereInput
 }
 
+/**
+ * DriverCountOutputType without action
+ */
+export type DriverCountOutputTypeCountStatementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutStatementWhereInput
+}
+
 
 export type DriverSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1022,13 +1578,19 @@ export type DriverSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   vehicleId?: boolean
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: boolean
+  commissionBps?: boolean
+  settlementPeriod?: boolean
+  bankAccount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.Driver$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.Driver$partnerArgs<ExtArgs>
   spareDays?: boolean | Prisma.Driver$spareDaysArgs<ExtArgs>
   offers?: boolean | Prisma.Driver$offersArgs<ExtArgs>
   assignments?: boolean | Prisma.Driver$assignmentsArgs<ExtArgs>
+  statements?: boolean | Prisma.Driver$statementsArgs<ExtArgs>
   _count?: boolean | Prisma.DriverCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["driver"]>
 
@@ -1040,10 +1602,15 @@ export type DriverSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   vehicleId?: boolean
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: boolean
+  commissionBps?: boolean
+  settlementPeriod?: boolean
+  bankAccount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.Driver$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.Driver$partnerArgs<ExtArgs>
 }, ExtArgs["result"]["driver"]>
 
 export type DriverSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1054,10 +1621,15 @@ export type DriverSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   vehicleId?: boolean
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: boolean
+  commissionBps?: boolean
+  settlementPeriod?: boolean
+  bankAccount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.Driver$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.Driver$partnerArgs<ExtArgs>
 }, ExtArgs["result"]["driver"]>
 
 export type DriverSelectScalar = {
@@ -1068,26 +1640,34 @@ export type DriverSelectScalar = {
   vehicleId?: boolean
   isActive?: boolean
   isAvailable?: boolean
+  partnerId?: boolean
+  commissionBps?: boolean
+  settlementPeriod?: boolean
+  bankAccount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DriverOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "driverType" | "workPhone" | "vehicleId" | "isActive" | "isAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["driver"]>
+export type DriverOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "driverType" | "workPhone" | "vehicleId" | "isActive" | "isAvailable" | "partnerId" | "commissionBps" | "settlementPeriod" | "bankAccount" | "createdAt" | "updatedAt", ExtArgs["result"]["driver"]>
 export type DriverInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.Driver$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.Driver$partnerArgs<ExtArgs>
   spareDays?: boolean | Prisma.Driver$spareDaysArgs<ExtArgs>
   offers?: boolean | Prisma.Driver$offersArgs<ExtArgs>
   assignments?: boolean | Prisma.Driver$assignmentsArgs<ExtArgs>
+  statements?: boolean | Prisma.Driver$statementsArgs<ExtArgs>
   _count?: boolean | Prisma.DriverCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DriverIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.Driver$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.Driver$partnerArgs<ExtArgs>
 }
 export type DriverIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.Driver$vehicleArgs<ExtArgs>
+  partner?: boolean | Prisma.Driver$partnerArgs<ExtArgs>
 }
 
 export type $DriverPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1095,9 +1675,11 @@ export type $DriverPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     vehicle: Prisma.$VehiclePayload<ExtArgs> | null
+    partner: Prisma.$PartnerPayload<ExtArgs> | null
     spareDays: Prisma.$DriverSpareDayPayload<ExtArgs>[]
     offers: Prisma.$BookingDriverNotificationPayload<ExtArgs>[]
     assignments: Prisma.$BookingAssignmentPayload<ExtArgs>[]
+    statements: Prisma.$PayoutStatementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1107,6 +1689,19 @@ export type $DriverPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     vehicleId: string | null
     isActive: boolean
     isAvailable: boolean
+    /**
+     * Partner company the driver drives for (null = contracts with EU Limousine directly or employed)
+     */
+    partnerId: string | null
+    /**
+     * Contract drivers without a partner: EU Limousine's commission in basis points (2000 = 20 %)
+     */
+    commissionBps: number | null
+    settlementPeriod: $Enums.SettlementPeriod
+    /**
+     * Contract drivers: where payouts go (bank name, reg. and account number or IBAN)
+     */
+    bankAccount: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["driver"]>
@@ -1505,9 +2100,11 @@ export interface Prisma__DriverClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   vehicle<T extends Prisma.Driver$vehicleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$vehicleArgs<ExtArgs>>): Prisma.Prisma__VehicleClient<runtime.Types.Result.GetResult<Prisma.$VehiclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  partner<T extends Prisma.Driver$partnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$partnerArgs<ExtArgs>>): Prisma.Prisma__PartnerClient<runtime.Types.Result.GetResult<Prisma.$PartnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   spareDays<T extends Prisma.Driver$spareDaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$spareDaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DriverSpareDayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   offers<T extends Prisma.Driver$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingDriverNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignments<T extends Prisma.Driver$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  statements<T extends Prisma.Driver$statementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$statementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutStatementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1544,6 +2141,10 @@ export interface DriverFieldRefs {
   readonly vehicleId: Prisma.FieldRef<"Driver", 'String'>
   readonly isActive: Prisma.FieldRef<"Driver", 'Boolean'>
   readonly isAvailable: Prisma.FieldRef<"Driver", 'Boolean'>
+  readonly partnerId: Prisma.FieldRef<"Driver", 'String'>
+  readonly commissionBps: Prisma.FieldRef<"Driver", 'Int'>
+  readonly settlementPeriod: Prisma.FieldRef<"Driver", 'SettlementPeriod'>
+  readonly bankAccount: Prisma.FieldRef<"Driver", 'String'>
   readonly createdAt: Prisma.FieldRef<"Driver", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Driver", 'DateTime'>
 }
@@ -1966,6 +2567,25 @@ export type Driver$vehicleArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * Driver.partner
+ */
+export type Driver$partnerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Partner
+   */
+  select?: Prisma.PartnerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Partner
+   */
+  omit?: Prisma.PartnerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerInclude<ExtArgs> | null
+  where?: Prisma.PartnerWhereInput
+}
+
+/**
  * Driver.spareDays
  */
 export type Driver$spareDaysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2035,6 +2655,30 @@ export type Driver$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.BookingAssignmentScalarFieldEnum | Prisma.BookingAssignmentScalarFieldEnum[]
+}
+
+/**
+ * Driver.statements
+ */
+export type Driver$statementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutStatement
+   */
+  select?: Prisma.PayoutStatementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayoutStatement
+   */
+  omit?: Prisma.PayoutStatementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutStatementInclude<ExtArgs> | null
+  where?: Prisma.PayoutStatementWhereInput
+  orderBy?: Prisma.PayoutStatementOrderByWithRelationInput | Prisma.PayoutStatementOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutStatementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutStatementScalarFieldEnum | Prisma.PayoutStatementScalarFieldEnum[]
 }
 
 /**

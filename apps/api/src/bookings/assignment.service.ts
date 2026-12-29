@@ -1,8 +1,9 @@
 import { ConflictException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
-import { AssignmentMethod, BookingStatus, OfferStatus } from '@eul/db';
+import { AssignmentMethod, BookingStatus, OfferStatus, type Booking, type Prisma } from '@eul/db';
 import { AuditService } from '../audit/audit.service';
 import type { AuthUser } from '../auth/decorators';
 import { copenhagenDate, dateOnly } from '../common/time';
+import { DispatchQueue } from '../dispatch/dispatch';
 import { EmailQueue } from '../notifications/email-queue';
 import { renderBookingConfirmed } from '../notifications/templates/booking-confirmed';
 import { PrismaService } from '../prisma/prisma.service';
@@ -18,7 +19,7 @@ function fieldError(field: string, message: string): never {
 
 /**
  * The ONLY way a driver gets a booking (§4.2): one locked transaction.
- * Driver acceptance (phase 1C) will call assignInTransaction() too. Never assign anywhere else.
+ * Manual assignment and a driver's acceptance both go through assignLocked(). Never assign anywhere else.
  */
 @Injectable()
 export class AssignmentService {
@@ -26,6 +27,7 @@ export class AssignmentService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly emails: EmailQueue,
+    private readonly dispatch: DispatchQueue,
   ) {}
 
   async assignManually(actor: AuthUser, bookingId: string, dto: AssignDriverDto, requestId: string): Promise<void> {
@@ -40,55 +42,124 @@ export class AssignmentService {
     const vehicle = await this.prisma.db.vehicle.findUnique({ where: { id: vehicleId } });
     if (!vehicle?.isActive) fieldError('vehicleId', 'Vehicle does not exist or is not active.');
 
-    const booking = await this.prisma.db.$transaction(async (tx) => {
-      // Lock the booking row: a second assignment (or a driver accepting) waits here, then sees ASSIGNED.
-      const locked = await tx.$queryRaw<{ status: BookingStatus }[]>`
-        SELECT status::text AS status FROM bookings WHERE id = ${bookingId}::uuid FOR UPDATE`;
-      const current = locked[0];
-      if (!current) throw new NotFoundException({ code: 'BOOKING_NOT_FOUND', message: 'Booking not found.' });
-      if (!ASSIGNABLE_STATUSES.includes(current.status)) throw new ConflictException(NOT_AVAILABLE);
-      assertTransition(current.status, BookingStatus.ASSIGNED);
+    const result = await this.prisma.db.$transaction((tx) =>
+      this.assignLocked(tx, { bookingId, driver, vehicleId, method: AssignmentMethod.MANUAL, actorId: actor.id, reason: 'Assigned manually', requestId }),
+    );
+    await this.afterAssign(result.booking, driver, vehicle, result.closedOfferIds);
+  }
 
-      await tx.bookingAssignment.create({
-        data: {
-          bookingId,
-          driverId: driver.id,
-          vehicleId,
-          // Snapshot: who is paid for this ride does not change if the driver later moves partner (partners-and-payouts.md)
-          partnerId: driver.partnerId,
-          method: AssignmentMethod.MANUAL,
-          assignedById: actor.id,
-        },
-      });
-      const updated = await tx.booking.update({
-        where: { id: bookingId },
-        data: { status: BookingStatus.ASSIGNED },
-        include: { customer: true },
-      });
-      await tx.bookingStatusHistory.create({
-        data: { bookingId, fromStatus: current.status, toStatus: BookingStatus.ASSIGNED, actorId: actor.id, reason: 'Assigned manually' },
-      });
-      // Any open offers (regular or spare round) close automatically.
-      const closed = await tx.bookingDriverNotification.updateMany({
-        where: { bookingId, status: { in: [OfferStatus.SENT, OfferStatus.VIEWED] } },
-        data: { status: OfferStatus.CLOSED },
+  /**
+   * A driver accepts an offer in the driver app (§4.2 step 5): first acceptance wins.
+   * 404 if the offer is not this driver's; 409 RIDE_NOT_AVAILABLE if the ride was taken, cancelled or the offer ran out.
+   */
+  async acceptOffer(actor: AuthUser, offerId: string, requestId: string): Promise<{ bookingId: string }> {
+    const driver = await this.prisma.db.driver.findUnique({ where: { userId: actor.id }, include: { user: true, vehicle: true } });
+    const offer = driver ? await this.prisma.db.bookingDriverNotification.findFirst({ where: { id: offerId, driverId: driver.id } }) : null;
+    if (!driver || !offer) throw new NotFoundException({ code: 'OFFER_NOT_FOUND', message: 'Offer not found.' });
+    const vehicle = driver.vehicle;
+    if (!driver.isActive || !vehicle?.isActive) {
+      throw new ConflictException({ code: 'NO_ACTIVE_VEHICLE', message: 'You have no active vehicle. Contact the dispatcher.' });
+    }
+
+    const result = await this.prisma.db.$transaction(async (tx) => {
+      const r = await this.assignLocked(tx, {
+        bookingId: offer.bookingId,
+        driver,
+        vehicleId: vehicle.id,
+        method: AssignmentMethod.ACCEPTED,
+        actorId: actor.id,
+        reason: 'Accepted by driver',
+        requestId,
+        acceptedOfferId: offer.id,
       });
       await this.audit.log(
-        {
-          actorId: actor.id,
-          action: 'booking.assign',
-          entityType: 'booking',
-          entityId: bookingId,
-          before: { status: current.status },
-          after: { status: BookingStatus.ASSIGNED, driverId: driver.id, vehicleId, method: 'MANUAL', offersClosed: closed.count },
-          requestId,
-        },
+        { actorId: actor.id, action: 'dispatch.offer.accepted', entityType: 'offer', entityId: offer.id, after: { bookingId: offer.bookingId }, requestId },
         tx,
       );
-      return updated;
+      return r;
     });
+    await this.afterAssign(result.booking, driver, vehicle, [...result.closedOfferIds, offer.id]);
+    return { bookingId: offer.bookingId };
+  }
 
-    // After commit: customer confirmation with chauffeur details (§4.2 step 10).
+  /** The one locked assignment (§4.2): lock the booking row, check, assign, close the other offers. */
+  private async assignLocked(
+    tx: Prisma.TransactionClient,
+    a: {
+      bookingId: string;
+      driver: { id: string; partnerId: string | null };
+      vehicleId: string;
+      method: AssignmentMethod;
+      actorId: string;
+      reason: string;
+      requestId: string;
+      acceptedOfferId?: string;
+    },
+  ) {
+    // Lock the booking row: a second assignment (or a driver accepting) waits here, then sees ASSIGNED.
+    const locked = await tx.$queryRaw<{ status: BookingStatus }[]>`
+      SELECT status::text AS status FROM bookings WHERE id = ${a.bookingId}::uuid FOR UPDATE`;
+    const current = locked[0];
+    if (!current) throw new NotFoundException({ code: 'BOOKING_NOT_FOUND', message: 'Booking not found.' });
+    if (!ASSIGNABLE_STATUSES.includes(current.status)) throw new ConflictException(NOT_AVAILABLE);
+    assertTransition(current.status, BookingStatus.ASSIGNED);
+
+    if (a.acceptedOfferId) {
+      // The offer must still be open and in time; the booking lock makes this check race-free.
+      const taken = await tx.bookingDriverNotification.updateMany({
+        where: { id: a.acceptedOfferId, status: { in: [OfferStatus.SENT, OfferStatus.VIEWED] }, expiresAt: { gt: new Date() } },
+        data: { status: OfferStatus.ACCEPTED, respondedAt: new Date() },
+      });
+      if (taken.count === 0) throw new ConflictException(NOT_AVAILABLE);
+    }
+
+    await tx.bookingAssignment.create({
+      data: {
+        bookingId: a.bookingId,
+        driverId: a.driver.id,
+        vehicleId: a.vehicleId,
+        // Snapshot: who is paid for this ride does not change if the driver later moves partner (partners-and-payouts.md)
+        partnerId: a.driver.partnerId,
+        method: a.method,
+        assignedById: a.actorId,
+      },
+    });
+    const booking = await tx.booking.update({
+      where: { id: a.bookingId },
+      data: { status: BookingStatus.ASSIGNED },
+      include: { customer: true },
+    });
+    await tx.bookingStatusHistory.create({
+      data: { bookingId: a.bookingId, fromStatus: current.status, toStatus: BookingStatus.ASSIGNED, actorId: a.actorId, reason: a.reason },
+    });
+    // Any other open offers (regular or spare round) close automatically.
+    const open = await tx.bookingDriverNotification.findMany({
+      where: { bookingId: a.bookingId, status: { in: [OfferStatus.SENT, OfferStatus.VIEWED] } },
+      select: { id: true },
+    });
+    await tx.bookingDriverNotification.updateMany({ where: { id: { in: open.map((o) => o.id) } }, data: { status: OfferStatus.CLOSED } });
+    await this.audit.log(
+      {
+        actorId: a.actorId,
+        action: 'booking.assign',
+        entityType: 'booking',
+        entityId: a.bookingId,
+        before: { status: current.status },
+        after: { status: BookingStatus.ASSIGNED, driverId: a.driver.id, vehicleId: a.vehicleId, method: a.method, offersClosed: open.length },
+        requestId: a.requestId,
+      },
+      tx,
+    );
+    return { booking, closedOfferIds: open.map((o) => o.id) };
+  }
+
+  /** After commit: customer confirmation with chauffeur details (§4.2 step 10); drop expiry jobs. */
+  private async afterAssign(
+    booking: Booking & { customer: { email: string; name: string } },
+    driver: { user: { name: string }; workPhone: string },
+    vehicle: { make: string; model: string; plate: string },
+    offerIds: string[],
+  ): Promise<void> {
     const mail = renderBookingConfirmed({
       language: booking.language,
       customerName: booking.contactName ?? booking.customer.name,
@@ -100,10 +171,10 @@ export class AssignmentService {
       vehicle: { make: vehicle.make, model: vehicle.model, plate: vehicle.plate },
     });
     await this.emails.add(
-      { to: booking.customer.email, ...mail, template: 'booking-confirmed', bookingId },
-      `booking-confirmed-${bookingId}`,
+      { to: booking.customer.email, ...mail, template: 'booking-confirmed', bookingId: booking.id },
+      `booking-confirmed-${booking.id}`,
     );
-    // TODO(phase 1C): remove open offers' expiry jobs. TODO(phase 1D): push "You have been assigned a ride".
+    await this.dispatch.dropExpiries(offerIds).catch(() => undefined);
   }
 
   /** Drivers a dispatcher can pick, spare drivers for the booking's date first (§4.9). */

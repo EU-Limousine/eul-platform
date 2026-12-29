@@ -34,6 +34,10 @@ variable "base_domain" {
 variable "web_host" { type = string }
 variable "app_host" { type = string }
 variable "api_host" { type = string }
+variable "driver_host" {
+  description = "Driver app (PWA), e.g. driver.eulimousine.com"
+  type        = string
+}
 variable "www_redirect" {
   description = "Also serve www.<web_host> as a 301 to <web_host> (production)."
   type        = bool

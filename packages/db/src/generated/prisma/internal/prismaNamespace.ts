@@ -421,7 +421,12 @@ export const ModelName = {
   BookingAssignment: 'BookingAssignment',
   DispatchSettings: 'DispatchSettings',
   NotificationLog: 'NotificationLog',
-  Enquiry: 'Enquiry'
+  Enquiry: 'Enquiry',
+  Partner: 'Partner',
+  PayoutStatement: 'PayoutStatement',
+  PayoutLine: 'PayoutLine',
+  DriverLoginCode: 'DriverLoginCode',
+  PushSubscription: 'PushSubscription'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -437,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userRole" | "refreshToken" | "auditLog" | "customer" | "portalToken" | "portalRefreshToken" | "company" | "vehicleCategory" | "vehicle" | "driver" | "driverSpareDay" | "pricingRule" | "quote" | "checkoutSession" | "payment" | "paymentEvent" | "refund" | "booking" | "bookingStatusHistory" | "bookingDriverNotification" | "bookingAssignment" | "dispatchSettings" | "notificationLog" | "enquiry"
+    modelProps: "user" | "userRole" | "refreshToken" | "auditLog" | "customer" | "portalToken" | "portalRefreshToken" | "company" | "vehicleCategory" | "vehicle" | "driver" | "driverSpareDay" | "pricingRule" | "quote" | "checkoutSession" | "payment" | "paymentEvent" | "refund" | "booking" | "bookingStatusHistory" | "bookingDriverNotification" | "bookingAssignment" | "dispatchSettings" | "notificationLog" | "enquiry" | "partner" | "payoutStatement" | "payoutLine" | "driverLoginCode" | "pushSubscription"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2291,6 +2296,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Partner: {
+      payload: Prisma.$PartnerPayload<ExtArgs>
+      fields: Prisma.PartnerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        update: {
+          args: Prisma.PartnerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartner>
+        }
+        groupBy: {
+          args: Prisma.PartnerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerCountAggregateOutputType> | number
+        }
+      }
+    }
+    PayoutStatement: {
+      payload: Prisma.$PayoutStatementPayload<ExtArgs>
+      fields: Prisma.PayoutStatementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PayoutStatementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PayoutStatementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>
+        }
+        findFirst: {
+          args: Prisma.PayoutStatementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PayoutStatementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>
+        }
+        findMany: {
+          args: Prisma.PayoutStatementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>[]
+        }
+        create: {
+          args: Prisma.PayoutStatementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>
+        }
+        createMany: {
+          args: Prisma.PayoutStatementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PayoutStatementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>[]
+        }
+        delete: {
+          args: Prisma.PayoutStatementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>
+        }
+        update: {
+          args: Prisma.PayoutStatementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>
+        }
+        deleteMany: {
+          args: Prisma.PayoutStatementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PayoutStatementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PayoutStatementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>[]
+        }
+        upsert: {
+          args: Prisma.PayoutStatementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutStatementPayload>
+        }
+        aggregate: {
+          args: Prisma.PayoutStatementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePayoutStatement>
+        }
+        groupBy: {
+          args: Prisma.PayoutStatementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayoutStatementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PayoutStatementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayoutStatementCountAggregateOutputType> | number
+        }
+      }
+    }
+    PayoutLine: {
+      payload: Prisma.$PayoutLinePayload<ExtArgs>
+      fields: Prisma.PayoutLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PayoutLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PayoutLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>
+        }
+        findFirst: {
+          args: Prisma.PayoutLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PayoutLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>
+        }
+        findMany: {
+          args: Prisma.PayoutLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>[]
+        }
+        create: {
+          args: Prisma.PayoutLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>
+        }
+        createMany: {
+          args: Prisma.PayoutLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PayoutLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>[]
+        }
+        delete: {
+          args: Prisma.PayoutLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>
+        }
+        update: {
+          args: Prisma.PayoutLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.PayoutLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PayoutLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PayoutLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.PayoutLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutLinePayload>
+        }
+        aggregate: {
+          args: Prisma.PayoutLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePayoutLine>
+        }
+        groupBy: {
+          args: Prisma.PayoutLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayoutLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PayoutLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayoutLineCountAggregateOutputType> | number
+        }
+      }
+    }
+    DriverLoginCode: {
+      payload: Prisma.$DriverLoginCodePayload<ExtArgs>
+      fields: Prisma.DriverLoginCodeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DriverLoginCodeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DriverLoginCodeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>
+        }
+        findFirst: {
+          args: Prisma.DriverLoginCodeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DriverLoginCodeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>
+        }
+        findMany: {
+          args: Prisma.DriverLoginCodeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>[]
+        }
+        create: {
+          args: Prisma.DriverLoginCodeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>
+        }
+        createMany: {
+          args: Prisma.DriverLoginCodeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DriverLoginCodeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>[]
+        }
+        delete: {
+          args: Prisma.DriverLoginCodeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>
+        }
+        update: {
+          args: Prisma.DriverLoginCodeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>
+        }
+        deleteMany: {
+          args: Prisma.DriverLoginCodeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DriverLoginCodeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DriverLoginCodeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>[]
+        }
+        upsert: {
+          args: Prisma.DriverLoginCodeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DriverLoginCodePayload>
+        }
+        aggregate: {
+          args: Prisma.DriverLoginCodeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDriverLoginCode>
+        }
+        groupBy: {
+          args: Prisma.DriverLoginCodeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DriverLoginCodeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DriverLoginCodeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DriverLoginCodeCountAggregateOutputType> | number
+        }
+      }
+    }
+    PushSubscription: {
+      payload: Prisma.$PushSubscriptionPayload<ExtArgs>
+      fields: Prisma.PushSubscriptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PushSubscriptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PushSubscriptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        findFirst: {
+          args: Prisma.PushSubscriptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PushSubscriptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        findMany: {
+          args: Prisma.PushSubscriptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        create: {
+          args: Prisma.PushSubscriptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        createMany: {
+          args: Prisma.PushSubscriptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PushSubscriptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        delete: {
+          args: Prisma.PushSubscriptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        update: {
+          args: Prisma.PushSubscriptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PushSubscriptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PushSubscriptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PushSubscriptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PushSubscriptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        aggregate: {
+          args: Prisma.PushSubscriptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePushSubscription>
+        }
+        groupBy: {
+          args: Prisma.PushSubscriptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PushSubscriptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PushSubscriptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PushSubscriptionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2486,6 +2861,7 @@ export const VehicleScalarFieldEnum = {
   isActive: 'isActive',
   isConfirmed: 'isConfirmed',
   notes: 'notes',
+  partnerId: 'partnerId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2501,6 +2877,10 @@ export const DriverScalarFieldEnum = {
   vehicleId: 'vehicleId',
   isActive: 'isActive',
   isAvailable: 'isAvailable',
+  partnerId: 'partnerId',
+  commissionBps: 'commissionBps',
+  settlementPeriod: 'settlementPeriod',
+  bankAccount: 'bankAccount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2659,6 +3039,7 @@ export const BookingScalarFieldEnum = {
   onAccount: 'onAccount',
   costCentre: 'costCentre',
   bookedById: 'bookedById',
+  completedAt: 'completedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2701,6 +3082,7 @@ export const BookingAssignmentScalarFieldEnum = {
   bookingId: 'bookingId',
   driverId: 'driverId',
   vehicleId: 'vehicleId',
+  partnerId: 'partnerId',
   method: 'method',
   assignedById: 'assignedById',
   createdAt: 'createdAt'
@@ -2720,6 +3102,8 @@ export const DispatchSettingsScalarFieldEnum = {
   spareChunkSize: 'spareChunkSize',
   locationIntervalSeconds: 'locationIntervalSeconds',
   locationDistanceMeters: 'locationDistanceMeters',
+  autoDispatch: 'autoDispatch',
+  busyWindowMinutes: 'busyWindowMinutes',
   updatedAt: 'updatedAt'
 } as const
 
@@ -2760,6 +3144,92 @@ export const EnquiryScalarFieldEnum = {
 } as const
 
 export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]
+
+
+export const PartnerScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  cvr: 'cvr',
+  contactName: 'contactName',
+  email: 'email',
+  phone: 'phone',
+  address: 'address',
+  bankAccount: 'bankAccount',
+  commissionBps: 'commissionBps',
+  settlementPeriod: 'settlementPeriod',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
+
+
+export const PayoutStatementScalarFieldEnum = {
+  id: 'id',
+  reference: 'reference',
+  payeeType: 'payeeType',
+  driverId: 'driverId',
+  partnerId: 'partnerId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  currency: 'currency',
+  commissionBps: 'commissionBps',
+  rideCount: 'rideCount',
+  grossMinor: 'grossMinor',
+  commissionMinor: 'commissionMinor',
+  payoutMinor: 'payoutMinor',
+  status: 'status',
+  paidAt: 'paidAt',
+  paymentReference: 'paymentReference',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayoutStatementScalarFieldEnum = (typeof PayoutStatementScalarFieldEnum)[keyof typeof PayoutStatementScalarFieldEnum]
+
+
+export const PayoutLineScalarFieldEnum = {
+  id: 'id',
+  statementId: 'statementId',
+  bookingId: 'bookingId',
+  rideAmountMinor: 'rideAmountMinor',
+  commissionMinor: 'commissionMinor',
+  payoutMinor: 'payoutMinor',
+  completedAt: 'completedAt'
+} as const
+
+export type PayoutLineScalarFieldEnum = (typeof PayoutLineScalarFieldEnum)[keyof typeof PayoutLineScalarFieldEnum]
+
+
+export const DriverLoginCodeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  codeHash: 'codeHash',
+  expiresAt: 'expiresAt',
+  attempts: 'attempts',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type DriverLoginCodeScalarFieldEnum = (typeof DriverLoginCodeScalarFieldEnum)[keyof typeof DriverLoginCodeScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  app: 'app',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt',
+  lastSentAt: 'lastSentAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2964,6 +3434,20 @@ export type ListEnumDriverTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$P
 
 
 /**
+ * Reference to a field of type 'SettlementPeriod'
+ */
+export type EnumSettlementPeriodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SettlementPeriod'>
+    
+
+
+/**
+ * Reference to a field of type 'SettlementPeriod[]'
+ */
+export type ListEnumSettlementPeriodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SettlementPeriod[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3158,6 +3642,34 @@ export type EnumEnquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 export type ListEnumEnquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EnquiryStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'PayeeType'
+ */
+export type EnumPayeeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayeeType'>
+    
+
+
+/**
+ * Reference to a field of type 'PayeeType[]'
+ */
+export type ListEnumPayeeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayeeType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StatementStatus'
+ */
+export type EnumStatementStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatementStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'StatementStatus[]'
+ */
+export type ListEnumStatementStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatementStatus[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -3334,6 +3846,11 @@ export type GlobalOmitConfig = {
   dispatchSettings?: Prisma.DispatchSettingsOmit
   notificationLog?: Prisma.NotificationLogOmit
   enquiry?: Prisma.EnquiryOmit
+  partner?: Prisma.PartnerOmit
+  payoutStatement?: Prisma.PayoutStatementOmit
+  payoutLine?: Prisma.PayoutLineOmit
+  driverLoginCode?: Prisma.DriverLoginCodeOmit
+  pushSubscription?: Prisma.PushSubscriptionOmit
 }
 
 /* Types for Logging */

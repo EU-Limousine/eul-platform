@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { AlertTriangle, Bell, CircleDot } from 'lucide-react';
+import { AlertTriangle, Bell, BellRing, CircleDot } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCan } from '@/features/auth/can';
+import { useAttentionAlerts } from '@/features/dispatch/attention-alerts';
 import { useOverview } from '@/features/overview/api';
 import { Button } from '@/shared/ui/shadcn/button';
 import {
@@ -18,6 +19,7 @@ export function AlertsBell() {
   const { t } = useTranslation();
   const allowed = useCan('bookings.read');
   const overview = useOverview();
+  const alerts = useAttentionAlerts(allowed ? overview.data?.bookings.needsAttention : undefined, (count) => t('alerts.desktop', { count }));
   if (!allowed) return null;
 
   const attention = overview.data?.bookings.needsAttention ?? 0;
@@ -25,6 +27,10 @@ export function AlertsBell() {
   const label = attention > 0 ? t('alerts.labelCount', { count: attention }) : t('alerts.label');
 
   return (
+    <>
+    <span className="sr-only" aria-live="assertive">
+      {alerts.announcement}
+    </span>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label={label} className="relative">
@@ -53,7 +59,23 @@ export function AlertsBell() {
             <span className="font-semibold tabular-nums">{unassigned}</span>
           </Link>
         </DropdownMenuItem>
+        {alerts.permission === 'default' && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={alerts.enable} className="flex items-center gap-2">
+              <BellRing aria-hidden />
+              <span className="flex-1">{t('alerts.enableDesktop')}</span>
+            </DropdownMenuItem>
+          </>
+        )}
+        {alerts.permission === 'denied' && (
+          <>
+            <DropdownMenuSeparator />
+            <p className="px-2 py-1.5 text-xs text-text-muted">{t('alerts.desktopBlocked')}</p>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
+    </>
   );
 }

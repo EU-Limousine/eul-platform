@@ -62,6 +62,8 @@ export class DriverPageDto {
 export class DriverQueryDto extends PageQueryDto {
   @ApiPropertyOptional() @IsOptional() @Transform(toBool) @IsBoolean() isActive?: boolean;
 
+  @ApiPropertyOptional({ description: 'true = only drivers on duty now' }) @IsOptional() @Transform(toBool) @IsBoolean() isAvailable?: boolean;
+
   @ApiPropertyOptional({ format: 'uuid', description: 'Only drivers of this partner company' })
   @IsOptional()
   @IsUUID()

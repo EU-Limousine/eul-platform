@@ -17,15 +17,20 @@ export class TripStatusService {
     private readonly audit: AuditService,
   ) {}
 
-  async update(actor: AuthUser, bookingId: string, target: TripStep, requestId: string): Promise<void> {
+  /**
+   * `byDriverId`: the driver app. Then the ride must be assigned to that driver (else 404, so nothing is revealed)
+   * and only the next step is allowed, so a slip of the finger cannot complete a ride that has not started.
+   */
+  async update(actor: AuthUser, bookingId: string, target: TripStep, requestId: string, byDriverId?: string): Promise<void> {
     await this.prisma.db.$transaction(async (tx) => {
       const locked = await tx.$queryRaw<{ status: BookingStatus }[]>`
         SELECT status::text AS status FROM bookings WHERE id = ${bookingId}::uuid FOR UPDATE`;
       const current = locked[0];
       if (!current) throw new NotFoundException({ code: 'BOOKING_NOT_FOUND', message: 'Booking not found.' });
-      const assignment = await tx.bookingAssignment.findUnique({ where: { bookingId }, select: { id: true } });
+      const assignment = await tx.bookingAssignment.findUnique({ where: { bookingId }, select: { id: true, driverId: true } });
+      if (byDriverId && assignment?.driverId !== byDriverId) throw new NotFoundException({ code: 'RIDE_NOT_FOUND', message: 'Ride not found.' });
       const path = tripPath(current.status, target);
-      if (!assignment || path.length === 0) {
+      if (!assignment || path.length === 0 || (byDriverId && path.length !== 1)) {
         throw new ConflictException({ code: 'TRIP_STATUS_NOT_ALLOWED', message: 'This ride cannot move to that step.' });
       }
 
@@ -33,7 +38,7 @@ export class TripStatusService {
       for (const status of path) {
         assertTransition(from, status);
         await tx.bookingStatusHistory.create({
-          data: { bookingId, fromStatus: from, toStatus: status, actorId: actor.id, reason: 'Updated by dispatcher' },
+          data: { bookingId, fromStatus: from, toStatus: status, actorId: actor.id, reason: byDriverId ? 'Updated by driver' : 'Updated by dispatcher' },
         });
         from = status;
       }
@@ -48,12 +53,12 @@ export class TripStatusService {
           entityType: 'booking',
           entityId: bookingId,
           before: { status: current.status },
-          after: { status: target },
+          after: { status: target, by: byDriverId ? 'driver' : 'dispatcher' },
           requestId,
         },
         tx,
       );
     });
-    // TODO(phase 1C/1D): the driver app sets these itself; payment capture after COMPLETED (D-01).
+    // TODO(D-01): payment capture after COMPLETED.
   }
 }

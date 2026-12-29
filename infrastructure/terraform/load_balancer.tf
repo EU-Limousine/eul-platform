@@ -1,6 +1,7 @@
 # HTTPS load balancer for the custom domains (enable_load_balancer = true).
 # Cloud Run domain mappings are not used: Google marks them Preview, not for production.
 #   <web_host> → eul-web    <app_host> → eul-dashboard    <api_host> → eul-api (WebSockets supported)
+#   <driver_host> → eul-driver (driver app, own certificate so adding it never re-issues the main one)
 #   www.<web_host> → 301 to <web_host> when www_redirect = true
 # The Cloud Run services themselves are created by deploy.sh; a serverless NEG may point at a
 # service that does not exist yet. Once this load balancer exists, the next deploy sets Cloud Run
@@ -8,7 +9,7 @@
 
 locals {
   lb       = var.enable_load_balancer
-  backends = local.lb ? { web = "eul-web", api = "eul-api", dashboard = "eul-dashboard" } : {}
+  backends = local.lb ? { web = "eul-web", api = "eul-api", dashboard = "eul-dashboard", driver = "eul-driver" } : {}
   cert_domains = concat(
     [var.web_host],
     var.www_redirect ? ["www.${var.web_host}"] : [],
@@ -57,6 +58,10 @@ resource "google_compute_url_map" "main" {
     hosts        = [var.api_host]
     path_matcher = "api"
   }
+  host_rule {
+    hosts        = [var.driver_host]
+    path_matcher = "driver"
+  }
   dynamic "host_rule" {
     for_each = var.www_redirect ? [1] : []
     content {
@@ -72,6 +77,10 @@ resource "google_compute_url_map" "main" {
   path_matcher {
     name            = "api"
     default_service = google_compute_backend_service.be["api"].id
+  }
+  path_matcher {
+    name            = "driver"
+    default_service = google_compute_backend_service.be["driver"].id
   }
   dynamic "path_matcher" {
     for_each = var.www_redirect ? [1] : []
@@ -97,11 +106,22 @@ resource "google_compute_managed_ssl_certificate" "main" {
   depends_on = [google_project_service.apis]
 }
 
+# Driver app: a separate certificate. Changing the domains of a managed certificate replaces it (and every
+# host is without HTTPS until the new one is ACTIVE), so new hosts get their own certificate instead.
+resource "google_compute_managed_ssl_certificate" "driver" {
+  count = local.lb ? 1 : 0
+  name  = "eul-cert-driver"
+  managed {
+    domains = [var.driver_host]
+  }
+  depends_on = [google_project_service.apis]
+}
+
 resource "google_compute_target_https_proxy" "main" {
   count            = local.lb ? 1 : 0
   name             = "eul-https-proxy"
   url_map          = google_compute_url_map.main[0].id
-  ssl_certificates = [google_compute_managed_ssl_certificate.main[0].id]
+  ssl_certificates = [google_compute_managed_ssl_certificate.main[0].id, google_compute_managed_ssl_certificate.driver[0].id]
 }
 
 resource "google_compute_global_forwarding_rule" "https" {

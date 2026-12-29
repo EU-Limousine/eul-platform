@@ -587,14 +587,6 @@ export type EnumOfferRoundFieldUpdateOperationsInput = {
   set?: $Enums.OfferRound
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type BookingDriverNotificationCreateWithoutDriverInput = {
   id?: string
   status?: $Enums.OfferStatus

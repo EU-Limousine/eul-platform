@@ -41,6 +41,8 @@ export interface Env {
   MIN_BOOKING_LEAD_MINUTES: number;
   /** Staff inbox for website enquiries (contact/business/event forms). Empty = stored only, no email. */
   ENQUIRY_EMAIL: string;
+  /** Web Push public key (VAPID). Empty = push switched off. The private key is only on the worker. */
+  VAPID_PUBLIC_KEY: string;
 }
 
 /** Cloudflare's documented test secret: every token passes. Never allowed in production. */
@@ -127,5 +129,6 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     CHECKOUT_TTL_MINUTES: int(raw, 'CHECKOUT_TTL_MINUTES', 30),
     MIN_BOOKING_LEAD_MINUTES: int(raw, 'MIN_BOOKING_LEAD_MINUTES', 60),
     ENQUIRY_EMAIL: str(raw, 'ENQUIRY_EMAIL', ''),
+    VAPID_PUBLIC_KEY: str(raw, 'VAPID_PUBLIC_KEY', '').trim(),
   };
 }

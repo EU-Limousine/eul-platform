@@ -154,6 +154,8 @@ model User {
   roles         UserRole[]     @relation("UserRoles")
   rolesGranted  UserRole[]     @relation("RoleGrantedBy")
   refreshTokens RefreshToken[]
+  driverLoginCodes DriverLoginCode[]
+  pushSubscriptions PushSubscription[]
   driver        Driver?
   enquiriesHandled Enquiry[]   @relation("EnquiryHandledBy")
 
@@ -646,6 +648,7 @@ model BookingDriverNotification {
 
   @@index([bookingId, status])
   @@index([driverId, status])
+  @@index([status, expiresAt])
   @@map("booking_driver_notifications")
 }
 
@@ -683,6 +686,10 @@ model DispatchSettings {
   spareChunkSize              Int           @default(3) @map("spare_chunk_size")
   locationIntervalSeconds     Int           @default(15) @map("location_interval_seconds")
   locationDistanceMeters      Int           @default(50) @map("location_distance_meters")
+  /// Off = no automatic offers; dispatchers assign by hand (docs/dispatch.md). Switched on in the dashboard.
+  autoDispatch                Boolean       @default(false) @map("auto_dispatch")
+  /// A driver with another ride starting this close (before or after) is not offered the ride
+  busyWindowMinutes           Int           @default(120) @map("busy_window_minutes")
   updatedAt                   DateTime      @updatedAt @map("updated_at") @db.Timestamptz
 
   @@map("dispatch_settings")
@@ -827,4 +834,39 @@ model PayoutLine {
 
   @@index([statementId])
   @@map("payout_lines")
+}
+
+/// One-time 6-digit login code for the driver app (docs/driver-app.md). Only the hash is stored.
+model DriverLoginCode {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  codeHash  String    @map("code_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz
+  attempts  Int       @default(0)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("driver_login_codes")
+}
+
+/// One browser/phone that receives Web Push for a staff user (driver app now, dashboard later).
+/// The endpoint is unique: a phone that logs in as another user moves to that user.
+model PushSubscription {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  endpoint   String    @unique
+  p256dh     String
+  auth       String
+  app        String    // "driver" | "dashboard"
+  userAgent  String?   @map("user_agent")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  lastSentAt DateTime? @map("last_sent_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_subscriptions")
 }

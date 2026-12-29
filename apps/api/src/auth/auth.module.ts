@@ -5,6 +5,7 @@ import { PassportModule } from '@nestjs/passport';
 import type { Env } from '../config/env';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
+import { DriverLoginController, DriverLoginService } from './driver-login';
 import { JwtStrategy } from './jwt.strategy';
 
 @Module({
@@ -17,7 +18,7 @@ import { JwtStrategy } from './jwt.strategy';
       }),
     }),
   ],
-  controllers: [AuthController],
-  providers: [AuthService, JwtStrategy],
+  controllers: [AuthController, DriverLoginController],
+  providers: [AuthService, JwtStrategy, DriverLoginService],
 })
 export class AuthModule {}

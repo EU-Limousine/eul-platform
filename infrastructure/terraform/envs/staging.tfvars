@@ -5,6 +5,7 @@ environment = "staging"
 web_host     = "staging.eulimousine.com"
 app_host     = "app-staging.eulimousine.com"
 api_host     = "api-staging.eulimousine.com"
+driver_host  = "driver-staging.eulimousine.com"
 www_redirect = false
 
 sql_tier    = "db-g1-small" # shared core, no SLA: fine for testing

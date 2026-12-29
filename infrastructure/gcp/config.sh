@@ -14,6 +14,7 @@ case "$EUL_ENV" in
     export WEB_HOST="${BASE_DOMAIN}"
     export APP_HOST="app.${BASE_DOMAIN}"
     export API_HOST="api.${BASE_DOMAIN}"
+    export DRIVER_HOST="driver.${BASE_DOMAIN}"   # driver app (PWA)
     export WWW_REDIRECT="true"                 # www.eulimousine.com → eulimousine.com
     export API_MIN_INSTANCES="1"               # no cold start for customers
     export WEB_MIN_INSTANCES="1"
@@ -23,6 +24,7 @@ case "$EUL_ENV" in
     export WEB_HOST="staging.${BASE_DOMAIN}"
     export APP_HOST="app-staging.${BASE_DOMAIN}"
     export API_HOST="api-staging.${BASE_DOMAIN}"
+    export DRIVER_HOST="driver-staging.${BASE_DOMAIN}"
     export WWW_REDIRECT="false"
     export API_MIN_INSTANCES="0"               # scale to zero when nobody tests
     export WEB_MIN_INSTANCES="0"
@@ -59,6 +61,8 @@ export SMTP_PORT="465"
 export SMTP_USER="booking@${BASE_DOMAIN}"
 export MAIL_FROM="EU Limousine <booking@${BASE_DOMAIN}>"
 export ENQUIRY_EMAIL="info@${BASE_DOMAIN}"
+# Web Push contact (VAPID subject): push services write here if our pushes cause trouble. Keys: secrets.sh.
+export VAPID_SUBJECT="mailto:booking@${BASE_DOMAIN}"
 
 # Cost labels on Cloud Run services and jobs (Terraform labels everything else).
 export LABELS="app=eulimousine,env=${EUL_ENV}"

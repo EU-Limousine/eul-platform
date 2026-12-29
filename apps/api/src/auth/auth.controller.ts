@@ -8,7 +8,7 @@ import { LoginDto, MeDto, TokenResponseDto } from './dto/auth.dto';
 
 const REFRESH_COOKIE = 'eul_rt';
 
-function setRefreshCookie(res: Response, tokens: IssuedTokens): void {
+export function setRefreshCookie(res: Response, tokens: IssuedTokens): void {
   res.cookie(REFRESH_COOKIE, tokens.refreshToken, {
     httpOnly: true,
     secure: true, // browsers treat http://localhost as secure, so this works locally too

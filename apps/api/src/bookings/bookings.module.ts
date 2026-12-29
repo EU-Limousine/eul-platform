@@ -7,6 +7,6 @@ import { TripStatusService } from './trip-status';
 @Module({
   controllers: [BookingsController],
   providers: [BookingsService, AssignmentService, TripStatusService],
-  exports: [AssignmentService],
+  exports: [AssignmentService, TripStatusService],
 })
 export class BookingsModule {}

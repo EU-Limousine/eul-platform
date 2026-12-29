@@ -3,6 +3,7 @@ import { BookingStatus, type Company, type Prisma } from '@eul/db';
 import { AuditService } from '../audit/audit.service';
 import type { AuthUser } from '../auth/decorators';
 import { bookingTypeFor, newBookingReference } from '../bookings/booking-rules';
+import { DispatchQueue } from '../dispatch/dispatch';
 import { EmailQueue } from '../notifications/email-queue';
 import { renderOrderReceived } from '../notifications/templates/order-received';
 import { calculatePrice } from '../pricing/price-calculator';
@@ -72,6 +73,7 @@ export class CompanyOrdersService {
     private readonly routes: RouteService,
     private readonly audit: AuditService,
     private readonly emails: EmailQueue,
+    private readonly dispatch: DispatchQueue,
   ) {}
 
   /** Staff book for a business client (phone or email booking). */
@@ -251,7 +253,7 @@ export class CompanyOrdersService {
       const orderReference = newOrderReference();
       if (await this.prisma.db.booking.findFirst({ where: { orderReference }, select: { id: true } })) continue;
       try {
-        return await this.prisma.db.$transaction(async (tx) => {
+        const created = await this.prisma.db.$transaction(async (tx) => {
           const existing = booker.customerId
             ? await tx.customer.findUnique({ where: { id: booker.customerId } })
             : await tx.customer.findUnique({ where: { email } });
@@ -368,6 +370,11 @@ export class CompanyOrdersService {
             currency: company.currency,
           };
         });
+        // After commit: automatic dispatch starts when each ride's window opens (docs/dispatch.md).
+        for (const b of created.bookings) {
+          await this.dispatch.open(b.id, new Date(b.pickupAt), settings?.leadTimeMinutes ?? 1440).catch(() => undefined);
+        }
+        return created;
       } catch (error) {
         // Only a booking-reference clash is retried (new references); anything else goes to the caller.
         const meta = JSON.stringify((error as { meta?: unknown }).meta ?? {});

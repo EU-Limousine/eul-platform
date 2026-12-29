@@ -62,6 +62,7 @@ export class DriversService {
     const showBank = actor.permissions.includes('payouts.read');
     const where: Prisma.DriverWhereInput = {
       isActive: query.isActive,
+      isAvailable: query.isAvailable,
       partnerId: query.partnerId,
       ...(query.search
         ? {
