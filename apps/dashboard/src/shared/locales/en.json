@@ -43,7 +43,9 @@
     "collapse": "Collapse or expand the menu",
     "enquiries": "Enquiries",
     "privacy": "Privacy requests",
-    "companies": "Business clients"
+    "companies": "Business clients",
+    "partners": "Partners",
+    "payouts": "Payouts"
   },
   "common": {
     "notBuilt": "This screen is not built yet.",
@@ -246,9 +248,12 @@
       "plate": "Plate",
       "color": "Colour",
       "notes": "Notes",
-      "active": "Active (can be used for rides)"
+      "active": "Active (can be used for rides)",
+      "owner": "Owned by"
     },
-    "quoteOnly": "quote only"
+    "quoteOnly": "quote only",
+    "ownerHint": "Partner company that owns the car, or EU Limousine.",
+    "ownCar": "EU Limousine"
   },
   "drivers": {
     "title": "Drivers",
@@ -274,8 +279,19 @@
       "workPhone": "Work phone",
       "type": "Type",
       "vehicle": "Default vehicle",
-      "active": "Active (receives rides)"
-    }
+      "active": "Active (receives rides)",
+      "partner": "Drives for",
+      "commission": "EU Limousine commission (%)",
+      "settlementPeriod": "Settled",
+      "bankAccount": "Bank account for payouts"
+    },
+    "backToList": "All drivers",
+    "payTitle": "Pay terms",
+    "partnerHint": "Choose the partner company if the driver drives for one: the partner is paid for their rides.",
+    "noPartner": "Contracts with EU Limousine directly",
+    "commissionHint": "What EU Limousine keeps per ride, e.g. 20. The driver gets the rest.",
+    "employeeNoShare": "Employees are paid a salary: no share per ride. Their rides are still counted.",
+    "drivesFor": "Drives for {{partner}}"
   },
   "pricing": {
     "title": "Pricing",
@@ -626,5 +642,143 @@
       "remove": "Remove access",
       "removeConfirm": "Remove portal access for {{name}}? They are signed out at once. Their rides stay on the account."
     }
+  },
+  "trip": {
+    "title": "Trip progress",
+    "steps": {
+      "DRIVER_EN_ROUTE": "On the way",
+      "ARRIVED": "Arrived",
+      "IN_JOURNEY": "Passenger on board",
+      "COMPLETED": "Completed"
+    },
+    "actions": {
+      "DRIVER_EN_ROUTE": "Chauffeur on the way",
+      "ARRIVED": "Chauffeur arrived",
+      "IN_JOURNEY": "Passenger on board",
+      "COMPLETED": "Mark completed"
+    },
+    "done": "done",
+    "notYet": "not yet",
+    "completedHint": "Completed: the ride counts for the driver’s or partner’s earnings.",
+    "hint": "Until the driver app sends these steps, the dispatcher records them here. \"Mark completed\" fills in the steps in between."
+  },
+  "partners": {
+    "title": "Partner companies",
+    "intro": "Companies that supply drivers and cars. They are paid for the completed rides of their drivers, minus EU Limousine’s commission.",
+    "add": "Add partner",
+    "edit": "Edit partner",
+    "formHint": "Link drivers and cars to the partner on the Drivers and Vehicles screens.",
+    "search": "Search partners",
+    "searchPlaceholder": "Name, CVR, email or contact",
+    "empty": "No partner companies yet.",
+    "backToList": "All partners",
+    "drivers": "Drivers",
+    "vehicles": "Cars",
+    "terms": "Terms and contact",
+    "driversTitle": "Drivers",
+    "vehiclesTitle": "Cars",
+    "noDrivers": "No drivers linked yet.",
+    "noVehicles": "No cars linked yet.",
+    "linkHint": "Link a driver or car in its form (Drivers or Vehicles screen).",
+    "commissionHint": "What EU Limousine keeps per ride, e.g. 20. The partner gets the rest.",
+    "bankHint": "Bank name, reg. and account number or IBAN.",
+    "fields": {
+      "name": "Company name",
+      "cvr": "CVR",
+      "contactName": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "bankAccount": "Bank account for payouts",
+      "commission": "EU Limousine commission (%)",
+      "settlementPeriod": "Settled",
+      "active": "Active",
+      "notes": "Notes for the team"
+    }
+  },
+  "earnings": {
+    "title": "Rides and earnings",
+    "empty": "No completed rides in this period.",
+    "rides": "Rides",
+    "rideValue": "Ride value",
+    "commission": "EU Limousine commission",
+    "payout": "Payout",
+    "paid": "Already paid",
+    "completed": "Completed",
+    "ride": "Ride",
+    "driver": "Driver",
+    "statement": "Statement",
+    "unsettled": "Not on a statement yet",
+    "noShare": "Salary",
+    "hint": "Only completed rides count, by the day they were completed (Copenhagen time). Amounts on a statement are fixed; others use today’s commission %.",
+    "noAccess": "Earnings are visible to admins.",
+    "terms": "Pay terms",
+    "paidTo": "Paid to",
+    "paidToPartner": "The partner company",
+    "paidToDriver": "The driver",
+    "salary": "Salary (employee): no share per ride",
+    "shiftsLater": "Shifts (log-in and on-duty hours) come with the driver app."
+  },
+  "payouts": {
+    "title": "Payouts",
+    "intro": "What contract drivers and partner companies earned from completed rides. Choose who is settled now and the period, create the statements, pay by bank, then mark each statement paid.",
+    "toPay": "Ready to settle",
+    "settledLabel": "Who is settled",
+    "settled": {
+      "WEEKLY": "Weekly",
+      "BIWEEKLY": "Every 2 weeks",
+      "MONTHLY": "Monthly"
+    },
+    "periods": {
+      "WEEKLY": "Weekly",
+      "BIWEEKLY": "Every 2 weeks",
+      "MONTHLY": "Monthly"
+    },
+    "period": {
+      "label": "Period",
+      "thisWeek": "This week",
+      "lastWeek": "Last week",
+      "last2Weeks": "Last 2 weeks",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "from": "From",
+      "to": "To"
+    },
+    "payee": "Paid to",
+    "payeeTypes": {
+      "DRIVER": "Contract driver",
+      "PARTNER": "Partner company"
+    },
+    "commissionRate": "Commission",
+    "notSet": "Not set",
+    "nothingToPay": "No unsettled completed rides in this period.",
+    "missingRate_one": "{{count}} driver or partner has no commission % set yet: set it on their page first.",
+    "missingRate_other": "{{count}} drivers or partners have no commission % set yet: set it on their pages first.",
+    "createStatements_one": "Create {{count}} statement",
+    "createStatements_other": "Create {{count}} statements",
+    "created_one": "{{count}} statement created.",
+    "created_other": "{{count}} statements created.",
+    "statements": "Statements",
+    "statement": "Statement",
+    "reference": "Statement",
+    "periodLabel": "Period",
+    "statusLabel": "Status",
+    "allStatuses": "All",
+    "status": {
+      "DRAFT": "To pay",
+      "PAID": "Paid"
+    },
+    "noStatements": "No statements yet.",
+    "bankAccount": "Pay to",
+    "noBank": "No bank account saved",
+    "total_one": "Total · {{count}} ride",
+    "total_other": "Total · {{count}} rides",
+    "payTitle": "Paid {{amount}} by bank?",
+    "paidOn": "Paid on",
+    "paymentReference": "Transfer reference",
+    "paymentReferenceHint": "Optional, from your bank.",
+    "markPaid": "Mark paid",
+    "deleteDraft": "Delete this statement",
+    "deleteConfirm": "Delete {{reference}}? Its rides become unsettled again."
   }
 }

@@ -35,6 +35,20 @@ export function assertTransition(from: BookingStatus, to: BookingStatus): void {
   if (!canTransition(from, to)) throw new InvalidTransitionError(from, to);
 }
 
+/** Trip steps a dispatcher can record until the driver app does it (phase 1C). */
+export const TRIP_STEPS = ['DRIVER_EN_ROUTE', 'ARRIVED', 'IN_JOURNEY', 'COMPLETED'] as const;
+export type TripStep = (typeof TRIP_STEPS)[number];
+
+const TRIP_ORDER: readonly BookingStatus[] = ['ASSIGNED', ...TRIP_STEPS];
+
+/** The statuses from `current` up to `target`, in trip order. Empty when the trip is not assigned or already further. */
+export function tripPath(current: BookingStatus, target: TripStep): BookingStatus[] {
+  const from = TRIP_ORDER.indexOf(current);
+  const to = TRIP_ORDER.indexOf(target);
+  if (from < 0 || to <= from) return [];
+  return TRIP_ORDER.slice(from + 1, to + 1);
+}
+
 /** Statuses where a driver can still be assigned (manually or by acceptance). */
 export const ASSIGNABLE_STATUSES: readonly BookingStatus[] = [
   BookingStatus.NEW,

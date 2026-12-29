@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { DriverDto } from '@eul/api-client';
@@ -82,7 +82,9 @@ export function DriversPage({ search }: { search: ListSearch }) {
                 {drivers.data.items.map((d) => (
                   <tr key={d.id} className="border-b border-border last:border-0">
                     <td className="py-2.5 pr-4">
-                      <div className="font-medium">{d.name}</div>
+                      <Link to="/drivers/$driverId" params={{ driverId: d.id }} className="font-medium underline-offset-2 hover:underline">
+                        {d.name}
+                      </Link>
                       <div className="text-xs text-text-muted">{d.email}</div>
                     </td>
                     <td className="py-2.5 pr-4 tabular-nums">{d.workPhone}</td>
@@ -96,7 +98,10 @@ export function DriversPage({ search }: { search: ListSearch }) {
                         <span className="text-text-muted">—</span>
                       )}
                     </td>
-                    <td className="py-2.5 pr-4">{t(`drivers.types.${d.driverType}`)}</td>
+                    <td className="py-2.5 pr-4">
+                      {t(`drivers.types.${d.driverType}`)}
+                      {d.partnerName && <div className="text-xs text-text-muted">{t('drivers.drivesFor', { partner: d.partnerName })}</div>}
+                    </td>
                     <td className="py-2.5 pr-4"><YesNo value={d.isAvailable} yes={t('drivers.onDuty')} no={t('drivers.offDuty')} /></td>
                     <td className="py-2.5 pr-4"><YesNo value={d.isActive && d.userIsActive} yes={t('common.active')} no={t('common.inactive')} /></td>
                     {canWrite && (

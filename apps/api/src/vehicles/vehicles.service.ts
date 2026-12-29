@@ -15,7 +15,8 @@ import type {
 } from './dto/vehicles.dto';
 
 type CategoryRow = Prisma.VehicleCategoryGetPayload<{ include: { _count: { select: { vehicles: true } } } }>;
-type VehicleRow = Prisma.VehicleGetPayload<{ include: { category: true } }>;
+const vehicleInclude = { category: true, partner: { select: { name: true } } } as const satisfies Prisma.VehicleInclude;
+type VehicleRow = Prisma.VehicleGetPayload<{ include: typeof vehicleInclude }>;
 
 const CATEGORY_TAKEN = { code: 'CATEGORY_CODE_TAKEN', message: 'A category with this code already exists.' };
 const PLATE_TAKEN = { code: 'PLATE_TAKEN', message: 'A vehicle with this plate already exists.' };
@@ -49,6 +50,8 @@ function toVehicleDto(v: VehicleRow): VehicleDto {
     isActive: v.isActive,
     isConfirmed: v.isConfirmed,
     notes: v.notes,
+    partnerId: v.partnerId,
+    partnerName: v.partner?.name ?? null,
     createdAt: v.createdAt.toISOString(),
   };
 }
@@ -117,6 +120,7 @@ export class VehiclesService {
     const where: Prisma.VehicleWhereInput = {
       categoryId: query.categoryId,
       isActive: query.isActive,
+      partnerId: query.partnerId,
       ...(query.search
         ? {
             OR: [
@@ -130,7 +134,7 @@ export class VehiclesService {
     const [items, total] = await this.prisma.db.$transaction([
       this.prisma.db.vehicle.findMany({
         where,
-        include: { category: true },
+        include: vehicleInclude,
         orderBy: [{ isActive: 'desc' }, { plate: 'asc' }],
         skip: query.skip,
         take: query.pageSize,
@@ -141,16 +145,17 @@ export class VehiclesService {
   }
 
   async getVehicle(id: string): Promise<VehicleDto> {
-    const row = await this.prisma.db.vehicle.findUnique({ where: { id }, include: { category: true } });
+    const row = await this.prisma.db.vehicle.findUnique({ where: { id }, include: vehicleInclude });
     if (!row) throw new NotFoundException({ code: 'VEHICLE_NOT_FOUND', message: 'Vehicle not found.' });
     return toVehicleDto(row);
   }
 
   async createVehicle(actorId: string, dto: CreateVehicleDto, requestId: string): Promise<VehicleDto> {
     await this.assertCategoryExists(dto.categoryId);
+    if (dto.partnerId) await this.assertPartnerExists(dto.partnerId);
     try {
       const row = await this.prisma.db.$transaction(async (tx) => {
-        const created = await tx.vehicle.create({ data: dto, include: { category: true } });
+        const created = await tx.vehicle.create({ data: dto, include: vehicleInclude });
         await this.audit.log(
           { actorId, action: 'vehicle.create', entityType: 'vehicle', entityId: created.id, after: { ...dto }, requestId },
           tx,
@@ -167,16 +172,17 @@ export class VehiclesService {
     const before = await this.prisma.db.vehicle.findUnique({ where: { id } });
     if (!before) throw new NotFoundException({ code: 'VEHICLE_NOT_FOUND', message: 'Vehicle not found.' });
     if (dto.categoryId) await this.assertCategoryExists(dto.categoryId);
+    if (dto.partnerId) await this.assertPartnerExists(dto.partnerId);
     try {
       const row = await this.prisma.db.$transaction(async (tx) => {
-        const updated = await tx.vehicle.update({ where: { id }, data: dto, include: { category: true } });
+        const updated = await tx.vehicle.update({ where: { id }, data: dto, include: vehicleInclude });
         await this.audit.log(
           {
             actorId,
             action: 'vehicle.update',
             entityType: 'vehicle',
             entityId: id,
-            before: { categoryId: before.categoryId, make: before.make, model: before.model, plate: before.plate, color: before.color, isActive: before.isActive, isConfirmed: before.isConfirmed },
+            before: { categoryId: before.categoryId, make: before.make, model: before.model, plate: before.plate, color: before.color, isActive: before.isActive, isConfirmed: before.isConfirmed, partnerId: before.partnerId },
             after: { ...dto },
             requestId,
           },
@@ -197,6 +203,17 @@ export class VehiclesService {
         code: 'VALIDATION_FAILED',
         message: 'Some fields are invalid.',
         fieldErrors: { categoryId: ['Vehicle category does not exist.'] },
+      });
+    }
+  }
+
+  private async assertPartnerExists(partnerId: string): Promise<void> {
+    const exists = await this.prisma.db.partner.count({ where: { id: partnerId } });
+    if (!exists) {
+      throw new UnprocessableEntityException({
+        code: 'VALIDATION_FAILED',
+        message: 'Some fields are invalid.',
+        fieldErrors: { partnerId: ['Partner company does not exist.'] },
       });
     }
   }

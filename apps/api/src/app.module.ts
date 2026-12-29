@@ -21,6 +21,7 @@ import { PlacesModule } from './places/places';
 import { OverviewModule } from './reports/overview';
 import { EnquiriesModule } from './enquiries/enquiries';
 import { CompaniesModule } from './companies/companies.module';
+import { PayoutsModule } from './payouts/payouts.module';
 import { PortalModule } from './portal/portal.module';
 import { PrivacyModule } from './privacy/privacy';
 import { HealthModule } from './health/health.controller';
@@ -75,6 +76,7 @@ const isDev = process.env.NODE_ENV !== 'production';
     OverviewModule,
     EnquiriesModule,
     CompaniesModule,
+    PayoutsModule,
     PortalModule,
     PrivacyModule,
   ],

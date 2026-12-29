@@ -50,7 +50,15 @@ export class AssignmentService {
       assertTransition(current.status, BookingStatus.ASSIGNED);
 
       await tx.bookingAssignment.create({
-        data: { bookingId, driverId: driver.id, vehicleId, method: AssignmentMethod.MANUAL, assignedById: actor.id },
+        data: {
+          bookingId,
+          driverId: driver.id,
+          vehicleId,
+          // Snapshot: who is paid for this ride does not change if the driver later moves partner (partners-and-payouts.md)
+          partnerId: driver.partnerId,
+          method: AssignmentMethod.MANUAL,
+          assignedById: actor.id,
+        },
       });
       const updated = await tx.booking.update({
         where: { id: bookingId },
