@@ -1,4 +1,5 @@
 import { expect, test, type APIRequestContext } from '@playwright/test';
+import { loginToDashboard, sidebar } from '../support/dashboard';
 import { ADMIN, IS_LOCAL, URLS, uniqueId } from '../support/env';
 
 type Json = Record<string, unknown>;
@@ -18,8 +19,8 @@ async function token(request: APIRequestContext, email: string, password: string
 test.describe('Automatic dispatch', () => {
   test.skip(!IS_LOCAL, 'Switches dispatch settings; local only.');
 
-  test('first driver to accept gets the ride; the other offer closes', async ({ request }) => {
-    test.setTimeout(90_000);
+  test('first driver to accept gets the ride; the other offer closes', async ({ page, request }) => {
+    test.setTimeout(120_000);
     const id = uniqueId().toUpperCase();
     const admin = { Authorization: `Bearer ${await token(request, ADMIN.email, ADMIN.password, 'dashboard')}` };
     const api = async (method: 'get' | 'post' | 'put', path: string, headers: Record<string, string>, data?: Json) => {
@@ -82,8 +83,18 @@ test.describe('Automatic dispatch', () => {
       expect(((await late.json()) as { message: string }).message).toBe('This ride is no longer available.');
       expect(((await api('get', `/driver/offers/${offerB}`, second.token)) as { offer: { status: string; canAccept: boolean } }).offer).toMatchObject({ status: 'CLOSED', canAccept: false });
 
-      const detail = (await api('get', `/bookings/${bookingId}`, admin)) as { status: string };
+      const detail = (await api('get', `/bookings/${bookingId}`, admin)) as { status: string; reference: string };
       expect(detail.status).toBe('ASSIGNED');
+
+      // Dashboard: the Dispatch page shows the switch on; the booking shows who was offered the ride and how they answered.
+      await loginToDashboard(page);
+      await sidebar(page).getByRole('link', { name: 'Dispatch' }).click();
+      await expect(page.getByRole('heading', { name: 'Automatic dispatch is on' })).toBeVisible();
+      await expect(page.getByRole('switch', { name: 'Automatic dispatch' })).toHaveAttribute('aria-checked', 'true');
+      await page.goto(`${URLS.dashboard}/bookings/${bookingId}`);
+      const offersCard = page.locator('section', { has: page.getByRole('heading', { name: 'Offers to drivers' }) });
+      await expect(offersCard.getByRole('row', { name: new RegExp(`Dispatch Driver 1 ${id}.*Accepted`) })).toBeVisible();
+      await expect(offersCard.getByRole('row', { name: new RegExp(`Dispatch Driver 2 ${id}.*Closed`) })).toBeVisible();
 
       // The winner sees the ride with the passenger contact; the other driver does not.
       const mine = (await api('get', '/driver/rides', first.token)) as unknown as { bookingId: string; nextStep: string }[];

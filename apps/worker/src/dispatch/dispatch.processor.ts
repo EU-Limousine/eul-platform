@@ -34,7 +34,7 @@ export class DispatchProcessor extends WorkerHost implements OnModuleInit {
     const data = job.data;
     switch (data.kind) {
       case 'open':
-        return this.after(await openDispatch(db, data.bookingId));
+        return this.after(await openDispatch(db, data.bookingId, new Date(), { force: data.force }));
       case 'advance':
         return this.after(await advanceDispatch(db, data.bookingId));
       case 'expire': {

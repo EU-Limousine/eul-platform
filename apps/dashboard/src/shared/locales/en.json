@@ -43,7 +43,9 @@
     "collapse": "Collapse or expand the menu",
     "enquiries": "Enquiries",
     "privacy": "Privacy requests",
-    "companies": "Business clients"
+    "companies": "Business clients",
+    "partners": "Partners",
+    "payouts": "Payouts"
   },
   "common": {
     "notBuilt": "This screen is not built yet.",
@@ -246,9 +248,12 @@
       "plate": "Plate",
       "color": "Colour",
       "notes": "Notes",
-      "active": "Active (can be used for rides)"
+      "active": "Active (can be used for rides)",
+      "owner": "Owned by"
     },
-    "quoteOnly": "quote only"
+    "quoteOnly": "quote only",
+    "ownerHint": "Partner company that owns the car, or EU Limousine.",
+    "ownCar": "EU Limousine"
   },
   "drivers": {
     "title": "Drivers",
@@ -274,8 +279,19 @@
       "workPhone": "Work phone",
       "type": "Type",
       "vehicle": "Default vehicle",
-      "active": "Active (receives rides)"
-    }
+      "active": "Active (receives rides)",
+      "partner": "Drives for",
+      "commission": "EU Limousine commission (%)",
+      "settlementPeriod": "Settled",
+      "bankAccount": "Bank account for payouts"
+    },
+    "backToList": "All drivers",
+    "payTitle": "Pay terms",
+    "partnerHint": "Choose the partner company if the driver drives for one: the partner is paid for their rides.",
+    "noPartner": "Contracts with EU Limousine directly",
+    "commissionHint": "What EU Limousine keeps per ride, e.g. 20. The driver gets the rest.",
+    "employeeNoShare": "Employees are paid a salary: no share per ride. Their rides are still counted.",
+    "drivesFor": "Drives for {{partner}}"
   },
   "pricing": {
     "title": "Pricing",
@@ -339,7 +355,11 @@
     "labelCount_other": "Alerts: {{count}} bookings need attention",
     "title": "Bookings to handle",
     "needsAttention": "Needs attention",
-    "unassigned": "Waiting for a chauffeur"
+    "unassigned": "Waiting for a chauffeur",
+    "desktop_one": "{{count}} ride needs attention: no driver has taken it.",
+    "desktop_other": "{{count}} rides need attention: no driver has taken them.",
+    "enableDesktop": "Turn on desktop alerts",
+    "desktopBlocked": "Desktop alerts are blocked in this browser. Allow notifications for this site to get them."
   },
   "roles": {
     "SUPER_ADMIN": "Super admin",
@@ -625,6 +645,224 @@
       },
       "remove": "Remove access",
       "removeConfirm": "Remove portal access for {{name}}? They are signed out at once. Their rides stay on the account."
+    }
+  },
+  "trip": {
+    "title": "Trip progress",
+    "steps": {
+      "DRIVER_EN_ROUTE": "On the way",
+      "ARRIVED": "Arrived",
+      "IN_JOURNEY": "Passenger on board",
+      "COMPLETED": "Completed"
+    },
+    "actions": {
+      "DRIVER_EN_ROUTE": "Chauffeur on the way",
+      "ARRIVED": "Chauffeur arrived",
+      "IN_JOURNEY": "Passenger on board",
+      "COMPLETED": "Mark completed"
+    },
+    "done": "done",
+    "notYet": "not yet",
+    "completedHint": "Completed: the ride counts for the driver’s or partner’s earnings.",
+    "hint": "Until the driver app sends these steps, the dispatcher records them here. \"Mark completed\" fills in the steps in between."
+  },
+  "partners": {
+    "title": "Partner companies",
+    "intro": "Companies that supply drivers and cars. They are paid for the completed rides of their drivers, minus EU Limousine’s commission.",
+    "add": "Add partner",
+    "edit": "Edit partner",
+    "formHint": "Link drivers and cars to the partner on the Drivers and Vehicles screens.",
+    "search": "Search partners",
+    "searchPlaceholder": "Name, CVR, email or contact",
+    "empty": "No partner companies yet.",
+    "backToList": "All partners",
+    "drivers": "Drivers",
+    "vehicles": "Cars",
+    "terms": "Terms and contact",
+    "driversTitle": "Drivers",
+    "vehiclesTitle": "Cars",
+    "noDrivers": "No drivers linked yet.",
+    "noVehicles": "No cars linked yet.",
+    "linkHint": "Link a driver or car in its form (Drivers or Vehicles screen).",
+    "commissionHint": "What EU Limousine keeps per ride, e.g. 20. The partner gets the rest.",
+    "bankHint": "Bank name, reg. and account number or IBAN.",
+    "fields": {
+      "name": "Company name",
+      "cvr": "CVR",
+      "contactName": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "bankAccount": "Bank account for payouts",
+      "commission": "EU Limousine commission (%)",
+      "settlementPeriod": "Settled",
+      "active": "Active",
+      "notes": "Notes for the team"
+    }
+  },
+  "earnings": {
+    "title": "Rides and earnings",
+    "empty": "No completed rides in this period.",
+    "rides": "Rides",
+    "rideValue": "Ride value",
+    "commission": "EU Limousine commission",
+    "payout": "Payout",
+    "paid": "Already paid",
+    "completed": "Completed",
+    "ride": "Ride",
+    "driver": "Driver",
+    "statement": "Statement",
+    "unsettled": "Not on a statement yet",
+    "noShare": "Salary",
+    "hint": "Only completed rides count, by the day they were completed (Copenhagen time). Amounts on a statement are fixed; others use today’s commission %.",
+    "noAccess": "Earnings are visible to admins.",
+    "terms": "Pay terms",
+    "paidTo": "Paid to",
+    "paidToPartner": "The partner company",
+    "paidToDriver": "The driver",
+    "salary": "Salary (employee): no share per ride",
+    "shiftsLater": "Shifts (log-in and on-duty hours) come with the driver app."
+  },
+  "payouts": {
+    "title": "Payouts",
+    "intro": "What contract drivers and partner companies earned from completed rides. Choose who is settled now and the period, create the statements, pay by bank, then mark each statement paid.",
+    "toPay": "Ready to settle",
+    "settledLabel": "Who is settled",
+    "settled": {
+      "WEEKLY": "Weekly",
+      "BIWEEKLY": "Every 2 weeks",
+      "MONTHLY": "Monthly"
+    },
+    "periods": {
+      "WEEKLY": "Weekly",
+      "BIWEEKLY": "Every 2 weeks",
+      "MONTHLY": "Monthly"
+    },
+    "period": {
+      "label": "Period",
+      "thisWeek": "This week",
+      "lastWeek": "Last week",
+      "last2Weeks": "Last 2 weeks",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "from": "From",
+      "to": "To"
+    },
+    "payee": "Paid to",
+    "payeeTypes": {
+      "DRIVER": "Contract driver",
+      "PARTNER": "Partner company"
+    },
+    "commissionRate": "Commission",
+    "notSet": "Not set",
+    "nothingToPay": "No unsettled completed rides in this period.",
+    "missingRate_one": "{{count}} driver or partner has no commission % set yet: set it on their page first.",
+    "missingRate_other": "{{count}} drivers or partners have no commission % set yet: set it on their pages first.",
+    "createStatements_one": "Create {{count}} statement",
+    "createStatements_other": "Create {{count}} statements",
+    "created_one": "{{count}} statement created.",
+    "created_other": "{{count}} statements created.",
+    "statements": "Statements",
+    "statement": "Statement",
+    "reference": "Statement",
+    "periodLabel": "Period",
+    "statusLabel": "Status",
+    "allStatuses": "All",
+    "status": {
+      "DRAFT": "To pay",
+      "PAID": "Paid"
+    },
+    "noStatements": "No statements yet.",
+    "bankAccount": "Pay to",
+    "noBank": "No bank account saved",
+    "total_one": "Total · {{count}} ride",
+    "total_other": "Total · {{count}} rides",
+    "payTitle": "Paid {{amount}} by bank?",
+    "paidOn": "Paid on",
+    "paymentReference": "Transfer reference",
+    "paymentReferenceHint": "Optional, from your bank.",
+    "markPaid": "Mark paid",
+    "deleteDraft": "Delete this statement",
+    "deleteConfirm": "Delete {{reference}}? Its rides become unsettled again."
+  },
+  "dispatch": {
+    "autoLabel": "Automatic dispatch",
+    "autoOn": "Automatic dispatch is on",
+    "autoOff": "Automatic dispatch is off",
+    "autoOnHelp": "New rides are offered to on-duty drivers in the driver app. The first driver to accept gets the ride. Rides nobody takes appear under Needs attention.",
+    "autoOffHelp": "No offers go out by themselves. Assign every ride by hand, or press “Start dispatch” on a booking to offer that one ride.",
+    "noPermission": "Only admins can change dispatch settings.",
+    "settingsTitle": "How offers go out",
+    "saved": "Saved. New rounds use these values.",
+    "strategy": {
+      "BROADCAST": "All suitable drivers at once",
+      "SEQUENTIAL": "One driver at a time"
+    },
+    "unit": {
+      "seconds": "seconds",
+      "minutes": "minutes",
+      "hours": "hours",
+      "drivers": "drivers"
+    },
+    "field": {
+      "regularStrategy": "Who is asked first",
+      "offerTimeoutSeconds": "Time to answer",
+      "sameDayOfferTimeoutSeconds": "Time to answer, same-day rides",
+      "leadTimeMinutes": "Start offering before pickup",
+      "sameDayThresholdHours": "Same-day ride if booked within",
+      "sameDayEscalationMinutes": "Same-day alert after",
+      "spareChunkSize": "Spare drivers asked at a time",
+      "busyWindowMinutes": "Busy around another ride"
+    },
+    "hint": {
+      "regularStrategy": "Spare drivers of the day are asked after the regular drivers.",
+      "offerTimeoutSeconds": "For rides booked ahead",
+      "sameDayOfferTimeoutSeconds": "Never later than the pickup itself",
+      "leadTimeMinutes": "Offers start this long before pickup",
+      "sameDayThresholdHours": "Of the pickup time",
+      "sameDayEscalationMinutes": "Not taken by then: needs attention, offers keep running",
+      "spareChunkSize": "In the order of the spare list",
+      "busyWindowMinutes": "A driver with a ride this close before or after is not asked"
+    },
+    "onDuty": "On duty now",
+    "onDutyCount_one": "On duty now: {{count}} driver",
+    "onDutyCount_other": "On duty now: {{count}} drivers",
+    "nobodyOnDuty": "Nobody is on duty. Drivers switch on duty in the driver app.",
+    "noVehicle": "No vehicle",
+    "howTitle": "How a ride finds its driver",
+    "how1": "When the ride's time comes, every suitable on-duty driver gets an offer (or one at a time).",
+    "how2": "The first driver to accept gets the ride. The others see “no longer available”.",
+    "how3": "Nobody accepts in time: the next drivers are asked, then the day's spare drivers.",
+    "how4": "Nobody left: the ride goes to",
+    "offersTitle": "Offers to drivers",
+    "noOffers": "No driver has been offered this ride yet.",
+    "opensAt": "Offers start automatically at {{time}}.",
+    "autoOffForRide": "Automatic dispatch is off: assign by hand or start dispatch for this ride.",
+    "eligible": "{{count}} suitable drivers right now; the next round asks {{next}}.",
+    "startNow": "Start dispatch",
+    "askNext": "Ask the next drivers",
+    "starting": "Starting…",
+    "started_one": "Offer is going out to {{count}} driver.",
+    "started_other": "Offers are going out to {{count}} drivers.",
+    "until": "until {{time}}",
+    "round": {
+      "regular": "Regular",
+      "spare": "Spare, group {{chunk}}"
+    },
+    "col": {
+      "driver": "Driver",
+      "round": "Round",
+      "sent": "Sent",
+      "status": "Answer",
+      "answer": "When"
+    },
+    "offerStatus": {
+      "SENT": "Sent",
+      "VIEWED": "Seen",
+      "ACCEPTED": "Accepted",
+      "DECLINED": "Declined",
+      "EXPIRED": "No answer",
+      "CLOSED": "Closed"
     }
   }
 }

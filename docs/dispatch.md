@@ -4,8 +4,9 @@ How a booked ride finds its driver (CLAUDE.md §4.2). Rules and database steps a
 shared by the worker (rounds, expiries) and the API (accept, decline). Tests: `apps/api/src/dispatch/dispatch-rules.spec.ts`
 and `e2e/tests/dispatch.spec.ts`.
 
-**Switched off by default.** Until `autoDispatch` is on (`PUT /dispatch/settings`; dashboard switch in phase 5),
-nothing is offered automatically and dispatchers assign by hand, as before.
+**Switched off by default.** Until `autoDispatch` is on (dashboard → **Dispatch**, admins only),
+nothing is offered automatically and dispatchers assign by hand, as before. With it off, a dispatcher can still press
+**Start dispatch** on one booking to offer just that ride.
 
 ## Flow
 
@@ -54,3 +55,15 @@ passenger count; name, phone, flight and notes only once the ride is theirs. Ano
 | `busyWindowMinutes` | 120 | Another ride this close = busy |
 
 Management still has to confirm D-03/D-04; the values are settings, not code.
+
+## Dashboard (phase 5)
+
+- **Dispatch** page: the on/off switch, the settings above (admins edit, others read), who is on duty now.
+- **Booking → Offers to drivers**: every offer with round, time sent, answer (Sent, Seen, Accepted, Declined,
+  No answer, Closed) and when; how many drivers are suitable now and how many the next round asks.
+  Buttons: **Start dispatch** (a `NEW` ride, now, whatever the settings) and **Ask the next drivers**
+  (offers out or needs attention, once nobody is still deciding). `POST /dispatch/bookings/:id/start`;
+  409 when drivers are still deciding or nobody suitable is left.
+- **Needs attention**: the bell shows the count (refreshes every 30 s). When it goes up, a desktop alert
+  ("1 ride needs attention") if the dispatcher turned desktop alerts on in the bell menu, and a screen-reader
+  announcement. Works while the dashboard is open in a tab; Web Push for closed dashboards is a later step.

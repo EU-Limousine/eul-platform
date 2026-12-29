@@ -34,7 +34,7 @@ export interface PushJob {
  */
 export const QUEUE_DISPATCH = 'dispatch';
 export type DispatchJob =
-  | { kind: 'open'; bookingId: string }
+  | { kind: 'open'; bookingId: string; force?: boolean }
   | { kind: 'advance'; bookingId: string }
   | { kind: 'expire'; offerId: string }
   | { kind: 'escalate'; bookingId: string }

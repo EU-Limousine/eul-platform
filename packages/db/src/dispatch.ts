@@ -186,7 +186,7 @@ async function setStatus(tx: Tx, booking: LockedBooking, to: BookingStatus, reas
 }
 
 /** Eligible drivers for this ride, with the facts nextBatch needs. */
-async function eligibleDrivers(tx: Tx, ride: LockedBooking, cfg: DispatchConfig) {
+async function eligibleDrivers(tx: Db | Tx, ride: LockedBooking, cfg: DispatchConfig) {
   const day = copenhagenDay(ride.pickupAt);
   const drivers = await tx.driver.findMany({
     include: {
@@ -265,14 +265,18 @@ async function sendNextRound(tx: Tx, booking: LockedBooking, cfg: DispatchConfig
   return outcome;
 }
 
-/** Starts dispatch for a NEW ride whose window is open. No-op if switched off, not NEW, or in the past. */
-export async function openDispatch(db: Db, bookingId: string, now = new Date()): Promise<DispatchOutcome | null> {
+/**
+ * Starts dispatch for a NEW ride whose window is open. No-op if switched off, not NEW, or in the past.
+ * `force` (a dispatcher pressed "Start dispatch"): also when automatic dispatch is off or the window is not open yet.
+ */
+export async function openDispatch(db: Db, bookingId: string, now = new Date(), opts: { force?: boolean } = {}): Promise<DispatchOutcome | null> {
   const cfg = await dispatchConfig(db);
-  if (!cfg.autoDispatch) return null;
+  if (!cfg.autoDispatch && !opts.force) return null;
   return db.$transaction(async (tx) => {
     const booking = await lockBooking(tx, bookingId);
     if (!booking || booking.status !== BookingStatus.NEW) return null;
-    if (booking.pickupAt <= now || dispatchOpensAt(booking.pickupAt, cfg) > now) return null;
+    if (booking.pickupAt <= now) return null;
+    if (!opts.force && dispatchOpensAt(booking.pickupAt, cfg) > now) return null;
     const outcome = await sendNextRound(tx, booking, cfg, now);
     if (booking.type === BookingType.SAME_DAY && outcome.offers.length > 0) {
       outcome.escalateAt = new Date(now.getTime() + cfg.sameDayEscalationMinutes * 60_000);
@@ -340,4 +344,24 @@ export async function dueDispatchWork(db: Db, now = new Date()): Promise<{ booki
     take: 500,
   });
   return { bookingIds: bookings.map((b) => b.id), offerIds: offers.map((o) => o.id) };
+}
+
+/**
+ * For the dashboard, without changing anything: how many drivers the next round would ask,
+ * and how many can take the ride at all right now. Not locked: the real round decides.
+ */
+export async function previewNextRound(db: Db, bookingId: string): Promise<{ nextRound: number; eligible: number } | null> {
+  const cfg = await dispatchConfig(db);
+  const row = await db.booking.findUnique({ where: { id: bookingId }, select: { id: true, status: true, type: true, categoryId: true, passengers: true, pickupAt: true } });
+  if (!row) return null;
+  const eligible = await eligibleDrivers(db, row, cfg);
+  const previous = await db.bookingDriverNotification.findMany({ where: { bookingId }, select: { driverId: true, round: true, chunk: true } });
+  const batch = nextBatch({
+    eligible: eligible.map((d) => ({ id: d.facts.id, name: d.facts.name, spareOrder: d.facts.spareOrder, ridesToday: d.ridesToday })),
+    offered: new Set(previous.map((p) => p.driverId)),
+    spareChunksSent: Math.max(0, ...previous.filter((p) => p.round === OfferRound.SPARE).map((p) => p.chunk ?? 0)),
+    strategy: cfg.regularStrategy,
+    spareChunkSize: cfg.spareChunkSize,
+  });
+  return { nextRound: batch?.driverIds.length ?? 0, eligible: eligible.length };
 }
